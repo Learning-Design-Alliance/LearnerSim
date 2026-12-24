@@ -58,6 +58,12 @@ arms; rebuilt here 18 Nov 2026 on branch post-flight2-fixes, constant overrides 
 H4's fingerprint table and null floor were not re-run for them; their no-op identity and scope are checked as for the
 others (test_clean_switches.py).
 
+Discrimination's own arm (24 Dec 2026; world.py switch ABL_CONFUSE, default off and byte-identical when off):
+  no_confusion          ABL_CONFUSE 1: no uncued question is mistaken for a neighbouring component's, in attempt or in a test. The
+                        confusion draw is still made and discrimination still grows, unread. consolidate's no_discrimination
+                        (SIM_MAX 0) also sets the dissimilarity sequential attention reads (IL_D2) to 1; this one does not. A run
+                        with it equals the code without confusion, the draw kept (checks/test_off_states.py).
+
 The coupling arms are in discrimination_v2.SWITCHES, now the landed constants: no_growth_coupling ABL_GROWTH_COUP 1,
 no_anchor_encoding ABL_ANCHOR 1 (mechanism_map.yaml: a partial lesson-attachment arm, its anchor-dependence path).
 
@@ -121,6 +127,12 @@ SWITCHES = {
                            "what": "effort-state's identity x difficulty channel off (IDC 0)"},
     # LearnerSim #472 (fingerprints, formal/supports/README.md §25): the leaderboard is read only in school_day's
     # optional-practice factor; with both terms 0 the board-on and board-off arms are identical (N2_overall, N2_bottom)
+    # discrimination's own off state (24 Dec 2026): no_discrimination (consolidate.ABLATIONS, SIM_MAX 0) also sets the dissimilarity
+    # that sequential attention reads (IL_D2, d2_dissim) to 1; this leaves similarity as drawn (checks/test_off_states.py)
+    "no_confusion": {"mechanism": "discrimination", "set": {"ABL_CONFUSE": 1},
+                     "what": "confusion between neighbouring components off (ABL_CONFUSE 1: nobody mistakes an uncued question for a "
+                             "neighbour's, in practice or in a test; the draw is still made, discrimination still kept, similarity "
+                             "and so sequential attention's term untouched)"},
     "no_board": {"mechanism": "peer-help-networks", "set": {"VIS_COST": 0.0, "VIS_PAP": 0.0},
                  "what": "the leaderboard's effect off (VIS_COST, VIS_PAP 0: optional practice ignores the board)"},
 }

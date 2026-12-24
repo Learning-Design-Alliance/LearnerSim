@@ -15292,6 +15292,27 @@ entries:
   audit: []
   notes: 'ablation switch added 12 Nov 2026 (ablation-defects worker; boundary in mechanism_map.yaml); at this value every
            result is byte-identical to the code before it (traces/ablation_defect_tests.py)'
+- name: ABL_CONFUSE
+  value: 0
+  role: structural
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (an ablation switch, not a model quantity)
+  quantity_used: "1: no uncued question is mistaken for a neighbouring component's, in attempt or in a test"
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'ablation switch added 24 Dec 2026 (boundary in mechanism_map.yaml); at this value a run is byte-identical to one of the
+           code before it, and at 1 to one of the code without confusion, the draw kept (checks/test_off_states.py)'
 - name: EXT_ALL_ROUTES
   value: 0
   role: structural

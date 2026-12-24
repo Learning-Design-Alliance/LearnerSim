@@ -1485,6 +1485,11 @@ ABL_TASK_CLASS = 0
 ABL_BELONGING = 0
 ABL_PEERS = 0
 ABL_GOALS = 0
+# ABL_CONFUSE (24 Dec 2026): discrimination's own off state. 1: nobody mistakes an uncued question for a neighbouring component's,
+# in attempt or in a test. The confusion draw is still made and discrimination is still kept, unread. Similarity is left as drawn, so
+# sequential attention's term (IL_D2, d2_dissim) is what it was: SIM_MAX 0, the older arm, sets that dissimilarity to 1 as well.
+# Default off and byte-identical when off; checked against the code without confusion in checks/test_off_states.py.
+ABL_CONFUSE = 0
 # Row 222 (19 Nov 2026; pre-registration and sources: diag/_row222.py; reviews/2026-11-19-row222-briefing.md):
 # agentic engagement and who explains as rival explanations, each a default-off switch with a prior weight (the centre
 # of a sourced interval, mechanisms.yaml) and a scale of 1. Every switch off and every scale 1: byte-identical.
@@ -3742,6 +3747,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         p_l = np.where(has_l, w.sim[kl] / (1 + np.exp(w.discrim[idx, kl])), 0.0)
         p_r = np.where(has_r, w.sim[k_c] / (1 + np.exp(w.discrim[idx, k_c])), 0.0)
     confused = w.rng.random(n) < 1 - (1 - p_l) * (1 - p_r)
+    if ABL_CONFUSE:  # ablation: no confusion (the draw above is still made)
+        confused = np.zeros(n, bool)
     p = np.where(confused, RSP.floor(mc), p)
     inc = (R101_DISC_G if R101 else DISC_G) * (1 + DISC_ERR * confused)
     if IL_D1 or IL_D2:  # draw-free: the learner's previous attempt today, then this one becomes it
@@ -5126,6 +5133,8 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
             p_r = np.where((pos < PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)],
                            w.sim[k] / (1 + np.exp(np.take_along_axis(w.discrim, k, 1))), 0.0)
         confused = w.rng.random((n, n_items)) < 1 - (1 - p_l) * (1 - p_r)
+        if ABL_CONFUSE:  # ablation: no confusion (the draw above is still made)
+            confused = np.zeros((n, n_items), bool)
         p = np.where(confused, RSP.floor(fmt == "mc", options), p)
     y = w.rng.random((n, n_items)) < p
     if ANX_DEMAND and ANX_OMIT_P > 0:  # the omission channel: drawn from the anxiety stream, after the main draws

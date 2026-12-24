@@ -5070,6 +5070,13 @@ entries:
   text: >-
     When on, no learner has a common wrong idea, to see what wrong ideas do.
   code: mis_set
+- id: ABL_CONFUSE
+  kind: switch
+  part: check
+  name: "Test: similar problems never mixed up"
+  text: >-
+    When on, no learner takes a question for one of a neighbouring kind, to see what mixing them up does.
+  code: attempt
 - id: ABL_PEERS
   kind: switch
   part: check

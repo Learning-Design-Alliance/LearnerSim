@@ -270,6 +270,18 @@ ablations:
   no_discrimination:
     names:
     - discrimination
+  no_confusion:
+    names:
+    - discrimination
+    boundary:
+      decision: 'no_discrimination (SIM_MAX 0) draws every similarity at 0, and d2_dissim, which sequential attention (IL_D2)
+        reads, is then 1 for every component: more than confusion changes. This arm removes confusion alone.'
+      code_path: 'the confusion draw''s result in attempt and in test_score (ABL_CONFUSE 1: nobody confused)'
+      removes: 'confusion between neighbouring components: no answer falls to the guessing floor because the question was
+        taken for a neighbour''s, in practice or in a test'
+      keeps: 'the confusion draw (aligned), discrimination''s growth (w.discrim, unread), similarity as drawn, and with it
+        sequential attention''s term (IL_D2, d2_r and d2_dissim), which is unchanged'
+      anchors_at: world.py with the switch (checks/test_off_states.py)
   no_span:
     names:
     - transfer-span
@@ -3285,6 +3297,14 @@ constants:
       rich_score''s task-class scaling off'
     read_in:
     - rich_score
+  ABL_CONFUSE:
+    owner: discrimination
+    reason: 'ablation switch (24 Dec 2026); default off, byte-identical when off (checks/test_off_states.py): no uncued question
+      is mistaken for a neighbouring component''s; similarity, and so sequential attention''s dissimilarity (d2_dissim), is
+      left as drawn'
+    read_in:
+    - attempt
+    - test_score
   ABL_BELONGING:
     owner: belonging-identity
     reason: 'ablation switch (12 Nov 2026, ablation-defects worker); default off, byte-identical when off (traces/ablation_defect_tests.py):
