@@ -73,7 +73,7 @@ Needs:
 The statistic: the learner-centred lag-k correlation of the sitting-level effort indicator, read against the model's
 closed-form curve (about .56 at one day, .93^k x .41 + engagement for larger k).
 
-Registered candidates (`data/ATLAS.md` C7, 6.1):
+Registered candidates:
 - **`quop-l2` (registered; streamed, nothing stored).** German Grade 2 (7-8). Eight equivalent reading tests in one
   school year, per-item RT, one timestamp per sitting; 1,215 children sat all eight. It **can** test week-to-month
   persistence (ENGAGE; and the 10-day state at a 3-week lag, where the model predicts .933^21 x .41, about .10, plus

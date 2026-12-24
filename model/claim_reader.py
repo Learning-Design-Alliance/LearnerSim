@@ -39,6 +39,20 @@ THE READERS (the switch CLAIM_READER, default "lapse-rlc" (D0075); read_claims(r
                on LAPSE_RLC["nodes"] equal-probability nodes of e. On a cell with no taught neighbour (nb = 0) the two
                conditions are one task, and the claim is E3's own decision, byte for byte.
 
+THE ISSUE RULE (the switch ISSUE_RULE, default "any"; read_claims(issue_rule=...) overrides it per call)
+  "any"         a claim is issued at every read where the policy's rule holds. This is the reader as it was.
+  "new-answer"  a claim withheld at a read is not issued at a later read until the learner answers on that component
+                again. E3's evidence fades toward the population prior while its count of practice does not, so a
+                learner whose estimate is below the prior mean drifts up with time alone and can cross the cut with no
+                new answer. This rule refuses those claims. Nothing else about a read changes: its mass, its interval
+                and every claim that has held since the last answer are the reader's own, so a refused claim can have
+                an interval that clears c.
+  One flag per learner and component carries the rule: set by a read that withholds the claim, cleared by the next
+  answer. The caller keeps the flags between calls (read_claims returns them as "held" and takes them back). The rule
+  acts only between reads, so it does nothing for a caller who reads once. Two limits. It looks at answers on the
+  component itself, so a claim that rises because of answers on other components is refused too. And it can only remove
+  claims, so it also refuses some that are true.
+
 LAPSE-RLC's features (per cell, from data available at the claim: answer counts and E3's posteriors; never a truth)
   rec    days since the component stopped being taught (-1 while it is being taught). NEW = 1 when 0 <= rec <= N,
          OLD = 1 when rec > N (being taught is the reference). nb2 = 1 when both in-domain neighbours are taught.
@@ -97,6 +111,8 @@ CLAIM_TARGET = "domain score on a typical day (transient state at its stationary
 INTERVAL_NOTE = ("central credible interval on the probability scale at level 2 tau - 1, from E3's posterior, assumed "
                  "normal on E3's state (logit) scale")
 CUT, TAU = 0.80, 0.95
+ISSUE_RULE = "any"                       # off: every read stands on its own. "new-answer": see THE ISSUE RULE
+ISSUE_RULES = ("any", "new-answer")
 REVIEW_BAND = 1e-12
 
 # LAPSE-RLC as fitted (claim-lapse-recency; see the docstring). theta follows FEATURES.
@@ -364,17 +380,62 @@ def interval_lapse(curve, s, sd, p, tau: float = TAU, it: int = 60):
     return out[0], out[1]
 
 
+# ------------------------------------------------------------------------------------------------ the issue rule
+def refuse_unanswered(issue, unresolved, l, day, k, n, held: dict | None = None):
+    """The issue rule "new-answer" on one reader's decisions: (issue, unresolved, refused, held).
+
+    issue, unresolved: the reader's decisions per cell. l, day, k: each cell's learner, day and component, at most one
+    cell for the three together; the days are read in order whatever order the cells come in. n: the learner's answers
+    on the component before the read. held: what the last call returned (None at the start), {(l, k): (day, n, flag)},
+    flag True when the claim has been withheld since the last answer; it is not changed, a new one is returned.
+
+    A cell whose flag stands is refused: neither issued nor sent to review. refused marks the cells this changed. A
+    read sent to review leaves the flag as it is. A day before the last one read, or a count that has fallen, raises
+    ValueError: the reads are then not one learner's history."""
+    issue, unresolved = np.array(issue, bool), np.array(unresolved, bool)
+    n = np.asarray(n, float)
+    l, day, k = (np.asarray(x).astype(np.int64) for x in (l, day, k))
+    if not issue.shape == unresolved.shape == l.shape == day.shape == k.shape == n.shape:
+        raise ValueError("refuse_unanswered: one value per cell in every array")
+    held = dict(held or {})
+    refused = np.zeros(len(issue), bool)
+    seen = set()
+    for i in np.argsort(day, kind="stable"):
+        cell, d, a = (int(l[i]), int(k[i])), int(day[i]), float(n[i])
+        if (cell, d) in seen:
+            raise ValueError(f"learner {cell[0]}, component {cell[1]}: two reads on day {d} in one call")
+        seen.add((cell, d))
+        d0, a0, flag = held.get(cell, (d, a, False))
+        if d < d0 or a < a0:
+            raise ValueError(f"learner {cell[0]}, component {cell[1]}: day {d} with {a:g} answers, read after day {d0} "
+                             f"with {a0:g}")
+        flag = flag and a == a0
+        if flag:
+            refused[i] = issue[i] or unresolved[i]
+            issue[i] = unresolved[i] = False
+        held[cell] = (d, a, bool(flag or not (issue[i] or unresolved[i])))
+    return issue, unresolved, refused, held
+
+
 # ------------------------------------------------------------------------------------------------ every cell
 def read_claims(cells: dict, curves: dict, neighbours: dict | None = None, reader: str | None = None, *,
                 cut: float = CUT, tau: float = TAU, band: float = REVIEW_BAND, interval: bool = True,
-                fit: dict = LAPSE_RLC) -> dict:
+                fit: dict = LAPSE_RLC, issue_rule: str | None = None, held: dict | None = None) -> dict:
     """Claims for every cell of one cohort under a reader (default CLAIM_READER).
 
     cells: arrays s, v, n, k for every reader; for "lapse-rlc" also l, day, n_u, x_u, nb, rec (lapse_features).
     Returns: reader, condition ("announced" or "unannounced"), target (CLAIM_TARGET); per cell mass, issue,
     unresolved; with interval=True lo and hi, the claim's credible interval on the probability scale (level 2 tau - 1,
-    interval_note says what it assumes), filled on eligible cells (n >= 1) and NaN elsewhere."""
-    reader = CLAIM_READER if reader is None else reader
+    interval_note says what it assumes), filled on eligible cells (n >= 1) and NaN elsewhere.
+    issue_rule (default ISSUE_RULE, "any": off, and nothing below is returned): "new-answer" applies refuse_unanswered
+    to the reader's decisions and needs l and day for every reader. It adds issue_rule, refused (the cells it changed)
+    and held, which the caller passes back at the next call."""
+    rule = ISSUE_RULE if issue_rule is None else issue_rule
+    if rule not in ISSUE_RULES:
+        raise ValueError(f"unknown issue rule {rule!r}; one of {ISSUE_RULES}")
+    if rule == "any" and held is not None:
+        raise ValueError("held is read by the issue rule 'new-answer' only")
+    reader =CLAIM_READER if reader is None else reader
     if reader not in READERS:
         raise ValueError(f"unknown claim reader {reader!r}; one of {READERS}")
     k = np.asarray(cells["k"]).astype(np.int64)
@@ -412,6 +473,9 @@ def read_claims(cells: dict, curves: dict, neighbours: dict | None = None, reade
                         a, b = interval_lapse(curves[int(kk)], s[m][j], sd[j], p[j], tau)
                         lo[ixm[j]], hi[ixm[j]] = a, b
         out["features"] = F
+    if rule == "new-answer":
+        issue, unres, refused, held = refuse_unanswered(issue, unres, cells["l"], cells["day"], k, n, held)
+        out.update(issue_rule=rule, refused=refused, held=held)
     out.update(mass=mass, issue=issue, unresolved=unres)
     if interval:
         out.update(lo=lo, hi=hi)

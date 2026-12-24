@@ -20,16 +20,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=DM+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/lda-bar.css">
+<link rel="stylesheet" href="assets/lda.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script src="assets/site.js"></script>
+<script src="assets/lda-bar.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
+<header class="lda-bar is-simulator"><a class="mark" href="https://www.learningdesignalliance.org" aria-label="Learning Design Alliance"><svg aria-hidden="true" focusable="false" width="157" height="68" viewBox="35 40 157 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M156.697 100C157.088 100 157.444 100.228 157.606 100.584L160.353 106.584C160.655 107.246 160.171 108 159.442 108H139.303C138.912 108 138.556 107.772 138.394 107.416L135.648 101.416C135.345 100.754 135.829 100 136.558 100H156.697ZM53.4473 40C54.4823 40.0001 54.9531 40.3765 54.9531 41.0352C54.9531 41.694 54.6705 41.9767 54.0117 42.4473L51.0938 44.6113C50.0585 45.3643 49.9648 45.6474 49.9648 47.1533V97.7881H69.0703C73.8702 97.7881 75.2818 96.9407 77.1641 93.835L79.7998 89.5996C80.1365 89.0104 80.3981 88.6483 80.9883 88.5781V47.1533C80.9883 45.6474 80.8937 45.3643 79.8584 44.6113L76.9414 42.4473C76.2826 41.9767 76 41.694 76 41.0352C76.0001 40.3764 76.4706 40 77.5059 40H103.671C122.871 40.0002 136.235 53.0826 136.235 72C136.235 90.9174 122.871 104 103.671 104H36.5059C35.4708 104 35.0002 103.623 35 102.965C35 102.306 35.2826 102.023 35.9414 101.553L38.8584 99.3877C39.8937 98.6348 39.9883 98.3526 39.9883 96.8467V47.1533C39.9883 45.6474 39.8937 45.3643 38.8584 44.6113L35.9414 42.4473C35.2826 41.9767 35 41.694 35 41.0352C35.0001 40.3764 35.4707 40 36.5059 40H53.4473ZM145.312 40C146.169 40 146.456 40.2792 146.885 41.1855L176.27 102.536C176.77 103.512 176.127 104 175.197 104H167.619C166.69 104 166.475 103.651 166.046 102.814L136.589 41.4639C136.16 40.5577 136.733 40 137.662 40H145.312ZM160.867 40C161.725 40 162.011 40.2792 162.44 41.1855L191.825 102.536C192.326 103.512 191.682 104 190.753 104H183.175C182.245 104 182.031 103.651 181.602 102.814L152.145 41.4639C151.716 40.5577 152.288 40 153.218 40H160.867ZM90.9648 97.9766H100.847C115.058 97.9766 125.694 90.0704 125.694 72C125.694 53.9295 115.058 46.0234 100.847 46.0234H90.9648V97.9766Z" fill="currentColor"/>
+</svg></a><a class="name" href="index.html">LearnerSim</a><nav class="sites" aria-label="Learning Design Alliance sites"><a href="https://reports.learningdesignalliance.org">Reports</a><a href="index.html" aria-current="true">Simulator</a><a href="https://wiki.learningdesignalliance.org">Wiki</a></nav><span class="tools"><a href="https://github.com/Learning-Design-Alliance/LearnerSim" aria-label="LearnerSim on GitHub" title="GitHub"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg></a><button type="button" class="lda-theme" hidden><svg class="system" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16.5V20"/></svg><svg class="sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button></span></header>
 <div class="wrap">
 <nav class="sitenav" aria-label="LearnerSim site">
-  <a class="home" href="index.html">LearnerSim</a>
   <a href="how-it-works.html">How it works</a>
   <a href="theory.html">Theory of learning</a>
   <a href="progress.html">Progress</a>
@@ -38,7 +43,6 @@
   <a href="glossary.html">Glossary</a>
   <a href="explorer.html">Model explorer</a>
   <a href="take-part.html">Take part</a>
-  <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" hidden>Dark theme</button>
 </nav>
 <main id="main">
 <p class="kicker">Proofs · checked by machine in Lean</p>
@@ -58,6 +62,7 @@
   <li><a href="#conjunctive">When every part must be passed</a></li>
   <li><a href="#audit">Where each condition comes from</a></li>
   <li><a href="#memory">The memory proofs</a></li>
+  <li><a href="#new">New in version 1.2.0: what records can tell apart</a></li>
   <li><a href="#limits">What the proofs do not show</a></li>
   <li><a href="#lean">For researchers: the Lean names</a></li>
 </ul>
@@ -99,7 +104,10 @@
     <p>Among the learners a claim is issued to, the estimator's confidence is right: it is not more sure than the
       results bear out.</p>
     <p class="check">Needs: a test on data held out from the estimator, in the population, context and time horizon the
-      claim names. A learner's record alone cannot settle it.</p></li>
+      claim names. A learner's record alone cannot settle it.</p>
+    <p class="check">Version 1.2.0's reading, on simulated learners: not met. E3's claims promise more than the claimed
+      learners deliver, by +0.069 [+0.064, +0.072], above the tolerance of .05. Claims read through a model of lapses
+      meet it, but are issued for few learners (<a href="methods.html#mastery">mastery claims</a>).</p></li>
   <li><b>P5</b><span class="chip open">Not yet supported</span>
     <p>The use a claim is put to names the same tasks, weights, context and horizon as the claim itself.</p>
     <p class="check">Needs: a function that reads a claim against a requirement. LearnerSim has none yet.</p></li>
@@ -192,6 +200,45 @@
   actually sit comes from its run records, not from the proofs.</p>
 </section>
 
+<section aria-labelledby="new">
+<p class="eyebrow">New in version 1.2.0</p>
+<h2 id="new">What records can tell apart, and the claim readers</h2>
+<p class="plain">Version 1.2.0 adds proofs of a different kind: not about when a claim holds, but about what a record of
+  learners' answers can and cannot show. Two worlds that produce exactly the same records cannot be told apart by any
+  study of those records, however large. Each result below is proved for a small stated world. It says what a kind of
+  record cannot settle wherever the world's form can hold, not that real learners take that form.</p>
+<div class="cards uses">
+  <div class="card"><h3>Both prerequisites, or either?</h3><p>If a curriculum offers a skill only after both of its
+    prerequisites are mastered, every record gives the same picture whether the skill needs both, either one, a mix,
+    or neither. Rates for every pair of skills can show that a skill needs both prerequisites, but can never show that
+    it needs only one.</p></div>
+  <div class="card"><h3>Help that learners choose</h3><p>When learners choose help for reasons the record does not
+    show, every such world has a twin with the same record in which help's effect is simply the difference the record
+    shows. In the worked example help raises success by 3 in 20, while the record shows learners who took help doing worse by 29 in 100.</p></div>
+  <div class="card"><h3>Spillover or a common cause?</h3><p>Two subjects that rise together because of one shared cause
+    can look, in a record read one step apart, exactly like one subject spilling over into the other. A record read
+    two steps apart separates them.</p></div>
+  <div class="card"><h3>Answers given another way</h3><p>When some correct answers may have been copied, guessed or
+    supplied, a learner's own success can only be bounded: within the share of such answers either side of what the
+    record shows. At 9 in 10 correct with 1 in 10 given another way, it lies between 4 in 5 and 1, and both ends can
+    happen.</p></div>
+  <div class="card"><h3>Several claims at once</h3><p>Four claims that each hold for 9 in 10 learners hold together for
+    somewhere between 3 in 5 and 9 in 10 of them, and both ends can happen. A joint claim needs a joint reading.</p></div>
+  <div class="card"><h3>Averages over a skill</h3><p>An average of a learner's parts over a skill can be planned from as
+    if it were a state of its own only in special cases; in the worked model, only when practice on one part does not
+    help the others.</p></div>
+  <div class="card"><h3>Merging two skills</h3><p>Treating two skills as one, mastered only when both are, is never
+    exact: it always puts together two learners who differ in what they can be offered next.</p></div>
+  <div class="card"><h3>The claim readers, specified</h3><p>The rules LearnerSim uses to issue a mastery claim are now
+    written in Lean and tied to the code by tests. Among the results: the default reader, which allows for lapses on
+    tasks that do not announce the skill, is never more sure than E3's own reader, so wherever it issues a claim E3
+    would issue one or send it for review.</p></div>
+</div>
+<p class="small muted">The examples are made up; no study number is in them. The release's own results on what records
+  can show, worked out in small stated worlds and in the simulator, are on <a href="methods.html#observability">the
+  methods page</a>.</p>
+</section>
+
 <section aria-labelledby="limits">
 <p class="eyebrow">Limits</p>
 <h2 id="limits">What the proofs do not show</h2>
@@ -202,6 +249,8 @@
   <li>Anything about floating-point error, or how many samples are enough.</li>
   <li>That a claim about now holds later or in another setting, unless the claim names them and P4 is checked
     there.</li>
+  <li>That real learners take the form of any stated world, or how many learners a design needs to separate two
+    worlds that a proof says it can.</li>
 </ul>
 </div>
 </section>
@@ -229,6 +278,15 @@
   <code>independent_more_components_hurt</code>, <code>majority_strict</code>). The memory proofs are
   <code>MemoryM1</code> (<code>one_loss_path</code>) and <code>MemoryReach</code> (<code>labile_cone</code>,
   <code>one_labile_cannot_set_both</code>).</p>
+<p>New in version 1.2.0, in <code>formal/supports/</code>: <code>ObservationTies</code> (<code>gated_and_or_add_none_tie</code>,
+  <code>and_clause_pairwise_certified</code>, <code>or_clause_not_pairwise_certified</code>, <code>twin_logged_eq</code>,
+  <code>factor_twin_lag1</code>, <code>factor_twin_lag2_separates</code>), <code>MergeExactness</code>
+  (<code>and_merge_not_exact</code>), <code>ProjectionBound</code>, <code>RouteProvenance</code>
+  (<code>indep_bounds</code>, <code>zpd_bounds</code>), the attained bound <code>four_claims_frechet</code> in
+  <code>MultipleClaims</code>, and <code>Lumpability</code>. In the specification of the code,
+  <code>LearnerSimSpec</code>: <code>ClaimReader</code>, the claim readers (E3's and LAPSE-RLC) with 59 theorems, and
+  <code>DecayGap</code> (a constant gap in log recall between two learners at two delays means equal decay
+  rates).</p>
 <p>Both packages build in continuous integration with warnings as errors, and an axiom audit admits only Lean's
   standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>); there is no
   <code>sorry</code>. The audit files were drafted with OpenAI's ChatGPT and ported and checked with Claude Code; the
@@ -242,12 +300,15 @@
   <p>LearnerSim is an open simulator of learning, developed in the public repository
     <a href="https://github.com/Learning-Design-Alliance/LearnerSim">LearnerSim on GitHub</a>. Its code is under the MIT License; its text, records and documentation
     are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
-  <p>Version 1 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
-    (Porcaro, 2026). Every number on these pages is copied from that release, except the figures marked "now", on the
+  <p>Version 1.2.0 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.2.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
+    (Porcaro, 2026; DOI 10.5281/zenodo.25579774). Every number on these pages is copied from that release, except the figures marked "now", on the
     home page and the <a href="progress.html">Progress</a> page, which are dated and move on between releases, and on
     the <a href="proofs.html">Proofs</a> page and the brief <a href="all-components.html">When every part must be
     passed</a>, which name their own sources. Where this site and the release differ, the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
 </footer>
 </div>
+<footer class="lda-foot is-simulator"><nav aria-label="Learning Design Alliance"><a class="mark" href="https://www.learningdesignalliance.org" aria-label="Learning Design Alliance"><svg aria-hidden="true" focusable="false" width="157" height="68" viewBox="35 40 157 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M156.697 100C157.088 100 157.444 100.228 157.606 100.584L160.353 106.584C160.655 107.246 160.171 108 159.442 108H139.303C138.912 108 138.556 107.772 138.394 107.416L135.648 101.416C135.345 100.754 135.829 100 136.558 100H156.697ZM53.4473 40C54.4823 40.0001 54.9531 40.3765 54.9531 41.0352C54.9531 41.694 54.6705 41.9767 54.0117 42.4473L51.0938 44.6113C50.0585 45.3643 49.9648 45.6474 49.9648 47.1533V97.7881H69.0703C73.8702 97.7881 75.2818 96.9407 77.1641 93.835L79.7998 89.5996C80.1365 89.0104 80.3981 88.6483 80.9883 88.5781V47.1533C80.9883 45.6474 80.8937 45.3643 79.8584 44.6113L76.9414 42.4473C76.2826 41.9767 76 41.694 76 41.0352C76.0001 40.3764 76.4706 40 77.5059 40H103.671C122.871 40.0002 136.235 53.0826 136.235 72C136.235 90.9174 122.871 104 103.671 104H36.5059C35.4708 104 35.0002 103.623 35 102.965C35 102.306 35.2826 102.023 35.9414 101.553L38.8584 99.3877C39.8937 98.6348 39.9883 98.3526 39.9883 96.8467V47.1533C39.9883 45.6474 39.8937 45.3643 38.8584 44.6113L35.9414 42.4473C35.2826 41.9767 35 41.694 35 41.0352C35.0001 40.3764 35.4707 40 36.5059 40H53.4473ZM145.312 40C146.169 40 146.456 40.2792 146.885 41.1855L176.27 102.536C176.77 103.512 176.127 104 175.197 104H167.619C166.69 104 166.475 103.651 166.046 102.814L136.589 41.4639C136.16 40.5577 136.733 40 137.662 40H145.312ZM160.867 40C161.725 40 162.011 40.2792 162.44 41.1855L191.825 102.536C192.326 103.512 191.682 104 190.753 104H183.175C182.245 104 182.031 103.651 181.602 102.814L152.145 41.4639C151.716 40.5577 152.288 40 153.218 40H160.867ZM90.9648 97.9766H100.847C115.058 97.9766 125.694 90.0704 125.694 72C125.694 53.9295 115.058 46.0234 100.847 46.0234H90.9648V97.9766Z" fill="currentColor"/>
+</svg></a><a class="lda" href="https://www.learningdesignalliance.org">Learning Design Alliance</a><a href="https://reports.learningdesignalliance.org">Research reports</a><a href="index.html" aria-current="true">Simulator</a><a href="https://wiki.learningdesignalliance.org">Wiki</a></nav></footer>
 </body>
 </html>

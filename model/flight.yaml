@@ -1,6 +1,6 @@
-# First flight: the whole-learner model's named subsystems and their readiness (David, 4 Nov 2026).
+# First flight: the whole-learner model's named subsystems and their readiness (the maintainer, 4 Nov 2026).
 #
-# David asked to see "what the subsystems are (where's the landing gear, the wings, the engine)", the health of each,
+# The maintainer asked to see "what the subsystems are (where's the landing gear, the wings, the engine)", the health of each,
 # and "how far away are we from our first flight?". This file names about ten functional subsystems over the 29
 # mechanisms in mechanisms.yaml, says in plain words what each does in the learner, and records the readiness rule.
 #
@@ -27,13 +27,13 @@ proposal:
   by: claude/unspecified (maintainer)
   date: 2026-11-04
   note: >-
-    A proposal by the maintainer, which David can change: the grouping, the definition of first flight and the four
+    A proposal by the main session, which the maintainer can change: the grouping, the definition of first flight and the four
     airworthiness criteria are all open to his edit. The criteria are computed from the registries, never by hand.
 
 first_flight:
   rig: 4
   definition: >-
-    PLAYBOOK §5d rig 4, the real-world test (David, 4 Nov: "take it for a test flight in the real world"): a
+    PLAYBOOK §5d rig 4, the real-world test (the maintainer, 4 Nov: "take it for a test flight in the real world"): a
     registered, pre-stated prediction run against real learners' data the model has never been fitted to. The
     simulator registration on fresh seeds is the pre-flight check, rig 3b, which the first flight requires
     (revision 2). Its scope is the first entry of `flights` below: one narrow,
@@ -41,7 +41,7 @@ first_flight:
     be airworthy for this hop (`hop_criteria`). The four criteria under `airworthy` are the full health of every
     subsystem, kept for optimising each part over time.
 
-# The flights, in order of widening scope (David, 4 Nov: "the Wright brothers' first flight had no steering
+# The flights, in order of widening scope (the maintainer, 4 Nov: "the Wright brothers' first flight had no steering
 # mechanism"): each flight needs only the subsystems what it predicts depends on. The first entry is first flight.
 # A flight's CONE is computed: the union, over its proxy targets (the simulator statistics nearest to what it predicts,
 # all in targets.yaml), of their direct harness-input mechanisms and their empirical cone (ablations, |z| >= 3), from
@@ -51,9 +51,9 @@ first_flight:
 # subsystem with a mechanism in the cone is FLIGHT-CRITICAL; it FLIES FLAGGED instead when one of its in-cone
 # mechanisms is in a flagged uncertainty this flight accepts (`fly_flagged`); otherwise it is NOT NEEDED for this
 # flight (shown as later). replayed, held_fixed, required and fly_flagged are PROPOSED: hand-declared by the main
-# session, each with its reason, not computed; David can change them.
+# session, each with its reason, not computed; the maintainer can change them.
 #
-# Status (revision 8, David 6 Nov): planned | flown-failed | flown-passed. The NEXT flight is the first that is not
+# Status (revision 8, the maintainer, 6 Nov): planned | flown-failed | flown-passed. The NEXT flight is the first that is not
 # flown-passed, so a flown-failed flight is next again, as its re-flight (`reflight`: corpus, split, fix bundle, what it
 # waits on). On a flight, each needed subsystem is one of three words, computed: READY (no open item), CLEARED-FLAGGED
 # (open items, but it flies with its uncertainty disclosed: its role is FLIES FLAGGED), BLOCKING (open items and not
@@ -121,7 +121,7 @@ flights:
   - id: retention-weeks
     order: 2
     status: flown-passed  # 19 Nov 2026,: FLIGHT 2: RETENTION PASSED (RIVALS NOT EXCLUDED AS THE WHOLE DROP: R1, R4, R7; R7 post hoc EXCLUDED BY SIZE), secondaries read once.
-    corpus: 'KDD Cup Algebra I 2006-07 half B (reflight_split.py v1; David 7 Nov); ASSISTments 2012 reserved for the flight
+    corpus: 'KDD Cup Algebra I 2006-07 half B (reflight_split.py v1; the maintainer, 7 Nov); ASSISTments 2012 reserved for the flight
               after'
     name: Retention over weeks
     short: retention over weeks
@@ -136,7 +136,7 @@ flights:
     held_fixed:
       value-achievement: held at a learner-level value within a term
       age-development: age barely changes within a term
-      misconceptions: 'out of flight 2''s scope (David); half B records no answer content, so misconception predictions
+      misconceptions: 'out of flight 2''s scope (the maintainer); half B records no answer content, so misconception predictions
                         cannot be read; tested in a later flight with answer-content data'
       discussion-persuasion: 'out of flight 2''s scope; no discussion is recorded in a tutor log'
       parental-help: 'out of flight 2''s scope; no home help is recorded in a tutor log'
@@ -144,7 +144,7 @@ flights:
     required:
       state-estimation: the prediction conditions on each learner's observed history
       observation-measurement: observed answers run through the observation model
-    fly_flagged:  # (scope delegated by David, 6 Nov): as flight 1 did, a mechanism with no possible isolated test flies disclosed, with its null's spread on the proxies reported
+    fly_flagged:  # (scope delegated by the maintainer, 6 Nov): as flight 1 did, a mechanism with no possible isolated test flies disclosed, with its null's spread on the proxies reported
       untested-effort-state: 'only a one-sided target exists, which its null can never fail; flown with its null''s spread
                                on the proxies reported'
       untested-familiarity-recognition: 'its null already passes its target through multiple-choice guessing; flown with
@@ -232,7 +232,7 @@ hop_criteria:
     them), then by nearest horizon; a target's miss and its failing pass are one blocker. The top five are the
     shortest path to first flight.
 
-# Revisions of the maintainer's proposal (each David can change).
+# Revisions of the main session's proposal (each the maintainer can change).
 revisions:
   - n: 1
     date: 2026-11-04
@@ -263,7 +263,7 @@ revisions:
       now; any other open item weeks. flight_readiness.py computes it.
   - n: 5
     date: 2026-11-05
-    decided_by: 'agent (applying; PLAYBOOK 4.4 is the maintainer''s proposal for David)'
+    decided_by: 'agent (applying; PLAYBOOK 4.4 is the main session''s proposal for the maintainer)'
     what: 'Evidence grades (PLAYBOOK 4.4): only a target whose band clauses are graded firm, on a band that excludes the
             null, passes or blocks. A graded target that is a fit band, report-only or contested neither blocks nor credits
             criteria (a) (its misses) and (d) (its pass); it is listed per subsystem under held_out_not_tests, and a subsystem
@@ -277,7 +277,7 @@ revisions:
             a same-code base: every proxy holds (traces/untested_spread/chunking.json; README "Chunking flies flagged").'
   - n: 8
     date: 2026-11-06
-    decided_by: agent (applying David's 6 Nov corrections at the maintainer's instruction)
+    decided_by: agent (applying the maintainer's 6 Nov corrections at the main session's instruction)
     what: 'Flight status is planned, flown-failed or flown-passed; the next flight is the first not flown-passed, so flight
             1 is next again as its re-flight (Algebra I 2006-07 half A, bundle). Each needed subsystem is READY, CLEARED-FLAGGED
             or BLOCKING; a flight CAN FLY when none is BLOCKING, else BLOCKED BY <n>. Open items are counted as blocking
@@ -301,20 +301,20 @@ flagged_uncertainties:
     decision: 'an earlier decision'
     spread: traces/untested_spread/memory-forgetting.json
     study: 'flight 2 is the out-of-sample test of this mechanism; its isolation rerun is not required first; flown disclosed
-             in flight 2 (David)'
+             in flight 2 (the maintainer)'
     data_horizon: weeks
   - id: untested-spacing
     mechanisms: [spacing]
     decision: 'an earlier decision'
     spread: traces/untested_spread/spacing.json
     study: 'the primary endpoint of flight 2 reads it; its isolation rerun is not required first; flown disclosed in flight
-             2 (David)'
+             2 (the maintainer)'
     data_horizon: weeks
   - id: untested-summer-break
     mechanisms: [summer-break]
     decision: 'an earlier decision'
     spread: traces/untested_spread/summer-break.json
-    study: 'in the cone of memory; half B spans one school year with few summer returns; flown disclosed in flight 2 (David)'
+    study: 'in the cone of memory; half B spans one school year with few summer returns; flown disclosed in flight 2 (the maintainer)'
     data_horizon: weeks
   - id: state-estimator-overconfidence
     mechanisms: [state-estimation]
@@ -983,7 +983,7 @@ computed:
       - effort
     - action: 'effort-state alone (rig 1): B55+B58 at the bundle setting (STATE_HL_SHORT 0.001), one-sided effort-persistence
         target: move on from PARKED (blocker: blocker: no isolated test possible (flies flagged untested-effort-state);
-        adding it to flight 2 fly_flagged is a flight-scope call for the maintainer or David)'
+        adding it to flight 2 fly_flagged is a flight-scope call for the main session or the maintainer)'
       class: flagged gap
       criterion: a
       horizon: months
@@ -1106,7 +1106,7 @@ computed:
     - summer-break
     - transfer-span
     critical: 0
-    cuts_status: proposed (hand-declared by the maintainer; David can change them)
+    cuts_status: proposed (hand-declared by the main session; the maintainer can change them)
     distance: can fly
     flagged: 7
     fly_flagged:
@@ -1795,7 +1795,7 @@ computed:
       - structure
     - action: 'effort-state alone (rig 1): B55+B58 at the bundle setting (STATE_HL_SHORT 0.001), one-sided effort-persistence
         target: move on from PARKED (blocker: blocker: no isolated test possible (flies flagged untested-effort-state);
-        adding it to flight 2 fly_flagged is a flight-scope call for the maintainer or David)'
+        adding it to flight 2 fly_flagged is a flight-scope call for the main session or the maintainer)'
       class: flagged gap
       criterion: a
       horizon: months
@@ -1919,7 +1919,7 @@ computed:
     - summer-break
     - transfer-span
     critical: 0
-    cuts_status: proposed (hand-declared by the maintainer; David can change them)
+    cuts_status: proposed (hand-declared by the main session; the maintainer can change them)
     distance: can fly
     flagged: 6
     fly_flagged:
@@ -2943,7 +2943,7 @@ computed:
       - motivation
     - action: 'effort-state alone (rig 1): B55+B58 at the bundle setting (STATE_HL_SHORT 0.001), one-sided effort-persistence
         target: move on from PARKED (blocker: blocker: no isolated test possible (flies flagged untested-effort-state);
-        adding it to flight 2 fly_flagged is a flight-scope call for the maintainer or David)'
+        adding it to flight 2 fly_flagged is a flight-scope call for the main session or the maintainer)'
       class: blocking item
       criterion: a
       horizon: months
@@ -3052,7 +3052,7 @@ computed:
     - transfer-span
     - value-achievement
     critical: 9
-    cuts_status: proposed (hand-declared by the maintainer; David can change them)
+    cuts_status: proposed (hand-declared by the main session; the maintainer can change them)
     distance: months
     flagged: 0
     fly_flagged: []
@@ -4244,7 +4244,7 @@ computed:
       - motivation
     - action: 'effort-state alone (rig 1): B55+B58 at the bundle setting (STATE_HL_SHORT 0.001), one-sided effort-persistence
         target: move on from PARKED (blocker: blocker: no isolated test possible (flies flagged untested-effort-state);
-        adding it to flight 2 fly_flagged is a flight-scope call for the maintainer or David)'
+        adding it to flight 2 fly_flagged is a flight-scope call for the main session or the maintainer)'
       class: blocking item
       criterion: a
       horizon: months
@@ -4368,7 +4368,7 @@ computed:
     - transfer-span
     - value-achievement
     critical: 10
-    cuts_status: proposed (hand-declared by the maintainer; David can change them)
+    cuts_status: proposed (hand-declared by the main session; the maintainer can change them)
     distance: months
     flagged: 0
     fly_flagged: []
@@ -6041,7 +6041,7 @@ computed:
     - motivation
   - action: 'effort-state alone (rig 1): B55+B58 at the bundle setting (STATE_HL_SHORT 0.001), one-sided effort-persistence
       target: move on from PARKED (blocker: blocker: no isolated test possible (flies flagged untested-effort-state); adding
-      it to flight 2 fly_flagged is a flight-scope call for the maintainer or David)'
+      it to flight 2 fly_flagged is a flight-scope call for the main session or the maintainer)'
     criterion: a
     horizon: months
     kind: item
@@ -7751,7 +7751,7 @@ computed:
       state: isolated none, harness none
     - action: 'effort-state alone (rig 1): B55+B58 at the bundle setting (STATE_HL_SHORT 0.001), one-sided effort-persistence
         target: move on from PARKED (blocker: blocker: no isolated test possible (flies flagged untested-effort-state);
-        adding it to flight 2 fly_flagged is a flight-scope call for the maintainer or David)'
+        adding it to flight 2 fly_flagged is a flight-scope call for the main session or the maintainer)'
       criterion: a
       horizon: months
       kind: item
