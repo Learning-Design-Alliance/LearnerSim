@@ -12,7 +12,7 @@ THE RULE  Each learner nominates m classmates, m Poisson with mean N_FRIENDS / 2
 NOMINATE  rates, weights and lists by hand, on a scripted random stream (make_friends).
 BUILD     the same rule in build's own copy, recomputed from the nominations it drew. Level is there the mean of k_tilde, in make_friends
           the mean share of the limit: two different measures, and both are kept as they are.
-CAP       ties are mutual while nobody has more than F_MAX. Over it a list keeps the lowest learner numbers, so a tie can be one-sided.
+CAP       (both copies) ties are mutual while nobody has more than F_MAX. Over it a list keeps the lowest learner numbers, so a tie can be one-sided.
 CHOOSE    shares .5, 0 and .25 at HELP_SEL 4: chances e^2, 1 and e over their sum, .66524, .09003 and .24473. An empty place is never drawn.
 GATE      nine friends on either side of .75 and of a goal of 0.
 PASS      a friend whose misconception answers the item moves the asker's a tenth of the way to 1, and neither explains nor answers.
@@ -105,6 +105,11 @@ def cap(M):
     M.F_MAX = 2
     w, _ = eight(M)
     assert w.friends.tolist() == [[1, -1], [0, 2], [1, -1], [1, -1], [5, -1], [4, 6], [5, 7], [6, -1]]  # 3 has 1; 1 has lost 3
+    M.N_LEARNERS = N
+    short = M.build(3).friends
+    M.F_MAX = 12
+    long = M.build(3).friends  # lists in order of learner number, as BUILD shows
+    assert short.tolist() == long[:, :2].tolist() and (long[:, 2] >= 0).sum() > 10, "too few lists are cut to say anything"
 
 
 class Record(np.random.Generator):
@@ -255,7 +260,7 @@ def passes(M):
         w.goal_trait[[20, 21], M.MATHS, M.MAP] = .5
         w.prim[:, j] = (.5, .2)
         w.readout_u[20, j] = 0.0
-        before = w.prim.copy()
+        before, known = w.prim.copy(), w.theta.copy()
         _, log = ask(M, w, k, [1, 2], learn=False)  # no lesson from the item itself, which would move the misconception too
         assert log["ask"].tolist() == [2, 2]
         assert log["help"].tolist() == [not trap, 1]
@@ -266,6 +271,7 @@ def passes(M):
         if trap:
             want[1, j] = .55, .215  # .5 + .1 x .5; the other wording follows by .3 of that .05
         assert near(w.prim, want)
+        assert (w.theta == known).all(), "explaining taught the friend on a call where nobody learns"
 
 
 def alone(M):
@@ -288,15 +294,17 @@ def off(M):
     z = np.zeros((N, M.N_DOMAINS))
     out = {}
     for ablate in (0, 1):
-        for liked in (0, 1):
+        for more in (None, "friends", "help"):
             M.ABL_PEERS = ablate
             v = M.branch(base)
-            if liked:
+            if more == "friends":
                 v.friends[30:40, :5] = np.arange(40, 45)
+            if more == "help":
                 v.help_given[30:40] = 9
             M.weekly_belonging(v, z)
-            out[ablate, liked] = v.app_state.copy()
-    assert (out[1, 0] == out[1, 1]).all() and (out[0, 1][30:40] > out[0, 0][30:40]).all()
+            out[ablate, more] = v.app_state.copy()
+    for more in ("friends", "help"):
+        assert (out[1, None] == out[1, more]).all() and (out[0, more][30:40] > out[0, None][30:40]).all()
 
 
 CHECKS = (nominate, cap, build, choose, gate, passes, alone, off)
@@ -319,7 +327,8 @@ FRIENDS = {"only those a learner named": [("    tie |= tie.T\n", "")],
            "unlike classmates preferred": [("np.exp(-np.abs(lvl[", "np.exp(np.abs(lvl[")],
            "difference not over the SD": [(" / lvl.std())\n            m =", ")\n            m =")],
            "every tie named from both sides": [("N_FRIENDS / 2 *", "N_FRIENDS *")],
-           "sociability's mean not taken off": [(" - SOC_SD ** 2 / 2)", ")")]}
+           "sociability's mean not taken off": [(" - SOC_SD ** 2 / 2)", ")")],
+           "a full list keeps the highest numbers": [("np.flatnonzero(tie[i_])[:F_MAX]", "np.flatnonzero(tie[i_])[-F_MAX:]")]}
 ATTEMPT = {
     "the least able friend preferred": [("np.exp(HELP_SEL * w.theta[fr0", "np.exp(-HELP_SEL * w.theta[fr0")],
     "friends drawn evenly": [("np.exp(HELP_SEL * w.theta[fr0", "np.exp(0 * w.theta[fr0")],
@@ -335,6 +344,7 @@ ATTEMPT = {
     "the asker learns by explaining": [("eb, ek = best[explains]", "eb, ek = ai[explains]")],
     "explaining always teaches the same": [("ROLE_GAIN_SOCIAL * np.maximum(0, 1 - w.theta[eb, ek] / L[eb, ek])", "ROLE_GAIN_SOCIAL")],
     "answering teaches the friend": [("eb, ek = best[explains], ak[explains]", "eb, ek = best[~passes], ak[~passes]")],
+    "the friend learns where nobody does": [("            if learn:\n                eb, ek", "            if True:\n                eb, ek")],
     "explained and answered swapped": [("support[sub[explains]] = HINT_AI ", "support[sub[explains]] = ANSWER_AI "),
                                        ("support[sub[answers]] = ANSWER_AI ", "support[sub[answers]] = HINT_AI ")],
     "help given and received swapped": [("np.add.at(w.help_recv, (ai[", "np.add.at(w.help_recv, (best["),
