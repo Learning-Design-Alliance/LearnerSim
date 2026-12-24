@@ -65,9 +65,9 @@ def fields(d, spec, where, out):
             near = difflib.get_close_matches(str(k), spec, 1)
             out.append(f"{where}: there is no field '{k}'" + (f"; did you mean '{near[0]}'?" if near else "; take it out"))
     for k, need in spec.items():
-        if k not in d:
+        if need and k not in d:
             out.append(f"{where}: the field '{k}' is missing; copy it from _template.yaml")
-        elif need and (d[k] is None or not str(d[k]).strip()):
+        elif need and (d.get(k) is None or not str(d[k]).strip()):
             out.append(f"{where}: '{k}' is empty; _template.yaml says what to write")
     return True
 
