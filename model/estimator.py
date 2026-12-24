@@ -431,6 +431,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     given (an Att of selection learners, kept apart from the calibration learners) and the lazy read, as before, when it
     is not. "on" fits the settings of FADING_FIT (the evidence fades before each read; the gap term) and then chooses
     the fading rate on fade_select (select_fade_rate); m.meta["fade_rate"] holds it and m.meta["fading"] how it was set.
+    Without them "default" is E3_FADING_NO_SELECT, None, and calibrate logs it.
     A number in [0, 1] sets the rate by hand. None is the lazy read, byte for byte the calibration without this option;
     decay_read, gap_term and the settings beside them can still be given one by one, and then "default" is off. Where
     the read is not built or was not read, "default" is off and m.meta["calibrate_defaults"] says so; "on" or a rate
@@ -440,6 +441,8 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
                                       lik=GS.GRADE_LIK != "off", item_unc=item_unc, graph=graph,
                                       loadings_tau=loadings_tau, units=units, practice=practice, nest=nest,
                                       stage2=stage2, cycles=cycles)
+    if fading == "default" and fade_select is None and not (decay_read or gap_term is not None):
+        log("  no selection learners (fade_select): forecasts do not fade old evidence (E3_FADING_NO_SELECT, D0090)")
     if fade_spec is not None:
         decay_read, gap_term = FADING_FIT["decay_read"], FADING_FIT["gap_term"]
         gap_dose_free, gap_refit_ftol = FADING_FIT["gap_dose_free"], FADING_FIT["gap_refit_ftol"]
@@ -2013,6 +2016,7 @@ def pick_nest(scores: dict):
 # them, so calibrate keeps the lazy read there. The gap term lowers a forecast and never enters the stored state, and a
 # claim does not read it, as before (sites_at, posterior).
 FADE_RATES = (1.0, 0.5, 0.25, 0.1, 0.0)
+E3_FADING_NO_SELECT = None      # fading="default" with no selection learners: the lazy read on pooled items alone
 FADING_FIT = {"decay_read": True, "gap_term": "step+dose@all", "gap_dose_free": True, "gap_refit_ftol": 1e-10}
 E3_POOL_FADING = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": None, "fading": "on"}   # with fade_select
 
@@ -2043,7 +2047,7 @@ def e3_fading(fading, fade_select=None, decay_read=False, gap_term=None, gap_dos
             raise ValueError(f"fading {fading!r}: 'default', 'on', None or a rate in [0, 1]")
         if fading == "default":
             if fade_select is None:
-                return None, []
+                return E3_FADING_NO_SELECT, []
             return (None, [f"fading off: the fading read was not read with {why}"]) if why else ("select", [])
         if fade_select is None:
             raise ValueError("fading='on' chooses its rate on fade_select, an Att of selection learners; or give a rate")

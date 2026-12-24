@@ -12,7 +12,8 @@ or fast-tier check changes, so no band review is needed.
   calibration learners). Evidence fades to the answer's time before each forecast (`decay_read`), the gap term is fitted
   (`FADING_FIT`), and the forgetting law's retention is raised to a rate chosen on the selection learners from `FADE_RATES`
   (1, .5, .25, .1, 0) by one-step log loss, ties to the larger. 1 is ACT-R's law and 0 is no fading. `m.meta["fade_rate"]` holds it.
-- **With no selection learners the read stays as it was** (lazy: a forecast does not know that time has passed), byte for byte.
+- **With no selection learners the default is pooled items alone** (`E3_FADING_NO_SELECT` None): the read stays as it was (lazy: a
+  forecast does not know that time has passed), byte for byte, and `calibrate` logs that forecasts do not fade.
   A rate can be set by hand (`fading=.5`), and `fading=None` turns the read off.
 - **The nested learner level (NEST) is off by default** (`E3_NEST` None). `nest="on"` is D0080's default, byte for byte
   (`E3_WITH_NEST`).
@@ -71,6 +72,7 @@ The readings and their numbers are reported with the research release that carri
 
 - `checks/test_e3_fading.py`. OFF: with no selection learners, model, filter and claims are the code before, byte for byte. ON: with
   them, the calibration is the earlier code's with the same settings given by hand, and the rate is the best on those learners. LAW:
-  a rate is the forgetting law with its retention raised to it, exactly, in the filter and in a claim. CORNERS, MONOTONE, TIES, RESOLVE.
+  a rate is the forgetting law with its retention raised to it, exactly, in the filter and in a claim. CORNERS, MONOTONE, TIES, RESOLVE. SAID:
+  with no selection learners `calibrate` says so.
 - `checks/test_e3_nest_default.py`. DEFAULT: `calibrate()` is `calibrate(nest=None)` and the code before D0080, byte for byte. ON-D0080:
   `nest="on"` is D0080's default, byte for byte. The rest as in D0080, on `nest="on"`.
