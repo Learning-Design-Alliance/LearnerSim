@@ -103,6 +103,7 @@ jobs:
         run: |
           python3 tools/site/build.py --check
           python3 tools/build_explorer.py --check
+          python3 checks/test_site_targets.py
   state-estimator-smoke:
     if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
     runs-on: ubuntu-24.04
