@@ -9,11 +9,11 @@ THE RULE  Each cause has a score: ability     AB0 + style - MS_W mindset + STAB_
           A success changes none of these. It sets the error run to 0. At a day's end helplessness is multiplied by HELP_DECAY.
           Stopping after a failure: logit = Q0 + run + Q_AB [last cause was ability] - Q_PI pi - GOAL_SCALE Q_MAP mastery goal
           - Q_CLIM climate - V8E5_QV value / SD - V8E5_QS self-concept / SD + QC_GAMMA log2(max(t, QC_T0) / QC_T0), where
-          t = slot + 1 and run = Q_RUN [k >= 1] + QC_KSTEP [k >= 2] for an error run of k (QUIT_CURVE 2, the default).
+          t = slot + 1 and run = Q_RUN [k >= 1] + QC_KSTEP [k >= 2] for an error run of k (QUIT_CURVE 2, the default). So the log-odds
+          of stopping rise by QC_GAMMA each time the position doubles past QC_T0, the sixth attempt.
 
-The position term is tested as the code has it: QC_GAMMA is added once per DOUBLING of t past 6. The comment at QUIT_CURVE in world.py
-and constants.yaml write it as odds x (t / 6) ** QC_GAMMA, which is a smaller effect (log base e). diag/quit_curve.py, where the
-curve was built, gives the log2 form as the source study's own. If the code is changed to the written form, the cases marked * change.
+The cases are read in science for learners 2, 5 and 7, one class each. Every other learner, subject and class holds other numbers, so a
+rule that reads the wrong one gives a wrong answer.
 
 CAUSES    the three chances at planted inputs. The uniform draw is planted just under and just over each boundary between causes, so
           a chance is pinned to 2e-7 without sampling.
@@ -22,14 +22,14 @@ SUCCESS   a success changes only the error run, the last cause and the tally, wh
 QUIT      quit_chance at planted inputs, at QUIT_CURVE 2, 1 and 0.
 DECAY     .3 of helplessness becomes .21 after school_day and after end_of_day; one effort read falls by the helplessness.
 CALLS     attempt() explains an answer with confidence 1 / (1 + e^-self-concept), once per learner who answered alone, and not where
-          help was imposed. school_day asks quit_chance about those who failed, with the slot counted from 0, and one who stops
-          answers no more in that subject that day.
+          help was imposed or the learner was gaming; its p is high for those near their limit and low for those who know nothing. school_day asks quit_chance about those who failed, with the slot counted from 0, and one who stops
+          answers no more in that subject that day and starts the next subject like everyone else.
 SWITCH    under clean_switches' no_attribution a failure changes nothing but the run, the last cause and the tally, and the last cause
           no longer moves quitting.
 FAULTS    each fault planted in the functions' own source fails at least one of these; the same source with no fault passes all.
 
-Not covered: that p in attempt's call is the learner's chance of being right (its line is matched as text); which attempts go unexplained
-beyond imposed help (gamed, copied or composite ones, whose failures reach quit_chance with an older last cause); the size of any constant.
+Not covered: the exact p in attempt's call (its line is matched as text); copied and composite attempts, which also go unexplained, so
+their failures reach quit_chance with an older last cause; the size of any constant.
 
     python3 checks/test_attribution_rule.py
 """
@@ -54,12 +54,14 @@ SETTINGS = dict(AB0=-1.0, EF0=0.0, EX0=-.5, SSB=.5, AB_SUCC=.5, MS_W=.6, STAB_W=
                 QC_GAMMA=.433, QC_KSTEP=.181, QC_T0=6, QUIT_SUCC=0.0)
 FUNCS = ("attribute", "quit_chance", "school_day", "end_of_day", "effort", "_attempt_direct")
 REAL = {k: getattr(W, k) for k in (*SETTINGS, *FUNCS, "attempt", "N_LEARNERS")}
-N, D = 12, W.MATHS
+N, D = 12, W.SCIENCE
+WHO = np.array([2, 5, 7])
 ABILITY, EFFORT, EXTERNAL = 0, 1, 2
 ALL = np.arange(N)
 
 W.N_LEARNERS = N
 WORLD = W.build(0)
+W.N_LEARNERS = REAL["N_LEARNERS"]
 
 
 class Draws:
@@ -77,11 +79,20 @@ class Draws:
         return getattr(self.rng, k)
 
 
-def fresh(**planted):
+def fresh(own_class=True, **planted):
+    """A world where WHO, in subject D, hold the planted values (one, or one each), and everything else holds other numbers.
+    own_class: a class each, so that a class's climate is one learner's; not for a whole day, which needs classmates."""
     w = W.branch(WORLD)
-    w.style[:], w.mindset[:], w.errclim[:] = 0, 0, 0
-    for k, v in planted.items():
-        getattr(w, k)[...] = v
+    if own_class:
+        w.cls, w.errclim = ALL.copy(), np.zeros(N)
+    other = np.random.default_rng(3)
+    for k in ("style", "mindset", "errclim", "pi", "helpless"):
+        x = getattr(w, k)
+        x[...] = other.uniform(.6, 1.4, x.shape) * other.choice([-1, 1], x.shape)
+    w.err_run[:], w.last_attr[:] = 7, 1 + ALL % 3
+    for k, v in ({"style": 0, "mindset": 0, "errclim": 0} | planted).items():
+        x = getattr(w, k)
+        x[w.cls[WHO] if k == "errclim" else (WHO, D) if x.ndim == 2 else WHO] = v
     return w
 
 
@@ -111,22 +122,32 @@ CHANCES = [
 
 
 def causes():
-    for y, conf, p, ms, style, clim, (ab, ef, ex) in CHANCES:
-        assert abs(ab + ef + ex - 1) < 5e-9
-        for u, cause in ((1e-9, 0), (ab - 1e-7, 0), (ab + 1e-7, 1), (ab + ef - 1e-7, 1), (ab + ef + 1e-7, 2), (1 - 1e-9, 2)):
+    for at in range(len(CHANCES)):                                       # three neighbouring cases at once, one a learner
+        y, conf, p, ms, style, clim, chance = zip(*(CHANCES[(at + i) % len(CHANCES)] for i in range(3)))
+        ab, ef, ex = np.array(chance).T
+        assert (np.abs(ab + ef + ex - 1) < 5e-9).all()
+        for u, cause in ((0 * ab, 0), (ab - 1e-7, 0), (ab + 1e-7, 1), (ab + ef - 1e-7, 1), (ab + ef + 1e-7, 2), (1 - 0 * ab - 1e-9, 2)):
             w = fresh(mindset=ms, style=style, errclim=clim)
             w.rng = Draws(w.rng, u=u)
-            got = W.attribute(w, ALL, D, np.full(N, bool(y)), np.full(N, conf), np.full(N, p))
-            assert (got == cause).all(), (y, conf, p, ms, u, got)
+            got = W.attribute(w, WHO, D, np.array(y, bool), np.array(conf), np.array(p))
+            assert (got == cause).all(), (at, u, got)
 
 
 def explain(right, u):
     """Learners 2, 5 and 7 answer; at equal inputs a failure is ability below .155, effort to .578, then external."""
     w = fresh(helpless=.4, err_run=2.0, last_attr=3)
-    before, who = arrays(w), np.array([2, 5, 7])
+    before, who = arrays(w), WHO
     w.rng = Draws(w.rng, u=np.array(u))
     got = W.attribute(w, who, D, np.full(3, right), np.full(3, .5), np.full(3, .5))
     return w, before, who, got
+
+
+def only_there(w, before, *names):
+    """No other learner and no other subject moved."""
+    for k in names:
+        x = getattr(w, k).copy()
+        x[WHO, D] = before[k][WHO, D]
+        assert x.tobytes() == before[k].tobytes(), k
 
 
 def failure():
@@ -140,10 +161,7 @@ def failure():
         assert w.attr_counts[i, D, 0, c] == b["attr_counts"][i, D, 0, c] + 1
     assert w.attr_counts.sum() == b["attr_counts"].sum() + 3
     assert changed(w, b) == {"helpless", "beta", "goal_state", "err_run", "last_attr", "attr_counts"}
-    for k in ("helpless", "beta", "goal_state", "err_run"):              # no other learner, no other subject
-        x = getattr(w, k).copy()
-        x[who, D] = b[k][who, D]
-        assert x.tobytes() == b[k].tobytes(), k
+    only_there(w, b, "helpless", "beta", "goal_state", "err_run")
     W.V8E2 = 0                                                           # the older value rule
     w, b, who, _ = explain(False, [.1, .3, .9])
     near(w.value[who, D] - b["value"][who, D], (0, 0, -.01))
@@ -155,6 +173,11 @@ def success():
     assert w.err_run[who, D].tolist() == [0, 0, 0] and w.last_attr[who].tolist() == [0, 0, 0]
     assert w.attr_counts[who, D, 1, got].tolist() == (b["attr_counts"][who, D, 1, got] + 1).tolist()
     assert changed(w, b) == {"err_run", "last_attr", "attr_counts"}
+    assert w.attr_counts.sum() == b["attr_counts"].sum() + 3
+    only_there(w, b, "err_run")
+    x = w.last_attr.copy()
+    x[who] = b["last_attr"][who]
+    assert np.array_equal(x, b["last_attr"])
 
 
 # curve, error run, last cause, pi, mastery goal, climate, slot, chance for a learner at value 1 SD and self-concept -1 SD, and at 3 and 1
@@ -164,58 +187,75 @@ QUITS = [
     (2, 0, 2, 0., 0., 0., 0, (.017986210, .009193705)),      # no error run: -4, -4.68
     (2, 2, 2, 0., 0., 0., 5, (.043981844, .022776190)),      # -4 + .74 + .181 = -3.079, -3.759; the sixth attempt adds nothing
     (2, 5, 2, 0., 0., 0., 5, (.043981844, .022776190)),      # a run of five counts as one of two
-    (2, 2, 2, 0., 0., 0., 11, (.066235976, .034689927)),     # * the 12th is one doubling, + .433: -2.646, -3.326
-    (2, 3, 1, .4, .8, -.5, 23, (.217039990, .123142745)),    # * -3.079 + 1 - .2 - .3 x .5 x .8 + .25 + 2 x .433 = -1.283; -1.963
-    (1, 3, 2, 0., 0., 0., 11, (.206361268, .116397114)),     # * -4 + 3 x .74 + .433 = -1.347, -2.027
+    (2, 2, 2, 0., 0., 0., 11, (.066235976, .034689927)),     # the 12th is one doubling, + .433: -2.646, -3.326
+    (2, 3, 1, .4, .8, -.5, 23, (.217039990, .123142745)),    # -3.079 + 1 - .2 - .3 x .5 x .8 + .25 + 2 x .433 = -1.283; -1.963
+    (1, 3, 2, 0., 0., 0., 11, (.206361268, .116397114)),     # -4 + 3 x .74 + .433 = -1.347, -2.027
     (0, 3, 2, 0., 0., 0., 11, (.144303134, .078710337)),     # -4 + 2.22 = -1.78, -2.46; no position term
 ]
 
 
+def stopping(goal, **planted):
+    """Learner 2's value is 1 SD and self-concept -1 SD; learners 5 and 7 have 3 and 1. The goal is part lasting, part this week's."""
+    w = fresh(**planted)
+    w.goal_trait[WHO, D, W.MAP], w.goal_state[WHO, D, W.MAP] = np.array(goal) + .5, -.5
+    w.value[:, D] = np.where(ALL % 2 == 0, .5, 1.5)                      # SD .5
+    w.beta[:, D] = np.where(ALL % 2 == 0, -.2, .2)                       # SD .2
+    return w
+
+
 def quitting():
-    low = ALL % 2 == 0
     for curve, k, cause, pi, goal, clim, slot, (q_low, q_high) in QUITS:
         W.QUIT_CURVE = curve
-        w = fresh(err_run=k, last_attr=cause, pi=pi, errclim=clim)
-        w.goal_trait[:], w.goal_state[:] = 0, 0
-        w.goal_trait[:, D, W.MAP], w.goal_state[:, D, W.MAP] = goal + .5, -.5
-        w.value[:, D] = np.where(low, .5, 1.5)                           # SD .5, so 1 and 3 SDs above 0
-        w.beta[:, D] = np.where(low, -.2, .2)                            # SD .2
-        near(W.quit_chance(w, ALL, D, slot=slot), np.where(low, q_low, q_high), 1e-8)
+        w = stopping(goal, err_run=k, last_attr=cause, pi=pi, errclim=clim)
+        near(W.quit_chance(w, WHO, D, slot=slot), (q_low, q_high, q_high), 1e-8)
+    W.QUIT_CURVE = 2                                                     # and one learner unlike the next
+    w = stopping([0, .8, -.4], err_run=[1, 2, 0], last_attr=[2, 1, 3], pi=[.4, 0, .2], errclim=[0, 0, -.5])
+    q = W.quit_chance(w, WHO, D, slot=5)
+    # -4 + .74 - .2 = -3.46; -4 + .921 + 1 - .12 - .68 = -2.879; -4 - .1 + .06 + .25 - .68 = -4.47
+    near(np.log(q / (1 - q)), (-3.46, -2.879, -4.47))
 
 
 def decay():
-    w = fresh(helpless=.3)
+    # .3 and -.15 in turn over learners and subjects; a day leaves .21 and -.105, a second .147 and -.0735
+    turn = (ALL[:, None] + np.arange(W.N_DOMAINS)) % 2 == 0
+    w = fresh(False)
+    w.helpless[:] = np.where(turn, .3, -.15)
     W.end_of_day(w)
-    near(w.helpless, .21)
+    near(w.helpless, np.where(turn, .21, -.105))
     W.end_of_day(w)
-    near(w.helpless, .147)
-    w = fresh()
-    W.school_day(w, extra=lambda w: w.helpless.__setitem__(slice(None), np.where(ALL % 2 == 0, .3, -.15)[:, None]))
-    near(w.helpless, np.where(ALL % 2 == 0, .21, -.105)[:, None])
+    near(w.helpless, np.where(turn, .147, -.0735))
+    w = fresh(False)
+    W.school_day(w, extra=lambda w: w.helpless.__setitem__(slice(None), np.where(turn, .3, -.15)))
+    near(w.helpless, np.where(turn, .21, -.105))
     tau = []
-    for h in (0.0, .3):
-        w = fresh(helpless=h)
+    for h in (0.0, (.3, -.15, .6)):
+        w = fresh(False, helpless=h)
         w.rng = Draws(w.rng, normal=0.0)
-        tau.append(W.effort(w, ALL, D))
-    near(tau[0] - tau[1], .3)
+        tau.append(W.effort(w, WHO, D))
+    near(tau[0] - tau[1], (.3, -.15, .6))
 
 
 def calls():
     seen, rule = [], W.attribute
-    W.attribute = lambda w, idx, d, y, conf, p: (seen.append((idx.copy(), y.copy(), conf.copy())), rule(w, idx, d, y, conf, p))[1]
+    W.attribute = lambda w, idx, d, y, conf, p: (seen.append((idx.copy(), d, y.copy(), conf.copy(), p.copy())), rule(w, idx, d, y, conf, p))[1]
     knobs = {k: getattr(W, k) for k in ("HELP_PROP", "GAME_BASE", "HARV_BASE", "PROT_BASE", "CARELESS")}
     try:  # nobody asks for help, games or gives a careless answer
         W.HELP_PROP, W.GAME_BASE, W.HARV_BASE, W.PROT_BASE, W.CARELESS = 0.0, -50.0, -50.0, -50.0, 0.0
-        w = fresh()
+        w = fresh(False)
         w.beta[:, D] = np.where(ALL % 2 == 0, 0.0, 1.098612288668110)    # log 3: confidence 3 / 4
+        k = W.comp(D, 0)
+        w.theta[:, k] = np.where(ALL < 8, .99, .01) * w.limit()[:, k]
+        w.delta_item[:], w.item_mc[:], w.span[:, k] = 1, False, 1        # hard-ish questions, all alike, none to guess at
+        w.gaming[[4, 5], D] = 5                                          # in the middle of gaming the system
         helped = np.where(ALL < 4, W.HINT, -1)
-        y = W.attempt(w, ALL, D, np.zeros(N, int), np.full(N, -1), support=helped)
+        y = W.attempt(w, ALL, D, np.full(N, k), np.full(N, -1), support=helped, tau=np.full(N, 3.0))
     finally:
         W.attribute = rule
         for k, v in knobs.items():
             setattr(W, k, v)
-    (idx, y2, conf), = seen
-    assert idx.tolist() == list(range(4, N)) and np.array_equal(y2, y[4:])
+    (idx, d, y2, conf, p), = seen
+    assert idx.tolist() == list(range(6, N)) and d == D and np.array_equal(y2, y[6:])
+    assert (p[:2] > .5).all() and (p[2:] < .5).all(), ("p is not the chance of being right", p)
     near(conf, np.where(idx % 2 == 0, .5, .75))
     answers, asked, at, qc = [], [], W.attempt, W.quit_chance
 
@@ -227,14 +267,15 @@ def calls():
     def stop(w, idx, d, slot=None):
         asked.append((d, idx.copy(), slot))
         return np.ones(len(idx))
-    W.attempt, W.quit_chance = attempt, stop
+    W.attempt, W.quit_chance, skip_base, W.SKIP_BASE = attempt, stop, W.SKIP_BASE, -50.0  # nobody skips
     try:
-        W.school_day(fresh())
+        W.school_day(fresh(False))
     finally:
-        W.attempt, W.quit_chance = at, qc
+        W.attempt, W.quit_chance, W.SKIP_BASE = at, qc, skip_base
     assert len(answers) == len(asked) and any(len(i) for _, i, _ in asked)
     for d in W.TAUGHT:
         out, rows = set(), [(i, y, a) for (dd, i, y), a in zip(answers, asked) if dd == d]
+        assert np.array_equal(rows[0][0], ALL), "someone sat out a subject from its first question"
         for slot, (idx, y, (d2, failed, s)) in enumerate(rows):
             assert (d2, s) == (d, slot) and np.array_equal(failed, idx[~y]), "quit_chance is asked about someone else, or another slot"
             assert not out & set(idx.tolist()), "a learner who stopped answered again"
@@ -248,11 +289,12 @@ def switch():
     assert got.tolist() == [ABILITY, EFFORT, EXTERNAL]
     assert changed(w, b) == {"err_run", "last_attr", "attr_counts"}
     w = fresh(err_run=1)
-    a = W.quit_chance(w, ALL, D, slot=0)
+    w.last_attr[:] = 2
+    a = W.quit_chance(w, WHO, D, slot=0)
     w.last_attr[:] = 1
-    assert np.array_equal(a, W.quit_chance(w, ALL, D, slot=0))
+    assert np.array_equal(a, W.quit_chance(w, WHO, D, slot=0))
     w.err_run[:] = 2
-    assert (W.quit_chance(w, ALL, D, slot=0) > a).all(), "the error run is not attribution and stays"
+    assert (W.quit_chance(w, WHO, D, slot=0) > a).all(), "the error run is not attribution and stays"
 
 
 CHECKS = (causes, failure, success, quitting, decay, calls, switch)
@@ -293,6 +335,18 @@ FAULTS = {
     "helped answers explained": ("_attempt_direct", "own = free & is_short & (behav == 0)", "own = is_short & (behav == 0)"),
     "confidence from a flipped self-concept": ("_attempt_direct", "1 / (1 + np.exp(-w.beta[idx[own], d]))", "1 / (1 + np.exp(w.beta[idx[own], d]))"),
     "those who were right asked to stop": ("school_day", "failed = idx[~y]", "failed = idx[y]"),
+    "climate of the first learners' classes": ("attribute", "w.errclim[w.cls[idx]]", "w.errclim[w.cls[:len(idx)]]"),
+    "style read from maths": ("attribute", "w.style[idx, d]", "w.style[idx, MATHS]"),
+    "mindset of the first learners": ("attribute", "w.mindset[idx]", "w.mindset[:len(idx)]"),
+    "a success clears the run in every subject": ("attribute", "    return cat", "    w.err_run[idx[y]] = 0\n    return cat"),
+    "stopping: the error run read from maths": ("quit_chance", "k = w.err_run[idx, d]", "k = w.err_run[idx, MATHS]"),
+    "stopping: pi of the first learners": ("quit_chance", "w.pi[idx]", "w.pi[:len(idx)]"),
+    "stopping: climate of the first learners' classes": ("quit_chance", "w.errclim[w.cls[idx]]", "w.errclim[w.cls[:len(idx)]]"),
+    "effort: helplessness read from maths": ("effort", "- w.helpless[idx, d]", "- w.helpless[idx, MATHS]"),
+    "gamed answers explained": ("_attempt_direct", "own = free & is_short & (behav == 0)", "own = free & is_short"),
+    "p the chance of being wrong": ("_attempt_direct", "d])), p[own])", "d])), 1 - p[own])"),
+    "stopping carries into the next subject": ("school_day", "stopped = np.zeros(n, bool)",
+                                               "stopped = np.zeros(n, bool) if d == TAUGHT[0] else stopped"),
     "the slot not passed": ("school_day", "quit_chance(w, failed, d, slot=slot)", "quit_chance(w, failed, d)"),
 }
 
