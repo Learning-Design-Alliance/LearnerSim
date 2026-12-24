@@ -77,7 +77,18 @@ NEW = {
  "carry-over": ("Carry-over of learning conditions", "Sources for its settings, and a decision on which events change a learner's learning conditions."),
  "attendance": ("Attendance", "A check of what one missed day costs; absence concentrated in some learners, and classmates' absences, are not yet modelled."),
 }
-NEXT_NOW = {}   # id -> plain "to move up" text, for a process model whose level differs from 1.2.0
+NEXT_NOW = {   # id -> plain "to move up" text, for a process model whose level differs from 1.2.0
+ "item-memory": "Settings fitted by a stated rule: its fast memory lasts longer than tutoring records suggest, and no fitting rule is stated.",
+ "lesson-attachment": "Settings fitted by a stated rule: five of its seven settings are judgment, and no statistic yet measures a lesson that shows how the topic fits together.",
+ "discrimination": "Settings fitted by a stated rule: how fast the skill grows and where it starts are judgment, with no fitting rule stated.",
+ "known-state": "Settings fitted by a stated rule: first a decision on whether knowing a skill should be read against a limit that moves when linked skills improve.",
+ "belonging-identity": "Settings fitted by a stated rule: the weights in the weekly update have no source and no fitting rule.",
+ "attribution-persistence": "Settings fitted by a stated rule: how fast helplessness grows and fades has no source for its size.",
+ "cognitive-load": "Settings fitted by a stated rule: the cost of overload has no source for its size, and one route a chunked task takes is still to be ruled a defect or a choice.",
+ "goals-behaviour": "Settings fitted by a stated rule: the size of the goal effects was fitted to one finding, which first needs an age correction.",
+ "peer-help-networks": "Settings fitted by a stated rule: too many learners end up isolated since asking for help was cut back, so the asking rule or the count behind that finding needs a decision.",
+ "option-elimination": "Settings fitted by a stated rule: how often options are ruled out has no fitting rule stated.",
+}
 NOTE_NOW = {}   # id -> a step taken since 1.2.0 that has not yet moved the level
 LAYERS = ["Knowledge", "Beliefs and value", "State that day", "Traits, home and growth", "Action", "Observation",
           "Estimation", "Off by default"]

@@ -118,40 +118,40 @@
   {
    "id": "mechanism-rung/attribution-persistence",
    "kind": "mechanism-rung",
-   "title": "attribution-persistence: from C1 to C2",
+   "title": "attribution-persistence: from C2 to C3",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C2"
+    "rung:C3"
    ],
-   "template": "rung-c2-switch-closed-form.yml",
+   "template": "rung-c3-rival-test.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "attribution-persistence"
    },
-   "rung": "C1",
-   "next_rung": "C2",
-   "focus_score": 460,
-   "blockers": "C2: no checks.py closed-form case for attribute() (the softmax probabilities, the helplessness increments HELP_TAU and -EFF_TAU, no success effect) or quit_chance; C4: S1 and S6 need the within-learner ASSISTments harness with a floor; S2 needs mindset beside logged practice (no dataset held); S4 needs NSLM access",
-   "next_step": "checks.py closed-form cases: attribute() probabilities at planted inputs (P(ability | fail) .155 / .28 / .08 at mindset 0 / -1 / +1), helpless += HELP_TAU and -= EFF_TAU, nothing moved by a success; quit_chance against its logit; then fix the AT5 dose (.33 SD)"
+   "rung": "C2",
+   "next_rung": "C3",
+   "focus_score": 345,
+   "blockers": "C3: HELP_TAU, EFF_TAU and HELP_DECAY have no source for their size (#130). C4: S1 and S6 need the within-learner ASSISTments harness with a floor; S2 needs mindset beside logged practice (no dataset held); S4 needs NSLM access. C2 residual: the chance p that attempt() passes to attribute() is matched as text and by direction only",
+   "next_step": "a pre-stated fitting rule for HELP_TAU, EFF_TAU and HELP_DECAY on spent data (C3); fix the AT5 dose (.33 SD)"
   },
   {
    "id": "mechanism-rung/peer-help-networks",
    "kind": "mechanism-rung",
-   "title": "peer-help-networks: from C1 to C2",
+   "title": "peer-help-networks: from C2 to C3",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C2"
+    "rung:C3"
    ],
-   "template": "rung-c2-switch-closed-form.yml",
+   "template": "rung-c3-rival-test.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "peer-help-networks"
    },
-   "rung": "C1",
-   "next_rung": "C2",
-   "focus_score": 352,
-   "blockers": "C2: no checks.py closed-form case for make_friends (mutual below the cap), helper selection exp(HELP_SEL share) and the explain/answer/pass rule; C4: no help-nomination dataset is held or open (every network signature rests on published tables at ages 11-14), no corpus logs who explains",
-   "next_step": "checks.py closed-form cases: make_friends mutual below F_MAX, the helper-choice weights exp(4 share), the explain gate on eligible events; then narrow the M4 band to the mean's uncertainty"
+   "rung": "C2",
+   "next_rung": "C3",
+   "focus_score": 264,
+   "blockers": "C3: M4N_isolates is out of its band. On the shipped base most isolates have friends but make too few peer requests to reach the count rule's 7 events with one helper, since D0064 cut asking; read on seeds 0, 1 and 7 of the fast world, with D0064's seven constants not told apart. C4: no help-nomination dataset is held or open (every network signature rests on published tables at ages 11-14), no co…",
+   "next_step": "decide whether the asking rule or the count threshold M4_C should change after D0064; then narrow the M4 band to the mean's uncertainty"
   },
   {
    "id": "mechanism-rung/coupling",
@@ -175,21 +175,21 @@
   {
    "id": "mechanism-rung/lesson-attachment",
    "kind": "mechanism-rung",
-   "title": "lesson-attachment: from C1 to C2",
+   "title": "lesson-attachment: from C2 to C3",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C2"
+    "rung:C3"
    ],
-   "template": "rung-c2-switch-closed-form.yml",
+   "template": "rung-c3-rival-test.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "lesson-attachment"
    },
-   "rung": "C1",
-   "next_rung": "C2",
-   "focus_score": 128,
-   "blockers": "C2: no checks.py closed-form case for lessons() (the gain line, the encoding gate, the half-life set from A) or anchor_strength(); C4: no held corpus has an organiser or lesson-skip manipulation, and no lesson simulator statistic exists (isolation harness none); organiser=True is never called",
-   "next_step": "checks.py closed-form cases for lessons() at planted theta, L, A (gain = G rate (L - theta)/mean L, the gate p(A), G_UNANCHORED, half-life KC_HALF e^(A - ENC_MID)) and anchor_strength(); then a lesson simulator statistic driving organiser=True"
+   "rung": "C2",
+   "next_rung": "C3",
+   "focus_score": 96,
+   "blockers": "C3: 5 of 7 constants are judgement, and no lesson simulator statistic exists. C4: no held corpus has an organiser or lesson-skip manipulation; organiser=True is never called. C2 residual: the ablation no_lesson_attachment leaves L / mean L in the gain, so the registry's null also needs LESSON_PREP 0. Under the shipped memory rule (G9 5) a lone lesson's gain fades alike whatever the anchor strengt…",
+   "next_step": "a lesson simulator statistic driving organiser=True, with signature 3.1's effect computed again on the shipped base; then a pre-stated fitting rule (C3)"
   },
   {
    "id": "mechanism-rung/help-seeking-gaming",
@@ -211,44 +211,6 @@
    "next_step": "register GAME_HARD (calibrated 2) with S1 as its pre-stated fitting statistic, on spent data (development only); done 20 Nov: checks.py HelpSeekingClosedForm"
   },
   {
-   "id": "mechanism-rung/cognitive-load",
-   "kind": "mechanism-rung",
-   "title": "cognitive-load: from C1 to C2",
-   "labels": [
-    "kind:mechanism-rung",
-    "rung:C2"
-   ],
-   "template": "rung-c2-switch-closed-form.yml",
-   "entry": {
-    "file": "model/mechanisms.yaml",
-    "id": "cognitive-load"
-   },
-   "rung": "C1",
-   "next_rung": "C2",
-   "focus_score": 64,
-   "blockers": "C2: the chunked route skipping item_ext is a likely defect (known_gaps; EXT_ALL_ROUTES off); no checks.py case",
-   "next_step": "decide EXT_ALL_ROUTES as defect or design, and a single-learner closed-form check of overload; then a no_load ablation"
-  },
-  {
-   "id": "mechanism-rung/goals-behaviour",
-   "kind": "mechanism-rung",
-   "title": "goals-behaviour: from C1 to C2",
-   "labels": [
-    "kind:mechanism-rung",
-    "rung:C2"
-   ],
-   "template": "rung-c2-switch-closed-form.yml",
-   "entry": {
-    "file": "model/mechanisms.yaml",
-    "id": "goals-behaviour"
-   },
-   "rung": "C1",
-   "next_rung": "C2",
-   "focus_score": 60,
-   "blockers": "C2: no checks.py closed-form case for the goal terms in effort, skipping, careless and harvest logits; C3: GOAL_SCALE fitted on G1 (goal-refit); C4: S1 needs goals, value and logged behaviour in one on-age sample, S3b two-wave goals (none held)",
-   "next_step": "checks.py closed-form cases: the harvest logit and its latent r with each goal (-.19 MAP, +.253 WA at planted inputs), the skip and effort goal terms at GOAL_SCALE; then apply the G4 age correction"
-  },
-  {
    "id": "mechanism-rung/response-and-within-task-learning",
    "kind": "mechanism-rung",
    "title": "response-and-within-task-learning: from C0 to C1",
@@ -268,42 +230,80 @@
    "next_step": "write the falsification signature (a gain per opportunity outside the sourced .02-.12 log odds, or failed recalls learning more than successes, counts against the form); the blend weight per task type, the log curve's scale and FAIL_LEARN against its range are C3 matters"
   },
   {
-   "id": "mechanism-rung/belonging-identity",
+   "id": "mechanism-rung/cognitive-load",
    "kind": "mechanism-rung",
-   "title": "belonging-identity: from C1 to C2",
+   "title": "cognitive-load: from C2 to C3",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C2"
+    "rung:C3"
    ],
-   "template": "rung-c2-switch-closed-form.yml",
+   "template": "rung-c3-rival-test.yml",
+   "entry": {
+    "file": "model/mechanisms.yaml",
+    "id": "cognitive-load"
+   },
+   "rung": "C2",
+   "next_rung": "C3",
+   "focus_score": 48,
+   "blockers": "C3: GAMMA_R and GAMMA_L have no source for their size (#115, #116). C2 residual: the chunked route skipping item_ext is unsettled (known_gaps; EXT_ALL_ROUTES off): no source is given for the difference between routes, and it matters only at a capacity below 1.3 (one extra element) or 2.3 (two). The off state GAMMA_R = GAMMA_L = 0 is tested; it has no ablation of its own in clean_switches.py",
+   "next_step": "decide EXT_ALL_ROUTES as defect or design, with a record; a no_load entry in clean_switches.py; then a source or a pre-stated fitting rule for GAMMA_R and GAMMA_L (C3)"
+  },
+  {
+   "id": "mechanism-rung/goals-behaviour",
+   "kind": "mechanism-rung",
+   "title": "goals-behaviour: from C2 to C3",
+   "labels": [
+    "kind:mechanism-rung",
+    "rung:C3"
+   ],
+   "template": "rung-c3-rival-test.yml",
+   "entry": {
+    "file": "model/mechanisms.yaml",
+    "id": "goals-behaviour"
+   },
+   "rung": "C2",
+   "next_rung": "C3",
+   "focus_score": 45,
+   "blockers": "C3: GOAL_SCALE fitted on G1 (goal-refit). C4: S1 needs goals, value and logged behaviour in one on-age sample, S3b two-wave goals (none held). C2 residual: weekly change in adolescence or under GOAL_SHOCK, who explains, and SKIP_FORM 2 have no hand-worked case",
+   "next_step": "apply the G4 age correction; then a pre-stated fitting rule for GOAL_SCALE (C3)"
+  },
+  {
+   "id": "mechanism-rung/belonging-identity",
+   "kind": "mechanism-rung",
+   "title": "belonging-identity: from C2 to C3",
+   "labels": [
+    "kind:mechanism-rung",
+    "rung:C3"
+   ],
+   "template": "rung-c3-rival-test.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "belonging-identity"
    },
-   "rung": "C1",
-   "next_rung": "C2",
-   "focus_score": 32,
-   "blockers": "C2: no checks.py closed-form case for belonging() (afford x sigmoid), the weekly appraisal and identity updates, or engagement and teacher support; C4: every signature needs on-age data (none held with belonging beside standing); C5: B1 off-age (route: ECLS-K:2011 grade 5, TIMSS 2019 grade 4)",
-   "next_step": "checks.py closed-form cases: belonging = afford sigmoid(app_trait + app_state) at planted inputs, one weekly appraisal step (RHO_APP toward BS_TEACH tsup + BS_PEER peer + BS_REC z - BS_STEREO stereo low), identity and teacher-support steps; later (C5) an on-age belonging-achievement band"
+   "rung": "C2",
+   "next_rung": "C3",
+   "focus_score": 24,
+   "blockers": "C4: every signature needs on-age data (none held with belonging beside standing). C5: B1 off-age (route: ECLS-K:2011 grade 5, TIMSS 2019 grade 4). C2 residual: the class-climate pull and the IDC and AE rivals have no hand-worked case",
+   "next_step": "a source or a pre-stated fitting rule for the weekly appraisal weights (C3); later (C5) an on-age belonging-achievement band"
   },
   {
    "id": "mechanism-rung/option-elimination",
    "kind": "mechanism-rung",
-   "title": "option-elimination: from C1 to C2",
+   "title": "option-elimination: from C2 to C3",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C2"
+    "rung:C3"
    ],
-   "template": "rung-c2-switch-closed-form.yml",
+   "template": "rung-c3-rival-test.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "option-elimination"
    },
-   "rung": "C1",
-   "next_rung": "C2",
-   "focus_score": 32,
-   "blockers": "C2: no checks.py closed-form case for lure_pick and the elimination draws; C4: S3 needs non-holders marked (a misconception-labelled response set or CR twins: an Eedi data request or an item design), S4 school-age stem-equivalent MC and CR, S2 coded items; S1 needs the Eedi T-or-S reading",
-   "next_step": "checks.py closed-form cases: lure_pick(frac) = lures/n + (n - lures)/n frac at planted frac, and the share of a non-fragment wrong answer on the lure; then state Eedi's T-or-S reading and the target-option definition for S1"
+   "rung": "C2",
+   "next_rung": "C3",
+   "focus_score": 24,
+   "blockers": "C4: S3 needs non-holders marked (a misconception-labelled response set or CR twins: an Eedi data request or an item design), S4 school-age stem-equivalent MC and CR, S2 coded items; S1 needs the Eedi T-or-S reading. C2 residual: a wrong answer handed over by a friend is logged as the learner's own elimination error unless ELIM_OWN_ONLY is on",
+   "next_step": "state Eedi's T-or-S reading and the target-option definition for S1; then a pre-stated fitting rule (C3)"
   },
   {
    "id": "mechanism-rung/chunking",
@@ -422,21 +422,21 @@
   {
    "id": "mechanism-rung/discrimination",
    "kind": "mechanism-rung",
-   "title": "discrimination: from C1 to C2",
+   "title": "discrimination: from C2 to C3",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C2"
+    "rung:C3"
    ],
-   "template": "rung-c2-switch-closed-form.yml",
+   "template": "rung-c3-rival-test.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "discrimination"
    },
-   "rung": "C1",
-   "next_rung": "C2",
+   "rung": "C2",
+   "next_rung": "C3",
    "focus_score": 0,
-   "blockers": "C2: no checks.py closed-form case for P(confuse) and the disc update (no growth in blocked practice or in test sittings); C4: S1 needs the on-age harness and the confusion flag logged; S4 and S5 lean against the form on held data, weakly",
-   "next_step": "checks.py closed-form cases: P(confuse) for a planted pair (sim, disc), disc growth by D1_G (1 + DISC_ERR) on an uncued confused choice that follows a different component the same day, no growth when cued, in a blocked run or in test_score"
+   "blockers": "C4: S1 needs the on-age harness and the confusion flag logged; S4 and S5 lean against the form on held data, weakly. C2 residual: the 1.0 form (IL_D1 0) and the rivals have no hand-worked case here",
+   "next_step": "a pre-stated fitting rule for D1_G and D1_C0 (C3); then the on-age harness for S1 with the confusion flag logged"
   },
   {
    "id": "mechanism-rung/discussion-persuasion",
@@ -460,40 +460,40 @@
   {
    "id": "mechanism-rung/item-memory",
    "kind": "mechanism-rung",
-   "title": "item-memory: from C1 to C2",
+   "title": "item-memory: from C2 to C3",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C2"
+    "rung:C3"
    ],
-   "template": "rung-c2-switch-closed-form.yml",
+   "template": "rung-c3-rival-test.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "item-memory"
    },
-   "rung": "C1",
-   "next_rung": "C2",
+   "rung": "C2",
+   "next_rung": "C3",
    "focus_score": 0,
-   "blockers": "C2: no checks.py closed-form case for retrievability, update_stability and the mem line (the isolated C2 is provisional); C3: MEM_FAST_DAYS above the floor-corrected XES3G5M half-life; C4: 3.2 needs a new paired spacing design, TC1 a registration, and v7p5 implemented for the test",
-   "next_step": "checks.py closed-form cases: retrievability (1 + F t/S)^-C, the success and failure stability updates, and the mem line at planted lags; then port v7p5 for TC1"
+   "blockers": "C3: MEM_FAST_DAYS above the floor-corrected XES3G5M half-life. C4: 3.2 needs a new paired spacing design, TC1 a registration, and v7p5 implemented for the test. C2 residual: C2 is claimed for memory of a skill question, where no_item_memory equals the code without the term. For facts the rules are checked by hand, but that switch leaves recall from stability in place",
+   "next_step": "port v7p5 for TC1; a pre-stated fitting rule for MEM_FAST_DAYS (C3)"
   },
   {
    "id": "mechanism-rung/known-state",
    "kind": "mechanism-rung",
-   "title": "known-state: from C1 to C2",
+   "title": "known-state: from C2 to C3",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C2"
+    "rung:C3"
    ],
-   "template": "rung-c2-switch-closed-form.yml",
+   "template": "rung-c3-rival-test.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "known-state"
    },
-   "rung": "C1",
-   "next_rung": "C2",
+   "rung": "C2",
+   "next_rung": "C3",
    "focus_score": 0,
-   "blockers": "C2: the closed-form cases for known() and respond() are in checks.py KnownRespondClosedForm (3 Dec 2026, issue #28); the rung is not yet moved. C3: SLIP's spread (per skill, per learner) is a parameterisation question (S3, S3p); C4: no discriminating target yet (S1b, S3, S3p need registering on held logs, positivity first: tutors stop at mastery)",
-   "next_step": "positivity counts for S1b and S3p on ASSISTments 2009-10; done 3 Dec: checks.py KnownRespondClosedForm (known(frac) = USE_KNOWN sigmoid(KN_K (frac - AUTOMATED)) and respond(q, kn) at planted values)"
+   "blockers": "C3: SLIP's spread (per skill, per learner) is a parameterisation question (S3, S3p). C4: no discriminating target yet (S1b, S3, S3p need registering on held logs, positivity first: tutors stop at mastery). Open: the state reads theta / L, and L rises when linked skills improve, so an unchanged skill is answered worse (experiments/coupling-membership-trial); no decision says whether that is intend…",
+   "next_step": "decide whether the known state should read a limit that moves with other skills (a rival with a fixed reference); positivity counts for S1b and S3p on ASSISTments 2009-10"
   },
   {
    "id": "mechanism-rung/self-concept-comparison",
