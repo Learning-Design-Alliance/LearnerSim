@@ -1099,6 +1099,27 @@
    "from": "446cc1e6a56504037274cd2b79e6384d00606b06595e445824fddddf0d167b7b",
    "to": "a32e87414dfe55317399b984189ca6899cb77671896a2dae5580227c1e9326db",
    "reason": "The fading rate (D0090), an option at 1 by default (run_filter(fade_rate=...), m.meta[\"fade_rate\"], set by calibrate only when it is given selection learners or a rate): at 1 the added lines are skipped, no output key is added and every line the spec covers runs as before, byte-identical (checks/test_e3_fading.py OFF, CORNERS). At a rate k below 1 the forgetting law's retention r is r^k wherever the evidence decays, which is the same step under another law (LAW); the spec's E3 step takes the retention as given"
+  },
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "99d96e81b9ed96c5729eefe21686eed9f1df9723de477ba04f86d1e097a5f7f7",
+   "to": "a10995e12c822eb06cf78ccf09d7b4ceeaa763a45d479ccdd073ff6b0704cb90",
+   "reason": "Speed only. The terms of the answer's logit that neither help nor load moves are summed once and kept for p_of's later calls: nothing between the calls changes them (level is read before the first), and they are the leading terms of the same left-to-right sum, so each result is the same float. Byte-identical (the fast tier's IDENTITY; checks/fast_tier.py)"
+  },
+  {
+   "file": "model/estimator.py",
+   "function": "run_filter",
+   "from": "a32e87414dfe55317399b984189ca6899cb77671896a2dae5580227c1e9326db",
+   "to": "0a85c09dd2fc72e0d9c383434a1506b2323d0f35f204af568c84815c90b89cdb",
+   "reason": "A check of the finished output (item_check, e3_item_bank.py): it warns or raises when the question difficulties look fitted on another set of questions, and returns the output it was given. Every line the spec covers runs as before and the output is byte-identical (checks/test_e3_item_bank.py UNCHANGED)"
+  },
+  {
+   "file": "model/estimator.py",
+   "function": "run_filter",
+   "from": "0a85c09dd2fc72e0d9c383434a1506b2323d0f35f204af568c84815c90b89cdb",
+   "to": "43d85c4907f65b598cca65570de28de4b9c8f1d0099daa4e3656976365af408e",
+   "reason": "Speed only. Where evidence fades at a component's next update (decay_read off), the law's retention is read for the answered components alone (Law.r_at) and no longer for every component first: the same cells of the same function, read before the law's state moves as before. Byte-identical (checks/test_e3_speed.py WHOLE)"
   }
  ]
 }

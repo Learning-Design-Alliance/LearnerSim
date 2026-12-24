@@ -18,7 +18,7 @@ issues:
   why: Every constant without a published source is a guess the model's predictions carry.
   done: One constant has a source in model/constants.yaml, with the table or page the number came from, or a note of the search that found none.
   size: S
-  start: The constants table in contributing/open-issues.md, sorted by how many targets each one moves. Take one whose last column names a study you know.
+  start: The constants table in contributing/open-issues.md, those the results lean on most first. Take one whose last column names a study you know.
 - issue: 670
   id: group/closed-form-cases
   group: ways-in

@@ -28,8 +28,9 @@ whole on every run:
 
 The output is a file, never a GitHub issue. A row becomes an issue only when contributing/backlog.yaml names it
 (tools/backlog.py), which it does for the few that matter most; a constant that moves nothing does not need one. Each row
-has a stable id (`<kind>/<entry>`), and shows its issue number where it has one. A constant's row says how far the
-targets move with it (contributing/constant-effects.json, a committed screen; nothing is run here).
+has a stable id (`<kind>/<entry>`), and shows its issue number where it has one. Constants are
+listed in the order of contributing/constant-order.txt, those the results lean on most first. When
+contributing/constant-effects.json is present (the sizes, once a release has published them), each row shows them too.
 
     python3 tools/issue_list.py            # write contributing/open-issues.md and contributing/open-issues.json
     python3 tools/issue_list.py --check    # exit 1 if the committed files differ from a fresh run
@@ -57,6 +58,7 @@ OUT_MD = ROOT / "contributing" / "open-issues.md"
 OUT_JSON = ROOT / "contributing" / "open-issues.json"
 PRUNING = ROOT / "contributing" / "issue-pruning.yaml"
 EFFECTS = ROOT / "contributing" / "constant-effects.json"
+ORDER = ROOT / "contributing" / "constant-order.txt"
 BACKLOG = ROOT / "contributing" / "backlog.yaml"
 REPO_URL = "https://github.com/Learning-Design-Alliance/LearnerSim"
 sys.path.insert(0, str(MODEL))
@@ -127,6 +129,8 @@ def source_need(c: dict, needs: dict) -> str:
 def constant_issues() -> list:
     needs = (yaml.safe_load(PRUNING.read_text(encoding="utf-8")) or {}).get("needs") or {} if PRUNING.exists() else {}
     effects = json.loads(EFFECTS.read_text(encoding="utf-8"))["constants"] if EFFECTS.exists() else {}
+    names = [x for x in ORDER.read_text(encoding="utf-8").split("\n") if x and x[0] != "#"] if ORDER.exists() else []
+    place = {n: k for k, n in enumerate(names)}
     C = yaml.safe_load((MODEL / "constants.yaml").read_text(encoding="utf-8"))["entries"]
     out = []
     for c in C:
@@ -143,11 +147,11 @@ def constant_issues() -> list:
             "role": c["role"], "value": short(c.get("value"), 80), "drives": len(drives),
             "load_bearing": "load-bearing" in flags,
             "used_as": short(c.get("quantity_used"), 200), "line": c.get("line"),
-            "targets_moved": (effects.get(c["name"]) or {}).get("moved"),
-            "largest_move": (effects.get(c["name"]) or {}).get("largest"),
+            **({"targets_moved": (effects.get(c["name"]) or {}).get("moved"),
+                "largest_move": (effects.get(c["name"]) or {}).get("largest")} if effects else {}),
             "would_source": source_need(c, needs),
         })
-    return sorted(out, key=lambda i: (-1 if i["targets_moved"] is None else -i["targets_moved"] - 2, i["id"]))
+    return sorted(out, key=lambda i: (place.get(i["entry"]["id"], len(place)), i["id"]))
 
 
 NOT_REPORTED = re.compile(r"unspecified: (as \w+\W+)?(not reported in|the source states no) ")
@@ -276,9 +280,9 @@ def markdown(issues: list) -> str:
                            ("focus", "focus_score"), ("what blocks it", "blockers"), ("next step", "next_step")],
         "unsourced-constant": [("constant", lambda i: f"`{i['entry']['id']}`"), ("value", "value"),
                                ("line in model/world.py", "line"), ("role", "role"),
-                               ("targets moved", lambda i: "not screened" if i["targets_moved"] is None
-                                else i["targets_moved"]),
-                               ("largest move", "largest_move"), ("used as", "used_as"),
+                               *([("targets moved", lambda i: "not screened" if i["targets_moved"] is None
+                                   else i["targets_moved"]), ("largest move", "largest_move")] if EFFECTS.exists() else []),
+                               ("used as", "used_as"),
                                ("what would source it", "would_source")],
         "target-estimand": [("target", lambda i: i["entry"]["id"]), ("role", "role"), ("ladder", "rung"),
                             ("fields not established", lambda i: ", ".join(i["missing"])), ("source", "source")],
@@ -301,8 +305,10 @@ def markdown(issues: list) -> str:
             L += ["None open.", ""]
             continue
         if k == "unsourced-constant":
+            L += ["The constants the model's results lean on most come first.", ""]
+        if k == "unsourced-constant" and EFFECTS.exists():
             E = json.loads(EFFECTS.read_text(encoding="utf-8"))
-            L += [f"Sorted by how many of {E['targets']} targets move by one seed standard deviation or more when the "
+            L += [f"How many of {E['targets']} targets move by one seed standard deviation or more when the "
                   "constant goes to either end of its range. The largest move is in the same unit. " + E["limits"]
                   + f" (Commit {E['simulator_commit'][:7]}.)", ""]
         c = cols[k] + [("issue", lambda i: f"[#{num[i['id']]}]({REPO_URL}/issues/{num[i['id']]})" if i["id"] in num else "")]

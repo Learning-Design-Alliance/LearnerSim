@@ -1,13 +1,20 @@
-# The name check, the fast tier, the state-estimator smoke test and the contributor checks, on every push and pull
-# request. A pull request's label change re-runs only the band-review check (the other jobs skip on `labeled` and
-# `unlabeled`, which change no file).
+# The name check, the fast tier, the state-estimator smoke test and the contributor checks, on every pull request and on
+# every push to dev and main. A branch is tested once it has a pull request. A pull request's label change re-runs only
+# the band-review check (the other jobs skip on `labeled` and `unlabeled`, which change no file).
+# A newer commit on a pull request cancels the older commit's run. Label changes have a group of their own: a skipped job
+# counts as passed, so a label must never cancel the tests of the commit it is put on. Each push to dev or main is a group
+# by itself, so nothing there is ever cancelled.
 name: ci
 on:
   push:
+    branches: [dev, main]
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && format('{0}-{1}', github.event.pull_request.number, contains(github.event.action, 'labeled') && 'labels' || 'commits') || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   namecheck:
     if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
@@ -464,6 +471,14 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_v1_switches_identity.py
+      - name: "Pattern runs that leave out the side experiments nobody asked for: each leaves the main classroom exactly as it was, and nothing else in the code calls one (checks/test_patterns_keep.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_patterns_keep.py
+      - name: "The pattern run's repeated work done once: a copy of the classroom, a learner's standing and the open-task search equal their plain definitions to the last bit (checks/test_world_speed.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_world_speed.py
   unit-tests:
     # The quick tests no other job ran, about two minutes together, beside the other jobs. checks/README.md lists the
     # test files CI leaves out, with the time and the reason of each.
@@ -515,6 +530,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_format_offset.py
+      - name: "E3's configuration for corpora of XES3G5M's grain is the settings it names, bit for bit, and changes no default (checks/test_e3_item_count_config.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_item_count_config.py
       - name: "G9's switch combinations are refused at the build, not at the first memory event (checks/test_g9_config.py)"
         env:
           OMP_NUM_THREADS: "1"
@@ -543,6 +562,14 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_grading_lik_quadrature.py
+      - name: "E3's faster arithmetic: the fit and the filter give the earlier code's numbers bit for bit, under every option tried, and a last-bit change is caught (checks/test_e3_speed.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_speed.py
+      - name: "E3 notices question difficulties fitted on another set of questions: another set is refused at every seed, its own set never is, and no estimate changes (checks/test_e3_item_bank.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_item_bank.py
       - name: "The no-discrimination rival builds with IL_D1 on (checks/test_il_d1_no_discrimination.py)"
         env:
           OMP_NUM_THREADS: "1"
@@ -567,6 +594,14 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_pair_keep.py
+      - name: "A new skill some weeks after practice (checks/test_week_kept.py; D0094)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_week_kept.py
+      - name: "A claim's chance of later success, fitted on later answers, off (checks/test_claim_layer.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_claim_layer.py
       - name: "The gain passed to an untaught neighbour, the read-out of K55a_near_ratio_dm (checks/test_near_transfer.py, #375)"
         env:
           OMP_NUM_THREADS: "1"
@@ -631,6 +666,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_ps_rel.py
+      - name: "Start classrooms shared between designs: an evaluator job gives the same result on a loaded one, the key moves with everything that could change it, and nothing is saved when it cannot tell (checks/test_start_worlds.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_start_worlds.py
       - name: "The quit log (checks/test_quit_log.py)"
         env:
           OMP_NUM_THREADS: "1"

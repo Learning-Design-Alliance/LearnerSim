@@ -1,6 +1,6 @@
 # Checks
 
-## The fast tier (every push and pull request)
+## The fast tier (every pull request, and pushes to `dev` and `main`)
 
     python3 checks/fast_tier.py
 
@@ -24,7 +24,9 @@ held-out stage, so the fast tier never stores, prints or gates on them (D0047): 
 RULE and TARGETS skip any listed as a fast target and print how many they skipped, and a plant on one prints its
 verdict alone. `tools/check_sealed_values.py` (CI) refuses any new held-out name within 80 characters of a number, and
 any held-out key holding a number in JSON or YAML, against the hits that predate it (`sealed-baseline.json`); it
-prints the path, the lines and the name, never the value. A new held-out set replaces `sealed-keys.json`; then
+prints the path, the lines and the name, never the value. A stricter
+check reads comments at any distance and on the lines above and below: a hit a change adds fails, and those already
+here are a notice, listed by `--comments`, until a reader has gone through them. A new held-out set replaces `sealed-keys.json`; then
 `python3 tools/seal_reference.py` drops its keys from the fast tier's files. Held-out bands, target values and registry records are not stored here
 (D0068): `model/sealed_bands.py` reads them from the private file named by `LEARNERSIM_SEALED_BANDS`, and without it
 a check on a held-out band reads `sealed`. `tools/seal_bands.py --check` (CI) refuses any that comes back.
@@ -32,7 +34,7 @@ a check on a held-out band reads `sealed`. `tools/seal_bands.py --check` (CI) re
 Everything the fast tier reads is development evidence: the fast world is small, one seed, and its targets are the
 ones it passes on the reference. A nightly full run and sealed validation are separate (not built yet).
 
-## The scored statistics' definitions (every push and pull request)
+## The scored statistics' definitions (every pull request, and pushes to `dev` and `main`)
 
     python3 checks/test_scored_statistics.py
     python3 tools/mutation_statistics.py --survivors
@@ -43,7 +45,7 @@ first covers and fails if one that nobody has read goes uncaught. A change to a 
 same pull request. What the tests do not show (that a definition is the source's, and seven keys with no case) is in the
 first script's docstring.
 
-## The state estimator's smoke test (every push and pull request)
+## The state estimator's smoke test (every pull request, and pushes to `dev` and `main`)
 
     python3 checks/estimator_smoke.py
 
@@ -53,7 +55,7 @@ wiring (D0028). For E3 it runs DEFAULT (the forgetting law is ACT-R's), SELFTEST
 `reference/e3-smoke-actr-seed0-obs0.json` (`model/diag/E3-FORGETTING.md`). `checks/e3_smoke.py`, the old name, runs
 it unchanged.
 
-## Faults of four kinds (every push and pull request)
+## Faults of four kinds (every pull request, and pushes to `dev` and `main`)
 
 | check | refuses |
 |---|---|

@@ -2726,8 +2726,10 @@ def bel_logit(w: World):
 
 
 def prior_z(w: World, idx, d):
-    lvl = w.theta[:, comp(d, 0):comp(d, 0) + PER_DOMAIN].mean(1)
-    return ((lvl - lvl.mean()) / lvl.std())[idx]
+    lvl = np.add.reduce(w.theta[:, comp(d, 0):comp(d, 0) + PER_DOMAIN], axis=1) / PER_DOMAIN
+    n = len(lvl)
+    dev = lvl - np.add.reduce(lvl) / n
+    return (dev / np.sqrt(np.add.reduce(dev * dev) / n))[idx]  # numpy's mean and std, the deviations taken once
 
 
 def summer_use(w: World, c0: int, c1: int):
@@ -3278,11 +3280,12 @@ def elements(w: World, idx, k_short, e_comp, L, alt=None):
     for e in np.unique(e_comp[~s]):
         m = (~s) & (e_comp == e)
         comps = list(w.hyper[e][1])
-        th = w.theta[np.ix_(idx[m], comps)]
+        ix = np.ix_(idx[m], comps)
+        th = w.theta[ix]
         ch = w.disc[idx[m], e] & (w.rng.random(m.sum()) < w.pK[idx[m], e])
         route[m] = ch
         level[m] = np.where(ch, th.mean(1) * w.prof[idx[m], e], 0.5 * th.min(1) + 0.5 * th.mean(1))
-        frac = th / L[np.ix_(idx[m], comps)]
+        frac = th / L[ix]
         auto = frac > auto_at(ROLE_AUTO_LOAD)
         inner = np.where(auto, 0, 1 + E_INNER * np.maximum(0, 1 - frac)).sum(1)
         n_auto[m] = np.where(ch, 1, auto.sum(1))
@@ -3308,7 +3311,8 @@ def _r188_no_halving() -> bool:
 
 def readiness(w: World, idx, e, L):
     comps = list(w.hyper[e][1])
-    frac = (w.theta[np.ix_(idx, comps)] / L[np.ix_(idx, comps)]).min(1)
+    ix = np.ix_(idx, comps)
+    frac = (w.theta[ix] / L[ix]).min(1)
     return frac / CHUNK_LEVEL * np.minimum(1.0, w.together[idx, e] / CHUNK_COUNT)
 
 
@@ -3546,6 +3550,10 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         if R188_EI:  # rows 55/188 follow-up H2-EI: weighted by how far the attempt fits in working memory
             red = red * np.minimum(1.0, cap / np.maximum(n_un + 0.3 * n_auto, 1e-9)) ** R188_EI_W
 
+    # what p_of's calls share: the terms that neither help nor load moves (nothing between the calls changes them)
+    eta0 = (item_eta_v(w, ability(level), item, var) - drop + mem + w.idio[idx, item] + ZETA * tau + v8e4_es(w, idx, d))
+    eta_d2 = np.where(is_short, d2_eta(w, idx, k_c), 0.0) if IL_D2 else None
+
     def p_of(un, boost=0.0):
         load = np.where(assist, np.maximum(0, un - ASSIST_STEPS), un) + 0.3 * n_auto
         if red is not None and R188_RED == 1:
@@ -3553,10 +3561,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         over = np.maximum(0.0, load - cap)
         if red is not None and R188_RED == 2:
             over = over + red
-        eta = (item_eta_v(w, ability(level), item, var) - drop + mem + w.idio[idx, item] + ZETA * tau + v8e4_es(w, idx, d) - GAMMA_R * over
-               + ASSIST_ETA * assist + boost + (0.0 if ATT_ETA0_OBS else ATT_ETA0))
+        eta = eta0 - GAMMA_R * over + ASSIST_ETA * assist + boost + (0.0 if ATT_ETA0_OBS else ATT_ETA0)
         if IL_D2:
-            eta = eta + np.where(is_short, d2_eta(w, idx, k_c), 0.0)
+            eta = eta + eta_d2
         q = notice * respond(logistic_resp(eta), kn)
         return RSP.observed(q, mc, fam_f), over, q
 
@@ -5271,6 +5278,8 @@ def branch(w: World) -> World:
     again, and copying tens of thousands of them was 12% of a run."""
     memo = {id(a): a for v in w.log.values() for a in v}
     memo.update({id(a): a for a in w.help_edges})
+    # each list of them is copied in one step: walking a year's log array by array was most of what a branch cost
+    memo.update({id(v): list(v) for v in (*w.log.values(), w.help_edges)})
     return copy.deepcopy(w, memo)
 
 

@@ -10,6 +10,9 @@ on:
     paths: [".github/workflows/weekly.yml"]
 permissions:
   contents: read
+concurrency:  # a newer commit on a pull request cancels the older one's run; a scheduled run is never cancelled
+  group: weekly-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   slow-tests:
     runs-on: ubuntu-24.04
@@ -32,6 +35,8 @@ jobs:
             run: python3 checks/test_design_contrast.py
           - test: "The fingerprint proofs, part 5"
             run: python3 -m pytest -q formal/supports/tests/test_fingerprints5.py
+          - test: "Whole runs without the side experiments"
+            run: python3 checks/test_patterns_keep.py --runs --seeds 0-1
           - test: "The clean switches"
             run: python3 test_clean_switches.py
             dir: model
