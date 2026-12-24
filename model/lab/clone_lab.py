@@ -151,7 +151,8 @@ def _seed_ok(seed: int) -> bool:
 DEFAULT_FILES = [f"{WMREL}/{f}" for f in (
     "world.py", "patterns.py", "response.py", "open_tasks.py", "consolidate.py", "iafm.py", "targets.py",
     "explore_selfconcept.py", "clean_switches.py", "evaluator/levels.yaml", "principles/principles.yaml",
-    "evaluator/compile.py", "evaluator/evaluate.py", "evaluator/workarounds.py", "evaluator/levers.yaml",
+    "evaluator/compile.py", "evaluator/evaluate.py", "evaluator/start_worlds.py", "evaluator/workarounds.py",
+    "evaluator/levers.yaml",
     "evaluator/designs/a-spaced-retrieval.yaml", "evaluator/designs/b-worked-examples-fading.yaml",
     "evaluator/designs/c-third-grade-leaderboard.yaml", "evaluator/designs/d-catalogue-adult-italian.yaml",
     "evaluator/designs/e-single-pack-retrieval.yaml", "emulator/emulator.py", "emulator/emulator_v2.py",
