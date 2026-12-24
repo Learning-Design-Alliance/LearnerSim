@@ -1,0 +1,32 @@
+name: Check or prove the math
+description: A mistake in a formula, a simpler form of a rule, or a proof on paper or in Lean.
+title: "Math: <the rule, in a few words>"
+labels: ["kind:finding"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        How the rules are written and how proofs are checked: [contributing/proofs.md](https://github.com/Learning-Design-Alliance/LearnerSim/blob/dev/contributing/proofs.md).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options: [A mistake, A simpler form of a rule, A proof, A counterexample]
+    validations: {required: true}
+  - type: textarea
+    id: rule
+    attributes:
+      label: Which rule?
+      description: The function's name in model/world.py, a link to the line, or a description in words.
+    validations: {required: true}
+  - type: textarea
+    id: claim
+    attributes:
+      label: What do you claim, and why?
+      description: For a mistake, give inputs and what comes out. For a simpler form or a proof, write the statement and the argument. LaTeX between dollar signs works here.
+    validations: {required: true}
+  - type: input
+    id: limits
+    attributes:
+      label: When does it hold?
+      description: For example "for a gain of zero or more". Say if you are not sure.

@@ -1,4 +1,4 @@
-name: Rung C5 - propose a flight claim
+name: "For a listed issue: evidence for rung C5, propose a flight claim"
 description: 'Supply the evidence for rung C5: a test flight''s primary claim passes on held-out data.'
 title: 'C5: <mechanism id> - <what>'
 labels:

@@ -17,6 +17,9 @@ jobs:
       - name: Name check (tools/namecheck.py; its rules are the NAMECHECK_PATTERNS secret, never in the repository)
         env:
           RULES: ${{ secrets.NAMECHECK_PATTERNS }}
+          # GitHub gives no secret to a pull request from a fork, or to a fork's own runs. There the check covers file sizes
+          # only and says so; a maintainer runs it with the rules before merging (contributing/TRIAGE.md).
+          NAMECHECK_FORK: ${{ github.repository != 'Learning-Design-Alliance/LearnerSim' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) }}
         run: |
           rules="$(mktemp)"
           printf '%s\n' "$RULES" > "$rules"
@@ -642,6 +645,23 @@ jobs:
           for r in offer-log assigned-items long-retention eedi-human-codes; do
             python3 steward/requests/drq.py selftest "$r" | tail -1 | grep -q "SELF-TEST PASS"
           done
+  contributions:
+    # The small files contributors add (papers, datasets, summaries, rival rules) and the tools they use. It needs no
+    # secret, so it runs the same on a fork. A DOI registry that cannot be reached is reported and does not fail.
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned versions and hypothesis
+        run: python3 -m pip install -r model/requirements.txt -r checks/requirements-spec.txt
+      - name: Papers, datasets, summaries and rival rules in contributing/ (tools/check_entries.py)
+        run: python3 tools/check_entries.py --rivals
+      - name: Those tools accept what is right and refuse what is not (checks/test_contributing.py)
+        run: python3 checks/test_contributing.py
   plain-names:
     # Every id a reader meets has a plain name and a definition whose directions agree with the code. A pull request that adds
     # a constant, target, mechanism or known-answer test adds its entry to model/plain_names.yaml.
