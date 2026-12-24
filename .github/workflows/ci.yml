@@ -579,6 +579,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_week_kept.py
+      - name: "A claim's chance of later success, fitted on later answers, off (checks/test_claim_layer.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_claim_layer.py
       - name: "The gain passed to an untaught neighbour, the read-out of K55a_near_ratio_dm (checks/test_near_transfer.py, #375)"
         env:
           OMP_NUM_THREADS: "1"
@@ -643,6 +647,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_ps_rel.py
+      - name: "Start classrooms shared between designs: an evaluator job gives the same result on a loaded one, the key moves with everything that could change it, and nothing is saved when it cannot tell (checks/test_start_worlds.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_start_worlds.py
       - name: "The quit log (checks/test_quit_log.py)"
         env:
           OMP_NUM_THREADS: "1"

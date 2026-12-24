@@ -24,7 +24,9 @@ held-out stage, so the fast tier never stores, prints or gates on them (D0047): 
 RULE and TARGETS skip any listed as a fast target and print how many they skipped, and a plant on one prints its
 verdict alone. `tools/check_sealed_values.py` (CI) refuses any new held-out name within 80 characters of a number, and
 any held-out key holding a number in JSON or YAML, against the hits that predate it (`sealed-baseline.json`); it
-prints the path, the lines and the name, never the value. A new held-out set replaces `sealed-keys.json`; then
+prints the path, the lines and the name, never the value. A stricter
+check reads comments at any distance and on the lines above and below: a hit a change adds fails, and those already
+here are a notice, listed by `--comments`, until a reader has gone through them. A new held-out set replaces `sealed-keys.json`; then
 `python3 tools/seal_reference.py` drops its keys from the fast tier's files. Held-out bands, target values and registry records are not stored here
 (D0068): `model/sealed_bands.py` reads them from the private file named by `LEARNERSIM_SEALED_BANDS`, and without it
 a check on a held-out band reads `sealed`. `tools/seal_bands.py --check` (CI) refuses any that comes back.
