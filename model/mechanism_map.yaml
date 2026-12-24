@@ -127,6 +127,7 @@ functions:
   weekly_belonging: belonging-identity
   weekly_task: task-class-rich-tasks
   weekly_teaching: misconceptions
+  World.below_limit: coupling
   World.capacity: hub
   World.limit: coupling
   _xfer: coupling
@@ -3177,6 +3178,7 @@ constants:
     reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): World.limit
       returns k_tilde (growth coupling off; M kept for lesson anchors)'
     read_in:
+    - World.below_limit
     - World.limit
   ABL_ANCHOR:
     owner: lesson-attachment
