@@ -77,6 +77,7 @@ folder is a README that says what is asked, why, and what we would compute.
 | [`self-explanation-logs`](self-explanation-logs/README.md) | Does explaining a step add anything beyond the time and effort it takes? | Scheitz et al. (2025) |
 | [`course-forgetting`](course-forgetting/README.md) | How fast does course knowledge fade over several delays, on questions new to the student, and what protects it? | The schools of the Dutch Progress Test of Medicine; others that re-test course content |
 | [`weekly-support`](weekly-support/README.md) | How much of one week's felt support from a teacher carries to the next week? | Michou et al. (2021) |
+| [`after-hard-days`](after-hard-days/README.md) | After a run of failures, how much worse does a learner do on known skills over the next few days? | ASSISTments (E-TRIALS); any group that set difficulty at random |
 
 ### How the data would be used and protected
 
