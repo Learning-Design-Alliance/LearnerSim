@@ -620,6 +620,9 @@ def seen_long_ago():
 
 
 D("MEM_DUR", +1, seen_long_ago, lo=0.0, hi=2.0)
+D("FACT_ADD_STUDY", +1, lambda: W.fact_add_step(np.zeros(1), np.ones(1), True, False)[0].mean())
+D("FACT_ADD_RATIO", +1, lambda: W.fact_add_step(np.zeros(1), np.full(1, 2.0), True, False)[0].mean())
+D("FACT_ADD_GUESS", +1, lambda: W.fact_add_step(np.zeros(1), np.zeros(1), True, True)[0].mean())
 D("FACT_S_STUDY", +1, lambda: qmem(S=0.0, study=True, p=0.0, f=W.fact_update_stability),
   on={"FACT_FIX_GROWTH": 0, "FACT_FIX_SHOWN": 0})
 D("FACT_G_S_STUDY", +1, lambda: qmem(S=0.0, study=True, p=0.0, f=W.fact_update_stability))
