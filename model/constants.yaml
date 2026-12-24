@@ -705,8 +705,30 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). The off-event
-      lead sits below the range.'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). The
+      off-event lead sits below the range. A second search, 23 Dec 2026, with a blind range reviewer: NO RANGE
+      ADOPTED; the candidate is kept as a rival range.'
+    rival_ranges:
+    - low: 0.5
+      high: 5
+      scale: log
+      centre: 1.6
+      reason: 'Not adopted: the event differs. S0 is set by a success on an item never studied before; the MaiMemo
+        half-life is for an item already studied, taken here after one recall a day later, and gives .05 to .8 days if
+        the recall is the same session. Only the first rating in FSRS is close to the event, so one source stands. The
+        two share an author, not data, and both are mostly adults with word lists or flashcards.'
+      sources:
+      - citation: 'Open Spaced Repetition. (2026). fsrs-rs [Computer software]. GitHub.
+        https://github.com/open-spaced-repetition/fsrs-rs'
+        doi: NONE
+        locator: 'src/inference_v6.rs and src/inference_v7.rs, default parameters 1 to 4: stability in days (recall
+          .9) after a first rating of Hard 1.2931 and 2.2395, Good 2.3065 and 3.9221'
+        read_level: PARTIAL
+      - citation: 'MaiMemo. (2022). SSP-MMC [Computer software]. GitHub. https://github.com/maimemo/SSP-MMC'
+        doi: NONE
+        locator: 'model/utils.py, cal_start_halflife (half-life after first learning, -1/log2(.925 - .05 d)) and
+          cal_recall_halflife'
+        read_level: PARTIAL
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
@@ -1349,7 +1371,11 @@ entries:
     basis: 'Judgement, default half to double. No published estimate exists: a weight inside the model''s own construction with
       no measured counterpart. A person-by-item residual SD on the logit; misfit of real Rasch data would bound it but none
       was read for the model''s items.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). A
+      second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED: one source, an upper bound. College
+      students answered the same 30 physics items a week apart: 82% of right answers were right again and 19% of wrong
+      ones became right (Lasry et al., 2011, 10.1119/1.3602073, section V). That implies a lasting learner-by-item SD
+      of about 3 to 4 logits, raised by memory for the first answers and by misconceptions, which are modelled apart.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
@@ -3577,13 +3603,29 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.06
-    high: 0.24
-    scale: log
-    kind: judgement
-    basis: 'Sign fixed: ''natural zero; no source has higher belief lowering choice'' (v8e5 registration), so the low end is
-      half, not negative. No published estimate of this quantity exists: it is a weight inside the model''s own construction
-      with no measured counterpart. Default half-to-double on a log scale.'
+    low: 0.0
+    high: 0.3
+    scale: linear
+    kind: analogue
+    centre: 0.09
+    basis: 'First source: value and extra learning minutes with expectancy held constant, one question, grade 8. The slope
+      converts to about .09 per SD of value in the log rate; the high edge adds 1.96 times a standard error estimated here,
+      since none is printed. The low edge is judged: the data allow a small negative effect and no source shows one. Range
+      set on 24 Dec 2026 by a reviewer (a model) who had not seen the value or the earlier range.'
+    sources:
+    - citation: 'Trautwein, U., Luedtke, O., Schnyder, I., & Niggli, A. (2006). Predicting homework effort: Support for
+        a domain-specific, multilevel homework model. Journal of Educational Psychology, 98(2), 438-456. https://doi.org/10.1037/0022-0663.98.2.438'
+      doi: 10.1037/0022-0663.98.2.438
+      locator: 'Table 4 (homework value on extra learning minutes with expectancy held constant: beta .06 maths, .05 English,
+        neither significant; grade 8, n 414); Table 2 (minutes, M and SD)'
+      read_level: PARTIAL
+    verdict: 'WIDENS (both ends): [0, 0.3] against the judgement range [0.06, 0.24]. No study read shows an effect distinguishable
+      from zero.'
+    replaces:
+      low: 0.06
+      high: 0.24
+      scale: log
+      kind: judgement
   verified_by: unverified
   audit:
   - 'PREREGISTRATION.md ''v8e5: registration''; reviews/2026-11-01-v8e5-draft-registration.md'
@@ -4810,6 +4852,23 @@ entries:
           interquartile range was 0.018'; 'median interquartile ranges of 0.015 log odds for upper elementary'; median overall
           learning rate .09 log odds
         read_level: FULL
+    - low: 0.1
+      high: 0.3
+      scale: linear
+      centre: 0.17
+      reason: 'Not adopted: one complete estimate. SD of log learning speed (.34 to .37, adults) times its correlation
+        with IQ (-.46) is .16 to .17. In grades 4 to 6 the correlation of trials to criterion with IQ is .50 to .69
+        (Gettinger & White, 1979, 10.1037/0022-0663.71.4.405, abstract only), but the SDs there have not been read.'
+      sources:
+      - citation: 'Zerr, C. L., Berg, J. J., Nelson, S. M., Fishell, A. K., Savalia, N. K., & McDermott, K. B. (2018).
+        Learning efficiency: Identifying individual differences in learning rate and retention in healthy adults.
+        Psychological Science, 29(9), 1436-1450. https://doi.org/10.1177/0956797618772540'
+        doi: 10.1177/0956797618772540
+        locator: 'Study 1 results (tests to criterion M 8.3, SD 2.9, day 1; 7.6, 2.8, day 2; n 281); Study 2 method (M
+          9.3, SD 3.6, n 92); Table 5 (tests to criterion with WASI-II FSIQ-2 -.46, computation span -.11)'
+        read_level: PARTIAL
+    search: 'A second search, 23 Dec 2026, with a blind range reviewer: NO RANGE ADOPTED; the candidate is kept as a
+      rival range until the SDs of Gettinger & White (1979) are read.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
@@ -5682,6 +5741,11 @@ entries:
     kind: judgement
     basis: 'No published estimate exists: a weight inside the model''s own construction with no measured counterpart. Default
       half-to-double.'
+    search: 'A literature search of 23 Dec 2026 found one week-to-week figure and no range: RANGE KEPT. Körner et al.
+      2021 (https://doi.org/10.3390/ijerph18137090, Table 3; 205 university students, four weeks) give a lag-1 path
+      for engagement of -.21 [-.30, -.12] with each person''s mean taken out, which four waves bias downward. Sosin et
+      al. 2024 (https://doi.org/10.1037/edu0000811) hold up to 30 weekly ratings from 488 university students in open
+      data and report no lag; that record would size it for adults.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
@@ -6120,6 +6184,10 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
+    search: 'A literature search of 23 Dec 2026 found one source, which gives a floor and no range: RANGE KEPT.
+      Hamilton, Towse, Hitch and Hutton 2001 (technical report CDRG8, Royal Holloway, Table 1; 36 children aged 8 to
+      9, speeded sums of two to five terms) give about 1.8 s for each added term, from the midpoints of the printed
+      time bands. The steps were near-automatic and hurried.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5a); not yet audited'
@@ -6269,6 +6337,10 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
+    search: 'A literature search of 23 Dec 2026 found no range: RANGE KEPT. Aleven and Koedinger 2001 (workshop at
+      AIED 2001, PDF p. 6; 53 students, mostly 15 to 16) give 2.3 s for each hint before the last and no time for the
+      last; Muir and Conati 2012 (https://doi.org/10.1007/978-3-642-30950-2_15, Figure 3; 12 pupils in grades 5 and 6)
+      give about 1 to 4.5 s of gaze on hints mostly not asked for. Neither gives the time a question gains.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5a); not yet audited'
@@ -6985,7 +7057,11 @@ entries:
     kind: judgement
     basis: 'Judgement, default half to double. No published estimate exists: a weight inside the model''s own construction with
       no measured counterpart.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). A
+      second search, of 23 Dec 2026, found two studies of one tutor by one group, so no range: RANGE KEPT. Goldin et
+      al. 2012 (https://files.eric.ed.gov/fulltext/ED537206.pdf, Table 2 and Figure 2) and Aleven and Koedinger 2001
+      (workshop at AIED 2001, PDF p. 6) put an attempt after the last hint about .4 to 1.0 logits above one without a
+      hint, elements removed included and without random assignment.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5a); not yet audited'
@@ -7319,32 +7395,36 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.5
-    high: 1.4
+    low: 0.35
+    high: 1.2
     scale: log
-    kind: analogue
-    centre: 0.85
-    basis: 'Bong 2000 (AERA paper, ERIC ED446136, the conference version of Bong 2001; read: Method, Results ''first-order CFA'',
-      Table 4): latent cross-domain correlations of goals among 424 Korean students (Korean, English, maths, science). Middle
-      school medians: task (mastery) .47, performance-approach .67, performance-avoidance .67; by subject pair .34-.60, .58-.70
-      and .58-.79. High school medians .13, .52, .51.'
+    kind: sourced
+    centre: 0.7
+    basis: 'Two independent samples with latent correlations of one goal across subjects; the SD is sqrt(1/r - 1). Hornstra
+      et al.: mastery .64, performance-approach .86 (.83 at the last wave), performance-avoidance .81 to .75. Bong: medians
+      .47, .67 and .67. Both edges are widened for sampling error and are judged. Range set on 24 Dec 2026 by a reviewer
+      (a model) who had not seen the value or the earlier range.'
     sources:
-    - citation: 'Bong, M. (2001). Between- and within-domain relations of academic motivation among middle and high school students:
-        Self-efficacy, task value, and achievement goals. Journal of Educational Psychology, 93(1), 23-34. https://doi.org/10.1037/0022-0663.93.1.23'
+    - citation: 'Hornstra, L., van der Veen, I., & Peetsma, T. (2016). Domain-specificity of motivation: A longitudinal
+        study in upper primary school. Learning and Individual Differences, 51, 167-178. https://doi.org/10.1016/j.lindif.2016.08.012'
+      doi: 10.1016/j.lindif.2016.08.012
+      locator: Table 4, p. 173 (latent maths-language correlations at four waves, 722 students, grades 5-6)
+      read_level: PARTIAL
+    - citation: 'Bong, M. (2001). Between- and within-domain relations of academic motivation among middle and high school
+        students: Self-efficacy, task value, and achievement goals. Journal of Educational Psychology, 93(1), 23-34. https://doi.org/10.1037/0022-0663.93.1.23'
       doi: 10.1037/0022-0663.93.1.23
       locator: 'ERIC ED446136 pp. 6-7 (median factor correlations: middle .47 task, .67 performance-approach, .67 performance-avoidance;
         high .13, .52, .51); Table 4 ''Standardized path coefficients for Model A'' (pairwise factor correlations by school
         level)'
       read_level: PARTIAL
-    verdict: 'SHIFTS (up): sourced [0.5, 1.4] centre .85 against current [0.25, 1.0] value .5 (cross-domain correlation .80,
-      above every middle-school median). Rival form: mastery goals are more domain-specific than performance goals (one SD per
-      goal type).'
+    verdict: 'SHIFTS (down): [0.35, 1.2] against [0.5, 1.4]. By goal: mastery 0.75 to 1.2, performance-approach 0.35 to
+      0.75, performance-avoidance 0.45 to 0.75; nothing at these ages for work avoidance. One SD for every goal hides that
+      split.'
     replaces:
-      low: 0.25
-      high: 1.0
+      low: 0.5
+      high: 1.4
       scale: log
-      kind: judgement
-    value_outside: false
+      kind: analogue
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5b); not yet audited'
@@ -7370,12 +7450,34 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.04
-    high: 0.16
+    low: 0.01
+    high: 0.15
     scale: log
-    kind: judgement
-    basis: Judgement, default half to double. Direction only (failure lowers mastery and raises performance-avoidance goal states);
-      no source sizes it.
+    kind: analogue
+    centre: 0.055
+    basis: 'First source, and one study: undergraduates over a semester, not randomised. Lower exam marks went with lower
+      mastery goals and higher avoidance goals later, with earlier goals held constant. The conversion takes 10 weeks between
+      waves (assumed; 8 to 12 checked), a fade of .015 to .15 a week, and doubles the slope or not, because the rule acts
+      only below the class mean: every point lies in .014 to .143. Both edges are judged. Sampling error alone would widen
+      it to about .003 to .20. Keep high fade (GOAL_DECAY) with the upper half. Range set on 24 Dec 2026 by a reviewer (a
+      model) who had not seen the value or the earlier range.'
+    sources:
+    - citation: 'Senko, C., & Harackiewicz, J. M. (2005). Regulation of achievement goals: The role of competence feedback.
+        Journal of Educational Psychology, 97(3), 320–336. https://doi.org/10.1037/0022-0663.97.3.320'
+      doi: 10.1037/0022-0663.97.3.320
+      locator: 'Study 1, Table 2, p. 324 (exam marks on later goals with earlier goals held constant: mastery +.15, performance-avoidance
+        -.31 per SD; 166 undergraduates, one semester); Tables 1 and 4 (retests)'
+      read_level: FULL
+    - citation: 'Neubauer, A. B., Schmidt, A., Schmiedek, F., & Dirk, J. (2022). Dynamic reciprocal relations of achievement
+        goals with daily experiences of academic success and failure: An ambulatory assessment study. Learning and Instruction,
+        81, 101617. https://doi.org/10.1016/j.learninstruc.2022.101617'
+      doi: 10.1016/j.learninstruc.2022.101617
+      locator: Table 2 (preprint; 108 fifth graders, 20 school days)
+      read_level: PARTIAL
+    verdict: 'WIDENS (bottom): [0.01, 0.15] against the judgement range [0.04, 0.16]; the value .08 is inside. One equal
+      size for both goals is not supported: mastery 0.01 to 0.10, avoidance 0.03 to 0.15. In the same paper''s randomised
+      experiment (n 207) failure feedback lowered mastery and left avoidance unchanged, and in fifth graders a day with
+      less success went with lower avoidance (Neubauer et al. 2022, Table 2).'
     rival_ranges:
     - low: 0.02
       high: 0.06
@@ -7383,13 +7485,18 @@ entries:
       centre: 0.04
       reason: Van Yperen et al. 2014 also sources the G1 goal targets (G1_map, G1_pap, G1_pav).
       sources:
-      - citation: Van Yperen, N. W., Blaga, M., & Postmes, T. (2014). A meta-analysis of self-reported achievement goals and
-          nonself-report performance across three achievement domains (work, sports, and education). PLoS ONE, 9(4), e93594.
-          https://doi.org/10.1371/journal.pone.0093594
+      - citation: Van Yperen, N. W., Blaga, M., & Postmes, T. (2014). A meta-analysis of self-reported achievement goals
+          and nonself-report performance across three achievement domains (work, sports, and education). PLoS ONE, 9(4),
+          e93594. https://doi.org/10.1371/journal.pone.0093594
         doi: 10.1371/journal.pone.0093594
-        locator: Table 2 (overall MAp .14, PAv -.13), Table 3 (Education MAp .13 [.10,.15] k 72), Table 5 (Education PAv -.14
-          [-.17,-.11] k 55); eligibility criteria p. 3 (nonself-report performance, zero-order r)
+        locator: Table 2 (overall MAp .14, PAv -.13), Table 3 (Education MAp .13 [.10,.15] k 72), Table 5 (Education PAv
+          -.14 [-.17,-.11] k 55); eligibility criteria p. 3 (nonself-report performance, zero-order r)
         read_level: PARTIAL
+    replaces:
+      low: 0.04
+      high: 0.16
+      scale: log
+      kind: judgement
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5b); not yet audited'
@@ -7415,37 +7522,49 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.02
+    low: 0.01
     high: 0.15
     scale: log
     kind: analogue
-    centre: 0.06
-    basis: 'First source, and a weak one. Fryer & Elliot 2007: three college classes, goals for the coming exam at three waves about
-      5 weeks apart. Retests of one goal, corrected for the printed alphas and averaged over ten goals, are .854 at 5 weeks and
-      .761 at 10. For a fixed trait plus a state that decays at a constant rate, three waves bound the weekly loss on both sides:
-      .023 if there is no trait, .086 if nothing is specific to one occasion (95% .034 to .147). Less the pull of the class
-      climate, GOAL_DECAY is about 0 to .08, and up to .15 with sampling error. The low end is judgement: a log range needs a
-      floor.'
+    centre: 0.05
+    basis: 'Two college studies. Three waves (Fryer & Elliot) give a weekly loss of .023 with no fixed trait and .086 with
+      one (95% to .147). A second sample over a semester agrees: corrected retests of .66 to .78, or .025 to .041 a week
+      with no trait, if 10 weeks passed (assumed); with one lag it cannot fix the rate by itself. These are total losses,
+      so the pull of the class (GOAL_CLIMATE) comes out of them. The low edge is judged. Children aged 7 to 10 rated by
+      teachers give about .03, but their yearly waves identify no rate. Sample it with GOAL_FAIL / GOAL_DECAY held under
+      about 0.6. Range set on 24 Dec 2026 by a reviewer (a model) who had not seen the value or the earlier range.'
     sources:
-    - citation: Fryer, J. W., & Elliot, A. J. (2007). Stability and change in achievement goals. Journal of Educational Psychology,
-        99(4), 700-714. https://doi.org/10.1037/0022-0663.99.4.700
+    - citation: Fryer, J. W., & Elliot, A. J. (2007). Stability and change in achievement goals. Journal of Educational
+        Psychology, 99(4), 700–714. https://doi.org/10.1037/0022-0663.99.4.700
       doi: 10.1037/0022-0663.99.4.700
-      locator: 'retests and alphas: Table 1 (p. 704, retests .59 to .85), Table 4 (p. 707, .65 to .82), Table 7 (p. 709, .57 to .78)'
+      locator: 'retests of one goal over about 5 and 10 weeks, corrected for the printed alphas, averaged over ten goals:
+        .854 and .761 (three college classes)'
       read_level: PARTIAL
-    verdict: 'SHIFTS (down): [0.02, 0.15] against the judgement range [0.05, 0.2]; the value .1 is inside. Undergraduates, and goals
-      named for one exam, which should move more than goals for a school year. Three of the ten goals give no usable value alone.
-      Sample it with the ratio GOAL_FAIL/GOAL_DECAY held under about 0.6.'
-    replaces:
-      low: 0.05
-      high: 0.2
-      scale: log
-      kind: judgement
+    - citation: 'Senko, C., & Harackiewicz, J. M. (2005). Regulation of achievement goals: The role of competence feedback.
+        Journal of Educational Psychology, 97(3), 320–336. https://doi.org/10.1037/0022-0663.97.3.320'
+      doi: 10.1037/0022-0663.97.3.320
+      locator: 'Study 1, Table 2, p. 324 (exam marks on later goals with earlier goals held constant: mastery +.15, performance-avoidance
+        -.31 per SD; 166 undergraduates, one semester); Tables 1 and 4 (retests)'
+      read_level: FULL
+    - citation: Rawlings, A. M., Tapola, A., & Niemivirta, M. (2019). Longitudinal predictions between temperamental sensitivities
+        and achievement goal orientations in the early school years. European Journal of Psychology of Education, 35(2),
+        451-475. https://doi.org/10.1007/s10212-019-00432-w
+      doi: 10.1007/s10212-019-00432-w
+      locator: Table 2 (teacher-rated goals at one and two years, 212 children aged 7-10)
+      read_level: PARTIAL
+    verdict: 'WIDENS (bottom): 0.01, was 0.02. In a daily study of fifth graders a change in goals was gone within a week
+      (Neubauer et al. 2022): goals seem to move on more than one time scale, which one rate cannot hold.'
     rival_ranges:
     - low: 0.05
       high: 0.2
       scale: log
-      reason: The judgement range, half to double the value. No source supports it, but the source for the new range is off age.
-    value_outside: false
+      reason: The judgement range, half to double the value. No source supports it, but the source for the new range is
+        off age.
+    replaces:
+      low: 0.02
+      high: 0.15
+      scale: log
+      kind: analogue
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5b); not yet audited'
@@ -7471,36 +7590,37 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.005
+    low: 0.003
     high: 0.07
     scale: log
     kind: analogue
     centre: 0.025
-    basis: 'Bardach, Oczlon, Pietschnig & Lüftenegger 2020 (read in full, EBSCO PDF; supplement not read): meta-analysis of
-      student-rated goal structures and personal goals, k 68, N 47,975 (individual level: mastery-approach structure with mastery-approach
-      goals r .494 [.461, .526]). Explorative classroom-level analysis of three multilevel studies not in the main analysis
-      (Lau & Nie 2008; Luo, Hogan & Paris 2011; Urdan 2004b): aggregated mastery-approach structure with aggregated mastery-approach
-      goals r .301 [.055, .512]; performance-approach structure with performance-avoidance goals .470 [.409, .527]; performance-approach
-      structure with performance-approach goals not significant. The authors call these tentative (few studies, wide intervals;
-      two of the three had half of each class rate the structure and the other half their goals).'
+    basis: 'One study over time: with a child''s own earlier goal held constant, the class''s mean goal gives a pull of
+      about .012 to .031 of the gap a week, more if goals also fade. The meta-analysis is cross-sectional and supports the
+      size only. The high edge is judged. Set it with GOAL_DECAY. Range set on 24 Dec 2026 by a reviewer (a model) who had
+      not seen the value or the earlier range.'
     sources:
-    - citation: Bardach, L., Oczlon, S., Pietschnig, J., & Lüftenegger, M. (2020). Has achievement goal theory been right? A
-        meta-analysis of the relation between goal structures and personal achievement goals. Journal of Educational Psychology,
+    - citation: Bossert, S., Daumiller, M., Janke, S., Dresel, M., & Dickhäuser, O. (2025). On the influence of social norms
+        on individual achievement goals. British Journal of Educational Psychology, 95(4), 924-940. https://doi.org/10.1111/bjep.12756
+      doi: 10.1111/bjep.12756
+      locator: Tables 2-4, Model 3 (class mean of the same goal, own earlier goal held constant; 169 grade 5 classes, two
+        months)
+      read_level: PARTIAL
+    - citation: Bardach, L., Oczlon, S., Pietschnig, J., & Lüftenegger, M. (2020). Has achievement goal theory been right?
+        A meta-analysis of the relation between goal structures and personal achievement goals. Journal of Educational Psychology,
         112(6), 1197-1220. https://doi.org/10.1037/edu0000419
       doi: 10.1037/edu0000419
-      locator: 'Results, ''Explorative Analyses'' p. 1213 (classroom level: MAp structure x MAp goals r .301 [.055, .512]; PAp
-        structure x PAv goals .470 [.409, .527]; PAp structure x MAp and PAp goals n.s.); Discussion, ''Explorative Analyses''
-        pp. 1214-1215 (tentative; design confound); Table 1 p. 1207 (individual level)'
+      locator: 'Results, ''Explorative Analyses'' p. 1213 (classroom level: MAp structure x MAp goals r .301 [.055, .512];
+        PAp structure x PAv goals .470 [.409, .527]; PAp structure x MAp and PAp goals n.s.); Discussion, ''Explorative
+        Analyses'' pp. 1214-1215 (tentative; design confound); Table 1 p. 1207 (individual level)'
       read_level: FULL
-    verdict: 'SHIFTS (down): sourced [0.003, 0.067], point .015-.028, against current [0.025, 0.1] value .05. Carried [0.005,
-      0.07], centre .025. Bardach et al. 2020 sources no target. an earlier reading''s NO SOURCE FOUND is replaced; its conversion
-      (identity 0 only, approximate equilibrium) is refined here.'
+    verdict: 'WIDENS (bottom): 0.003, was 0.005. With classmates'' mean goal in the model, the teacher''s goal structure
+      added nothing significant, so the pull is toward classmates more than toward a stated climate.'
     replaces:
-      low: 0.025
-      high: 0.1
+      low: 0.005
+      high: 0.07
       scale: log
-      kind: judgement
-    value_outside: false
+      kind: analogue
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5b); not yet audited'
@@ -7525,13 +7645,33 @@ entries:
   drives: []
   flags:
   - unsourced
+  - value-outside-sourced-range
   range:
-    low: 0.025
-    high: 0.1
+    low: 0.003
+    high: 0.04
     scale: log
-    kind: judgement
-    basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
-      counterpart. Default half-to-double on a log scale.'
+    kind: analogue
+    centre: 0.011
+    basis: 'First source, and a neighbouring quantity: classroom disengagement, not work avoidance. The class mean in autumn
+      on a student''s own level in spring gives about .009 of the gap a week with no fade, .016 at a fade of .05 a week
+      and .039 at .15, taking 26 school weeks between waves (assumed). Range set on 24 Dec 2026 by a reviewer (a model)
+      who had not seen the value or the earlier range.'
+    sources:
+    - citation: 'Steenberghs, N., Lavrijsen, J., Soenens, B., & Verschueren, K. (2021). Peer effects on engagement and disengagement:
+        Differential contributions from friends, popular peers, and the entire class. Frontiers in Psychology, 12, 726815.
+        https://doi.org/10.3389/fpsyg.2021.726815'
+      doi: 10.3389/fpsyg.2021.726815
+      locator: 'Table 3, Model 1, and Results (class behavioural disengagement in autumn on a student''s own in spring:
+        b .07, SE .02; grade 7)'
+      read_level: PARTIAL
+    verdict: 'SHIFTS (down): [0.003, 0.04] against the judgement range [0.025, 0.1]; the value .05 is outside and is not
+      changed. A direct study of work avoidance in school classes exists and has not been used here.'
+    replaces:
+      low: 0.025
+      high: 0.1
+      scale: log
+      kind: judgement
+    value_outside: true
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5b); not yet audited'
@@ -7772,6 +7912,8 @@ entries:
     kind: judgement
     basis: Judgement, default half to double; must exceed 1 (geometric mean). No source sizes burst length in attempts; detector
       work codes clips, not runs.
+    search: 'A literature search of 23 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). No
+      study found reports how many attempts in a row are gamed.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5b); not yet audited'
@@ -7927,6 +8069,9 @@ entries:
     kind: judgement
     basis: 'Sign fixed (work-avoidance raises skipping). No published estimate of this quantity exists: it is a weight inside
       the model''s own construction with no measured counterpart. Default half-to-double on a log scale.'
+    search: 'A literature search of 23 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).
+      Studies of work avoidance report questionnaire effort or disengagement, not work skipped. It would take
+      work-avoidance goals against logged assignments left undone, with the other goals and prior attainment held.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5b); not yet audited'
@@ -8584,13 +8729,58 @@ entries:
   - unsourced
   range:
     low: 0.2
-    high: 0.8
+    high: 0.9
     scale: linear
-    kind: judgement
-    basis: 'No published estimate of this quantity exists: no read source gives the peer versus teacher share of school-age
-      help requests. A share: half to double, inside [0, 1].'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). The lead (Araya
-      .75) would shift it up; its full text needs mdpi.com allowed.'
+    kind: analogue
+    basis: 'Share of requests that go to a classmate where classmates may be asked: .75 of 16,485 logged requests (grade
+      4, Chile); .50 to .56 in grade 3 and .89 to .91 in grade 5 (US, one school, observed); .50 of lessons in which either
+      was asked (ages 8 to 11, England). The low end is the earlier judgement, for classes where talk is not allowed: two
+      of these papers also source a target the simulator is scored on, so they may widen this range and not narrow it. Range
+      set on 24 Dec 2026 by a reviewer (a model) who had not seen the value or the earlier range.'
+    sources:
+    - citation: Araya, R., & Gormaz, R. (2021). Revealed Preferences of Fourth Graders When Requesting Face-to-Face Help
+        While Doing Math Exercises Online. Education Sciences, 11(8), 429. https://doi.org/10.3390/educsci11080429
+      doi: 10.3390/educsci11080429
+      locator: Results 3, p. 7 (12,373 requests to classmates, 4,112 to teachers, where both could be asked)
+      read_level: PARTIAL
+    - citation: 'Nelson-Le Gall, S., & Glor-Scheib, S. (1983). Help-seeking in elementary classrooms: An observational study
+        (ERIC ED230286).'
+      doi: NONE
+      locator: Figure 1, read by eye (493 observed requests, grades 1, 3 and 5)
+      read_level: PARTIAL
+    - citation: 'Davison, K., Malmberg, L.-E., & Sylva, K. (2023). Academic help-seeking interactions in the classroom:
+        A microlongitudinal study. British Journal of Educational Psychology, 93(1), 33-55. https://doi.org/10.1111/bjep.12538'
+      doi: 10.1111/bjep.12538
+      locator: Table 1 (a classmate asked in 17.67% of lesson reports, the teacher in 17.63%; ages 8-11)
+      read_level: PARTIAL
+    verdict: 'WIDENS (top): 0.9, was 0.8. The value .4 is inside but below every study.'
+    rival_ranges:
+    - low: 0.5
+      high: 0.9
+      scale: linear
+      centre: 0.7
+      reason: What the three studies support alone. Not adopted because two of them also source a scored target.
+      sources:
+      - citation: Araya, R., & Gormaz, R. (2021). Revealed Preferences of Fourth Graders When Requesting Face-to-Face Help
+          While Doing Math Exercises Online. Education Sciences, 11(8), 429. https://doi.org/10.3390/educsci11080429
+        doi: 10.3390/educsci11080429
+        locator: Results 3, p. 7 (12,373 requests to classmates, 4,112 to teachers, where both could be asked)
+        read_level: PARTIAL
+      - citation: 'Nelson-Le Gall, S., & Glor-Scheib, S. (1983). Help-seeking in elementary classrooms: An observational
+          study (ERIC ED230286).'
+        doi: NONE
+        locator: Figure 1, read by eye (493 observed requests, grades 1, 3 and 5)
+        read_level: PARTIAL
+      - citation: 'Davison, K., Malmberg, L.-E., & Sylva, K. (2023). Academic help-seeking interactions in the classroom:
+          A microlongitudinal study. British Journal of Educational Psychology, 93(1), 33-55. https://doi.org/10.1111/bjep.12538'
+        doi: 10.1111/bjep.12538
+        locator: Table 1 (a classmate asked in 17.67% of lesson reports, the teacher in 17.63%; ages 8-11)
+        read_level: PARTIAL
+    replaces:
+      low: 0.2
+      high: 0.8
+      scale: linear
+      kind: judgement
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
@@ -8784,31 +8974,38 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.4
-    high: 1.0
+    low: 0.45
+    high: 0.9
     scale: linear
-    kind: analogue
-    centre: 0.8
-    basis: 'NCES Digest of Education Statistics 2020, Table 227.40 (NHES PFI 2019): among K-8 students who do homework outside
-      school, parents help 5+ days a week 14.0%, 3-4 days 29.5%, 1-2 days 31.0%, less than weekly 21.0%, no help 4.5%; grades
-      9-12: 2.4%, 6.7%, 23.3%, 43.6%, 24.0%. 2016 (K-8): 21.0%, 31.4%, 26.9%, 16.6%, 4.0%.'
+    kind: sourced
+    centre: 0.75
+    basis: 'Share of homework days with help, among families that help at all: .88 in a diary (grades 1-2) and .88 on average
+      over 45 countries (grade 4), where Japan is lowest at .44. The US survey gives about 2.4 help days a week, .48 to
+      .6 with four or five homework days. Range set on 24 Dec 2026 by a reviewer (a model) who had not seen the value or
+      the earlier range.'
     sources:
-    - citation: 'National Center for Education Statistics. (2020). Digest of Education Statistics, Table 227.40: Students''
-        homework practices and parental involvement in homework, by selected student and school characteristics: 2007, 2012,
-        2016, and 2019. U.S. Department of Education. https://nces.ed.gov/programs/digest/d20/tables/dt20_227.40.asp'
+    - citation: Wu, J., Barger, M. M., Oh, D., & Pomerantz, E. M. (2022). Parents' daily involvement in children's math
+        homework and activities during early elementary school. Child Development, 93(5), 1347-1364. https://doi.org/10.1111/cdev.13774
+      doi: 10.1111/cdev.13774
+      locator: Table 1 (a parent involved on .84 of homework days, SD .26; 12-day diary, 371 families, grades 1-2)
+      read_level: PARTIAL
+    - citation: 'TIMSS 2015 International Database: Home Context Data Almanac by Mathematics Achievement, 4th grade. TIMSS
+        & PIRLS International Study Center, Boston College / IEA.'
       doi: NONE
-      locator: Table 227.40, rows 2019 and 2016, all students, elementary (K-8) and secondary (9-12), columns 'percent whose
-        parents help with homework' by frequency
+      locator: items ASBH09A and ASBH09BB (days with homework and days with help, 45 countries)
+      read_level: PARTIAL
+    - citation: 'National Center for Education Statistics. (2020). Digest of Education Statistics, Table 227.40: Students''
+        homework outside school and parents'' help.'
+      doi: NONE
+      locator: Table 227.40 (K-8, 2019)
       read_level: FULL
-    verdict: 'SHIFTS (up): sourced [0.4, 1.0] centre .8 against current [0.25, 1.0] value .5. Rival form: in the source 4.5%
-      of K-8 students get no help, against half in the model; a helps share near .95 with PARENT_HELP near .5 gives the same
-      marginal rate.'
+    verdict: 'NARROWS: [0.45, 0.9] against [0.4, 1.0]; the value .5 is inside. Rival form: in the US survey 4.5% of K-8
+      students get no help, against half in the model.'
     replaces:
-      low: 0.25
+      low: 0.4
       high: 1.0
       scale: linear
-      kind: judgement
-    value_outside: false
+      kind: analogue
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
@@ -8883,6 +9080,10 @@ entries:
         locator: Method, Procedure (scale 1 'Not at all confident' to 10 'Highly confident'); Results, Table 5 (own confidence
           .22, SE .05; partner confidence -.18, SE .05) and the text above it
         read_level: FULL
+    search: 'A second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED by a source independent of
+      the targets. Adults shown an argument against a wrong answer changed it no more often when less confident: 36%
+      and 42% for the lower and upper half, n 166; 35% and 48%, n 50 (Trouche, Sander & Mercier, 2014,
+      10.1037/a0037099, Experiments 2a and 2b). That is a response to an argument, not to a bare answer.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
@@ -8913,6 +9114,12 @@ entries:
     basis: 'No published estimate exists: a weight inside the model''s own construction with no measured counterpart. Default
       half-to-double (a probability factor, well under 1). Peer-discussion studies (e.g. Smith et al. 2009) report the share
       of pairs switching to correct, a lead that conflates discussion of right and wrong pairs; not read here.'
+    search: 'Searched 24 Dec 2026: no range is supported. Pairs of adults who were both wrong agreed on the right answer
+      29% of the time (Singh 2005, doi 10.1119/1.1858450, Tables II-IV). In children aged 6 and 7 with different wrong answers,
+      a right answer was voiced on at most 24% of pair-items (Ames & Murray 1982, doi 10.1037/0012-1649.18.6.894), and whether
+      both then had it is not reported. The chance hardly follows what the pair knows: it rose from .26 to .39 as the share
+      right alone rose from .23 to .74, and the children had almost no mastery. A chance that vanishes at zero mastery does
+      not fit. It needs pairs aged 8 to 12, beside children who simply answer again.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
@@ -8957,6 +9164,10 @@ entries:
           of keeping one's answer increased 4.48 times (2.92-6.89)'); Method, Participants and Table 1 (208 students, 1657 responses,
           86 questions)
         read_level: FULL
+    search: 'A second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED, sign positive. In
+      fifth-grade groups holding a right answer it won in 6 of 6, 8 of 9 and 8 of 13 (Trouche, Sander & Mercier, 2014,
+      10.1037/a0037099, Experiment 4). No study measures the strength of a reason, or mastery, from 0 to 1, so the
+      size is set by assumption.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
@@ -9064,30 +9275,42 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.35
-    high: 0.5
-    scale: log
-    kind: analogue
-    centre: 0.42
-    basis: 'Scharenberg, Röhl & Rollett 2020 (read in full, PH Freiburg repository copy, CC BY): 791 students in 48 classes,
-      grades 5-7, unlimited roster nominations (''Who are your friends in class?''): outdegree M 7.07 (SD 4.42), indegree M
-      5.90 (SD 2.84); mean class 16.3 participating; 22.6% of reciprocal-friendship variance between classes.'
+    low: 0.15
+    high: 0.6
+    scale: linear
+    kind: sourced
+    centre: 0.45
+    basis: 'Three independent samples with no cap on names. With M and SD of the names given, SOC_SD^2 = ln(1 + (SD^2 -
+      M) / M^2): .47 (grades 5-7), .53 (ages 10-13) and .16 (grades 3-5). Allowing for the class''s size gives .54, .58
+      and .36. The low sample had small classes and 70% taking part. Range set on 24 Dec 2026 by a reviewer (a model) who
+      had not seen the value or the earlier range.'
     sources:
-    - citation: Scharenberg, K., Röhl, S., & Rollett, W. (2020). Who are your friends in class? The effects of classroom composition
-        on students' reciprocal friendship nominations. Zeitschrift für Entwicklungspsychologie und Pädagogische Psychologie,
-        52(3-4), 75-87. https://doi.org/10.1026/0049-8637/a000230
+    - citation: Scharenberg, K., Röhl, S., & Rollett, W. (2020). Who are your friends in class? The effects of classroom
+        composition on students' reciprocal friendship nominations. Zeitschrift für Entwicklungspsychologie und Pädagogische
+        Psychologie, 52(3-4), 75-87. https://doi.org/10.1026/0049-8637/a000230
       doi: 10.1026/0049-8637/a000230
       locator: Instruments p. 77 (unlimited nominations from the class list); Results, Descriptives p. 79 ('students nominated
         7.07 (SD = 4.42) friends in the class and received 5.90 (SD = 2.84)'); Description of the Sample p. 77 (48 classes,
         n 791, M 16.3 per class); abstract (ICC 22.6%)
       read_level: FULL
-    verdict: 'SHIFTS (down) and NARROWS: sourced [0.35, 0.47] against current [0.35, 1.4] value .7 (which gives an outdegree
-      SD/M of about .9 against the source''s .63). Carried [0.35, 0.5], centre .42.'
+    - citation: Hillekens, J., Stark, T. H., & Phalet, K. (2026). To be bicultural is to be friends? Associating early adolescents'
+        cultural identities and behaviors with friendship networks in minority-only schools. Journal of Community Psychology,
+        54(1). https://doi.org/10.1002/jcop.70081
+      doi: 10.1002/jcop.70081
+      locator: section 3 (names given M 4.51, SD 3.33, range 0-18; ages 10-13)
+      read_level: PARTIAL
+    - citation: Faur, S., & Laursen, B. (2022). Classroom seat proximity predicts friendship formation. Frontiers in Psychology,
+        13, 796002. https://doi.org/10.3389/fpsyg.2022.796002
+      doi: 10.3389/fpsyg.2022.796002
+      locator: Friend Nominations paragraph (names given M 4.73, SD 2.31; grades 3-5)
+      read_level: PARTIAL
+    verdict: 'WIDENS (both ends): [0.15, 0.6] against [0.35, 0.5]. By age: 0.15 to 0.4 in grades 3 to 5, 0.45 to 0.6 at
+      ages 10 to 13.'
     replaces:
       low: 0.35
-      high: 1.4
+      high: 0.5
       scale: log
-      kind: judgement
+      kind: analogue
   verified_by: unverified
   audit:
   - decisions/D0085-six-base-values.md (the value moved from 0.7 to the nearest edge of its range)
@@ -9213,25 +9436,58 @@ entries:
     kind: analogue
     centre: 0.5
     basis: 'Vieno, Perkins, Smith & Santinello 2005 (read: Method and Results, author''s copy): sense of community in school
-      (six items including ''I feel I belong at this school'', alpha .71), 4,092 students aged 10-18 in 248 classes in 134 schools
-      (Veneto, Italy): 84% of the variance between individuals, 11% between classes within schools, 4% between schools.'
+      (six items including ''I feel I belong at this school'', alpha .71), 4,092 students aged 10-18 in 248 classes in 134
+      schools (Veneto, Italy): 84% of the variance between individuals, 11% between classes within schools, 4% between schools.'
     sources:
-    - citation: 'Vieno, A., Perkins, D. D., Smith, T. M., & Santinello, M. (2005). Democratic school climate and sense of community
-        in school: A multilevel analysis. American Journal of Community Psychology, 36(3-4), 327-341. https://doi.org/10.1007/s10464-005-8629-8'
+    - citation: 'Vieno, A., Perkins, D. D., Smith, T. M., & Santinello, M. (2005). Democratic school climate and sense of
+        community in school: A multilevel analysis. American Journal of Community Psychology, 36(3-4), 327-341. https://doi.org/10.1007/s10464-005-8629-8'
       doi: 10.1007/s10464-005-8629-8
-      locator: Sense of Community in the School, p. 331-332 (six items, alpha .71); Results p. 333 ('84% of the variation in
-        school sense of community lies at the individual level, 11% between-classes within-schools, and 4% between-schools');
+      locator: Sense of Community in the School, p. 331-332 (six items, alpha .71); Results p. 333 ('84% of the variation
+        in school sense of community lies at the individual level, 11% between-classes within-schools, and 4% between-schools');
         Method p. 331 (4,092 students, 248 classes, 134 schools)
       read_level: PARTIAL
     verdict: 'SHIFTS (down): sourced [0.3, 0.55] at the current AFF_MEAN 1.5 (about [0.1, 1.2] across AFF_MEAN .75-3) against
-      current [0.5, 2] value 1, which gives a class ICC of about .41, twice to four times the source''s. Carried [0.25, 1.0],
-      centre .5; joint with AFF_MEAN (the ICC fixes AFF_SD only given the mean affordance).'
+      current [0.5, 2] value 1, which gives a class ICC of about .41, twice to four times the source''s. Carried [0.25,
+      1.0], centre .5; joint with AFF_MEAN (the ICC fixes AFF_SD only given the mean affordance).'
     replaces:
       low: 0.5
       high: 2
       scale: log
       kind: judgement
     value_outside: false
+    search: 'Searched again 24 Dec 2026: no SD stands alone. What is measured is the share of variance in belonging between
+      classes, .04 to .11 in five samples, .21 at most. Choose AFF_SD to give that share with AFF_MEAN, APP_MEAN and APP_SD
+      as they are; the present values give a larger one.'
+    rival_ranges:
+    - low: 0.24
+      high: 0.58
+      scale: log
+      reason: 'A joint limit, not a range of its own: the SDs that put .04 to .21 of the variance in belonging between classes
+        with AFF_MEAN 1.5, APP_MEAN 1 and APP_SD .8. Not adopted because it moves with those three values.'
+      sources:
+      - citation: 'Hornstra, L., van der Veen, I., Peetsma, T., & Volman, M. (2015). Does classroom composition make a difference:
+          effects on developments in motivation, sense of classroom belonging, and achievement in upper primary school.
+          School Effectiveness and School Improvement, 26(2), 125-152. https://doi.org/10.1080/09243453.2014.887024'
+        doi: 10.1080/09243453.2014.887024
+        locator: Table 4, p. 138 (class share 9.48%, grades 3-6, 37 classes)
+        read_level: PARTIAL
+      - citation: Laninga-Wijnen, L., van den Berg, Y. H. M., Mainhard, T., & Cillessen, A. H. N. (2021). The role of aggressive
+          peer norms in elementary school children's perceptions of classroom peer climate and school adjustment. Journal
+          of Youth and Adolescence, 50, 1582-1600. https://doi.org/10.1007/s10964-021-01432-0
+        doi: 10.1007/s10964-021-01432-0
+        locator: p. 1588 (class share .033, 58 grade 5 classes)
+        read_level: PARTIAL
+      - citation: Vaz, S., Falkmer, M., Ciccarelli, M., Passmore, A., Parsons, R., Tan, T., & Falkmer, T. (2015). The personal
+          and contextual contributors to school belongingness among primary school students. PLoS ONE, 10(4).
+          https://doi.org/10.1371/journal.pone.0123353
+        doi: 10.1371/journal.pone.0123353
+        locator: Results (share between schools 4%, age 12)
+        read_level: PARTIAL
+      - citation: 'Vieno, A., Perkins, D. D., Smith, T. M., & Santinello, M. (2005). Democratic school climate and sense
+          of community in school: A multilevel analysis. American Journal of Community Psychology, 36(3-4), 327-341. https://doi.org/10.1007/s10464-005-8629-8'
+        doi: 10.1007/s10464-005-8629-8
+        locator: Results (11% between classes within schools, 4% between schools; ages 10-18, 248 classes)
+        read_level: PARTIAL
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not
@@ -9261,8 +9517,12 @@ entries:
     high: 0.6
     scale: linear
     kind: judgement
-    basis: Judgement. A share of learners in [0, 1]. The upper end is about the share of girls (the group a maths/science stereotype
-      most often targets); the lower end half the current value for a minority group. No source was read.
+    basis: Judgement. A share of learners in [0, 1]. The upper end is about the share of girls (the group a maths/science
+      stereotype most often targets); the lower end half the current value for a minority group. No source was read.
+    search: 'Searched 24 Dec 2026: no range is supported. No paper read gives the share of children who know a negative
+      stereotype about their own group; mean scores (Copping et al. 2013, doi 10.1111/jasp.12061, Table 1) turn into anything
+      from 25% to 60% in grade 6 by the cut chosen. McKown & Weinstein 2003 (doi 10.1111/1467-8624.7402012) reports shares
+      by age and has no open copy.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not
@@ -9296,6 +9556,9 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale; a rate in (0, 1].'
+    search: 'Searched 24 Dec 2026: no range is supported. Retests of belonging 4.5 months or more apart (Hornstra et al.
+      2015, doi 10.1080/09243453.2014.887024, Table 3) cannot tell a rate of .05 a week from .5, because the causes of belonging
+      drift too. It needs weekly or daily belonging at ages 9 to 12.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not
@@ -9520,6 +9783,9 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale; a rate in (0, 1].'
+    search: 'Searched 24 Dec 2026: no range is supported. No study at ages 8 to 12 gives subject identity at two or more
+      lags, and nothing read shows it moving more slowly than belonging. It needs a several-item scale at three or more
+      waves, weeks to months apart.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not
@@ -9616,11 +9882,37 @@ entries:
   - unsourced
   range:
     low: 0.4
-    high: 1.6
+    high: 2.6
     scale: log
-    kind: judgement
-    basis: 'No published estimate exists: a weight inside the model''s own construction with no measured counterpart. Default
-      half-to-double range. Sign fixed (more belonging, less skipping).'
+    kind: analogue
+    basis: 'Two longitudinal studies of truancy, not of skipping one assigned item, so they widen the earlier range and do
+      not narrow it. Read without sight of the constant, they support an odds ratio of .62 to .90 per between-pupil SD of
+      belonging, centre .75, at ages 12 to 18. Belonging here lies between 0 and 1 with an SD of .18 between learners
+      (seed 0, 60 school days), so the constant is -ln(odds ratio) / .18: .58 to 2.64, centre 1.6. The top is the
+      sources''; the bottom, .4, is the earlier judgement. The present value, .8, is an odds ratio of .87 per SD. No
+      source has the outcome at ages 8 to 11.'
+    sources:
+    - citation: 'Cameron, C., Villadsen, A., Roberts, A., Evans, J., Hill, V., Hurry, J., Johansen, T., Van Herwegen, J.,
+        & Wyse, D. (2025). School absence and (primary) school connectedness: evidence from the Millennium Cohort Study.
+        London Review of Education, 23(1), 5. https://doi.org/10.14324/LRE.23.1.05'
+      doi: 10.14324/LRE.23.1.05
+      locator: 'Table 5, PDF p. 10 (truancy at age 14, N 11,453; odds ratio per SD of school satisfaction at ages 7 and 11:
+        .67, SE .03, unadjusted; .72, SE .03, adjusted)'
+      read_level: PARTIAL
+    - citation: 'Virtanen, T. E., Räikkönen, E., Lerkkanen, M.-K., Määttä, S., & Vasalampi, K. (2020). Development of
+        participation in and identification with school: Associations with truancy. The Journal of Early Adolescence,
+        41(3), 394-423. https://doi.org/10.1177/0272431620919155'
+      doi: 10.1177/0272431620919155
+      locator: 'p. 411 (identification with school in grade 9 on truancy a year later, with participation held: beta -.12,
+        p .081); truancy measure p. 405'
+      read_level: PARTIAL
+    verdict: 'WIDENS (upward): sourced [.58, 2.64], centre 1.6, against [.4, 1.6]. The value .8 is inside.'
+    replaces:
+      low: 0.4
+      high: 1.6
+      scale: log
+      kind: judgement
+    value_outside: false
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not
@@ -9654,6 +9946,9 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale; a rate in (0, 1].'
+    search: 'Searched 24 Dec 2026: no range is supported. Closeness to the same teacher retests at .67 and .74 over 10 weeks
+      and .59 over 20 (ten Bokkel et al. 2021, doi 10.1007/s10964-021-01490-4, Table 1), which mixes the rate with the drift
+      of its causes. It needs the week-to-week correlation of support a child perceives.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not
@@ -9779,6 +10074,8 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
+    search: 'A literature search of 23 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).
+      Untruthful answers on surveys are studied; deliberate wrong answers on school work, against belonging, are not.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not
@@ -9997,8 +10294,15 @@ entries:
     basis: 'Judgement. No published estimate exists: a weight inside the model''s own construction with no measured counterpart.
       A probability weight, bounded by 1; lower end half. Dual-process familiarity estimates (e.g. remember/know) are in other
       units and not mapped.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). Searched the
-      literature list (the article list) for recall-versus-recognition comparisons on the same items.'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).
+      Searched the literature list (the article list) for recall-versus-recognition comparisons on the same items. A
+      second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED. The same items open and in choice
+      form give FAM_REC times familiarity, and familiarity is unmeasured. Undergraduates: 64.7% open, 75.7% choice of
+      5 (Sangwin & Jones, 2017, 10.1007/s10649-016-9725-4, Table 4 and section 3.3), a product of .28. Eighth graders:
+      open scores are at or above choice scores corrected for guessing (Attali, Laitusis & Stone, 2016,
+      10.1177/0013164415612548, Table 2, matched content but different items; Birenbaum & Tatsuoka, 1987,
+      10.1177/014662168701100404, Table 2), which no value of 0 or more can give. Distractors built from common errors
+      pull choice scores below the guessing floor, and this form has no term for that.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6a: levels of mastery, transfer span, discrimination (set before
@@ -10165,7 +10469,12 @@ entries:
     basis: 'Bounded to [0, 1] by its update (span += x (1 - span)); the double stays inside. No published estimate of this quantity
       exists: it is a weight inside the model''s own construction with no measured counterpart. Default half-to-double on a
       log scale.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). A
+      second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED. Undergraduates who solved before a
+      hint, over all who solved: .92 where story and problem are alike, .47 and .55 where one feature differs, .28
+      where both do (Holyoak & Koh, 1987, 10.3758/BF03197035, Table 2); at age 11, 9 and 3 of 10 (Holyoak, Junn &
+      Billman, 1984, 10.2307/1129778). No study measures distance on the scale used here, so the slope is not
+      identified, and at the start only NOTICE_K x SPAN0 + NOTICE_0 can be seen.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6a: levels of mastery, transfer span, discrimination (set before
@@ -10426,9 +10735,14 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND for the slope (current range
-      kept). The level bound (K >= ~12 at NOTICE_0 2, if remote analogs are at maximum distance) is passed to the joint calibration
-      of NOTICE_0 and NOTICE_K.'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND for the slope
+      (current range kept). The level bound (K >= ~12 at NOTICE_0 2, if remote analogs are at maximum distance) is
+      passed to the joint calibration of NOTICE_0 and NOTICE_K. A second search, 23 Dec 2026, with a blind range
+      reviewer: NO RANGE SUPPORTED. Undergraduates who solved before a hint, over all who solved: .92 where story and
+      problem are alike, .47 and .55 where one feature differs, .28 where both do (Holyoak & Koh, 1987,
+      10.3758/BF03197035, Table 2); at age 11, 9 and 3 of 10 (Holyoak, Junn & Billman, 1984, 10.2307/1129778). No
+      study measures distance on the scale used here, so the slope is not identified, and at the start only NOTICE_K x
+      SPAN0 + NOTICE_0 can be seen.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6a: levels of mastery, transfer span, discrimination (set before
@@ -10463,7 +10777,12 @@ entries:
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Half-to-double (1-4, i.e. .73-.98 noticing at distance = span); 0 (a 50% gate at the span''s edge) is a defensible
       rival read of ''span'', so the lower end could extend to 0.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). A
+      second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED. Undergraduates who solved before a
+      hint, over all who solved: .92 where story and problem are alike, .47 and .55 where one feature differs, .28
+      where both do (Holyoak & Koh, 1987, 10.3758/BF03197035, Table 2); at age 11, 9 and 3 of 10 (Holyoak, Junn &
+      Billman, 1984, 10.2307/1129778). No study measures distance on the scale used here, so the slope is not
+      identified, and at the start only NOTICE_K x SPAN0 + NOTICE_0 can be seen.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6a: levels of mastery, transfer span, discrimination (set before
@@ -11292,12 +11611,12 @@ entries:
     high: -2.5
     scale: linear
     kind: analogue
-    basis: 'Analogue: in Math Garden (Prowise Learn) addition play, the fixed intercept of quitting after a response is -3.48
-      (training) and -3.57 (test) logits, with a random-intercept SD of .62-.64. The model''s Q0 + Q_RUN after a first error
-      maps to intercept + beta. The range spans the intercept with about +/-1 logit for covariate centring and setting.'
+    basis: 'Analogue: in Math Garden (Prowise Learn) addition play, the fixed intercept of quitting after a response is
+      -3.48 (training) and -3.57 (test) logits, with a random-intercept SD of .62-.64. The model''s Q0 + Q_RUN after a first
+      error maps to intercept + beta. The range spans the intercept with about +/-1 logit for covariate centring and setting.'
     sources:
-    - citation: Johansson, A. M., Savi, A. O., van der Maas, H. L. J., & Hofman, A. D. (2024). Three strikes and who is out?
-        Individual differences in error-induced quitting [Preprint, version 1, 6 June 2024; not peer reviewed]. PsyArXiv.
+    - citation: Johansson, A. M., Savi, A. O., van der Maas, H. L. J., & Hofman, A. D. (2024). Three strikes and who is
+        out? Individual differences in error-induced quitting [Preprint, version 1, 6 June 2024; not peer reviewed]. PsyArXiv.
       doi: 10.31234/osf.io/6tduv
       locator: Supplementary Materials C.2, Table C1 (intercept) and Table C2 (random-effect SD), pp. 25-26
       read_level: FULL
@@ -11307,9 +11626,12 @@ entries:
       - citation: Johansson, A., Savi, A. O., van der Maas, H. L. J., & Hofman, A. D. (2024). Three Strikes and Who is Out?
           Individual Differences in Error-Induced Quitting.. https://doi.org/10.31234/osf.io/6tduv
         doi: 10.31234/osf.io/6tduv
-        locator: Supplementary Materials C.2, Table C1 (intercept -3.48, -3.57), Table C2 (random-intercept SD .62-.64), as
-          recorded in an earlier range search; grade beta -.05, p. 8 (an earlier reading)
+        locator: Supplementary Materials C.2, Table C1 (intercept -3.48, -3.57), Table C2 (random-intercept SD .62-.64),
+          as recorded in an earlier range search; grade beta -.05, p. 8 (an earlier reading)
         read_level: FULL
+    search: 'Searched again 24 Dec 2026: no independent source. The one source gives stopping after a response of any kind,
+      not after an error. It needs a practice log with right or wrong and session ends: the share stopping after an error
+      against after a right answer.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6b: attribution and persistence (set before any v6b run)); not
@@ -12611,26 +12933,54 @@ entries:
     scale: log
     kind: analogue
     centre: 1.6
-    basis: 'SC_MAX sets the residual misconception rate at the limit (frac = 1, sc = SC_MAX): r_res = E[sigmoid(MIS_K (mu -
-      SC_MAX))] over holders (MIS_PREV .7, mu = .9 Beta(2,2)). Sadler 1998: on distractor-driven astronomy items, Harvard professors
-      scored 1.00 on Item 1 (p. 274) and astronomy professors and graduate students answered the seasons item correctly 100%
-      of the time (p. 276; 75 Harvard students and professors took the test, p. 272). Taking experts as the frac = 1, sc = SC_MAX
-      limit, r_res <= ~.04 (no error in 75 gives an upper 95% bound near .04).'
+    basis: 'SC_MAX sets the residual misconception rate at the limit (frac = 1, sc = SC_MAX): r_res = E[sigmoid(MIS_K (mu
+      - SC_MAX))] over holders (MIS_PREV .7, mu = .9 Beta(2,2)). Sadler 1998: on distractor-driven astronomy items, Harvard
+      professors scored 1.00 on Item 1 (p. 274) and astronomy professors and graduate students answered the seasons item
+      correctly 100% of the time (p. 276; 75 Harvard students and professors took the test, p. 272). Taking experts as the
+      frac = 1, sc = SC_MAX limit, r_res <= ~.04 (no error in 75 gives an upper 95% bound near .04).'
     sources:
     - citation: 'Sadler, P. M. (1998). Psychometric models of student conceptions in science: Reconciling qualitative studies
         and distractor-driven assessment instruments. Journal of Research in Science Teaching, 35(3), 265–296. https://doi.org/10.1002/(SICI)1098-2736(199803)35:3<265::AID-TEA3>3.0.CO;2-P'
       doi: 10.1002/(SICI)1098-2736(199803)35:3<265::AID-TEA3>3.0.CO;2-P
-      locator: p. 272 (75 Harvard students and professors), p. 274 (professors 1.00 on Item 1), p. 276 (Item 17 correct 100%
-        of the time by astronomy professors and graduate students; 12% in grades 8-12)
+      locator: p. 272 (75 Harvard students and professors), p. 274 (professors 1.00 on Item 1), p. 276 (Item 17 correct
+        100% of the time by astronomy professors and graduate students; 12% in grades 8-12)
       read_level: PARTIAL
-    verdict: 'NARROWS (lower end, conditional on MIS_K 4): sourced [1.2, 3.2] against current [0.8, 3.2]; current 1.6 is consistent
-      (residual .9%).'
+    verdict: 'NARROWS (lower end, conditional on MIS_K 4): sourced [1.2, 3.2] against current [0.8, 3.2]; current 1.6 is
+      consistent (residual .9%).'
     replaces:
       low: 0.8
       high: 3.2
       scale: log
       kind: judgement
     value_outside: false
+    search: 'Searched again 24 Dec 2026: no ceiling stands alone. Experts still give the intuitive wrong answer .02 to .19
+      of the time, which fixes only MIS_K x (SC_MAX - m), at 1.4 to 3.9, with m the strength of the intuition.'
+    rival_ranges:
+    - low: 0.85
+      high: 1.5
+      scale: linear
+      reason: 'A joint limit, not a range of its own: the ceilings that leave .02 to .19 intuitive wrong answers at full
+        mastery with MIS_K 4. Not adopted because it moves with MIS_K, and because the experts were adults answering science
+        questions.'
+      sources:
+      - citation: 'Kelemen, D., Rottman, J., & Seston, R. (2013). Professional physical scientists display tenacious teleological
+          tendencies: Purpose-based reasoning as a cognitive default. Journal of Experimental Psychology: General, 142(4),
+          1074-1083. https://doi.org/10.1037/a0030399'
+        doi: 10.1037/a0030399
+        locator: 'Study 1, explanation judgement (physical scientists, untimed: .15 wrong)'
+        read_level: PARTIAL
+      - citation: Allaire-Duquette, G., Brault Foisy, L.-M., Potvin, P., Riopel, M., Larose, M., & Masson, S. (2021). An
+          fMRI study of scientists with a Ph.D. in physics confronted with naive ideas in science. npj Science of Learning,
+          6(1). https://doi.org/10.1038/s41539-021-00091-x
+        doi: 10.1038/s41539-021-00091-x
+        locator: 'Results, Behavioral data (25 physicists: .194 wrong on misconception items, .037 on matched items)'
+        read_level: PARTIAL
+      - citation: 'Sadler, P. M. (1998). Psychometric models of student conceptions in science: Reconciling qualitative
+          studies and distractor-driven assessment instruments. Journal of Research in Science Teaching, 35(3), 265–296.
+          https://doi.org/10.1002/(SICI)1098-2736(199803)35:3<265::AID-TEA3>3.0.CO;2-P'
+        doi: 10.1002/(SICI)1098-2736(199803)35:3<265::AID-TEA3>3.0.CO;2-P
+        locator: pp. 272-276 (no misconception error among 75 experts and students)
+        read_level: PARTIAL
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v7c: conceptual change by prevalence (set before any v7c run));
@@ -13157,18 +13507,21 @@ entries:
     high: -2
     scale: linear
     kind: analogue
-    basis: 'Analogue: the share of responses that are rapid guesses at school age. Welling et al. (NEPS, low-stakes tests) report
-      .4-3.3% in Grades 2 and 4 (logit -5.5 to -3.4). The upper end (-2.0, about 12%) is judgement, allowing for unproctored
-      practice and a PISA lead (about 10% of items for half of 15-year-olds, not read).'
+    basis: 'Analogue: the share of responses that are rapid guesses at school age. Welling et al. (NEPS, low-stakes tests)
+      report .4-3.3% in Grades 2 and 4 (logit -5.5 to -3.4). The upper end (-2.0, about 12%) is judgement, allowing for
+      unproctored practice and a PISA lead (about 10% of items for half of 15-year-olds, not read).'
     sources:
     - citation: Welling, J., Fischer, L., Thums, K., & Gnambs, T. (2026). Prevalence, predictors, and consequences of rapid
         guessing among children in elementary school. Large-scale Assessments in Education, 14, 51.
       doi: 10.1186/s40536-026-00319-5
-      locator: 'Abstract and Results p. 15 of 18 (PDF): rapid-guess share of responses, Grade 2 reading 3.3%, maths 0.8%; Grade
-        4 reading 0.5%, maths 0.4%'
+      locator: 'Abstract and Results p. 15 of 18 (PDF): rapid-guess share of responses, Grade 2 reading 3.3%, maths 0.8%;
+        Grade 4 reading 0.5%, maths 0.4%'
       read_level: PARTIAL
     search: 'A literature search of 3 Dec 2026 found no source to set this range: NO NEW SOURCE (range kept). A rapid-guess
-      rate in unproctored practice logs at school age (response-time thresholded) would set the upper end.'
+      rate in unproctored practice logs at school age (response-time thresholded) would set the upper end. Searched 24 Dec
+      2026: no range stands alone. RG0 and RG_K together should give .01 to .10 rapid guesses an item in practice, about
+      .04 in the middle: 4.5% of 67,971 answers in a classroom reading tutor (Mostow et al. 2004, p. 13), 0.9% to 2.0% in
+      low-stakes state tests (Svetina Valdivia et al. 2023, doi 10.3389/feduc.2023.1127644, Table 2).'
   verified_by: unverified
   audit: &id052
   - 'PREREGISTRATION.md ''v7h'''
@@ -13193,8 +13546,12 @@ entries:
     scale: log
     kind: judgement
     basis: 'No published estimate exists: a weight inside the model''s own construction with no measured counterpart. Default
-      half-to-double; the sign is fixed positive (lower judged chance, more rapid guessing: Wise & Kong 2005 direction; Welling
-      et al. 2026 find rapid guessing related to lower engaged-response performance).'
+      half-to-double; the sign is fixed positive (lower judged chance, more rapid guessing: Wise & Kong 2005 direction;
+      Welling et al. 2026 find rapid guessing related to lower engaged-response performance).'
+    search: 'Searched 24 Dec 2026: the direction is supported, not the size. Rapid guessing falls from 2.8% below proficiency
+      to 0.2% above it in grade 3 (Svetina Valdivia et al. 2023, doi 10.3389/feduc.2023.1127644, Table 3), without the success
+      rate at each level, and most of the fall is between the two lowest groups. It needs rapid guessing on ability minus
+      difficulty for each item, ages 8 to 14.'
   verified_by: unverified
   audit: *id052
   notes: v7h, set before any run; Wise & Kong 2005 gives the direction (RG1) only.
@@ -13961,7 +14318,7 @@ entries:
   quantity_used: 'the log-odds of recall that the second time a fact is in mind adds'
   match:
     verdict: partial
-    reason: 'proportions turned into log-odds; two values read from a figure; the engine applies it to recalls too, a judgement'
+    reason: 'proportions turned into log-odds; two values read from a figure; giving it to recalls too is a modelling choice'
   drives: []
   flags:
   - off-population
@@ -14033,7 +14390,7 @@ entries:
   quantity_used: 'the log-odds of recall that trying first adds, when the answer is then in mind'
   match:
     verdict: partial
-    reason: 'holds for related material and an answer shown at once; a recall earns it too, a judgement'
+    reason: 'holds for related material and an answer shown at once; giving it to recalls too is a modelling choice'
   drives: []
   flags:
   - off-population
@@ -16165,6 +16522,11 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
+    search: 'Searched 24 Dec 2026: only the ratio VALUE_SD_D / VALUE_SD_G is measured, 1.0 to 2.2 (centre 1.5; the high
+      edge is judged), from latent correlations between beliefs in own ability in different subjects: maths-reading .34
+      in grade 2 and .21 in grade 3 (Schmidt et al. 2017, doi 10.1371/journal.pone.0177854, Fig 4), .43 in grade 1 (Wan
+      et al. 2023, doi 10.1111/cdev.13856). The present ratio, 1.67, is inside. Reading and writing correlate far more than
+      maths and reading, which one shared part cannot hold.'
   verified_by: unverified
   audit: []
   notes: 'Lifted from the registered literal "self-concept build draws 0.3 / 0.5": sets V8E_SIG0 = hypot(.3, .5). Registered
@@ -16200,8 +16562,8 @@ entries:
     - low: 0.24
       high: 0.4
       scale: log
-      reason: A neighbouring construct (self-efficacy, not self-concept); a self-concept source would be double use with DV1_r_maths_verbal
-        and P2_self_concept.
+      reason: A neighbouring construct (self-efficacy, not self-concept); a self-concept source would be double use with
+        DV1_r_maths_verbal and P2_self_concept.
       sources:
       - citation: 'Bong, M. (2001). Between- and within-domain relations of academic motivation among middle and high school
           students: Self-efficacy, task value, and achievement goals. Journal of Educational Psychology, 93(1), 23-34. https://doi.org/10.1037/0022-0663.93.1.23'
@@ -16209,6 +16571,11 @@ entries:
         locator: ERIC ED446136 p. 6 ('median values of correlation coefficients were .55 for self-efficacy, .46 for task-value');
           Table 4 p. 21 (pairwise factor correlations by school level)
         read_level: PARTIAL
+    search: 'Searched 24 Dec 2026: only the ratio VALUE_SD_D / VALUE_SD_G is measured, 1.0 to 2.2 (centre 1.5; the high
+      edge is judged), from latent correlations between beliefs in own ability in different subjects: maths-reading .34
+      in grade 2 and .21 in grade 3 (Schmidt et al. 2017, doi 10.1371/journal.pone.0177854, Fig 4), .43 in grade 1 (Wan
+      et al. 2023, doi 10.1111/cdev.13856). The present ratio, 1.67, is inside. Reading and writing correlate far more than
+      maths and reading, which one shared part cannot hold.'
   verified_by: unverified
   audit: []
   notes: 'Lifted from the registered literal "self-concept build draws 0.3 / 0.5": sets V8E_SIG0 = hypot(.3, .5). Registered
@@ -16641,7 +17008,11 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). A
+      second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED: one source. Four pupils in each of
+      four grade 5 and 6 units knew 41% to 56% of the concepts before the unit (Nuthall, 2000, ERIC ED455205, Table 2;
+      science and social studies, no mathematics; item formats not reported). That would put this constant at .26 to
+      .69, above the range in use.'
   verified_by: unverified
   audit: []
   notes: 'Lifted from the registered literal "starting level 0.12 k-tilde exp(0.2 h)": ''no source for 0.12 or exp(0.2h)''
@@ -21279,6 +21650,147 @@ entries:
   audit: []
   notes: 'Registered 23 Dec 2026 with LOW_STAKES. The sources show a smaller loss among people who did keep trying (.17 to .18 SD of
     the score in Attali 2016, Table 2, once those under 5 minutes are left out), but none gives it in the units of effort.'
+- name: BLOCK_SLOPE
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none (a switch)'
+  quantity_used: 'whether some learners warm up and others fade inside each block of a test, starting again at the next; 0: off'
+  match:
+    verdict: n/a
+    reason: 'a switch has no source number'
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with the switch. Off, outputs are byte-identical (checks/test_block_terms.py).'
+- name: BLOCK_SLOPE_SD
+  value: 0.0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none (no source estimates a slope that starts again)'
+  quantity_used: 'SD over learners of the change in the response logit through one block; 0: none'
+  match:
+    verdict: n/a
+    reason: 'no source number to compare'
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with BLOCK_SLOPE. A review that was shown no proposal and no simulated value found no range
+    (model/reviews/2026-12-23-range-review-block-terms.md). Published slopes run over the whole booklet, .09 to .29 logits
+    a block of 12, and are neither an upper nor a lower bound on this one.'
+- name: BLOCK_ITEMS
+  value: 12
+  role: structural
+  configs: []
+  source:
+    citation: 'Martin, M. O., Mullis, I. V. S., & Foy, P. (2017). TIMSS 2019 assessment design. In TIMSS 2019 assessment frameworks.
+      TIMSS & PIRLS International Study Center. https://timssandpirls.bc.edu/timss2019/frameworks/framework-chapters/assessment-design/student-booklet-design/index.html'
+    doi: NONE
+    locator: Student booklet design
+    read_level: FULL
+  quantity_measured: 'about 10 to 14 items a block at Grade 4, 12 to 18 at Grade 8'
+  quantity_used: 'questions in a block of a test; 0: the whole test is one block'
+  match:
+    verdict: 'yes'
+    reason: 'the middle of the Grade 4 design'
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with BLOCK_SLOPE. A property of the test, not of learners: set it to the blocks of the test simulated.'
+- name: STEM_DEP
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none (a switch)'
+  quantity_used: 'whether questions that a caller says share a stem are alike beyond ability; 0: off'
+  match:
+    verdict: n/a
+    reason: 'a switch has no source number'
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with the switch. Off, outputs are byte-identical (checks/test_block_terms.py).'
+- name: STEM_VAR
+  value: 0.5
+  role: judgement
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a judgement inside the range below)
+  quantity_used: 'variance over learners, in logits squared, of the effect shared by the questions on one stem'
+  match:
+    verdict: n/a
+    reason: no single source number; .5 is a judgement inside the range
+  drives: []
+  flags:
+  - off-population
+  range:
+    low: 0.2
+    high: 1.2
+    scale: linear
+    kind: analogue
+    basis: The lowest and highest average over a test's stems, in maths (age 15) and science (Grades 5 and 8, age 15). Reading passages
+      give .2 to .55 of the ability variance. Linear is the registry's plain reading.
+    sources:
+    - citation: 'Ayan, C., & Baris Pekmezci, F. (2021). The unit testlet dilemma: PISA sample. International Journal of Assessment
+        Tools in Education, 8(3), 613-632. https://doi.org/10.21449/ijate.948734'
+      doi: 10.21449/ijate.948734
+      locator: Tables B2 and B6
+      read_level: PARTIAL
+    - citation: 'Brandt, S. (2012). Robustness of multidimensional analyses against local item dependence. Psychological Test and
+        Assessment Modeling, 54(1), 36-53.'
+      doi: NONE
+      locator: Table 1, p. 39
+      read_level: PARTIAL
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with STEM_DEP. Not fitted; no band. Range derived by a review that was shown no proposal and no
+    simulated value (model/reviews/2026-12-23-range-review-block-terms.md). Single stems spread far more, 0 to 5.1. No range is
+    supported in maths below age 15.'
+- name: STEM_VAR_BY_SUBJECT
+  value: []
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none (an override of STEM_VAR)'
+  quantity_used: 'STEM_VAR for each subject, indexed by domain; a subject past the end uses STEM_VAR'
+  match:
+    verdict: n/a
+    reason: 'no source number to compare'
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with STEM_DEP. The review found maths averages of .2 to 1.2 and science averages of .2 to .9, which overlap.'
 - name: FEEDBACK_TYPES
   value:
   - none

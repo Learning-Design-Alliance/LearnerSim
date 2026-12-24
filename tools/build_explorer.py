@@ -931,8 +931,11 @@ def build_data(wl: dict) -> dict:
         harness = t.get("harness") if isinstance(t.get("harness"), dict) else {}
         # a plain name for the target: its first clause as the registry words it (what the target says), else its entry in
         # plain_names.yaml, never written here. A held-out one has none: the registry withholds what it says (sealed_fields).
+        # One whose study is not published shows its plain entry, which says what is measured and not how it came out.
         clauses = [c for c in (t.get("clauses") or []) if isinstance(c, dict) and c.get("text")]
         sealed = sealed_keys.is_sealed(key)
+        if key in plain_names.withheld_rows():
+            clauses = []
         plain = None if sealed or clauses else (plain_names.lookup(key) or {}).get("text")
         targets.append({
             "key": key, "name": None if sealed else clauses[0]["text"] if clauses else plain, "plain": bool(plain), "pattern": t.get("pattern"), "role": role, "role_basis": t.get("role_basis"),

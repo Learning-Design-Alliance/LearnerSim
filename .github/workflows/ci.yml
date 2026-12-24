@@ -90,6 +90,8 @@ jobs:
           python3 target_registry.py --check
       - name: Every target that states what its source measured names that source (checks/test_target_sources.py, #368)
         run: python3 checks/test_target_sources.py
+      - name: A tuned target that repeats a held-out test is not scored and chooses nothing (checks/test_repeats.py, D0092)
+        run: python3 checks/test_repeats.py
       - name: Every constant and function has an owning mechanism, read_in lists current (model/mechanism_map.py, #488)
         working-directory: model
         run: python3 mechanism_map.py --check
@@ -101,11 +103,12 @@ jobs:
       - name: The graph analysis runs on the public registry, held-out targets' sealed harnesses skipped (model/graph_analysis.py)
         working-directory: model
         run: python3 graph_analysis.py > /dev/null
-      - name: The committed site pages and explorer match a fresh build (tools/site/build.py, tools/build_explorer.py)
+      - name: The committed site pages, explorer and component appendix match a fresh build (tools/site/build.py, tools/build_explorer.py, model/release/component_appendix.py)
         run: |
           python3 tools/site/build.py --check
           python3 tools/build_explorer.py --check
           python3 checks/test_site_targets.py
+          python3 model/release/component_appendix.py --check
   state-estimator-smoke:
     if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
     runs-on: ubuntu-24.04
@@ -375,6 +378,13 @@ jobs:
           # the pre-switch code is read from git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 checks/test_fact_add.py
+      - name: "A slope inside each block of a test (BLOCK_SLOPE) and questions that share a stem (STEM_DEP), off byte-identical to the code before them, and their invariants (checks/test_block_terms.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the pre-switch code is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_block_terms.py
       - name: "Answers copied from a person or the web (COPY), off byte-identical to the code before it, and its invariants (checks/test_copy.py)"
         env:
           OMP_NUM_THREADS: "1"

@@ -20,14 +20,14 @@ Built by blind_excerpts.py. Grade from this file and the primary papers it names
 - estimand.observed_or_latent: observed answers against a model probability
 - age_status: unspecified
 - age_note: XES3G5M is a primary-school mathematics platform (TAL Education); learner ages are not in the corpus; not in the age catalogue
-- uncertainty.source_se: 95% learner-bootstrap interval [-0.00197, +0.00312] on +0.00066 nats per answer (500 resamples), 270,300 held-out answers. One corpus only
+- uncertainty.source_se: Withheld until the study it comes from is published; the setting stands as set.
 - uncertainty.reference_reliability: unspecified: a residual correlation has no test-retest reference; the study's ceiling is its own model-world null (see estimand.estimator)
 
 ## Clauses to grade
 
 Grade each clause below by its id (evidence grade firm | soft | hazy | contested, with its codes). If the source supports a clause not listed, add it with a new id from dir, size, no-effect, interaction, ordering and say it is new.
 
-- `no-effect`: given the fitted answer probabilities, held-out answers show no log-loss misfit beyond what answers drawn at random from those same fitted probabilities show (excess about +0.0007 nats per answer, 95% CI -0.0020 to +0.0031)
+- `no-effect`: Withheld until the study it comes from is published; the setting stands as set.
 
 ## Literature-note passages (filtered)
 

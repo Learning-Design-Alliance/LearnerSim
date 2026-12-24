@@ -12,15 +12,14 @@
 # is confirmed out below.
 # D0061: the fast tier reads the release base as it ships (R5 on). A fast target confirmed outside its band at full size
 # on that base moves to confirmed_out with its reading: printed on every run, not gated, its band not moved.
+# P1_gain, H1_bottom and H1_top left the list with D0092: each repeats a held-out test (targets*.yaml,
+# repeats_held_out), and a gate on every push would select each change to keep them in band (as in D0047).
 targets:
 - P9_testing
 - P6_support
-- P1_gain
 - P2_achievement
 - P5_item_repeat
 - P13_summer_loss
-- H1_bottom
-- H1_top
 - S1_harvesters
 - PH_supportive
 - N1_low

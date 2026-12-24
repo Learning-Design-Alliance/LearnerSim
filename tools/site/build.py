@@ -133,7 +133,7 @@ def terms(html, fname):
 
 def released_version():
     """The newest released version: the first numbered entry of CHANGELOG.md."""
-    m = re.search(r"^## (\d+\.\d+\.\d+)\b", (OUT.parent / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
+    m = re.search(r"^## (\d+\.\d+\.\d+(?:\.\d+)?)\b", (OUT.parent / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
     return m.group(1) if m else sys.exit("build: CHANGELOG.md has no numbered version")
 
 def figures(html):

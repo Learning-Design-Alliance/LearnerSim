@@ -44,6 +44,12 @@ def test_longer_version_is_not_confused():
     assert t.startswith("Tenth patch.") and "Research release" not in t
 
 
+def test_second_daily_version_is_not_confused():
+    log = LOG.replace("## 1.2.10 (", "## 2026.12.27.1 (tagged v2026.12.27.1)\n\nSecond.\n\n"
+                      "## 2026.12.27 (tagged v2026.12.27)\n\nFirst.\n\n## 1.2.10 (")
+    assert notes("v2026.12.27.1", log).startswith("Second.") and notes("v2026.12.27", log).startswith("First.")
+
+
 def test_refusals():
     assert refused("v1.3.0") and refused("1.2.1") and refused("v1.2") and refused("v1.2.1; echo")
 
