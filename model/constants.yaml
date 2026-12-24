@@ -17,7 +17,8 @@
 #                          switches as r7 and differs only in V8E2_PSI and V8F_CA, so its read set is r7's.
 #                          Fitted or sourced constants not read on the stack carry the flag off-stack.
 #   stack_values           the value a configuration's OVERRIDE sets, where it differs from world.py's
-#   source                 citation, doi, locator (table/page/figure), read_level FULL | ABSTRACT | SECONDARY | NONE.
+#   source                 citation, doi, locator (table/page/figure), read_level FULL | PARTIAL (some sections
+#                          read) | ABSTRACT | SECONDARY | NONE.
 #                          Every DOI is copied from a repo file; none is filled from memory. NONE = not found.
 #   quantity_measured      what the source's number is (age, instrument, population)
 #   quantity_used          what the model uses the number as
@@ -37,8 +38,7 @@
 #                          not adopted, with the reason), search (what a search for a source found) and value_outside
 #                          (true where the value sits outside the adopted range; the value is not changed by a range,
 #                          and such an entry carries the flag value-outside-sourced-range), off_value (a switch's off
-#                          value, where the range is for the switch when on). A range source's read_level may also be
-#                          PARTIAL (some sections read). Added for issue #370.
+#                          value, where the range is for the switch when on). Added for issue #370.
 #   rival_values           optional: values tried or once used that the release base does not take, each with the reason
 #   verified_by            "unverified" unless a file shows an independent re-derivation (agent that did not set it)
 #   audit, notes           where the evidence is
@@ -930,7 +930,7 @@ entries:
       month [-0.10, -0.05] from a linear random-effects meta-regression on months 0-24 (60- and 120-month outliers dropped,
       pp. 31-32); p. 36, acquisition d 1.49 [1.39, 1.58]; p. 18, adults 17 and up, tasks with a non-verbal motor component;
       pp. 48-49, residual skill d 1.12 after a year (the true curve flattens); p. 54, form beyond 24 months open'
-    read_level: FULL
+    read_level: PARTIAL
   quantity_measured: 'time for half of a procedural skill''s initial acquisition gain to be lost under non-use, accuracy
     measures; meta-analysis of 457 reports (1,344 effect sizes) of trained skills (memory.md section 14: ''lab skills'');
     the samples are adults 17 and up (manuscript p. 18); 30% laboratory tasks, 40% medical and dental (p. 32)'
@@ -14313,7 +14313,7 @@ entries:
     citation: 'Hopper, W. J., & Huber, D. E. (2019). Testing the primary and convergent retrieval model of recall: Recall practice produces faster recall success but also faster recall failure. Memory & Cognition, 47(4), 816-841. https://doi.org/10.3758/s13421-019-00903-x'
     doi: 10.3758/s13421-019-00903-x
     locator: 'Fig. 5, read by eye: 65 to 81.5% at 30 s, 6.5 to 14.5% at a day'
-    read_level: FULL
+    read_level: PARTIAL
   quantity_measured: 'cued recall of word pairs studied once or twice, no test between; adults'
   quantity_used: 'the log-odds of recall that the second time a fact is in mind adds'
   match:
@@ -14353,7 +14353,7 @@ entries:
     citation: 'Racsmány, M., Szőllősi, Á., & Marián, M. (2020). Reversing the testing effect by feedback is a matter of performance criterion at practice. Memory & Cognition, 48(7), 1161-1170. https://doi.org/10.3758/s13421-020-01041-5'
     doi: 10.3758/s13421-020-01041-5
     locator: 'Fig. 2a (baseline, read by eye) and p. 1168 (16%): Experiment 1'
-    read_level: FULL
+    read_level: PARTIAL
   quantity_measured: 'recall a week later of word pairs studied once, with and without six more studies; adults'
   quantity_used: 'what is left of each gain at each further time the fact is in mind'
   match:
@@ -14385,7 +14385,7 @@ entries:
     citation: 'Kornell, N., Hays, M. J., & Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. Journal of Experimental Psychology: Learning, Memory, and Cognition, 35(4), 989-998. https://doi.org/10.1037/a0015729'
     doi: 10.1037/a0015729
     locator: 'Exps 1 to 6, pp. 991-995'
-    read_level: FULL
+    read_level: PARTIAL
   quantity_measured: 'cued recall after a failed attempt and then the answer, against reading it; items guessed right left out; adults, 5 min and 38 h'
   quantity_used: 'the log-odds of recall that trying first adds, when the answer is then in mind'
   match:
