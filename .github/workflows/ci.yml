@@ -643,6 +643,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_ps_rel.py
+      - name: "Start classrooms shared between designs: an evaluator job gives the same result on a loaded one, the key moves with everything that could change it, and nothing is saved when it cannot tell (checks/test_start_worlds.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_start_worlds.py
       - name: "The quit log (checks/test_quit_log.py)"
         env:
           OMP_NUM_THREADS: "1"
