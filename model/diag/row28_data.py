@@ -25,7 +25,7 @@ FEEDBACK BETWEEN REPEATS (what each corpus says):
     of at most 24 h here.
   ASSISTments: INFERRED, not verified: a skill-builder problem ends only when the learner enters the right answer or
     takes the bottom-out hint (codebook: correct 0 when the student "saw the answer"), so the answer lies between
-    repeats. No open set has repeats without feedback (ATLAS C4).
+    repeats. No open set has repeats without feedback.
 
 T-REP, THE STATISTIC (identical code reads the simulator's log in row35_sim.py; `trep` below).
   Rows: one learner's attempts in time order, each with item, component (EdNet: TOEIC part; ASSISTments: skill_id;
@@ -48,7 +48,7 @@ T-REP, THE STATISTIC (identical code reads the simulator's log in row35_sim.py; 
 POSITIVITY (structure only, before any outcome is read): per corpus, learners with >= 1 repeat event that has a
   non-empty comparison set, overall and (EdNet, reading y0 only after the floor passes) per stratum. ANSWERABLE when
   >= 500 learners (overall, for assist2012; per stratum for EdNet's read). Else the verdict is "UNANSWERABLE" with the
-  count and ATLAS's named alternative. Also printed: repeats per learner, the gap distribution (< 1 h, 1-24 h), and the
+  count and the dataset index's named alternative. Also printed: repeats per learner, the gap distribution (< 1 h, 1-24 h), and the
   share of learners with any same-window repeat.
 
 FLOOR (EdNet structure, synthetic outcomes; nothing real is read unless it passes). y ~ Bernoulli(sigmoid(a_l + b_q +

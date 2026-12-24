@@ -1,6 +1,6 @@
 # Data that could read the open rivals' own signatures (16 Nov 2026)
 
-The data-expert agent answered this read-only, from `targets.yaml`, `data/data-sources.json`, `data/ATLAS.md` and the
+The data-expert agent answered this read-only, from `targets.yaml`, `data/data-sources.json`, the maintainer's dataset index and the
 code that computes each statistic. Nothing was downloaded. Every use here is development only. A product rule
 has to rest on the published papers. Using Eedi or any other sealed source, or asking for a fresh export, is David's
 decision. Crossref checked each DOI.

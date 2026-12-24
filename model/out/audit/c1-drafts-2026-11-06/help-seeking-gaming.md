@@ -21,7 +21,7 @@ be observed on any data we hold.**
 Written from K59 (read in full), I2 §2-3, J2 §1 and its agent rules, K17's verdicts, the G4_map review
 (`reviews/2026-11-04-g4map-gaming-rederivation.md`, a literature review), and the code that states the form
 (`world.py` help block l.1666-1700; gaming, careless, harvest and protest block l.1765-1790; `judged` l.1150-1154;
-constants l.538-550, 631-634). I also read DATASETS.md and data/ATLAS.md, and the target definitions in
+constants l.538-550, 631-634). I also read DATASETS.md and the maintainer's dataset index, and the target definitions in
 `targets.yaml` for G2, G3, G4 and H1 (band, source, estimand, harness text), without the grading clauses.
 **No model output for this mechanism was opened**: nothing under `out/` holding results, no trace, STATUS table or
 score file.

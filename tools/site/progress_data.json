@@ -1,11 +1,11 @@
 {
  "about": "Figures for LearnerSim's Progress page, exported from the programme's records. Counts and shares only: no sealed key, band or model value of a sealed target.",
- "as_of": "2026-12-04",
+ "as_of": "2026-12-23",
  "figures": {
   "articles_registered": {
    "against": "programme records now",
    "label": "sources registered in the articles register",
-   "value": 635
+   "value": 2860
   },
   "condensation": {
    "against": "v1.0.0 as published",
@@ -37,13 +37,13 @@
    "against": "search and records on the v1.0.0 model",
    "label": "settings now on a constants ladder (registry role, then the sourcing batches' best range for judgement settings)",
    "value": {
-    "fitted": 63,
-    "judgement -> analogue range found": 53,
+    "fitted": 70,
+    "judgement -> analogue range found": 52,
     "judgement -> sourced range found": 5,
-    "judgement, examined, no source": 64,
-    "judgement, not yet examined": 173,
-    "sourced": 48,
-    "structural (no empirical counterpart expected)": 177
+    "judgement, examined, no source": 63,
+    "judgement, not yet examined": 190,
+    "sourced": 43,
+    "structural (no empirical counterpart expected)": 201
    }
   },
   "constants_sourcing_examined": {
@@ -86,7 +86,7 @@
    "label": "data needs in the atlas: needs with no open dataset, biggest gaps, most valuable datasets not held",
    "value": {
     "biggest_gaps": 5,
-    "capability_entries": 39,
+    "capability_entries": 48,
     "needs_no_open_dataset": 7,
     "valuable_not_held": 5
    }
@@ -96,16 +96,15 @@
    "label": "datasets used to date and held out (split datasets count once in each list): who, ages, setting, size, what each informs",
    "value": {
     "counts": {
-     "held out": 10,
-     "set aside": 1,
-     "used": 12
+     "held out": 6,
+     "used": 19
     },
     "rows": [
      {
       "ages": "school ages; not recorded per learner",
       "basis": "held-out registry: spent",
       "credit": null,
-      "informs": "the estimator's first test flight (failed, then fixed)",
+      "informs": "the estimator's first test flight (failed, then fixed on this dataset and ASSISTments Longitudinal), and rehearsals and checks for the later flights; two readings of how the estimator treats old and same-session answers; one of the datasets behind accuracy ranges a fit aimed at, the band for real learners' retention and a report-only target",
       "links": null,
       "name": "KDD Cup 2010 Bridge to Algebra 2006-07",
       "setting": "intelligent tutor, mathematics",
@@ -117,7 +116,7 @@
       "ages": "school ages; not recorded per learner",
       "basis": "held-out registry: spent",
       "credit": null,
-      "informs": "the estimator's re-flight (one half) and its retention flight (the other half)",
+      "informs": "the estimator's re-flight (one half, later used to rehearse the next flight) and its retention flight (the other half); one of the datasets behind accuracy ranges a fit aimed at and a report-only target",
       "links": null,
       "name": "KDD Cup 2010 Algebra I 2006-07",
       "setting": "intelligent tutor, mathematics",
@@ -129,11 +128,11 @@
       "ages": "about 11 to 14 in the tutor",
       "basis": "held-out registry: spent",
       "credit": null,
-      "informs": "targets on practice behaviour, and estimator development",
+      "informs": "estimator development: a check against published values and a rehearsal before the first flight, the fixes made after it, and checks for the retention flight; two readings of how the estimator treats old and same-session answers; separate studies the mechanism record cites, on the decay of evidence and on later outcomes",
       "links": null,
       "name": "ASSISTments Longitudinal",
       "setting": "online mathematics homework tutor",
-      "size": "one school-year cohort set; size as the provider releases it",
+      "size": "three school years, 2004-05 to 2006-07; size as the provider releases it",
       "status": "used",
       "who": "US middle-school students using the ASSISTments mathematics tutor, followed to later outcomes"
      },
@@ -141,7 +140,7 @@
       "ages": "mostly middle school",
       "basis": "held-out registry: spent",
       "credit": null,
-      "informs": "the estimator's comparison with published knowledge-tracing models",
+      "informs": "the estimator's comparison with published knowledge-tracing models; two readings of its mastery claims against later unit tests; one of the datasets behind the band for real learners' retention",
       "links": null,
       "name": "EDM Cup 2023 (ASSISTments)",
       "setting": "online mathematics homework tutor",
@@ -153,19 +152,19 @@
       "ages": "school ages",
       "basis": "held-out registry: spent",
       "credit": null,
-      "informs": "nothing: counted as used up by an earlier decision, but never read",
+      "informs": "nothing in the simulator or its estimator; its answers have been read, so it counts as used",
       "links": null,
       "name": "Junyi Academy 2018-19",
       "setting": "online mathematics practice",
-      "size": "not opened",
-      "status": "set aside",
+      "size": "about 72,600 learners and 16 million answers",
+      "status": "used",
       "who": "learners on Junyi Academy (Taiwan)"
      },
      {
-      "ages": "8.0 to 11.99 in the subset used",
+      "ages": "roughly 7 to 18, as the provider describes them; 8.0 to 11.99 in the answers the three wrong-answer targets use",
       "basis": "named in LearnerSim's target or mechanism records",
-      "credit": "Computed by the programme from the Eedi NeurIPS 2020 Education Challenge data (Wang et al., 2020; CC BY-NC-ND 4.0), answers of learners aged 8.0 to 11.99; the data are not redistributed.",
-      "informs": "the bands for systematic wrong answers by attainment third (1.1.0)",
+      "credit": "Computed by the programme from the Eedi NeurIPS 2020 Education Challenge data (Wang et al., 2020; CC BY-NC-ND 4.0); the data are not redistributed.",
+      "informs": "three tuned targets on systematic wrong answers by attainment third; with other datasets, one more tuned target, three held-out ones and one report-only one; three further report-only targets; one accuracy range a fit aimed at; with two other datasets, the earlier studies the estimator's code comes from",
       "links": [
        [
         "Wang et al. (2020)",
@@ -178,7 +177,7 @@
       ],
       "name": "Eedi NeurIPS 2020 Education Challenge",
       "setting": "online diagnostic questions, mathematics",
-      "size": "12,984 learners and 1,026,541 answers in the ages used",
+      "size": "12,984 learners and 1,026,541 answers at ages 8.0 to 11.99; other uses read all ages",
       "status": "used",
       "who": "learners answering Eedi's diagnostic multiple-choice mathematics questions (UK)"
      },
@@ -186,7 +185,7 @@
       "ages": "mostly middle school",
       "basis": "its bands enter LearnerSim with 1.1.0 (after the terms check)",
       "credit": "Counted by the programme on the ASSISTments 2015 skill-builder data (ASSISTments TestBed, WPI; Heffernan & Heffernan, 2014), all learner-by-set pairs; the data are not redistributed.",
-      "informs": "the bands for quitting a problem set against mastering it (1.1.0)",
+      "informs": "two report-only targets on quitting a problem set against mastering it; one of the datasets behind accuracy ranges a fit aimed at",
       "links": [
        [
         "Heffernan & Heffernan (2014)",
@@ -205,9 +204,9 @@
      },
      {
       "ages": "mostly adults",
-      "basis": "named in LearnerSim's target or mechanism records",
+      "basis": "held-out registry: not-established, spent; named in LearnerSim's target or mechanism records",
       "credit": null,
-      "informs": "report-only targets on repeated attempts (adults, so read for direction only)",
+      "informs": "two report-only targets on repeating an item the same day, and a second reading of the quitting curve (adults, so read for direction only); no setting and no tuned or held-out target rests on it",
       "links": null,
       "name": "EdNet KT1",
       "setting": "mobile test-preparation app, English",
@@ -229,7 +228,7 @@
      },
      {
       "ages": "about 14 to 21",
-      "basis": "LearnerSim's public data registry",
+      "basis": "held-out registry: untouched (read in part); LearnerSim's public data registry",
       "credit": null,
       "informs": "targets on maths beliefs, later course choice and leaving school",
       "links": null,
@@ -245,11 +244,28 @@
       "credit": null,
       "informs": "targets on valuing maths and expecting success, against study time",
       "links": null,
-      "name": "PISA 2022 and PISA 2012",
+      "name": "PISA 2022",
       "setting": "school; survey and tests, many countries",
       "size": "national samples in each participating country",
       "status": "used",
       "who": "15-year-old students in the OECD's international survey"
+     },
+     {
+      "ages": "about 9 to 11",
+      "basis": "named in LearnerSim's target or mechanism records",
+      "credit": "SOURCE: IEA's Trends in International Mathematics and Science Study - TIMSS 2023 Longitudinal Copyright \u00a9 2026 International Association for the Evaluation of Educational Achievement (IEA). Publisher: TIMSS & PIRLS International Study Center, Lynch School of Education and Human Development, Boston College.",
+      "informs": "a second source for the band of the target on valuing mathematics and achievement",
+      "links": [
+       [
+        "the dataset",
+        "https://doi.org/10.58150/iea_timss_2023_longitudinal_g5_data_edition_1"
+       ]
+      ],
+      "name": "TIMSS 2023 Longitudinal, Grades 4-5",
+      "setting": "school; survey and tests",
+      "size": "nine education systems",
+      "status": "used",
+      "who": "the same students tested in Grade 4 (2023) and Grade 5 (2024)"
      },
      {
       "ages": "about 5 to 11",
@@ -276,8 +292,68 @@
       "who": "UK Open University distance-learning students"
      },
      {
+      "ages": "school ages",
+      "basis": "held-out registry: spent",
+      "credit": null,
+      "informs": "one half used for development, the other as a held-out test; result not yet published",
+      "links": null,
+      "name": "KDD Cup 2010 Algebra I 2005-06",
+      "setting": "intelligent tutor, mathematics",
+      "size": "574 learners in two halves (283 and 291)",
+      "status": "used",
+      "who": "US students in a Cognitive Tutor Algebra I course"
+     },
+     {
+      "ages": "school ages",
+      "basis": "held-out registry part A: spent",
+      "credit": null,
+      "informs": "three tuned targets on accuracy across gaps and days, one of the datasets behind a report-only target, and the study of skill sets a learner had not met together; before that, used as a held-out test; result not yet published",
+      "links": null,
+      "name": "KDD Cup 2010 Bridge to Algebra 2008-09 (first half)",
+      "setting": "intelligent tutor, mathematics",
+      "size": "2,978 learners and about 10.1 million step records",
+      "status": "used",
+      "who": "US students in a Cognitive Tutor pre-algebra course"
+     },
+     {
+      "ages": "mostly middle school",
+      "basis": "held-out registry: spent",
+      "credit": null,
+      "informs": "the measured quitting curve, and a second dataset for the short boost to item memory; with other datasets, two tuned targets, two held-out ones on the forecast of first attempts, a report-only one, the band for real learners' retention and the earlier studies the estimator's code comes from; the studies behind a third held-out target also read it, and so do separate studies the mechanism record cites, on effort, transfer between skills, learning rates, stopping and the decay of evidence",
+      "links": null,
+      "name": "ASSISTments 2012-13 skill builders",
+      "setting": "online mathematics homework tutor",
+      "size": "a full school year",
+      "status": "used",
+      "who": "US students working ASSISTments skill builders in mathematics"
+     },
+     {
+      "ages": "third-grade students, as the provider describes them; the files record no grade",
+      "basis": "held-out registry: spent",
+      "credit": null,
+      "informs": "the short boost to item memory, and studies of skill structure, unit evidence and forecasts of units not met before; two tuned targets, five held-out ones and six report-only ones, alone or with other datasets; one of the datasets behind the band for real learners' retention and the earlier studies the estimator's code comes from; options of the estimator that are off by default were developed on it; also used in a test; result not yet published",
+      "links": null,
+      "name": "XES3G5M",
+      "setting": "online mathematics practice",
+      "size": "about 18,000 learners",
+      "status": "used",
+      "who": "primary-school learners on an online mathematics platform (China)"
+     },
+     {
+      "ages": "mixed; many secondary-school students",
+      "basis": "held-out registry: spent",
+      "credit": null,
+      "informs": "used as a held-out test; result not yet published",
+      "links": null,
+      "name": "Slepemapy (adaptive geography practice)",
+      "setting": "adaptive online practice, geography",
+      "size": "91,331 learners and about 10 million answers",
+      "status": "used",
+      "who": "learners practising place names on a Czech adaptive geography site"
+     },
+     {
       "ages": "about 5 to 11",
-      "basis": "LearnerSim's public data registry (half B)",
+      "basis": "held-out registry: untouched; LearnerSim's public data registry (half B)",
       "credit": null,
       "informs": "a later test; not opened",
       "links": null,
@@ -289,7 +365,7 @@
      },
      {
       "ages": "adults",
-      "basis": "LearnerSim's public data registry (half B)",
+      "basis": "held-out registry: untouched; LearnerSim's public data registry (half B)",
       "credit": null,
       "informs": "a later test; not opened",
       "links": null,
@@ -305,18 +381,6 @@
       "credit": null,
       "informs": "a later flight",
       "links": null,
-      "name": "KDD Cup 2010 Algebra I 2005-06",
-      "setting": "intelligent tutor, mathematics",
-      "size": "not opened",
-      "status": "held out",
-      "who": "US students in a Cognitive Tutor Algebra I course"
-     },
-     {
-      "ages": "school ages",
-      "basis": "held-out registry: untouched",
-      "credit": null,
-      "informs": "a later flight",
-      "links": null,
       "name": "KDD Cup 2010 Algebra I 2008-09",
       "setting": "intelligent tutor, mathematics",
       "size": "not opened",
@@ -325,27 +389,15 @@
      },
      {
       "ages": "school ages",
-      "basis": "held-out registry: untouched",
+      "basis": "held-out registry part B: reserved",
       "credit": null,
-      "informs": "a later flight",
+      "informs": "a later flight; its answers have not been read",
       "links": null,
-      "name": "KDD Cup 2010 Bridge to Algebra 2008-09",
+      "name": "KDD Cup 2010 Bridge to Algebra 2008-09 (sealed half)",
       "setting": "intelligent tutor, mathematics",
-      "size": "not opened",
+      "size": "3,065 learners and about 9.9 million step records",
       "status": "held out",
-      "who": "US students in a Cognitive Tutor pre-algebra course"
-     },
-     {
-      "ages": "mostly middle school",
-      "basis": "held-out registry: reserved; sealed for the stage-5 test",
-      "credit": null,
-      "informs": "the sealed test (stage 5); earlier studies read parts of it before it was reserved, so its independence is weaker than an unopened set's",
-      "links": null,
-      "name": "ASSISTments 2012-13 skill builders",
-      "setting": "online mathematics homework tutor",
-      "size": "a full school year",
-      "status": "held out",
-      "who": "US students working ASSISTments skill builders in mathematics"
+      "who": "the other half of the same US students, split by student"
      },
      {
       "ages": "middle school",
@@ -361,7 +413,7 @@
      },
      {
       "ages": "university",
-      "basis": "sealed for the stage-5 test",
+      "basis": "held-out registry: untouched; sealed for the stage-5 test",
       "credit": null,
       "informs": "the sealed test (stage 5): new learners on the same items as a development set",
       "links": null,
@@ -370,34 +422,10 @@
       "size": "not opened",
       "status": "held out",
       "who": "university students in an introductory Java programming course (US)"
-     },
-     {
-      "ages": "primary school",
-      "basis": "held-out registry: reserved",
-      "credit": null,
-      "informs": "a later test of the estimator; two targets read its items, and no model was fitted or scored on it",
-      "links": null,
-      "name": "XES3G5M",
-      "setting": "online mathematics practice",
-      "size": "about 18,000 learners",
-      "status": "held out",
-      "who": "primary-school learners on an online mathematics platform (China)"
-     },
-     {
-      "ages": "mixed; many secondary-school students",
-      "basis": "held-out registry: reserved",
-      "credit": null,
-      "informs": "a later test outside mathematics; its main log was scored once in a generalisation check",
-      "links": null,
-      "name": "Slepemapy (adaptive geography practice)",
-      "setting": "adaptive online practice, geography",
-      "size": "91,331 learners and about 10 million answers",
-      "status": "held out",
-      "who": "learners practising place names on a Czech adaptive geography site"
      }
     ],
     "sealed_datasets": 3,
-    "sealed_targets": 99
+    "sealed_targets": 98
    }
   },
   "flight_worlds": {
@@ -413,19 +441,19 @@
     "betweenness": [
      [
       "response-and-within-task-learning",
-      0.146
+      0.157
      ],
      [
       "age-development",
-      0.139
+      0.138
      ],
      [
       "peer-help-networks",
-      0.063
+      0.062
      ],
      [
       "memory-forgetting",
-      0.046
+      0.045
      ],
      [
       "lesson-attachment",
@@ -435,7 +463,7 @@
     "in": [
      [
       "response-and-within-task-learning",
-      13
+      14
      ],
      [
       "lesson-attachment",
@@ -477,7 +505,7 @@
       11
      ]
     ],
-    "out_degree_median": 5
+    "out_degree_median": 6
    }
   },
   "layer_links": {
@@ -511,7 +539,7 @@
       7
      ]
     ],
-    "within_layer": 50
+    "within_layer": 51
    }
   },
   "mechanisms_blocked_on_data": {
@@ -525,11 +553,11 @@
    "against": "v1.0.0 as published",
    "label": "process models (nodes) and causal links (directed edges, value written by A and read by B)",
    "value": {
-    "density": 0.199,
-    "edges": 185,
+    "density": 0.2,
+    "edges": 186,
     "lagged_only_edges": 80,
     "nodes": 31,
-    "same_step_edges": 105
+    "same_step_edges": 106
    }
   },
   "open_questions": {
@@ -649,7 +677,7 @@
   "rival_cards_public": {
    "against": "v1.0.0 as published",
    "label": "rival entries in the public explorer's process-model records",
-   "value": 115
+   "value": 117
   },
   "rival_target_sources": {
    "against": "search and records on the v1.0.0 model",
@@ -865,7 +893,7 @@
   "simulator_articles_with_doi": {
    "against": "programme records now",
    "label": "simulator-cited articles in the register with a DOI",
-   "value": 177
+   "value": 211
   },
   "simultaneous_bands": {
    "against": "programme records now",
@@ -877,28 +905,28 @@
    "against": "v1.0.0 as published",
    "label": "sources the public explorer lists (LearnerSim registries), with a DOI",
    "value": {
-    "sources": 203,
-    "with_doi": 71
+    "sources": 191,
+    "with_doi": 54
    }
   },
   "sources_methods": {
    "against": "programme records now",
    "label": "distinct sources cited by the methods reviews (search METHODS-REVIEW, PROBLEM-TYPING-REVIEW, MACHINERY-REVIEW, and studies' METHODS-REVIEW files)",
-   "value": 105
+   "value": 1433
   },
   "sources_methods_and_parameters": {
    "against": "programme records now",
    "label": "distinct sources for methods or parameter values (union)",
-   "value": 315
+   "value": 1698
   },
   "sources_parameters": {
    "against": "search and records on the v1.0.0 model",
    "label": "distinct sources for parameter or constant values: cited by LearnerSim's parameter files (simulator field) or by the constants-sourcing batches",
    "value": {
     "batch_keys_not_in_register": [],
-    "simulator_files": 184,
-    "sourcing_batches": 81,
-    "union": 235
+    "simulator_files": 222,
+    "sourcing_batches": 158,
+    "union": 329
    }
   },
   "sources_targets": {
@@ -920,7 +948,7 @@
     "in_several": [],
     "per_subsystem": {
      "Answering and practice gains": {
-      "in_from_outside": 28,
+      "in_from_outside": 29,
       "internal_links": 6,
       "members": 4,
       "out_to_outside": 19
@@ -953,7 +981,7 @@
       "in_from_outside": 15,
       "internal_links": 1,
       "members": 5,
-      "out_to_outside": 16
+      "out_to_outside": 17
      },
      "Misconceptions and correction": {
       "in_from_outside": 16,
@@ -1173,7 +1201,7 @@
    "against": "search and records on the v1.0.0 model",
    "label": "wave 4 as designed so far: fitting targets expected, region projected on wave-3 emulators by variant (A: wave-4 bands; B: wave-4 ranges)",
    "value": {
-    "fitting_targets_expected": 54,
+    "fitting_targets_expected": 53,
     "projected_region": {
      "A": 0.407725,
      "A-G2": 0.336065,
@@ -1211,15 +1239,23 @@
    "against": "LearnerSim main now (ships with the next update)",
    "label": "wiki reference fields in model/constants.yaml",
    "value": {
-    "pending": 35,
-    "simulator_doc": 13
+    "claim": 7,
+    "derivation": 1,
+    "derived_in": 2,
+    "note": 4,
+    "observation": 18,
+    "pending": 16,
+    "pooled": 2,
+    "simulator_doc": 9
    }
   },
   "wiki_field_mechanisms": {
    "against": "LearnerSim main now (ships with the next update)",
    "label": "wiki reference fields in model/mechanisms.yaml",
    "value": {
-    "pending": 7
+    "observation": 5,
+    "pending": 2,
+    "pooled": 1
    }
   },
   "wiki_links_json": {
@@ -1240,36 +1276,36 @@
    "label": "learning-wiki pages citing a DOI that LearnerSim's parameter files cite (articles.json simulator field), by kind",
    "value": {
     "claims": {
-     "pages": 299,
-     "simulator_dois_cited": 55
+     "pages": 918,
+     "simulator_dois_cited": 164
     },
     "designs": {
-     "pages": 4,
-     "simulator_dois_cited": 4
-    },
-    "elements": {
-     "pages": 40,
-     "simulator_dois_cited": 15
-    },
-    "observations": {
-     "pages": 0,
-     "simulator_dois_cited": 0
-    },
-    "patterns": {
-     "pages": 6,
+     "pages": 9,
      "simulator_dois_cited": 9
     },
+    "elements": {
+     "pages": 41,
+     "simulator_dois_cited": 16
+    },
+    "observations": {
+     "pages": 211,
+     "simulator_dois_cited": 167
+    },
+    "patterns": {
+     "pages": 10,
+     "simulator_dois_cited": 15
+    },
     "principles": {
-     "pages": 17,
-     "simulator_dois_cited": 19
+     "pages": 18,
+     "simulator_dois_cited": 21
     },
     "strategies": {
-     "pages": 181,
-     "simulator_dois_cited": 38
+     "pages": 205,
+     "simulator_dois_cited": 61
     },
     "theories": {
-     "pages": 1,
-     "simulator_dois_cited": 1
+     "pages": 4,
+     "simulator_dois_cited": 3
     }
    }
   }

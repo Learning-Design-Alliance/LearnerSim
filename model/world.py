@@ -1286,7 +1286,12 @@ G9_EV_S = 15.0  # seconds of psychological time per event (judgement); read by _
 # G9_GFIX (D0060; on in the release base, D0063): the component decay above multiplies theta, which holds G x ret, while the
 # level's own loss already lowers ret, so the labile part decays twice (g9_memory.py's 'small double count'; on the
 # release base G x ret reached .59 against a theta gain of .26 by day 180). 1: the decay also multiplies G by the factor
-# it applies to theta, so theta - G x ret (the durable part) and G x ret stay consistent. No draws.
+# it applies to theta, so the labile part is lost once. The two parts stay in step only while G x ret is at most theta -
+# floor: theta loses (1 - factor) x (theta - floor) and G x ret loses (1 - factor) x G x ret, so past that point the
+# durable part, theta - G x ret, rises while the learner is idle (theta itself never does). No draws.
+# Two rivals to 1, off (D0089): 2 LOSS, a step takes no more from G x ret than theta loses, so the durable part never
+# rises by the component decay, and 2 equals 1 wherever G x ret is at most theta - floor; 3 PROP, G keeps the share of
+# the gain over theta0 that theta keeps, so the labile and durable gains fall in proportion.
 G9_GFIX = 1  # release base (D0063); 0 = the double count, as from D0005 to D0063
 # G9 5, M1 multiplicative stability (D0062; the release form since D0063; F1 is G9 1): m, the stability gain of a success at
 # R = e^-1 (judgement, from B2's closed form), and S1, the stability in days set by the first success (FITTED to
@@ -2770,13 +2775,25 @@ def decay_to(w: World, cal: int):
             floor = np.maximum(floor, _g9_dl_floor(w))  # G9_DL: the component decay stops at the permanent level too
         above = used & (w.theta > floor)
         if G9 and G9_GFIX and getattr(w, 'g9_G', None) is not None:
-            w.g9_G = np.where(above, w.g9_G * factor, w.g9_G)  # G9_GFIX: the labile part decays once (D0060)
+            w.g9_G = np.where(above, w.g9_G * (factor if G9_GFIX == 1 else _gfix_kept(w, factor, floor)), w.g9_G)  # D0060
         w.theta = np.where(above, floor + (w.theta - floor) * factor, w.theta)
     hf = FAM_HALF_X * w.half
     factor_f = (1 + t_prev / hf) / (1 + t_now / hf)
     floor_f = min(FLOOR_FRAC * ROLE_FLOOR_FAM, 1.0) * w.fam_peak
     w.fam = np.where(used & (w.fam > floor_f), floor_f + (w.fam - floor_f) * factor_f, w.fam)
     w.decay_cal = cal
+
+
+def _gfix_kept(w: World, factor, floor):
+    """The share of G a component-decay step keeps under G9_GFIX 2 (LOSS) and 3 (PROP), before theta moves; read only where
+    theta is above the floor. With lab = G x ret and ex = theta - floor, theta loses (1 - factor) x ex."""
+    if G9_GFIX == 3:
+        top = np.maximum(w.theta - w.theta0, 1e-12)
+        return np.clip((floor + (w.theta - floor) * factor - w.theta0) / top, 0.0, 1.0)
+    if G9_GFIX != 2:
+        raise NotImplementedError(f"G9_GFIX {G9_GFIX}: 0, 1, 2 and 3 are built")
+    lab, ex = w.g9_G * w.g9_ret, w.theta - floor
+    return np.where(lab <= ex, factor, 1 - (1 - factor) * np.maximum(ex, 0.0) / np.maximum(lab, 1e-12))
 
 
 def _no_decay(w: World, cal: int):

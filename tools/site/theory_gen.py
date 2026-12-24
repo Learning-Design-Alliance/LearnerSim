@@ -36,10 +36,11 @@ LAYERS = [
            "<b>Motivation.</b> Success on one skill raises self-concept, value or effort, and that raises practice and gains elsewhere.",
            "<b>Measurement overlap.</b> Tests sample shared components, so scores correlate and transfer appears with no change in what is known."],
    open="Its settings are judgment, and correlations measured at one time cannot separate coupling from a common cause, "
-        "since both produce the same pattern. Only growth within learners over time, or randomized practice, can. In the "
-        "rival sort, a form of coupling without growth of its own changed the size of one comparison (restudy against "
-        "retrieval practice) with no target able to tell it from the default; a study that could separate them has been "
-        "designed for others to run, and has not been run."),
+        "since both produce the same pattern. Only growth within learners over time, or randomized practice, can. Version "
+        "1.2.0 shows the same for logs: in a small stated world, a log read one step apart cannot tell a factor common to "
+        "two domains from one domain spilling over into the other, while a log read two steps apart can (proved in "
+        "Lean). A study that could separate them on real learners has been designed for others to run, and has not been "
+        "run."),
   dict(id="memory-forgetting", name="Forgetting",
    claim="What a learner has gained on a knowledge component fades while it is not used, quickly at first and then more "
          "slowly, down to a floor that is kept for a very long time. How high that floor sits depends on how many sessions "
@@ -53,8 +54,8 @@ LAYERS = [
            "<b>Interference.</b> Forgetting is driven by new learning in the interval (Wixted, 2004), not by time passing.",
            "<b>A forgetting trait.</b> Each learner has a stable forgetting rate for each kind of material (Sense et al., 2016)."],
    open="The specified form of the floor is not yet built into the simulator. The sources are mostly studies of adults; "
-        "for school ages there are only data on summer loss. The rival forms of memory were not separable on open data, "
-        "so the design advice was read across them (see <a href=\"methods.html#ensemble\">the world ensemble</a>)."),
+        "for school ages there are only data on summer loss. The rival forms of memory were not separable on open data. On "
+        "version 1.2.0's base the fall in accuracy after a long gap lies above its band, by .023."),
   dict(id="spacing", name="Spacing",
    claim="When a learner retrieves a knowledge component on a new day, its memory lasts longer afterward, and more so the "
          "less was retained at that moment: a harder successful retrieval builds more durable memory. A failed retrieval "
@@ -62,24 +63,27 @@ LAYERS = [
    research=[C("Cepeda et al. (2008), the gap between study sessions that gives the best retention", "10.1111/j.1467-9280.2008.02209.x"),
              C("Pyc and Rawson (2009), the retrieval effort hypothesis", "10.1016/j.jml.2009.01.004"),
              "the open-source FSRS spaced-repetition scheduler, whose rule for how memory stability grows has the same direction",
-             C("Rohrer and Taylor (2007), spaced practice in mathematics; one of version 1's designs with a published answer", "10.1007/s11251-007-9015-8")],
+             C("Rohrer and Taylor (2007), spaced practice in mathematics; one of this version's designs with a published answer", "10.1007/s11251-007-9015-8")],
    rivals=["<b>The gap alone.</b> How much longer the memory lasts depends only on the gap since the last practice (Cepeda et al., 2008), not on how much was retained.",
            "<b>A failure followed by the answer is a study.</b> A failed retrieval, once the answer is shown, lengthens the memory or leaves it unchanged, as several models of memory hold."],
    open="This is where the model falls furthest short of the research. The benefit of spacing is well established; "
-        "the simulator reproduces its direction but predicts a far smaller benefit: [[effect-size|g]]&nbsp;=&nbsp;0.040, "
-        "against a published range of 0.4 to 1.5. No setting of the model's mapping from practice to memory reaches the "
+        "the simulator reproduces its direction but predicts a far smaller benefit: [[effect-size|g]]&nbsp;=&nbsp;+0.036 "
+        "[+0.018, +0.054] on version 1.2.0's base, against a published range of 0.4 to 1.5. On simulated adults built to "
+        "match the college students of the source, the advantage at one week is +0.006 to +0.024, against the source's "
+        ".617, and adults taught to the source's accuracy on the first problems still show almost none of it, so the "
+        "cause of the miss is not shown. No setting of the model's mapping from practice to memory reaches the "
         "published size, so what needs work is the form of the model's memory account, not its settings. "
         "The sources are mostly laboratory studies of adults and flashcard users, and none read sizes the effect at the "
         "simulated ages. The code still needs a check against a case computed by hand."),
   dict(id="item-memory", name="Memory for individual items",
    claim="Besides a learner's level on a knowledge component, each item they have practiced leaves its own memory: a short "
-         "boost that fades over days, and a more durable trace built by effortful, successful retrieval. Version 1 adds a "
+         "boost that fades over days, and a more durable trace built by effortful, successful retrieval. This version adds a "
          "clock within the school day, a form in which a night's sleep acts on memory, and a rule for items repeated on the "
          "same day.",
    research=["the FSRS spaced-repetition scheduler's account of memory stability and retrievability",
              C("Pyc and Rawson (2009)", "10.1016/j.jml.2009.01.004"),
              C("the size and duration of the short boost were derived from public practice logs from a Chinese primary mathematics platform (XES3G5M; Liu et al., 2023)", "10.52202/075280-1429")],
-   rivals=["<b>No item memory.</b> Answers depend only on the knowledge component's level; individual items leave no trace. This is one of the three rival forms carried through the world ensemble.",
+   rivals=["<b>No item memory.</b> Answers depend only on the knowledge component's level; individual items leave no trace. This is one of the three rival forms carried through version 1.0.0's world ensemble.",
            "<b>A cascade of traces.</b> Memory is held in several traces that decay at different rates.",
            "<b>A persistent recall state</b> for each item, in place of the two traces."],
    open="The short boost fades more slowly in the simulator than in the corpus it was sized on. Durable memory for single "
@@ -97,9 +101,11 @@ LAYERS = [
            "<b>Rate only.</b> The learner's learning rate alone carries every effect of prior level."],
    open="An early version of the model with no way for prior knowledge to help a new lesson could not reproduce the link "
         "between prior attainment and later gain, which is why this process exists. It now overshoots: the correlation "
-        "between prior knowledge and the gain from a lesson reads +0.188, against Simonsmeier et al.'s (2022) interval "
-        "of &minus;0.150 to +0.034. The curriculum-ceiling rival made spaced retrieval's lead larger in the rival sort, "
-        "and the targets that separate it count against it. The code needs checks against cases computed by hand."),
+        "between prior knowledge and the gain from a lesson reads above the interval Simonsmeier et al. (2022) report. On "
+        "simulated adults who know the prerequisites, a lesson form adopted in the programme's studies, outside "
+        "LearnerSim, raises accuracy on the first problems after a lesson by +0.093 [+0.046, +0.139] over the release "
+        "lesson; changing the base needs a review of its bands and a refit. The code needs checks against cases computed "
+        "by hand."),
   dict(id="chunking", name="Chunking",
    claim="When a learner knows the knowledge components a task binds together and has practiced them together, they can "
          "discover a chunked way of doing the task, which then takes over. A chunked task poses one automated element "
@@ -131,12 +137,13 @@ LAYERS = [
    research=[C("Taylor and Rohrer (2010), interleaved mathematics practice in fourth grade", "10.1002/acp.1598"),
              "Rohrer (2012) and Rohrer et al. (2014), on interleaved mathematics practice",
              C("Brunmair and Richter (2019), a meta-analysis of interleaved learning and its moderators", "10.1037/bul0000209")],
-   rivals=["<b>Spacing only.</b> Interleaving helps only because it spaces practice, not because learners learn to tell problem types apart. A form of this, in which learners do not improve at telling types apart, is one of the three rivals carried through the world ensemble.",
+   rivals=["<b>Spacing only.</b> Interleaving helps only because it spaces practice, not because learners learn to tell problem types apart. A form of this, in which learners do not improve at telling types apart, is one of the three rivals carried through version 1.0.0's world ensemble.",
            "<b>No confusion</b> between neighbors.",
            "<b>Recency intrusion.</b> The most recently practiced procedure intrudes for a while and the intrusion fades with delay; no discrimination skill is learned."],
    open="The benefit of interleaving is well established; the simulator reproduces its direction but predicts a far "
-        "smaller benefit: g&nbsp;=&nbsp;0.145, against a published range of 0.4 to 2.0. Interleaving categories learned through words, where blocked practice wins in the meta-analysis, "
-        "cannot be expressed in version 1, because its memory for facts does not read the order in which items are "
+        "smaller benefit. On version 1.2.0's base it gives the published direction, and its advantage on the first test lies "
+        "just below its band, by .005. Interleaving categories learned through words, where blocked practice wins in the meta-analysis, "
+        "cannot be expressed in this version, because its memory for facts does not read the order in which items are "
         "practiced. The code needs a check against a case computed by hand."),
   dict(id="misconceptions", name="Misconceptions and conceptual change",
    claim="Intuitive fragments of knowledge, cued by the situation, answer trap items when they win out over the correct "
@@ -149,14 +156,13 @@ LAYERS = [
            "<b>A coherent rule.</b> In bounded procedural mathematics, learners hold a rule they apply consistently, such as a wrong rule for comparing decimals, and change by switching rules.",
            "<b>No misconceptions.</b> Errors on trap items are slips, guesses and elimination."],
    open="Direct tests favor fragments for conceptual knowledge of the natural world and coherent rules for bounded "
-        "procedural tasks, so for school mathematics the fragment form is an extrapolation. The benefit of refutation "
-        "texts is one of the held-out findings the model reads outside its band. The code needs a check against a case "
+        "procedural tasks, so for school mathematics the fragment form is an extrapolation. The code needs a check against a case "
         "computed by hand."),
   dict(id="known-state", name="Knowing, but for a slip",
    claim="Once a knowledge component is automated, the learner is in a known state and answers right except for an "
          "occasional slip.",
    research=[C("Corbett and Anderson (1995), knowledge tracing with guess and slip", "10.1007/BF01099821")],
-   rivals=["<b>No known state.</b> A single logistic curve gives every response. This is one of the three rival forms carried through the world ensemble.",
+   rivals=["<b>No known state.</b> A single logistic curve gives every response. This is one of the three rival forms carried through version 1.0.0's world ensemble.",
            "<b>A slip for each skill</b>, fitted separately.",
            "<b>A slip for each learner.</b> Some learners slip more than others, persistently."],
    open="The sources are studies of older learners: middle-school fractions and a university programming tutor. The code "
@@ -169,14 +175,14 @@ LAYERS = [
    research=[C("Cen, Koedinger and Junker (2008), additive and conjunctive factor models", "10.1007/978-3-540-69132-7_111"),
              C("Pavlik, Cen and Koedinger (2009), performance factors analysis", "10.3233/978-1-60750-028-5-531"),
              "Almond et al. (2001), on conjunctive and compensatory rules for combining skills"],
-   rivals=["<b>One learning rate.</b> Every learner learns at the same rate. In the rival sort this form made spaced retrieval's lead larger, and the targets that separate it count against it.",
+   rivals=["<b>One learning rate.</b> Every learner learns at the same rate.",
            "<b>A rule for each task.</b> Each task combines its components in its own way: the weakest for essential steps, an average or the best for alternatives.",
            "<b>Steps and repairs.</b> An attempt is a sequence of steps with impasses and repairs, and a failed attempt can teach more than a fluent success (productive failure, Kapur; impasse-driven learning, VanLehn)."],
-   open="It has no source yet for the logarithmic scale on which ability is read, so it has not reached the first level of "
-        "certainty, at which every term names a published source. One rule for combining components serves every task, "
+   open="Every term names a published source, the first level of certainty. The second needs a stated result that would "
+        "count against it, such as a gain per attempt outside the sourced range, and that is not yet written. One rule for combining components serves every task, "
         "and the weight in it is a judgment. Because a lesson adds a gain that does not grow with a learner's level, while "
         "ability is read on the logarithm of the level, cohorts that start apart end a school year much closer together "
-        "on what they were taught: version 1 does not support comparisons of the average levels of cohorts, schools or "
+        "on what they were taught: this version does not support comparisons of the average levels of cohorts, schools or "
         "groups."),
   dict(id="task-class-rich-tasks", name="Rich tasks",
    claim="A score on a rich task, such as a performance assessment, reflects the knowledge components it needs, the "
@@ -195,9 +201,7 @@ LAYERS = [
    research=["Cooper et al. (1996), von Hippel et al. (2018) and Workman et al. (2023), on summer learning loss"],
    rivals=["<b>Summer use.</b> Some children use mathematics out of school over the summer, more in some homes than others.",
            "<b>A measurement artifact.</b> Apparent summer loss comes from test dates and scaling."],
-   open="Its only target is the one its settings were fitted to, so it needs a target it was not tuned to. Summer loss "
-        "does useful work elsewhere: it is the target that separates the one-learning-rate rival, and the one that ruled "
-        "out switching off the same-day rule of item memory in every configuration of the world ensemble. Data that "
+   open="Its only target is the one its settings were fitted to, so it needs a target it was not tuned to. Data that "
         "would test it directly: a summer break with dated tests before and after it."),
  ]),
  ("beliefs", "Beliefs and value",
@@ -222,7 +226,7 @@ LAYERS = [
         "about age 10, and prior self-concept predicting later self-concept beyond achievement. Which subjects a child of "
         "these ages treats as near or far has no source. The code needs a check of the weekly update's resting point."),
   dict(id="value-achievement", name="Valuing mathematics",
-   claim="How much a learner values a subject (in version 1, mathematics) takes a direct input from their achievement, and the weight of that input "
+   claim="How much a learner values a subject (in this version, mathematics) takes a direct input from their achievement, and the weight of that input "
          "rises with age, so that liking the subject and doing well in it move together and draw closer over the primary "
          "years.",
    research=[C("Garon-Carrier et al. (2016), intrinsic motivation and achievement in mathematics in elementary school", "10.1111/cdev.12458"),
@@ -232,8 +236,9 @@ LAYERS = [
            "<b>Change against oneself.</b> Value follows a learner's change in accuracy against their own baseline.",
            "<b>Through self-concept.</b> The input is constant, self-concept grows more realistic with age, and value follows self-concept.",
            "<b>Reliability.</b> The link is constant, and the apparent rise with age comes from measures growing more reliable."],
-   open="No setting of the form or of its rivals met its targets in three rounds of fitting. The correlation between "
-        "valuing mathematics and the earlier test score at age 9 to 10 reads 0.308, above its band of 0.168 to 0.271 "
+   open="No setting of the form or of its rivals met its targets in three rounds of fitting. On version 1.2.0's "
+        "base, after a corrected setting of the value stack (LearnerSim decision D0076), the correlation between valuing "
+        "mathematics and the earlier test score reads +.278, just above its band's upper edge of .271 "
         f"({C('Garon-Carrier et al., 2016', '10.1111/cdev.12458')})."),
   dict(id="belonging-identity", name="Belonging and identity",
    claim="A learner's sense of belonging is what the setting affords, combined with their own appraisal of their place in "
@@ -264,8 +269,7 @@ LAYERS = [
            "<b>Error runs.</b> Quitting is set by runs of errors, not by attributions."],
    open="Learners stop according to a quitting curve measured on one corpus of older, middle-school learners, and it acts "
         "only after a failed attempt, although the same analysis finds that stopping after a correct answer rises about "
-        "as much with time in a sitting. The size of the self-serving bias is one of the held-out findings the model "
-        "reads outside its band. The code needs checks against cases computed by hand."),
+        "as much with time in a sitting. The code needs checks against cases computed by hand."),
  ]),
  ("today", "The state that day",
   "Effort, focus and the load on working memory during an attempt.", [
@@ -283,8 +287,8 @@ LAYERS = [
            "<b>Value for each task.</b> Value and interest vary by task within a subject, and the subject's value is a slow summary of them (Eccles &amp; Wigfield, 2020).",
            "<b>Realized activity.</b> A design makes activity available, and the activity the learner actually organizes is what changes them; answers are traces of that activity, not the activity itself (activity theory).",
            "<b>More slips.</b> A tired or distracted day lowers the ceiling on accuracy rather than shifting ability."],
-   open="Its persistent day state and its episodes of engagement have no source, so it has not reached the first level of "
-        "certainty. Testing it needs effort measured week by week."),
+   open="Every term names a published source, the first level of certainty, though some of the sources have not been "
+        "read. The second level needs a stated result that would count against it, and that is not yet written. Testing it needs effort measured week by week."),
   dict(id="cognitive-load", name="Working-memory load",
    claim="The elements a task poses that the learner has not automated, plus a smaller cost for those they have, can exceed "
          "working-memory capacity. The excess lowers both accuracy and learning. Support, hints and chunks reduce the "
@@ -302,16 +306,14 @@ LAYERS = [
    open="There is a likely defect in the route a chunked task takes, and the code needs a check against a case computed by "
         "hand. The sources are mostly studies of secondary-school and university students. The worked-example account "
         "reproduces the expertise reversal in direction, but it trades the novices' benefit against the reversal, and no "
-        "setting meets both parts of the target. Split attention is barely shown. The rise in an item's difficulty with "
-        "its element interactivity, and the benefit of worked examples for novices, are held-out findings the model reads "
-        "outside their bands."),
+        "setting meets both parts of the target. Split attention is barely shown."),
  ]),
  ("traits", "Traits, home and growth",
   "What the learner brings that teaching does not change directly: capacity that grows with age, and home "
   "resources.", [
   dict(id="age-development", name="Growing up",
    claim="Working-memory capacity grows with age. Later, in adolescence, puberty, the fit between the school and the "
-         "young person, the pull of peers and the move to middle school change motivation. Over the ages version 1 "
+         "young person, the pull of peers and the move to middle school change motivation. Over the ages this version "
          "simulates, only the growth of capacity acts.",
    research=[C("Cowan (2014), working memory development", "10.1007/s10648-013-9246-y"),
              C("Kail (1991), developmental change in speed of processing", "10.1037/0033-2909.109.3.490"),
@@ -347,10 +349,9 @@ LAYERS = [
            "<b>No goal effects.</b>",
            "<b>No link to gaming.</b> Gaming does not depend on goals.",
            "<b>Goals as a readout.</b> Goals follow results (Senko &amp; Harackiewicz, 2005) and do not cause behavior."],
-   open="Three of the five tuned findings the model misses are here: the correlations of the three kinds of goal with "
-        "performance, all from one meta-analysis. Mastery goals read 0.230 against a band of 0.05 to 0.21, performance-"
-        "approach goals 0.014 against 0.02 to 0.18, and performance-avoidance goals &minus;0.308 against &minus;0.22 to "
-        "&minus;0.06. The misses point to how the simulator ties goals to performance. No source at the simulated ages "
+   open="On version 1.2.0's base, of the goal correlations with performance its calibration scores, only that of "
+        "performance-avoidance goals lies outside its band: &minus;.291, against a lower edge of &minus;.29. The goal "
+        "correlations all come from one meta-analysis. No source at the simulated ages "
         "relates a goal to logged behavior; testing it needs goals measured twice, beside logged behavior."),
   dict(id="help-seeking-gaming", name="Asking for help, and gaming the system",
    claim="Learners ask for a hint when success looks unlikely, and ask a friend or the teacher. Gaming the system (abusing "
@@ -366,9 +367,7 @@ LAYERS = [
            "<b>Boredom.</b> Boredom and low challenge precede gaming, not frustration (Baker, D'Mello et al., 2010).",
            "<b>Threat.</b> At equal knowledge, low self-efficacy or perceived threat lowers help requests (Ryan &amp; Pintrich, 1997).",
            "<b>Errors.</b> An error is the signal of need, so help rises after an error (Nelson-Le Gall, 1985)."],
-   open="The size of gaming on hard items can only be fitted, and the other settings are judgment. Help-seeking after an "
-        "error among learners of low prior attainment reads 0.208, just above its band of 0.05 to 0.20 (Wood &amp; Wood, "
-        "1999). No study sizes gaming at the simulated ages."),
+   open="The size of gaming on hard items can only be fitted, and the other settings are judgment. No study sizes gaming at the simulated ages."),
   dict(id="peer-help-networks", name="Friends and help between peers",
    claim="Learners form mutual friendships with similar classmates. A learner who needs help goes to a friend chosen for "
          "skill, and friends pass on misconceptions, explain, or simply give the answer. Practices spread through the "
@@ -411,7 +410,7 @@ LAYERS = [
    research=[C("Yonelinas (2002), recollection and familiarity", "10.1006/jmla.2002.2864")],
    rivals=["<b>A single process.</b> One memory strength serves recall and recognition, read through different response curves for each format.",
            "<b>No familiarity route.</b>"],
-   open="Familiarity fades more slowly than recall, by a judgment. The code needs a check of recognition on multiple "
+   open="Familiarity fades at the same speed as recall. The research supports that for delays up to about a week; over months it is contested. The code needs a check of recognition on multiple "
         "choice against a case computed by hand."),
   dict(id="option-elimination", name="Eliminating options",
    claim="When a learner gets a multiple-choice trap item wrong, their answer lands on the misconception's option more "
@@ -420,7 +419,7 @@ LAYERS = [
    rivals=["<b>The misconception alone</b> sets which wrong option is chosen.",
            "<b>Format.</b> Able learners re-solve the problem when their answer is not offered.",
            "<b>Ordered partial knowledge.</b> Options are ordered from naive to partial to correct, and weaker learners' errors go mainly to the naive option."],
-   open="The partial-knowledge sources are mostly in science, while the simulator's items are mathematics. Version 1 "
+   open="The partial-knowledge sources are mostly in science, while the simulator's items are mathematics. This version "
         "corrected one consequence: an error produced by eliminating options no longer corrects a misconception. The "
         "code needs a check against a case computed by hand."),
  ]),
@@ -436,20 +435,21 @@ LAYERS = [
              C("Minka (2001), the assumed-density update", "10.48550/arXiv.1301.2294"),
              C("Efron and Morris (1975), pooling estimates toward a group average", "10.1080/01621459.1975.10479864"),
              C("Qiu et al. (2011), knowledge tracing's overprediction after a day or more", url="http://educationaldatamining.org/EDM2011/wp-content/uploads/proc/edm2011_paper5_full_Qiu.pdf"),
-             C("Pavlik and Anderson (2005), the activation law of forgetting that version 1's estimator now uses to discount old evidence", "10.1207/s15516709cog0000_14")],
+             C("Pavlik and Anderson (2005), the activation law of forgetting that this version's estimator now uses to discount old evidence", "10.1207/s15516709cog0000_14")],
    rivals=["<b>A smaller state.</b> A few quantities (a domain level, a general factor, engagement) carry nearly all the forecasting information.",
            "<b>Steps within a task.</b> Steps, hints and repairs within an attempt are observed and update the estimate during the task.",
            "<b>Dynamics for each learner.</b> The learner's own trajectory updates their own rates of gain and forgetting.",
            "<b>A non-linear link</b> between the state and the response.",
            "<b>A class prior.</b> A new learner's starting level is drawn from their class rather than the whole population.",
-           "<b>For the drop after a break</b>, explanations other than forgetting: the learner's position in the curriculum, effects of the day, and the weekday, time of day or point in the term were not excluded as the whole drop in the test flight, and seven further explanations could not be tested on those data."],
-   open="Inside the simulator no target reads the estimate, so it has not been checked there. Three known weaknesses "
-        "flew as disclosed gaps: it misplaces items with little calibration data when an item's difficulty depends on how "
-        "often it is used; it underfits differences between learners in how fast they learn an item; and on simulated "
-        "learners its intervals for the knowledge state are overconfident, its 80% intervals covering between 0.54 and "
-        "0.71 of true states. The tests on real data used one subject, one tutor and one era of learners, and the form of "
-        "forgetting version 1 adopted after those tests has not been flown. See <a href=\"methods.html#flights\">the test "
-        "flights</a>."),
+           "<b>For the drop after a break</b>, explanations other than forgetting: the learner's position in the curriculum, the day and the time were excluded in the test flight only as the whole drop."],
+   open="No target inside the simulator reads the estimate. Version 1.2.0 read its [[mastery-claim|mastery claims]] on "
+        "simulated learners, whose true level is known: they promise more than the claimed learners deliver, by +0.069 "
+        "[+0.064, +0.072], above the tolerance of .05; claims read through a model of lapses keep their promise but are "
+        "issued for few learners. Its pairwise form can miss a skill that depends partly on the weaker of two others. It counts a "
+        "learner's answers within a session as independent, so where those answers share error its intervals are "
+        "narrower than the data support. The tests on real data used one subject, one tutor and one era of learners, and the form of "
+        "forgetting this version adopted after those tests has not been flown. See <a href=\"methods.html#flights\">the test "
+        "flights</a> and <a href=\"methods.html#mastery\">mastery claims</a>."),
  ]),
 ]
 
