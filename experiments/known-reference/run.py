@@ -7,6 +7,7 @@ The plan is preregistration.md, committed before this file. When this file was c
                                       # through this runner against the trial's stored run (one world, about a minute)
     python3 run.py trial run          # part A: KR1 and KR2 on seeds 0 to 9 (resumes; JOBS processes, default 1)
     python3 run.py trial read         # part A's reading and verdicts, to out/trial.json
+    python3 run.py targets copy-base 1|2 [FOLDER]   # BASE's cached runs from the code-corrections study (default: its cache/)
     python3 run.py targets run 1|2    # part B, stage 1 (fast world) or 2 (full size): BASE, KR1, KR2 (resumes; JOBS)
     python3 run.py targets read 1|2   # part B's reading and verdicts, to out/stage1.json, out/stage2.json
     python3 run.py job ARM SEED       # one trial world (used by trial run)
@@ -15,7 +16,8 @@ Design. This file adds two settings to two existing programs and nothing else.
 Part A is experiments/coupling-membership-trial/trial.py's job(): the arms KR1 and KR2 are added to its ARMS as the
 release base plus KNOWN_REF 1 or 2, and its output folder is pointed here. BASE is the trial's own COUPLED arm, read from
 its stored runs. Part B is experiments/code-corrections/study.py's one(), judge() and read(), with its arms replaced;
-amendment 1's marks are added to its result file afterwards (mark).
+what the two amendments add (the marks, the lost targets and their verdict, the copied BASE runs) is written into its result
+file afterwards (mark). The job also stores the member contrast in theta over the arm's own reference (amendment 2).
 Each run is saved as it ends (out/runs/ for the trial, cache/ for the targets, which git ignores) and is not repeated.
 
 Controls. `check` shows that this runner changes only the override: COUPLED on seed 0 gives the stored T, B and T_non to
@@ -60,7 +62,30 @@ def trial_module():
 
 
 def job(arm, seed):
-    trial_module().job(arm, seed)
+    """The trial's job, and (amendment 2, point 1) the member contrast in theta over the arm's own reference, read where the
+    trial reads its latent contrasts: at the start of day 135, before the sitting, from the world the sitting copies."""
+    TR = trial_module()
+    os.environ["OVERRIDE"] = TR.override(arm, 1.0)[0]  # world.py reads it when imported; the trial's job sets the same string
+    os.chdir(TR.MODEL)
+    sys.path.insert(0, str(TR.MODEL))
+    import numpy as np
+    import stats as S
+    import world as W
+    seen, real = {}, W.branch
+
+    def branch(w):
+        if w.day == TR.DAY_A and not seen:
+            g = np.random.default_rng([seed, 5610]).permutation(len(w.theta)) % 2  # the trial's groups
+            share = w.theta / W.known_ref(w, w.limit())
+            ks, kh = ([W.comp(d, q) for q in (0, 1, 2)] for d in (W.SCIENCE, W.HISTORY))
+            v, se = S.arm_gap(share[:, ks].mean(1) - share[:, kh].mean(1), g)
+            seen.update(value=v, se=se)
+        return real(w)
+    W.branch = branch
+    out = TR.job(arm, seed, write=False)
+    out["latent_135"]["T_theta_over_ref"] = seen
+    RUNS.mkdir(parents=True, exist_ok=True)
+    (RUNS / f"{arm}-s{seed}.json").write_text(json.dumps(out, indent=1) + "\n")
 
 
 def spawn(arm, seed):
@@ -88,6 +113,7 @@ def check():
     spawn("COUPLED", 0)
     new, old = stored("COUPLED", 0), stored("COUPLED", 0, TRIAL / "out" / "runs")
     res["runner reproduces COUPLED seed 0"] = all(new[k] == old[k] for k in ("T", "B", "T_non", "B_non", "T_180", "R", "means_135", "n"))
+    res["with the switch off, theta over the reference is theta over L"] = new["latent_135"]["T_theta_over_ref"] == old["latent_135"]["T_theta_over_L"]
     OUT.mkdir(exist_ok=True)
     (OUT / "check.json").write_text(json.dumps(res, indent=1) + "\n")
     for k, v in res.items():
@@ -136,7 +162,7 @@ def trial_read():
         assert all(r["override"] == setting and r["n"] == base[0]["n"] for r in runs)
         a = {k: S.pool([r[k]["value"] for r in runs], [r[k]["se"] for r in runs]) for k in STATS}
         a["minus_base"] = {k: S.paired([r[k]["value"] for r in runs], [r[k]["value"] for r in base]) for k in STATS}
-        for k in ("T_log_theta", "T_theta_over_L", "T_log_L"):  # reported, never counted (theta / L is the release's share)
+        for k in ("T_log_theta", "T_theta_over_L", "T_theta_over_ref", "T_log_L"):  # reported, never counted
             a[k] = S.pool([r["latent_135"][k]["value"] for r in runs], [r["latent_135"][k]["se"] for r in runs])
         a["lead_practised"] = sum((r["latent_135"]["sum_theta_maths"][0] - r["latent_135"]["sum_theta_maths"][1]
                                    + r["latent_135"]["sum_theta_verbal"][1] - r["latent_135"]["sum_theta_verbal"][0]) / 2 for r in runs) / len(runs)
@@ -159,14 +185,91 @@ def study_module():
     return ST
 
 
+def is_lost(base, on, least, ok):
+    """Amendment 2, point 2: the base gives a number on at least `least` seeds, and base and rival together on fewer."""
+    return sum(ok(a) for a in base) >= least and sum(ok(a) and ok(b) for a, b in zip(base, on)) < least
+
+
+def targets_verdict(arm, floor_ok, leaves, lost):
+    """Section 7, part B, as amendment 2 leaves it."""
+    if not floor_ok:
+        return "FLOOR FAIL: the leave rule misses its plant"
+    if leaves:
+        return f"{arm} TAKES TARGETS OUT OF BAND: refit the settings they depend on"
+    if lost:
+        return f"{arm} NOT SETTLED: a target could not be read"
+    return f"{arm} KEEPS THE BAND SET: no registry target leaves its band"
+
+
+def floor_at(ST, n, least):
+    """study.py's three plants on n synthetic seeds (it plants 15 only), and a fourth: a target the base reads and the rival
+    does not is lost, and is not counted as kept."""
+    import random
+    key = "P9_testing"
+    lo, hi = ST.BANDS[key]
+    sd = json.loads(ST.FT.FAST_SD.read_text())["targets"][key]["sd"]
+    rng = random.Random(1)
+    mid, step = (lo + hi) / 2, 4 * sd / n ** .5
+    noise = [rng.gauss(0, sd) for _ in range(n)]
+    c = sum(noise) / n
+    inside = [mid + v - c for v in noise]
+    outside = [hi + step + v - c + rng.gauss(0, sd / 10) for v in noise]
+    same, leave, enter = (ST.judge(a, b, lo, hi, least) for a, b in ((inside, inside), (inside, outside), (outside, inside)))
+    gone, none = [None] * n, ST.judge(inside, [None] * n, lo, hi, least)
+    good = (not (same["leaves"] or same["moved"]) and leave["leaves"] and not leave["enters"] and enter["enters"] and not enter["leaves"]
+            and none["base"] == "UNREAD" and not none["leaves"]
+            and is_lost(inside, gone, least, ST.ok) and not is_lost(inside, inside, least, ST.ok) and not is_lost(gone, gone, least, ST.ok)
+            and not is_lost(inside, inside[:least] + gone[least:], least, ST.ok) and is_lost(inside, inside[:least - 1] + gone[least - 1:], least, ST.ok)
+            and targets_verdict("X", True, [], [key]) == "X NOT SETTLED: a target could not be read"
+            and targets_verdict("X", True, [key], [key]).startswith("X TAKES") and targets_verdict("X", True, [], []).startswith("X KEEPS")
+            and targets_verdict("X", False, [], []).startswith("FLOOR FAIL"))
+    print(f"FLOOR PASS at {n} seeds" if good else f"FLOOR FAIL at {n} seeds: the leave rule misses its plant")
+    return good
+
+
+def floor():
+    ST = study_module()
+    return all([ST.floor(), floor_at(ST, 15, 6), floor_at(ST, 8, 5)])
+
+
+def copy_base(stage, src):
+    """Amendment 2, point 4: BASE's cached runs from the code-corrections study, in place of running the same worlds again."""
+    ST = study_module()
+    (HERE / "cache").mkdir(exist_ok=True)
+    note = HERE / "cache" / "copied.json"
+    done = json.loads(note.read_text()) if note.exists() else {}
+    for seed in ST.STAGE[stage]["seeds"]:
+        a, b = Path(src) / f"s{stage}-BASE-{seed}.json", HERE / "cache" / f"s{stage}-BASE-{seed}.json"
+        if b.exists() or not a.exists():
+            continue
+        if set(json.loads(a.read_text())) != set(ST.BANDS):
+            raise SystemExit(f"{a}: its keys are not the registry targets this runner reads; run BASE here instead")
+        b.write_text(a.read_text())
+        done.setdefault(str(stage), []).append(seed)
+    note.write_text(json.dumps(done) + "\n")
+    print(f"stage {stage}: BASE copied from {src} for seeds {done.get(str(stage), [])}; the others are run here")
+
+
 def mark(stage):
-    """Amendment 1: in the stage's result, name the targets whose definition reads L, and count the LEAVES without them."""
+    """What the two amendments add to the stage's result: the targets whose definition reads L and the LEAVES without them
+    (amendment 1); the lost targets and the verdict they unsettle, and which BASE runs were copied (amendment 2)."""
+    ST = study_module()
     f = OUT / f"stage{stage}.json"
     res = json.loads(f.read_text())
+    least, seeds = ST.STAGE[stage]["least"], ST.STAGE[stage]["seeds"]
+    got = {a: [json.loads((HERE / "cache" / f"s{stage}-{a}-{x}.json").read_text()) for x in seeds] for a in ST.ARMS}
+    note = HERE / "cache" / "copied.json"
+    res["base_copied_from_code_corrections"] = (json.loads(note.read_text()) if note.exists() else {}).get(str(stage), [])
+    print(f"stage {stage}: BASE runs copied from the code-corrections study for seeds {res['base_copied_from_code_corrections']}")
     for arm, r in res["reading"].items():
+        lost = [k for k in ST.BANDS if is_lost([x[k] for x in got["BASE"]], [x[k] for x in got[arm]], least, ST.ok)]
+        assert set(r.get("lost", lost)) == set(lost), (arm, r.get("lost"), lost)
+        r["lost"] = lost
+        r["verdict"] = targets_verdict(arm, not r["verdict"].startswith("FLOOR FAIL"), r["leaves"], lost)
         r["definition_reads_L"] = [k for k in r["rows"] if k.startswith(READS_L)]
         r["leaves_without_them"] = [k for k in r["leaves"] if not k.startswith(READS_L)]
-        print(arm, "| definition reads L:", r["definition_reads_L"], "| leaves:", len(r["leaves"]), "without them:", len(r["leaves_without_them"]))
+        print(arm, "|", r["verdict"], "| lost:", lost, "| definition reads L:", r["definition_reads_L"],
+              "| leaves:", len(r["leaves"]), "without them:", len(r["leaves_without_them"]))
     f.write_text(json.dumps(res, indent=1) + "\n")
 
 
@@ -186,6 +289,7 @@ def selftest():
     for args, want in cases:
         got = trial_verdict(*args, "X")
         assert got == want, (got, want)
+    assert floor()
     ST = study_module()
     assert list(ST.ARMS) == ["BASE", "KR1", "KR2"] and ST.ARMS["KR2"] == ["KNOWN_REF=2"] and ST.HERE == HERE
     assert all(s["arms"] == ["BASE", "KR1", "KR2"] for s in ST.STAGE.values()) and 0 not in ST.STAGE[1]["seeds"]
@@ -203,7 +307,9 @@ if __name__ == "__main__":
     elif what == "check":
         sys.exit(0 if check() else 1)
     elif what == "floor":
-        sys.exit(0 if study_module().floor() else 1)
+        sys.exit(0 if floor() else 1)
+    elif what == "targets" and sys.argv[2] == "copy-base":
+        copy_base(int(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else ROOT / "experiments" / "code-corrections" / "cache")
     elif what == "job":
         job(sys.argv[2], int(sys.argv[3]))
     elif what == "trial" and sys.argv[2] == "run":
