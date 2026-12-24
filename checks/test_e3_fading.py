@@ -20,6 +20,8 @@ of the commit that added FADE_RATES (HEAD while uncommitted). Tests:
   TIES      a tie goes to the larger rate
   RESOLVE   "default" with selection learners is off, with one note, where the read was not read; "on" and a rate raise
             there; "on" without selection learners, an unknown word and a rate outside [0, 1] raise
+  SAID      with no selection learners calibrate logs that forecasts do not fade (E3_FADING_NO_SELECT, None), once, and
+            not when they are given, when fading is None or a rate, or when the read is set by hand
 Prints pass or fail and differences only.
 """
 from __future__ import annotations
@@ -214,6 +216,15 @@ def main() -> int:
             raised.append(True)
     plain = E.e3_fading("default", S, nest="default") == ("select", []) == E.e3_fading("on", S) and E.e3_fading(0, None) == (0.0, [])
     check("RESOLVE", all(res) and all(raised) and plain and len(E.e3_fading(None, S)[1]) == 1, f"{res} {raised} {plain}")
+
+    ob, ic, mc, K = cal_world(6)
+    cal, sel = halves(ob)
+    said = {}
+    for nm, kw in (("none", {}), ("given", {"fade_select": E.Att(sel)}), ("off", {"fading": None}), ("rate", {"fading": .5}), ("by hand", {"decay_read": True})):
+        L = []
+        E.calibrate(cal, ic, mc, K, log=lambda *a: L.append(" ".join(map(str, a))), **kw)
+        said[nm] = sum("E3_FADING_NO_SELECT" in x for x in L)
+    check("SAID", E.E3_FADING_NO_SELECT is None and said == {"none": 1, "given": 0, "off": 0, "rate": 0, "by hand": 0}, str(said))
 
     fails = [n for n, ok in RESULTS if not ok]
     print(f"\n{len(RESULTS) - len(fails)} of {len(RESULTS)} pass" + (f"; FAILED: {fails}" if fails else ""))
