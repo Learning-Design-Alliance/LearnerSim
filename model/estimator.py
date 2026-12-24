@@ -322,10 +322,10 @@ def _d_by_freq(d, mc, at, eta, rd, cm, dm, cc, dc, n_min, calls):
 E3_ITEM_POOL = ("eb", 1)        # calibrate(item_pool="default")
 E3_LOADINGS_TAU = None          # calibrate(loadings_tau="default"): K16 off (D0078)
 E3_K16P_TAU = 0.15              # K16's TAU in D0077's calibration (K16P), an option: loadings_tau=E3_K16P_TAU
-E3_EARLIER = {"item_pool": "centre", "loadings_tau": None, "nest": None}   # the calibration before D0077; stored results
-E3_POOL_K16P = {"item_pool": E3_ITEM_POOL, "loadings_tau": E3_K16P_TAU, "nest": None}   # D0077's defaults (pooling, K16P)
-E3_BEFORE_NEST = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": None}   # D0078's calibration (no NEST)
-E3_WITH_NEST = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": "on"}     # D0080's calibration (NEST on)
+E3_EARLIER = {"item_pool": "centre", "loadings_tau": None, "nest": None, "fading": None}   # the calibration before D0077; stored results
+E3_POOL_K16P = {"item_pool": E3_ITEM_POOL, "loadings_tau": E3_K16P_TAU, "nest": None, "fading": None}   # D0077's defaults (pooling, K16P)
+E3_BEFORE_NEST = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": None, "fading": None}   # D0078's calibration (no NEST)
+E3_WITH_NEST = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": "on", "fading": None}     # D0080's calibration (NEST on)
 
 
 def e3_defaults(item_pool, loadings_tau, lik=False, gap_term=None, item_unc=None) -> tuple:
@@ -359,7 +359,8 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
               decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
               item_pool="default", item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
               gap_refit_ftol=None, graph=None, loadings_tau="default", units=None, stage2="cells", cycles=1,
-              mml_workers=1, nest="default", nest_select=None, practice=None, practice_half_life=math.inf) -> Model:
+              mml_workers=1, nest="default", nest_select=None, practice=None, practice_half_life=math.inf, fading="default",
+              fade_select=None) -> Model:
     """Fit items, the population prior and the rivals' parameters on the calibration cohort's answers. item_comp: the
     short items' component tag (-1 for a composite). The filter refit uses the same filter (decay_read) the claims
     will; E3 runs on its own engine ("own"). E1 and E2 use single-component answers.
@@ -425,7 +426,23 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     calibration before D0080 byte for byte; nest={"su2", "sd2"} sets the variances by hand. Where NEST is not built (the
     graph prior, K16 loadings, item variances), and with a grading likelihood or the gap term, "on" resolves to off and
     m.meta["calibrate_defaults"] says so; variances set by hand raise where NEST is not built. nest_select with the
-    level off is not used, and m.meta["calibrate_defaults"] says that too."""
+    level off is not used, and m.meta["calibrate_defaults"] says that too.
+    fading (D0090; "E3's fading read" below): how a forecast fades old evidence. "default" is "on" when fade_select is
+    given (an Att of selection learners, kept apart from the calibration learners) and the lazy read, as before, when it
+    is not. "on" fits the settings of FADING_FIT (the evidence fades before each read; the gap term) and then chooses
+    the fading rate on fade_select (select_fade_rate); m.meta["fade_rate"] holds it and m.meta["fading"] how it was set.
+    A number in [0, 1] sets the rate by hand. None is the lazy read, byte for byte the calibration without this option;
+    decay_read, gap_term and the settings beside them can still be given one by one, and then "default" is off. Where
+    the read is not built or was not read, "default" is off and m.meta["calibrate_defaults"] says so; "on" or a rate
+    raises."""
+    fade_spec, fade_notes = e3_fading(fading, fade_select, decay_read=decay_read, gap_term=gap_term,
+                                      gap_dose_free=gap_dose_free, gap_refit_ftol=gap_refit_ftol,
+                                      lik=GS.GRADE_LIK != "off", item_unc=item_unc, graph=graph,
+                                      loadings_tau=loadings_tau, units=units, practice=practice, nest=nest,
+                                      stage2=stage2, cycles=cycles)
+    if fade_spec is not None:
+        decay_read, gap_term = FADING_FIT["decay_read"], FADING_FIT["gap_term"]
+        gap_dose_free, gap_refit_ftol = FADING_FIT["gap_dose_free"], FADING_FIT["gap_refit_ftol"]
     ns, ns_notes = e3_nest_default(nest, nest_select, lik=GS.GRADE_LIK != "off", gap_term=gap_term, item_unc=item_unc,
                                    graph=graph, loadings_tau=loadings_tau)
     fade = practice_fade(practice_half_life)
@@ -444,7 +461,8 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
         m.meta["practice"] = practice
         if fade is not None:
             m.meta["practice_half_life"] = fade
-    return _apply_nest(m, ns, ns_notes, nest_select, log)
+    m = _apply_nest(m, ns, ns_notes, nest_select, log)
+    return _apply_fading(m, fade_spec, fade_notes, fade_select, log)
 
 
 def _calibrate_cycles(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=print, refit_passes=2,
@@ -682,7 +700,7 @@ def _calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=
 # ---------------------------------------------------------------- E3 family: the filter and its sites
 
 def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine="own", re=None, spare_general=None,
-               loadings=None, graph=None, format_offset=None, nest=None, general_forgetting=None):
+               loadings=None, graph=None, format_offset=None, nest=None, general_forgetting=None, fade_rate=None):
     """The coupled filter (dense prior, one factor) on the attempts: per attempt the predictive P, m, v; the history
     of every (learner, component) evidence after each update (for claim-time posteriors); the clipped-site count.
 
@@ -726,7 +744,11 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
 
     nest (option, off by default; None reads m.meta.get("nest")): a shared learner level plus learner-by-format
     deviations, {"su2", "sd2"}, filtered jointly with E3 (see NEST below). E3 (both 0), the single learner level (sd2 0)
-    and the format offset (su2 0) are its corners. None there too runs E3 unchanged (checks/test_e3_nest.py)."""
+    and the format offset (su2 0) are its corners. None there too runs E3 unchanged (checks/test_e3_nest.py).
+    fade_rate (None reads m.meta.get("fade_rate"), 1 when absent): the forgetting law's retention raised to this power,
+    in [0, 1], wherever the evidence decays: 1 is the law, 0 no fading. A run at a rate below 1 reports it in
+    out["fade_rate"], and its claims decay the same way (sites_at)."""
+    kap = fade_rate_of(m.meta.get("fade_rate", 1.0) if fade_rate is None else fade_rate)
     if m.meta.get("practice") is not None and (
             at.ob.px is None or not np.array_equal(at.ob.px, m.meta["practice"][at.i])):
         raise ValueError("this model counts practice on nodes of its own: filter it on Att(practice_obs(ob, "
@@ -831,6 +853,8 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         Mf = M.astype(float)
         Sc = np.where(M, at.S[idx], 0)
         rr_all = law.r_rows(fst, l, t[:, None] - tl[l], t)
+        if kap != 1.0:
+            rr_all = rr_all ** kap
         qL, sL = q[l], sv[l]
         if decay_read:
             qL, sL = qL * rr_all, sL * rr_all
@@ -916,6 +940,8 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         hist[f_] = v_[fl["a"], fl["slot"]][oo]
     out = {"P": Pout, "m": mout, "v": vout, "J": Jout, "hist": hist, "clipped": int((Jout < 1e-9).sum()),
            "decay_read": bool(decay_read)}
+    if kap != 1.0:
+        out["fade_rate"] = kap
     if spare_general:
         out["spare_general"] = True
     if glaw is not None:
@@ -1978,6 +2004,80 @@ def pick_nest(scores: dict):
     return max(scores, key=lambda k: (round(scores[k], 12), -(k[0] + k[1]), -k[1]))
 
 
+# ---------------------------------------------------------------- E3's fading read: how calibrate sets it (D0090)
+# E3 as first built reads evidence as it was last updated: after a break a forecast does not know that time has passed
+# (the lazy read). The fading read decays the evidence to the answer's time first (decay_read), adds the gap term, and
+# raises the forgetting law's retention to a rate in [0, 1] chosen for the corpus: 1 is ACT-R's law, 0 no fading.
+# The rate is chosen on selection learners by the log loss of one-step forecasts, ties to the larger. Without selection
+# learners there is no rate to use: one fixed rate, the best compromise over the corpora read, did not pass on all of
+# them, so calibrate keeps the lazy read there. The gap term lowers a forecast and never enters the stored state, and a
+# claim does not read it, as before (sites_at, posterior).
+FADE_RATES = (1.0, 0.5, 0.25, 0.1, 0.0)
+FADING_FIT = {"decay_read": True, "gap_term": "step+dose@all", "gap_dose_free": True, "gap_refit_ftol": 1e-10}
+E3_POOL_FADING = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": None, "fading": "on"}   # with fade_select
+
+
+def fade_rate_of(x) -> float:
+    if isinstance(x, (bool, str)) or not 0.0 <= float(x) <= 1.0:
+        raise ValueError(f"fade rate {x!r}: a number in [0, 1]")
+    return float(x)
+
+
+def e3_fading(fading, fade_select=None, decay_read=False, gap_term=None, gap_dose_free=False, gap_refit_ftol=None,
+              lik=False, item_unc=None, graph=None, loadings_tau="default", units=None, practice=None, nest=None,
+              stage2="cells", cycles=1) -> tuple:
+    """Resolve calibrate's fading: (spec, notes), spec None (off), "select" (select_fade_rate on fade_select) or a rate.
+    notes lists a "default" with selection learners that resolved to off, with why."""
+    by_hand = decay_read or gap_term is not None or gap_dose_free or gap_refit_ftol is not None
+    k16 = loadings_tau is not None and not (loadings_tau == "default" and E3_LOADINGS_TAU is None)
+    nested = nest is not None and not (isinstance(nest, str) and nest == "default" and E3_NEST is None)
+    why = ("decay_read or the gap term set by hand" if by_hand else "a grading likelihood" if lik
+           else "the graph prior" if graph is not None else "K16 loadings" if k16
+           else "item variances (item_unc)" if item_unc is not None else "unit levels" if units is not None
+           else "practice counted on its own nodes" if practice is not None else "the nested learner level" if nested
+           else "MML calibration" if stage2 != "cells" or cycles != 1 else None)
+    if fading is None:
+        return None, ([] if fade_select is None else ["fading off: fade_select is not used"])
+    if isinstance(fading, str):
+        if fading not in ("default", "on"):
+            raise ValueError(f"fading {fading!r}: 'default', 'on', None or a rate in [0, 1]")
+        if fading == "default":
+            if fade_select is None:
+                return None, []
+            return (None, [f"fading off: the fading read was not read with {why}"]) if why else ("select", [])
+        if fade_select is None:
+            raise ValueError("fading='on' chooses its rate on fade_select, an Att of selection learners; or give a rate")
+        spec = "select"
+    else:
+        spec = fade_rate_of(fading)
+    if why:
+        raise ValueError(f"fading {fading!r}: the fading read was not read with {why}")
+    return spec, []
+
+
+def select_fade_rate(at: Att, m: Model, rates=FADE_RATES, **filter_kw):
+    """(rate, scores): each rate's mean one-step log likelihood on at, and the best, ties to the larger rate."""
+    scores = {}
+    for k in rates:
+        P = np.clip(run_filter(at, m, fade_rate=k, **filter_kw)["P"], 1e-9, 1 - 1e-9)
+        scores[float(k)] = float((at.y * np.log(P) + (1 - at.y) * np.log(1 - P)).mean())
+    return max(scores, key=lambda k: (scores[k], k)), scores
+
+
+def _apply_fading(m: Model, spec, notes, fade_select, log=print) -> Model:
+    """Set the resolved rate on the finished model (nothing when off)."""
+    if notes:
+        m.meta["calibrate_defaults"] = list(m.meta.get("calibrate_defaults", [])) + list(notes)
+    if spec == "select":
+        rate, scores = select_fade_rate(fade_select, m)
+        m.meta["fade_rate"] = rate
+        m.meta["fading"] = {"source": "select", "n_rows": int(fade_select.n), "scores": scores}
+        log(f"  fading rate chosen on {int(fade_select.n)} selection answers: {rate}")
+    elif spec is not None:
+        m.meta["fade_rate"], m.meta["fading"] = spec, {"source": "by hand"}
+    return m
+
+
 # ---------------------------------------------------------------- E3's nested learner level: how calibrate sets it
 # OFF BY DEFAULT since D0090 (E3_NEST None). Later pre-registered development readings, on other public corpora, found it
 # better overall and worse on a learner's first answers on a component on some of them, which the adoption rule does not
@@ -2402,6 +2502,8 @@ def sites_at(o, l_idx, T, K, read=None):
         ret = 1.0
     else:
         ret = FORGET.claim(ag, pp, ok, TT)
+        if o.get("fade_rate", 1.0) != 1.0:                    # the filter's own rate (D0090)
+            ret = ret ** o["fade_rate"]
     Q = np.where(ok, ag["q"][pp] * ret, 0.0).reshape(nq, K)
     Sv = np.where(ok, ag["s"][pp] * ret, 0.0).reshape(nq, K)
     N = np.where(ok, ag["R"][pp] + 1, 0).reshape(nq, K)

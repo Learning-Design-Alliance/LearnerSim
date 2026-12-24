@@ -6259,6 +6259,14 @@ entries:
     The estimator of learners' knowledge with a quicker, rougher way of updating after each answer, used to
     check that the way of updating does not matter.
   find: "  E3-L  the same"
+- id: FADING
+  kind: model
+  part: estimate
+  name: Older answers count for less
+  text: >-
+    A part of the estimator: before each forecast, what a learner showed long ago is counted for less. How fast it
+    fades is chosen for each set of learners.
+  find: "FADE_RATES = "
 - id: K16
   kind: model
   part: estimate
