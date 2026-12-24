@@ -6,7 +6,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 |---|---:|---|
 | [Help a mechanism climb a rung](#mechanism-rung) | 31 | per rung (`rung-c*.yml`) |
 | [Source a constant](#unsourced-constant) | 194 | `add-source.yml` |
-| [Fill a target's estimand (T1)](#target-estimand) | 31 | `add-source.yml` |
+| [Fill a target's estimand (T1)](#target-estimand) | 6 | `add-source.yml` |
 | [Give a target a fingerprint](#target-fingerprint) | 75 | `rung-c4-data-test.yml` |
 | [Confirm a target's age match](#target-age) | 0 | `add-source.yml` |
 | [Build or score a rival](#rival-unscored) | 57 | `propose-rival.yml` |
@@ -14,7 +14,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | [Grouped work (several registry entries, one issue)](#group) | 2 | per member's kind |
 | [Maintenance and release work](#maintenance) | 8 | none |
 
-419 issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
+394 issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
 
 ## Help a mechanism climb a rung
 
@@ -261,36 +261,11 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 
 | target | role | ladder | fields not established | source |
 |---|---|---|---|---|
-| AT4_r | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| D1_interactivity | held-out | T0 | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Withheld until the study it comes from is published; the setting stands as set. |
-| D1_trap | held-out | T0 | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Withheld until the study it comes from is published; the setting stands as set. |
-| G2_heavy_ts | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| G2_partial | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
 | G2_share_time | diagnostic | T0 | reliability | Ocumpaugh, J., Baker, R. S. J. d., Gaudino, S., Labrum, M. J., & Dezendorf, T. (2013). Field observations of engagement in Reasoning Mind. In Artificial Intell… |
-| G4_map | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| G4_skip | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| G4_wa | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| IAFM_delta | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| IAFM_delta_positive | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| IAFM_theta | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| IAFM_theta_below_mastery | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| KPa_intuitive | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
 | KPc_second_ord | diagnostic | T0 | reliability, timing_lag | Steinle & Stacey 2003, Fig. 3 (grades 4-6, density reconstructed) |
-| KPg_gap | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| LC_rho | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
 | M1_prevail_ratio | diagnostic | T0 | reliability | Levin, I., & Druyan, S. (1993). When sociocognitive transaction among peers fails: The case of misconceptions in science. Child Development, 64(5), 1571-1591.… |
-| N2_bottom | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| NWa_r | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P1_gain_1101b | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P1_share_1101b | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
 | P5_item_repeat | tuned | T0 | unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Withheld until the study it comes from is published; the setting stands as set. |
-| P7_level_ratio | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P8_pre_gain | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P8_pre_post | diagnostic | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P8_pre_post_dis | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
 | SM_slope | tuned | T0 | reliability | TIMSS & PIRLS International Study Center (2020). Methods and Procedures: TIMSS 2019 Technical Report, chapter 10 (Exhibit 10.7, p. 10.15) and Appendix 10D (pp.… |
-| TF_ratio | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| TK_trap | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
 | persistence_1y | diagnostic | T0 | reliability | Chetty, R., Friedman, J. N., & Rockoff, J. E. (2014). Measuring the impacts of teachers II: Teacher value-added and student outcomes in adulthood. American Eco… |
 
 ## Give a target a fingerprint
@@ -479,8 +454,8 @@ None open.
 
 | issue | entries | note |
 |---|---|---|
-| Import the estimands and age matches established for 226 target-ladder entries | 72 | Each of these targets has had its estimand fields and its age match established from its source, recorded outside the registry so far. Import them into the target registry (a band review where a band would move), and these entries leave the list. |
-| 78 unsourced constants move no fitting target (low priority) | 77 | A one-at-a-time screen moved each of these constants across a plausible range and no fitting target moved beyond the screen's threshold. A source for any of them is welcome but will not change the calibration, so they are one issue rather than one each. KN_K joined on 3 Dec 2026 (issue 140). Across 6 to 24 it moves the accuracy of a learner who knows the item by under .001. |
+| State the estimand fields still open for 25 targets | 25 | Each target here has at least one field that says what its source measured and is still empty. Fill it from the cited paper, with its page, or record that the paper does not report it. The fields established earlier are in the registry, and a field recorded as not reported in a source read in full is no longer listed. |
+| 76 unsourced constants move no fitting target (low priority) | 76 | A one-at-a-time screen moved each of these constants across a plausible range and no fitting target moved beyond the screen's threshold. A source for any of them is welcome but will not change the calibration, so they are one issue rather than one each. KN_K joined on 3 Dec 2026 (issue 140). Across 6 to 24 it moves the accuracy of a learner who knows the item by under .001. |
 
 ## Maintenance and release work
 
