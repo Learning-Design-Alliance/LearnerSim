@@ -882,6 +882,40 @@ def tuned_by(reg: dict | None = None) -> dict:
     return {k: {f["constant"] for f in e.get("fitted_by") or []} for k, e in entries(reg).items() if e.get("role") == "tuned"}
 
 
+REPEAT_FIELD = "repeats_held_out"
+REPEAT_MARK = "repeats a held-out test: not scored, and may not choose, size or refuse anything"
+
+
+def repeat_keys(reg: dict | None = None) -> set:
+    """Tuned rows that measure what a held-out test measures (D0092). They keep the role, which records that a constant
+    was fitted to them; no scorer counts them and no fit, fast target or veto may use them."""
+    reg = load() if reg is None else reg
+    return {k for k, e in entries(reg).items() if e.get(REPEAT_FIELD)}
+
+
+def repeat_problems(ents: dict) -> list:
+    import target_grades as TG
+    P = []
+    for k, e in sorted(ents.items()):
+        if REPEAT_FIELD not in e:
+            continue
+        if e[REPEAT_FIELD] != REPEAT_MARK:
+            P.append(f"{k}: {REPEAT_FIELD} must read exactly {REPEAT_MARK!r}")
+        if e.get("role") != "tuned":
+            P.append(f"{k}: marked {REPEAT_FIELD} but its role is {e.get('role')}, not tuned")
+        if TG.counts_as_test(e):
+            P.append(f"{k}: marked {REPEAT_FIELD} but its grades make it an acceptance test, so its harm could veto")
+    return P
+
+
+def inside_counts(means: dict, ents: dict) -> dict:
+    """{scored, with_repeats}: (inside, read) over the tuned rows with a mean, without and with the marked rows."""
+    ins = {k: float(e["band"][0]) <= float(means[k]) <= float(e["band"][1]) for k, e in ents.items()
+           if e.get("role") == "tuned" and k in means}
+    kept = [v for k, v in ins.items() if not ents[k].get(REPEAT_FIELD)]
+    return {"scored": (sum(kept), len(kept)), "with_repeats": (sum(ins.values()), len(ins))}
+
+
 def check(reg: dict) -> list:
     import score as S
     T = _T()
@@ -1007,6 +1041,7 @@ def check(reg: dict) -> list:
                 P.append(f"{k}: a fit record ({c}: {fits[k][c][:80]}) uses this row, so it is tuned, not {role}")
             elif c not in named:
                 P.append(f"{k}: fitted_by does not name {c} ({fits[k][c][:80]})")
+    P += repeat_problems(ents)
     P += scorer_problems(reg)
     for f, where, what in gated_rows_problems():  # 
         P.append(f"{f} ({where}): a names-only gated-row file holds {what}; it is refused and counts as an outcome record")
@@ -1172,6 +1207,7 @@ def summary(reg: dict) -> str:
     lines = [f"{len(ents)} targets; {len(prov)} provisional (mapping incomplete), {len(ents) - len(prov)} complete",
              "by type: " + ", ".join(f"{k} {v}" for k, v in c(lambda e: e.get("type")).most_common()),
              "by role: " + ", ".join(f"{k} {v}" for k, v in c(lambda e: e.get("role")).most_common()),
+             f"tuned and not scored (they repeat a held-out test): {', '.join(sorted(repeat_keys(reg))) or 'none'}",
              "by age status: " + ", ".join(f"{k} {v}" for k, v in c(lambda e: e.get("age_status")).most_common()),
              "provisional by role: " + ", ".join(f"{k} {v}" for k, v in collections.Counter(
                  ents[k].get("role") for k in prov).most_common()),

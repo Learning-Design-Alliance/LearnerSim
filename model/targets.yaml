@@ -5844,6 +5844,7 @@ entries:
     value: 'yes'
     basis: moved (|z| >= 3) by 4 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: tuned
+  repeats_held_out: 'repeats a held-out test: not scored, and may not choose, size or refuse anything'
   role_basis: 'fitted: GOAL_SCALE (traces/goal_refit.py; out/audit/goal-refit.txt (distance to band centres; choice .30, unchanged))'
   fitted_by:
   - constant: GOAL_SCALE
@@ -8845,6 +8846,7 @@ entries:
     value: 'yes'
     basis: moved (|z| >= 3) by 6 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: tuned
+  repeats_held_out: 'repeats a held-out test: not scored, and may not choose, size or refuse anything'
   role_basis: 'fitted: GOAL_SCALE (traces/goal_refit.py; out/audit/goal-refit.txt (distance to band centres; choice .30, unchanged))'
   fitted_by:
   - constant: GOAL_SCALE
@@ -9205,6 +9207,7 @@ entries:
     value: 'yes'
     basis: moved (|z| >= 3) by 4 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: tuned
+  repeats_held_out: 'repeats a held-out test: not scored, and may not choose, size or refuse anything'
   role_basis: 'fitted: GOAL_SCALE (traces/goal_refit.py; out/audit/goal-refit.txt (distance to band centres; choice .30, unchanged))'
   fitted_by:
   - constant: GOAL_SCALE
