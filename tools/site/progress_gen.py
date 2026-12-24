@@ -30,6 +30,8 @@ LEVELS = [  # (V1 rung, V1 name, plain name, plain meaning)
  ("C5", "tested", "Passed a test on new data", "A prediction registered in advance passed on fresh simulations or on a public dataset it never saw."),
  ("C6", "robust", "Passed again on a second dataset", "The same test passed on a second dataset."),
 ]
+# the target registry as released with 1.2.0: fixed, whatever the registry holds now
+V120_TARGETS = {"total": 161, "tuned": 51, "held": 45, "diag": 65}
 R = {"none": 0, "C0": 1, "C1": 2, "C2": 3, "C3": 4, "C4": 5, "C5": 6, "C6": 7}
 NAME = {0: "Not yet stated", **{i + 1: l[2] for i, l in enumerate(LEVELS)}}
 # (id, plain name, layer, rung at 1.2.0, rivals recorded at 1.2.0, what the next level needs, in words)
@@ -150,6 +152,13 @@ def targets():
     gaps = [(k, int(v)) for k, v in re.findall(r"(\w+) (\d+)", out.split("needs all of")[1].split(":", 1)[1].split("\n")[0])]
     assert [r[0] for r in reach] == ["T0", "T1", "T2", "T3", "T4"], reach
     return dict(total=total, reach=reach, firm=int(fm.group(2)), soft=int(fm.group(3)), gaps=gaps)
+
+
+def target_roles():
+    """How many targets hold each role now: the same registry, and so the same counts, as the explorer's target list."""
+    sys.path.insert(0, str(ROOT / "model"))
+    import targets_files
+    return collections.Counter(t.get("role") for t in targets_files.load(ROOT / "model")["entries"])
 
 
 def settings():
@@ -343,7 +352,7 @@ def section_targets(tg):
 <p>A target reaches "what it measures is written down" only when all nine parts are established. The parts still missing,
   with the number of targets missing each: {gaps}.</p>
 <p>Age is not a rung: the simulator can be run at a study's own ages, so a finding from older learners is read at their
-  ages rather than excluded. The registry pinned with version 1.2.0 holds 161 targets: 51 tuned, 45 held out and 65
+  ages rather than excluded. The registry pinned with version 1.2.0 holds {V120_TARGETS["total"]} targets: {V120_TARGETS["tuned"]} tuned, {V120_TARGETS["held"]} held out and {V120_TARGETS["diag"]}
   diagnostic (<a href="methods.html#targets">the methods page</a> has the 1.2.0 account).</p>
 </div></details>
 </section>'''
@@ -771,6 +780,11 @@ def home_figures():
         "src_named": FIG["sources_explorer"]["value"]["sources"], "articles": n(FIG["articles_registered"]["value"]),
         "issues_open": len(ISSUES["issues"]),
     }
+    roles = target_roles()
+    assert sum(roles.values()) == tg["total"] and set(roles) == {"tuned", "held-out", "diagnostic"}, roles
+    for k, role in (("tuned", "tuned"), ("held", "held-out"), ("diag", "diagnostic")):
+        out[f"role_{k}"], out[f"role_{k}_w"] = roles[role], f"{100 * roles[role] / tg['total']:.1f}"
+    out.update({f"v120_{k}": v for k, v in V120_TARGETS.items()})
     for k in ("sourced", "fitted", "judgement", "structural"):  # bar widths, in percent of all settings
         out[f"set_{k}_w"] = f'{100 * r[k] / st["total"]:.1f}'
     for k, v, _ in tg["reach"]:
