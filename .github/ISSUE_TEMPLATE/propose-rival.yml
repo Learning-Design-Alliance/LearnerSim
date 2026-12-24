@@ -1,34 +1,39 @@
-name: Propose or test a rival form
-description: A different form for a mechanism the model has, built behind an off switch and tested against the default.
-title: "Rival: <mechanism id> - <rival name>"
-labels: ["kind:rival", "rung:C3"]
+name: Question a mechanism
+description: You think one of the model's explanations is wrong, or you know another that could be true instead.
+title: "Rival: <the mechanism> - <your explanation, in a few words>"
+labels: ["kind:rival"]
 body:
   - type: markdown
     attributes:
-      value: >
-        A rival is adopted only by the monthly validation, never by its own pull request. It merges as a switch that is
-        off by default and leaves the fast tier byte-identical when off, with its own identity test and plant.
+      value: |
+        Plain words are enough. The [theory page](https://sim.learningdesignalliance.org/theory.html) says what each mechanism claims today. If you can write Python, [one small file](https://github.com/Learning-Design-Alliance/LearnerSim/blob/dev/contributing/rivals/README.md) says it more exactly.
   - type: input
     id: mechanism
-    attributes: {label: Mechanism id (model/mechanisms.yaml)}
+    attributes:
+      label: Which mechanism?
+      description: Its name on the theory page, or your own words for it.
+      placeholder: Remembering particular questions
     validations: {required: true}
   - type: textarea
     id: form
     attributes:
-      label: The rival form
-      description: The equation or rule, what it replaces, and its source (author, year, location).
+      label: What does the model say, and what do you say instead?
+      description: Add the formula if you have one.
     validations: {required: true}
   - type: textarea
     id: prediction
     attributes:
-      label: What tells it apart
-      description: The statistic or data pattern where it and the current form (and the other rivals) disagree, with the sign of the disagreement.
+      label: What would tell the two apart?
+      description: Something you could observe where the two disagree, and which way each one goes. "I do not know" is allowed; it is the hard part.
+      placeholder: "Ask the same questions again after five years. The model says almost nothing is left. I say about a third is."
     validations: {required: true}
   - type: textarea
-    id: test
+    id: source
     attributes:
-      label: The pre-registered rival test
-      description: "Two questions, both answered: is the default rejected against the family; which alternative leads. Targets read, seeds (development only), verdict strings."
-  - type: input
-    id: switch
-    attributes: {label: Proposed switch name and its off value}
+      label: Who has argued or shown this?
+      description: Papers, with DOIs if you have them. Your own experience counts too; say that it is that.
+  - type: dropdown
+    id: build
+    attributes:
+      label: Would you like to write it in code?
+      options: ["Yes, or with an AI agent", "No, please do that part"]

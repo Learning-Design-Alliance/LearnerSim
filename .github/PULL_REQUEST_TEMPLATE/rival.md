@@ -1,29 +1,22 @@
-## A rival form behind a switch
+## A rival rule
 
-Closes #<issue>
+Closes #<issue, if there is one>
 
-- Mechanism and rival:
-- Switch name and off value:
-- Identity test (off = byte-identical) and the plant added to checks/plants.yaml:
-- Rival test: experiments/<id>/ (plan committed before results); Q1 (default rejected?) and Q2 (which leads?) with the verdict strings as registered:
+- The mechanism, and what the rival says instead:
+- What would tell them apart:
+- [ ] One file in `contributing/rivals/`; nothing in the model changes, **or**
+- [ ] In the simulator behind a setting that is off: its name, its off value, and its test file:
+- A planned test, if there is one: `experiments/<id>/`, the plan committed before any result:
 
-## Checks (CI runs all of these; run them locally first)
+## Checks
 
-- [ ] `python3 tools/namecheck.py .` finds nothing
-- [ ] `python3 tools/check_targets_reads.py` passes
-- [ ] `python3 checks/fast_tier.py` passes (IDENTITY byte-identical unless this change says why not)
-- [ ] `python3 checks/estimator_smoke.py` passes
-- [ ] `python3 tools/check_prereg.py` passes (a study's plan was committed before its results)
-- [ ] `python3 tools/check_band_review.py` lists no guarded change, or a band review is linked below
-- [ ] `python3 tools/check_wiki_refs.py` run; any figure this change cites has, or is getting, its learning-wiki record
+- [ ] `python3 tools/check_my_change.py` says Ready. If something is left, say what: asking here is fine.
 
-## Band review (only if a band, target, fast target, plant or reference changes)
+## If it touches the model
 
-Link: <!-- an issue or document with the review; a maintainer adds the band-review label -->
+- [ ] With the default settings, every number is the same as before. A new rule sits behind a setting that is off.
+- [ ] If it changes what the model is judged against (a band, a target, a planted effect, a stored reference), the written
+  review is linked here: <!-- a label is then needed; from a fork you cannot add it, so a maintainer does -->
+- [ ] If it would change a default: it says so here. That waits for the maintainers' validation and needs a decision record.
 
-## Model outputs
-
-- [ ] This change moves no model output (defaults byte-identical), **or** it is a switch that is off by default
-- [ ] If it would move the release base: it says so here; it waits for the monthly validation and needs a D-record
-
-Who did the work (a person, or an agent and who ran it):
+**Who did the work, and how to credit them** (a person; or an AI tool, and who ran it):
