@@ -99,11 +99,12 @@ jobs:
       - name: The graph analysis runs on the public registry, held-out targets' sealed harnesses skipped (model/graph_analysis.py)
         working-directory: model
         run: python3 graph_analysis.py > /dev/null
-      - name: The committed site pages and explorer match a fresh build (tools/site/build.py, tools/build_explorer.py)
+      - name: The committed site pages, explorer and component appendix match a fresh build (tools/site/build.py, tools/build_explorer.py, model/release/component_appendix.py)
         run: |
           python3 tools/site/build.py --check
           python3 tools/build_explorer.py --check
           python3 checks/test_site_targets.py
+          python3 model/release/component_appendix.py --check
   state-estimator-smoke:
     if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
     runs-on: ubuntu-24.04

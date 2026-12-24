@@ -20,15 +20,15 @@ Built by blind_excerpts.py. Grade from this file and the primary papers it names
 - estimand.observed_or_latent: observed residual (probability scale, standardised)
 - age_status: unspecified
 - age_note: XES3G5M is a primary-school mathematics platform (TAL Education); learner ages are not in the corpus; not in the age catalogue
-- uncertainty.source_se: 95% learner-bootstrap interval [+0.02795, +0.04518] on +0.0370 (500 resamples), 91,925 session pairs. One corpus only: the replication corpus is reserved, so no between-corpus spread enters the band
+- uncertainty.source_se: Withheld until the study it comes from is published; the setting stands as set.
 - uncertainty.reference_reliability: unspecified: a residual correlation has no test-retest reference; the study's ceiling is its own model-world null (see estimand.estimator)
 
 ## Clauses to grade
 
 Grade each clause below by its id (evidence grade firm | soft | hazy | contested, with its codes). If the source supports a clause not listed, add it with a new id from dir, size, no-effect, interaction, ordering and say it is new.
 
-- `dir`: a learner's session-level surprise (the session's mean standardised residual) correlates positively with the same learner's next session's
-- `size`: that session-to-session correlation is small, below .05 (about +0.037, 95% CI +0.028 to +0.045): state barely carries across sessions
+- `dir`: Withheld until the study it comes from is published; the setting stands as set.
+- `size`: Withheld until the study it comes from is published; the setting stands as set.
 
 ## Literature-note passages (filtered)
 

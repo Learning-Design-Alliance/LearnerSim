@@ -122,8 +122,8 @@ constant (MEM_FAST_DAYS), not the form. Multiscale predicts the same fast decay,
 **Observable.** Correlation of a learner's surprise (residual) on the same item met again, binned by the lag between
 meetings: < 1 day, 1–7 days, > 7 days.
 
-**Data.** Held: `a separate study` R1 (XES3G5M +0.028 [+0.010, +0.045]; ASSISTments +0.061
-[+0.010, +0.107]; floor passed), pooled over lags; a lag-binned re-read is registrable on the same corpora. Literature:
+**Data.** Held: `a separate study` R1 (XES3G5M and ASSISTments; the estimates are withheld until the
+study is published), pooled over lags; a lag-binned re-read is registrable on the same corpora. Literature:
 TC1 (Estes, Hopkins & Crothers 1960, two tests 2 and 5 minutes apart without feedback: P(c2 | c1) ≈ .71, P(c2 | w1)
 ≈ .09; PREREGISTRATION l.700, registrable from the source).
 
@@ -198,7 +198,7 @@ PREREGISTRATION. The null and the conditions are written.
    "run question"; J1 and J2 are not mentioned. The lag-binned R1 signature leaves out that v7p5 re-encodes u at study
    (PREREGISTRATION l.848). On a platform with feedback, a re-meeting can reset u whatever the lag, so the decay that
    v7p5 predicts with lag has to be stated net of re-encoding. The thresholds (≥ 0.03 decay, ±0.02 agreement) sit at the
-   size of the pooled effect (0.028 on XES3G5M), and they need a detection floor at a planted τ = 1 day before either
+   size of the pooled effect (withheld until its study is published), and they need a detection floor at a planted τ = 1 day before either
    side can be sunk. The re-scope proposal (move the rival to the response mechanism) is reasonable. It is a reviewer's
    decision, so the rung blocker "v7p5 not in world.py" stays open until it is made.
 4. **The null is not reconciled with the record.** The record's own harness note says the literal null
