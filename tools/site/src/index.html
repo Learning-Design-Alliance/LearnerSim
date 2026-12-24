@@ -127,13 +127,15 @@
 </div>
 <div class="panels">
   <div class="card">
-    <h3>Version 1.2.0's 161 [[target|targets]]</h3>
-    <div class="stack" aria-hidden="true"><i class="k1" style="width:31.7%"></i><i class="k2" style="width:28.0%"></i><i class="k4" style="width:40.4%"></i></div>
-    <p class="key small"><span><i class="k1"></i><a href="explorer.html#targets?role=tuned">51 tuned</a></span>
-      <span><i class="k2"></i><a href="explorer.html#targets?role=held-out">45 held out</a></span><span><i class="k4"></i><a href="explorer.html#targets?role=diagnostic">65 reported only</a></span></p>
+    <h3>The {{tg_total}} [[target|targets]] now</h3>
+    <div class="stack" aria-hidden="true"><i class="k1" style="width:{{role_tuned_w}}%"></i><i class="k2" style="width:{{role_held_w}}%"></i><i class="k4" style="width:{{role_diag_w}}%"></i></div>
+    <p class="key small"><span><i class="k1"></i><a href="explorer.html#targets?role=tuned">{{role_tuned}} tuned</a></span>
+      <span><i class="k2"></i><a href="explorer.html#targets?role=held-out">{{role_held}} held out</a></span><span><i class="k4"></i><a href="explorer.html#targets?role=diagnostic">{{role_diag}} reported only</a></span></p>
     <p class="small muted">A target is a finding the model must reproduce, with a range set from its source
-      before the model is read. Some are [[tuned-target|tuned]] and some [[held-out|held out]]. Most are published; the
-      programme computed 27 of them from public datasets. <a href="explorer.html#targets?role=">List all 161</a></p>
+      before the model is read. Some are [[tuned-target|tuned]] and some [[held-out|held out]].
+      <a href="explorer.html#targets?role=">List all {{tg_total}}</a></p>
+    <p class="small muted">Version 1.2.0 was read against {{v120_total}}: {{v120_tuned}} tuned, {{v120_held}} held out and {{v120_diag}} reported
+      only. Most are published; the programme computed 27 of them from public datasets.</p>
   </div>
   <div class="card">
     <h3>How far each of the {{tg_total}} targets is trusted now</h3>
@@ -265,7 +267,7 @@
 <p class="eyebrow">Where it is weak</p>
 <h2 id="left">The gaps we know about</h2>
 <ul class="stats wide">
-  <li><b>33 <small>/ 161</small></b><span>targets from learners of the simulated ages, in version 1.2.0 (45 more in
+  <li><b>33 <small>/ {{v120_total}}</small></b><span>targets from learners of the simulated ages, in version 1.2.0 (45 more in
     part)</span></li>
   <li><b>0</b><span>targets graded by a person; two families of AI model graded them</span></li>
   <li><b>{{ds_held}}</b><span>datasets held out for later tests, now; most practice records are mathematics
