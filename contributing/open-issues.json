@@ -609,8 +609,6 @@
    "load_bearing": false,
    "used_as": "world.py: An unmastered component poses 1 + E_INNER * (1 - theta/L) elements, as in a separate study (prompted by P4: in v0 a novice was never overloaded).",
    "line": 684,
-   "targets_moved": 64,
-   "largest_move": 37.7,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -633,8 +631,6 @@
    "load_bearing": true,
    "used_as": "failure shrink: a new day's first failed retrieval of a component multiplies its half-life by SP_FAIL",
    "line": 900,
-   "targets_moved": 60,
-   "largest_move": 39.0,
    "would_source": "A delayed test that compares a failed attempt plus the answer with no practice. The search is in issue 35."
   },
   {
@@ -656,8 +652,6 @@
    "load_bearing": false,
    "used_as": "world.py: **Response.** eta = A(C) - delta + memory + idiosyncratic(learner, item) + ZETA * tau - GAMMA_R * overload + context familiarity (rich tasks) + support, with C = 0.5 min + 0.5 mean over the…",
    "line": 382,
-   "targets_moved": 58,
-   "largest_move": 9.7,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -679,8 +673,6 @@
    "load_bearing": false,
    "used_as": "choose(): share of composite items",
    "line": 952,
-   "targets_moved": 54,
-   "largest_move": 7.6,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -702,8 +694,6 @@
    "load_bearing": false,
    "used_as": "world.py line 522 (v5b); no description beyond the code",
    "line": 738,
-   "targets_moved": 52,
-   "largest_move": 58.3,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -725,8 +715,6 @@
    "load_bearing": false,
    "used_as": "world.py: **Practice.** Each attempt trains the components the item needs, by G * effort * exp(-GAMMA_L * overload) * (1 - theta/L).",
    "line": 381,
-   "targets_moved": 52,
-   "largest_move": 11.6,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -748,8 +736,6 @@
    "load_bearing": false,
    "used_as": "world.py: - A failure put down to ability lowers self-concept (AB_BETA), raises performance-avoidance (AB_PAV) and lowers effort in the domain by HELP_TAU, decaying by HELP_DECAY a day (helplessness;",
    "line": 795,
-   "targets_moved": 52,
-   "largest_move": 23.4,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -771,8 +757,6 @@
    "load_bearing": false,
    "used_as": "starting level theta = START_SCALE k_tilde exp(START_H h); theta0 is also the forgetting floor's lower bound",
    "line": 934,
-   "targets_moved": 52,
-   "largest_move": 13.5,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -794,8 +778,6 @@
    "load_bearing": false,
    "used_as": "world.py line 512 (v5a); no description beyond the code",
    "line": 725,
-   "targets_moved": 46,
-   "largest_move": 7.6,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -817,8 +799,6 @@
    "load_bearing": false,
    "used_as": "world.py: Each learner has a stable propensity to game and to harvest answers, added to those behaviours' logits (spread GAME_DISP_SD, HARV_DISP_SD).",
    "line": 749,
-   "targets_moved": 46,
-   "largest_move": 36.2,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -840,8 +820,6 @@
    "load_bearing": false,
    "used_as": "share of limit at which a component counts as automated (known state, load, behaviour)",
    "line": 572,
-   "targets_moved": 45,
-   "largest_move": 16.6,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -863,8 +841,6 @@
    "load_bearing": false,
    "used_as": "choose(): share of practice on the newest component",
    "line": 952,
-   "targets_moved": 45,
-   "largest_move": 11.7,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -886,8 +862,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Learning rate. rate = exp(RATE_B * b + RATE_V * mean value) scales lesson and practice gains: capacity sets how fast expertise is gained (Stern 2017), and motivation, which follows self-c…",
    "line": 683,
-   "targets_moved": 45,
-   "largest_move": 10.8,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -909,8 +883,6 @@
    "load_bearing": false,
    "used_as": "world.py line 506 (v0, set before any run); no description beyond the code",
    "line": 712,
-   "targets_moved": 44,
-   "largest_move": 7.1,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -932,8 +904,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Goals act through behaviour: effort rises with mastery and falls with work avoidance; help requests rise with mastery and fall with performance-avoidance; gaming comes in bursts (mean GAM…",
    "line": 738,
-   "targets_moved": 41,
-   "largest_move": 22.6,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -955,8 +925,6 @@
    "load_bearing": false,
    "used_as": "world.py line 510 (v5a); no description beyond the code",
    "line": 723,
-   "targets_moved": 41,
-   "largest_move": 33.6,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -978,8 +946,6 @@
    "load_bearing": false,
    "used_as": "world.py: An attempt's gain is multiplied by 1 for a success through recall and FAIL_LEARN for a failure (feedback still teaches) or a success through recognition alone.",
    "line": 764,
-   "targets_moved": 40,
-   "largest_move": 5.2,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -1002,8 +968,6 @@
    "load_bearing": true,
    "used_as": "forgetting floor of a component: max(theta0, FLOOR_FRAC * peak); familiarity's floor is min(FLOOR_FRAC * ROLE_FLOOR_FAM, 1) * fam_peak",
    "line": 379,
-   "targets_moved": 40,
-   "largest_move": 24.5,
    "would_source": "Retention of school mathematics in children after several months. The search is in issue 37."
   },
   {
@@ -1026,8 +990,6 @@
    "load_bearing": true,
    "used_as": "spacing gain: a new day's first successful retrieval multiplies a component's half-life by 1 + SP_G2 (1 - R), R = 1 / (1 + gap / half)",
    "line": 900,
-   "targets_moved": 40,
-   "largest_move": 22.7,
    "would_source": "Assigned gaps with a delayed test, on skills and not only vocabulary. The search is in issue 38."
   },
   {
@@ -1049,8 +1011,6 @@
    "load_bearing": false,
    "used_as": "world.py: MIS_PER_DOMAIN components per taught domain carry an intuitive misconception, held by MIS_PREV of learners at a strength mu.",
    "line": 723,
-   "targets_moved": 39,
-   "largest_move": 9.2,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -1072,8 +1032,6 @@
    "load_bearing": false,
    "used_as": "intrinsic mutualism growth per school day r theta (1 - theta / L)",
    "line": 374,
-   "targets_moved": 38,
-   "largest_move": 7.4,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1096,8 +1054,6 @@
    "load_bearing": true,
    "used_as": "effort lost after an ability-attributed failure (helplessness), decaying by HELP_DECAY a day",
    "line": 795,
-   "targets_moved": 37,
-   "largest_move": 7.4,
    "would_source": "A study that assigns the reason given for a failure, varies how many come in a row, and tests the next day. The search is in issue 42."
   },
   {
@@ -1119,8 +1075,6 @@
    "load_bearing": false,
    "used_as": "world.py: On a trap item the misconception answers instead of the correct schema with probability sigmoid(MIS_K (mu - share of limit)); feedback on a trap error weakens mu in proportion to the correc…",
    "line": 723,
-   "targets_moved": 37,
-   "largest_move": 19.3,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1142,8 +1096,6 @@
    "load_bearing": false,
    "used_as": "a recalled success multiplies the component half-life by 1 + R30_RET_HALF (1 - p) on any day",
    "line": 390,
-   "targets_moved": 37,
-   "largest_move": 16.2,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1165,8 +1117,6 @@
    "load_bearing": false,
    "used_as": "world.py: - A teacher who knows the misconception raises the cue weekly in both framings (SC_REF, toward SC_MAX).",
    "line": 880,
-   "targets_moved": 37,
-   "largest_move": 23.8,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -1189,8 +1139,6 @@
    "load_bearing": true,
    "used_as": "spectral radius of the coupling matrix M = scale (Omega Omega^T + M0), zero diagonal set before normalising",
    "line": 372,
-   "targets_moved": 36,
-   "largest_move": 23.1,
    "would_source": "Kievit et al.'s (2017) two-wave model fitted to simulated scores, or assigned practice in one skill and a test of another. The search is in issue 36."
   },
   {
@@ -1212,8 +1160,6 @@
    "load_bearing": false,
    "used_as": "the ceiling's shared learner factor general = CEIL_B b + CEIL_H h, cross-topic correlation without coupling",
    "line": 950,
-   "targets_moved": 35,
-   "largest_move": 4.3,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1235,8 +1181,6 @@
    "load_bearing": false,
    "used_as": "world.py: A help request goes to the most able friend PEER_SHARE of the time.",
    "line": 750,
-   "targets_moved": 35,
-   "largest_move": 18.5,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -1258,8 +1202,6 @@
    "load_bearing": false,
    "used_as": "world.py: Effort gains IDC * identity * yesterday's difficulty: difficulty read as identity-congruent raises effort, incongruent lowers it (Oyserman et al. 2006).",
    "line": 760,
-   "targets_moved": 34,
-   "largest_move": 6.4,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -1281,8 +1223,6 @@
    "load_bearing": false,
    "used_as": "world.py: A success through recall teaches more the less likely it was: gain x (1 + RE_C (1 - p)) / (1 + RE_C / 2), p being the item's chance of success in its format.",
    "line": 791,
-   "targets_moved": 34,
-   "largest_move": 7.6,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1304,8 +1244,6 @@
    "load_bearing": false,
    "used_as": "centre of the encoding sigmoid and of the anchored half-life exponent (A - ENC_MID)",
    "line": 724,
-   "targets_moved": 33,
-   "largest_move": 6.5,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1327,8 +1265,6 @@
    "load_bearing": false,
    "used_as": "world.py: A multiple-choice item is answered by recall q or, failing that, by recognition: P = 0.25 + 0.75 (q + (1 - q) FAM_REC f).",
    "line": 764,
-   "targets_moved": 33,
-   "largest_move": 23.4,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1350,8 +1286,6 @@
    "load_bearing": false,
    "used_as": "world.py line 513 (v5a); no description beyond the code",
    "line": 726,
-   "targets_moved": 33,
-   "largest_move": 86.5,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -1373,8 +1307,6 @@
    "load_bearing": false,
    "used_as": "world.py: On a trap item the misconception answers instead of the correct schema with probability sigmoid(MIS_K (mu - share of limit)); feedback on a trap error weakens mu in proportion to the correc…",
    "line": 723,
-   "targets_moved": 32,
-   "largest_move": 5.8,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1397,8 +1329,6 @@
    "load_bearing": true,
    "used_as": "weekly relaxation rate of self-concept toward its target (base rule and the V8E2 rule, rho_S)",
    "line": 680,
-   "targets_moved": 32,
-   "largest_move": 32.8,
    "would_source": "A week-by-week measure of self-concept in children. The search is in issue 34."
   },
   {
@@ -1420,8 +1350,6 @@
    "load_bearing": false,
    "used_as": "world.py line 393 comment: share of the learner-level ceiling variance moved to broad aptitudes (quantitative, verbal); own stream",
    "line": 569,
-   "targets_moved": 31,
-   "largest_move": 5.9,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -1443,8 +1371,6 @@
    "load_bearing": false,
    "used_as": "world.py: Before answering, a learner may ask for a hint when success looks unlikely; a hint removes two unautomated elements, supplies knowledge worth HINT_BOOST logits (v5a2: in v5a a hint only low…",
    "line": 726,
-   "targets_moved": 31,
-   "largest_move": 2.8,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1466,8 +1392,6 @@
    "load_bearing": false,
    "used_as": "world.py: Each class's teacher knows each misconception with probability TEACHER_KNOWS and, for a taught component whose misconception they know, teaches against it weekly.",
    "line": 750,
-   "targets_moved": 31,
-   "largest_move": 7.5,
    "would_source": "A study that gives one value (its range is already sourced)"
   },
   {
@@ -1489,8 +1413,6 @@
    "load_bearing": false,
    "used_as": "world.py line 534 (v5d: belonging, identity, agency (set before any v5d run)); no description beyond the code",
    "line": 758,
-   "targets_moved": 30,
-   "largest_move": 4.4,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1512,8 +1434,6 @@
    "load_bearing": false,
    "used_as": "share of limit every component of a hyperedge must pass before a chunk can form",
    "line": 571,
-   "targets_moved": 30,
-   "largest_move": 5.9,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1535,8 +1455,6 @@
    "load_bearing": false,
    "used_as": "world.py: Before answering, a learner may ask for a hint when success looks unlikely; a hint removes two unautomated elements, supplies knowledge worth HINT_BOOST logits (v5a2: in v5a a hint only low…",
    "line": 726,
-   "targets_moved": 30,
-   "largest_move": 8.6,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -1558,8 +1476,6 @@
    "load_bearing": false,
    "used_as": "world.py: After each error a learner stops that domain's practice for the day with chance sigmoid(Q0 + Q_RUN x error run + Q_AB x [ability attribution] - Q_PI x conscientiousness - Q_MAP x mastery go…",
    "line": 796,
-   "targets_moved": 30,
-   "largest_move": 16.3,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -1582,8 +1498,6 @@
    "load_bearing": true,
    "used_as": "weight of the daily state tau in the response logit (practice and tests)",
    "line": 383,
-   "targets_moved": 30,
-   "largest_move": 8.6,
    "would_source": "The day-to-day part of children's accuracy on mathematics practice, apart from the stable part. The search is in issue 39."
   },
   {
@@ -1605,8 +1519,6 @@
    "load_bearing": false,
    "used_as": "h's weight in the ceiling's shared factor",
    "line": 950,
-   "targets_moved": 29,
-   "largest_move": 4.2,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1628,8 +1540,6 @@
    "load_bearing": false,
    "used_as": "world.py line 521 (v5b); no description beyond the code",
    "line": 737,
-   "targets_moved": 29,
-   "largest_move": 50.7,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -1651,8 +1561,6 @@
    "load_bearing": false,
    "used_as": "world.py: Each learner has a stable propensity to game and to harvest answers, added to those behaviours' logits (spread GAME_DISP_SD, HARV_DISP_SD).",
    "line": 749,
-   "targets_moved": 29,
-   "largest_move": 133.8,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -1674,8 +1582,6 @@
    "load_bearing": false,
    "used_as": "world.py: Correction after a trap error raises it in the error's framing (SC_ERR, SPILL to the other) and weakens the fragment; both scale with confidence before the error, 0.5 + confidence (hypercor…",
    "line": 880,
-   "targets_moved": 29,
-   "largest_move": 3.7,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1697,8 +1603,6 @@
    "load_bearing": false,
    "used_as": "world.py line 524 (v5b); no description beyond the code",
    "line": 740,
-   "targets_moved": 29,
-   "largest_move": 3.2,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -1720,8 +1624,6 @@
    "load_bearing": false,
    "used_as": "world.py: Each learner nominates Poisson(N_FRIENDS / 2, scaled by a sociability with spread SOC_SD) classmates by similarity; friends are those nominated either way.",
    "line": 756,
-   "targets_moved": 29,
-   "largest_move": 13.7,
    "would_source": "A study that gives one value (its range is already sourced)"
   },
   {
@@ -1743,8 +1645,6 @@
    "load_bearing": false,
    "used_as": "attribution softmax weight STYLE_DOM (world.py v6b)",
    "line": 793,
-   "targets_moved": 29,
-   "largest_move": 19.8,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -1766,8 +1666,6 @@
    "load_bearing": false,
    "used_as": "attribution softmax weight STYLE_GEN (world.py v6b)",
    "line": 793,
-   "targets_moved": 29,
-   "largest_move": 3.8,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -1789,8 +1687,6 @@
    "load_bearing": false,
    "used_as": "world.py line 521 (v5b); no description beyond the code",
    "line": 737,
-   "targets_moved": 28,
-   "largest_move": 49.7,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -1812,8 +1708,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Identity with the domain's community moves slowly toward the belonging logit plus ID_REC * standing.",
    "line": 760,
-   "targets_moved": 28,
-   "largest_move": 8.8,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1835,8 +1729,6 @@
    "load_bearing": false,
    "used_as": "world.py line 510 (v5a); no description beyond the code",
    "line": 723,
-   "targets_moved": 28,
-   "largest_move": 4.7,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1858,8 +1750,6 @@
    "load_bearing": false,
    "used_as": "world.py: Beyond the taught context the learner must first notice that the component applies: success x sigmoid(NOTICE_K (span - distance) + NOTICE_0), replacing v6a's graded penalty.",
    "line": 791,
-   "targets_moved": 28,
-   "largest_move": 19.7,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1881,8 +1771,6 @@
    "load_bearing": false,
    "used_as": "attribution softmax weight AB0 (world.py v6b)",
    "line": 793,
-   "targets_moved": 27,
-   "largest_move": 3.3,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -1904,8 +1792,6 @@
    "load_bearing": false,
    "used_as": "world.py line 534 (v5d: belonging, identity, agency (set before any v5d run)); no description beyond the code",
    "line": 758,
-   "targets_moved": 27,
-   "largest_move": 4.6,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1927,8 +1813,6 @@
    "load_bearing": false,
    "used_as": "world.py line 522 (v5b); no description beyond the code",
    "line": 738,
-   "targets_moved": 27,
-   "largest_move": 18.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -1950,8 +1834,6 @@
    "load_bearing": false,
    "used_as": "world.py line 512 (v5a); no description beyond the code",
    "line": 725,
-   "targets_moved": 27,
-   "largest_move": 4.5,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -1973,8 +1855,6 @@
    "load_bearing": false,
    "used_as": "world.py: Beyond the taught context the learner must first notice that the component applies: success x sigmoid(NOTICE_K (span - distance) + NOTICE_0), replacing v6a's graded penalty.",
    "line": 791,
-   "targets_moved": 27,
-   "largest_move": 178.6,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -1996,8 +1876,6 @@
    "load_bearing": false,
    "used_as": "attribution softmax weight STAB_W (world.py v6b)",
    "line": 794,
-   "targets_moved": 27,
-   "largest_move": 3.7,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2019,8 +1897,6 @@
    "load_bearing": false,
    "used_as": "world.py line 494 (v0, set before any run); no description beyond the code",
    "line": 686,
-   "targets_moved": 27,
-   "largest_move": 7.8,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2042,8 +1918,6 @@
    "load_bearing": false,
    "used_as": "world.py: - A failure put down to ability lowers self-concept (AB_BETA), raises performance-avoidance (AB_PAV) and lowers effort in the domain by HELP_TAU, decaying by HELP_DECAY a day (helplessness;",
    "line": 795,
-   "targets_moved": 26,
-   "largest_move": 4.1,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -2065,8 +1939,6 @@
    "load_bearing": false,
    "used_as": "base discovery hazard per composite attempt",
    "line": 714,
-   "targets_moved": 26,
-   "largest_move": 4.3,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -2088,8 +1960,6 @@
    "load_bearing": false,
    "used_as": "world.py line 522 (v5b); no description beyond the code",
    "line": 738,
-   "targets_moved": 26,
-   "largest_move": 3.2,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -2111,8 +1981,6 @@
    "load_bearing": false,
    "used_as": "world.py line 529 (v5c); no description beyond the code",
    "line": 750,
-   "targets_moved": 26,
-   "largest_move": 4.9,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -2134,8 +2002,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Protest: on self-directed attempts, a deliberate wrong answer with logit PROT_BASE - PROT_K * belonging logit (behaviour code 4; teaches nothing).",
    "line": 761,
-   "targets_moved": 26,
-   "largest_move": 10.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -2157,8 +2023,6 @@
    "load_bearing": false,
    "used_as": "the slot (1-based) below which the position term is flat",
    "line": 802,
-   "targets_moved": 26,
-   "largest_move": 5.1,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -2180,8 +2044,6 @@
    "load_bearing": false,
    "used_as": "world.py line 523 (v5b); no description beyond the code",
    "line": 739,
-   "targets_moved": 25,
-   "largest_move": 2.6,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2203,8 +2065,6 @@
    "load_bearing": false,
    "used_as": "world.py line 521 (v5b); no description beyond the code",
    "line": 737,
-   "targets_moved": 25,
-   "largest_move": 43.4,
    "would_source": "A study that gives one value (its range is already sourced)"
   },
   {
@@ -2226,8 +2086,6 @@
    "load_bearing": false,
    "used_as": "world.py line 525 (v5b); no description beyond the code",
    "line": 746,
-   "targets_moved": 25,
-   "largest_move": 135.3,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -2249,8 +2107,6 @@
    "load_bearing": false,
    "used_as": "logistic takeover rate of the chunked route (pK += TAKEOVER pK (1 - pK))",
    "line": 714,
-   "targets_moved": 25,
-   "largest_move": 4.7,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2272,8 +2128,6 @@
    "load_bearing": false,
    "used_as": "world.py: A share APPLY_SHARE of constructed short items are new instances away from the taught context (distance U(0.1, 0.5)); recall items sit at distance 0.",
    "line": 769,
-   "targets_moved": 24,
-   "largest_move": 3.3,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -2296,8 +2150,6 @@
    "load_bearing": true,
    "used_as": "slope of the half-life at teaching on anchor strength: half = KC_HALF exp(BETA_LAMBDA (A - ENC_MID))",
    "line": 724,
-   "targets_moved": 24,
-   "largest_move": 2.8,
    "would_source": "The same content taught to learners whose earlier knowledge was measured, tested at two or more delays. The search is in issue 40."
   },
   {
@@ -2319,8 +2171,6 @@
    "load_bearing": false,
    "used_as": "world.py: Effort has a learner-level part that carries over from day to day with a half-life of EFF_HALF school days (fatigue, other priorities, threat last for days), beside the daily part (prompted…",
    "line": 686,
-   "targets_moved": 24,
-   "largest_move": 3.4,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2342,8 +2192,6 @@
    "load_bearing": false,
    "used_as": "world.py line 382 (v0, set before any run); no description beyond the code",
    "line": 405,
-   "targets_moved": 24,
-   "largest_move": 29.2,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -2365,8 +2213,6 @@
    "load_bearing": false,
    "used_as": "world.py line 530 (v5c); no description beyond the code",
    "line": 754,
-   "targets_moved": 24,
-   "largest_move": 10.3,
    "would_source": "A study that gives one value (its range is already sourced)"
   },
   {
@@ -2388,8 +2234,6 @@
    "load_bearing": false,
    "used_as": "world.py: After each error a learner stops that domain's practice for the day with chance sigmoid(Q0 + Q_RUN x error run + Q_AB x [ability attribution] - Q_PI x conscientiousness - Q_MAP x mastery go…",
    "line": 796,
-   "targets_moved": 24,
-   "largest_move": 2.4,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2411,8 +2255,6 @@
    "load_bearing": false,
    "used_as": "world.py: After each error a learner stops that domain's practice for the day with chance sigmoid(Q0 + Q_RUN x error run + Q_AB x [ability attribution] - Q_PI x conscientiousness - Q_MAP x mastery go…",
    "line": 796,
-   "targets_moved": 24,
-   "largest_move": 3.7,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -2434,8 +2276,6 @@
    "load_bearing": false,
    "used_as": "world.py line 534 (v5d: belonging, identity, agency (set before any v5d run)); no description beyond the code",
    "line": 758,
-   "targets_moved": 24,
-   "largest_move": 8.1,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -2457,8 +2297,6 @@
    "load_bearing": false,
    "used_as": "world.py line 536 (v5d: belonging, identity, agency (set before any v5d run)); no description beyond the code",
    "line": 760,
-   "targets_moved": 24,
-   "largest_move": 5.9,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -2480,8 +2318,6 @@
    "load_bearing": false,
    "used_as": "world.py: **v7d: a known state with a small slip** (PREREGISTRATION.md v7d): the response to a short item mixes a known state, kappa = sigmoid(KN_K (share of limit - AUTOMATED)), answered right but f…",
    "line": 881,
-   "targets_moved": 24,
-   "largest_move": 4.2,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2503,8 +2339,6 @@
    "load_bearing": false,
    "used_as": "world.py: Each learner and component has a span (start SPAN0): how far from the taught context the learner sees that the component applies.",
    "line": 769,
-   "targets_moved": 24,
-   "largest_move": 38.6,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -2526,8 +2360,6 @@
    "load_bearing": false,
    "used_as": "world.py: The appraisal has a stable part and a weekly part pulled toward BS_TEACH * the teacher's support for the learner + BS_PEER * help received from friends that week + BS_REC * standing in clas…",
    "line": 758,
-   "targets_moved": 24,
-   "largest_move": 5.7,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -2549,8 +2381,6 @@
    "load_bearing": false,
    "used_as": "world.py line 523 (v5b); no description beyond the code",
    "line": 739,
-   "targets_moved": 23,
-   "largest_move": 2.6,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -2572,8 +2402,6 @@
    "load_bearing": false,
    "used_as": "world.py line 520 (v5b); no description beyond the code",
    "line": 736,
-   "targets_moved": 23,
-   "largest_move": 4.6,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2595,8 +2423,6 @@
    "load_bearing": false,
    "used_as": "world.py line 525 (v5b); no description beyond the code",
    "line": 746,
-   "targets_moved": 23,
-   "largest_move": 9.2,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -2618,8 +2444,6 @@
    "load_bearing": false,
    "used_as": "world.py line 525 (v5b); no description beyond the code",
    "line": 746,
-   "targets_moved": 23,
-   "largest_move": 2.8,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2641,8 +2465,6 @@
    "load_bearing": false,
    "used_as": "starting proficiency of the chunked route",
    "line": 714,
-   "targets_moved": 23,
-   "largest_move": 3.7,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2664,8 +2486,6 @@
    "load_bearing": false,
    "used_as": "world.py: A first successful retrieval sets S = S0; each later success multiplies S by 1 + G_STAB * S^-S_EXP * (exp(R_EFF * (1 - p)) - 1), p being the chance it would succeed, so easy repeats add lit…",
    "line": 378,
-   "targets_moved": 23,
-   "largest_move": 97.4,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -2687,8 +2507,6 @@
    "load_bearing": false,
    "used_as": "attribution softmax weight TASK_W (world.py v6b)",
    "line": 794,
-   "targets_moved": 23,
-   "largest_move": 4.5,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -2710,8 +2528,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Agency: agentic engagement each week (mastery goal plus belonging) moves the teacher's support for that learner toward the class teacher's warmth + TS_AE * last week's agentic engagement…",
    "line": 761,
-   "targets_moved": 23,
-   "largest_move": 3.7,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2733,8 +2549,6 @@
    "load_bearing": false,
    "used_as": "optional practice's logit per SD of value (V8E5; replaces V8E2_OPT)",
    "line": 652,
-   "targets_moved": 23,
-   "largest_move": 2.6,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2756,8 +2570,6 @@
    "load_bearing": false,
    "used_as": "world.py line 521 (v5b); no description beyond the code",
    "line": 737,
-   "targets_moved": 23,
-   "largest_move": 5.0,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2779,8 +2591,6 @@
    "load_bearing": false,
    "used_as": "world.py line 494 (v0, set before any run); no description beyond the code",
    "line": 686,
-   "targets_moved": 22,
-   "largest_move": 6.9,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2802,8 +2612,6 @@
    "load_bearing": false,
    "used_as": "slope of the discovery hazard on readiness",
    "line": 714,
-   "targets_moved": 22,
-   "largest_move": 4.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -2825,8 +2633,6 @@
    "load_bearing": false,
    "used_as": "world.py: Each learner and component has a familiarity f in [0, 1], raised by any exposure (FAM_G per attempt, FAM_LESSON per lesson, including being shown the answer) and forgetting while unused wit…",
    "line": 764,
-   "targets_moved": 22,
-   "largest_move": 3.3,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -2848,8 +2654,6 @@
    "load_bearing": false,
    "used_as": "world.py line 526 (v5b); no description beyond the code",
    "line": 747,
-   "targets_moved": 22,
-   "largest_move": 7.2,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2872,8 +2676,6 @@
    "load_bearing": true,
    "used_as": "weak coupling added to every component pair before normalising (shared processes)",
    "line": 373,
-   "targets_moved": 22,
-   "largest_move": 3.7,
    "would_source": "Assigned practice in one skill, with tests of a related and an unrelated skill. The search is in issue 43."
   },
   {
@@ -2895,8 +2697,6 @@
    "load_bearing": false,
    "used_as": "chunked-route probability at discovery",
    "line": 714,
-   "targets_moved": 22,
-   "largest_move": 3.8,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -2918,8 +2718,6 @@
    "load_bearing": false,
    "used_as": "world.py line 537 (v5d: belonging, identity, agency (set before any v5d run)); no description beyond the code",
    "line": 761,
-   "targets_moved": 22,
-   "largest_move": 4.1,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -2941,8 +2739,6 @@
    "load_bearing": false,
    "used_as": "world.py line 534 (v5d: belonging, identity, agency (set before any v5d run)); no description beyond the code",
    "line": 758,
-   "targets_moved": 21,
-   "largest_move": 7.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -2964,8 +2760,6 @@
    "load_bearing": false,
    "used_as": "world.py: The appraisal has a stable part and a weekly part pulled toward BS_TEACH * the teacher's support for the learner + BS_PEER * help received from friends that week + BS_REC * standing in clas…",
    "line": 759,
-   "targets_moved": 21,
-   "largest_move": 4.5,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -2987,8 +2781,6 @@
    "load_bearing": false,
    "used_as": "world.py: The appraisal has a stable part and a weekly part pulled toward BS_TEACH * the teacher's support for the learner + BS_PEER * help received from friends that week + BS_REC * standing in clas…",
    "line": 759,
-   "targets_moved": 21,
-   "largest_move": 3.0,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -3010,8 +2802,6 @@
    "load_bearing": false,
    "used_as": "world.py: In skill items the durable store adds at most MEM_DUR logits: the lasting gain from practice lives in the component, not the item.",
    "line": 376,
-   "targets_moved": 21,
-   "largest_move": 6.4,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3033,8 +2823,6 @@
    "load_bearing": false,
    "used_as": "attribution softmax weight MS_W (world.py v6b)",
    "line": 794,
-   "targets_moved": 21,
-   "largest_move": 17.6,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -3056,8 +2844,6 @@
    "load_bearing": false,
    "used_as": "build's coupling loading of history q0-2 on verbal",
    "line": 948,
-   "targets_moved": 21,
-   "largest_move": 3.3,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3079,8 +2865,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Protest: on self-directed attempts, a deliberate wrong answer with logit PROT_BASE - PROT_K * belonging logit (behaviour code 4; teaches nothing).",
    "line": 761,
-   "targets_moved": 21,
-   "largest_move": 6.5,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3102,8 +2886,6 @@
    "load_bearing": false,
    "used_as": "world.py: After each error a learner stops that domain's practice for the day with chance sigmoid(Q0 + Q_RUN x error run + Q_AB x [ability attribution] - Q_PI x conscientiousness - Q_MAP x mastery go…",
    "line": 796,
-   "targets_moved": 21,
-   "largest_move": 4.6,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -3125,8 +2907,6 @@
    "load_bearing": false,
    "used_as": "world.py: - A teacher who knows the misconception raises the cue weekly in both framings (SC_REF, toward SC_MAX).",
    "line": 880,
-   "targets_moved": 21,
-   "largest_move": 5.1,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3148,8 +2928,6 @@
    "load_bearing": false,
    "used_as": "world.py: The appraisal has a stable part and a weekly part pulled toward BS_TEACH * the teacher's support for the learner + BS_PEER * help received from friends that week + BS_REC * standing in clas…",
    "line": 759,
-   "targets_moved": 20,
-   "largest_move": 2.8,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3171,8 +2949,6 @@
    "load_bearing": false,
    "used_as": "joint practices of a hyperedge needed for readiness",
    "line": 571,
-   "targets_moved": 20,
-   "largest_move": 4.4,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3194,8 +2970,6 @@
    "load_bearing": false,
    "used_as": "world.py: The lesson is encoded with probability ENC_FLOOR + (1 - ENC_FLOOR) * sigmoid(ENC_K (A - ENC_MID)); an unencoded lesson gives G_UNANCHORED of the gain; anchored knowledge forgets more slowly…",
    "line": 724,
-   "targets_moved": 20,
-   "largest_move": 5.7,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3217,8 +2991,6 @@
    "load_bearing": false,
    "used_as": "world.py: The lesson is encoded with probability ENC_FLOOR + (1 - ENC_FLOOR) * sigmoid(ENC_K (A - ENC_MID)); an unencoded lesson gives G_UNANCHORED of the gain; anchored knowledge forgets more slowly…",
    "line": 724,
-   "targets_moved": 20,
-   "largest_move": 4.2,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3240,8 +3012,6 @@
    "load_bearing": false,
    "used_as": "world.py: A learner-level engagement state with a half-life of ENGAGE_HALF_LIFE weeks moves both effort and learning rate (prompted by P7b and P8: standing still did not drift).",
    "line": 712,
-   "targets_moved": 20,
-   "largest_move": 2.8,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3263,8 +3033,6 @@
    "load_bearing": false,
    "used_as": "world.py line 529 (v5c); no description beyond the code",
    "line": 750,
-   "targets_moved": 20,
-   "largest_move": 3.6,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -3286,8 +3054,6 @@
    "load_bearing": false,
    "used_as": "world.py: Each learner and component has a familiarity f in [0, 1], raised by any exposure (FAM_G per attempt, FAM_LESSON per lesson, including being shown the answer) and forgetting while unused wit…",
    "line": 764,
-   "targets_moved": 20,
-   "largest_move": 2.6,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3309,8 +3075,6 @@
    "load_bearing": false,
    "used_as": "item stability gain multiplier (replaces FSRS's e^w8 (11 - D))",
    "line": 378,
-   "targets_moved": 20,
-   "largest_move": 5.3,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -3332,8 +3096,6 @@
    "load_bearing": false,
    "used_as": "world.py line 525 (v5b); no description beyond the code",
    "line": 746,
-   "targets_moved": 20,
-   "largest_move": 4.3,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -3355,8 +3117,6 @@
    "load_bearing": false,
    "used_as": "build's coupling loading of science q0-2 on maths (three science components also in maths)",
    "line": 948,
-   "targets_moved": 20,
-   "largest_move": 5.6,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3378,8 +3138,6 @@
    "load_bearing": false,
    "used_as": "world.py line 530 (v5c); no description beyond the code",
    "line": 754,
-   "targets_moved": 20,
-   "largest_move": 8.7,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3401,8 +3159,6 @@
    "load_bearing": false,
    "used_as": "rapid-guess logit intercept, sigmoid(RG0 + RG_K (0.4 - judged chance))",
    "line": 900,
-   "targets_moved": 20,
-   "largest_move": 5.6,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -3424,8 +3180,6 @@
    "load_bearing": false,
    "used_as": "world.py line 524 (v5b); no description beyond the code",
    "line": 740,
-   "targets_moved": 20,
-   "largest_move": 6.0,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -3447,8 +3201,6 @@
    "load_bearing": false,
    "used_as": "world.py: A success at distance widens the span (SPAN_G x distance); a lesson case adds SPAN_CASE; comparing cases adds SPAN_CMP; inventing with contrasting cases adds SPAN_INV.",
    "line": 770,
-   "targets_moved": 20,
-   "largest_move": 21.4,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3470,8 +3222,6 @@
    "load_bearing": false,
    "used_as": "world.py: A success at distance widens the span (SPAN_G x distance); a lesson case adds SPAN_CASE; comparing cases adds SPAN_CMP; inventing with contrasting cases adds SPAN_INV.",
    "line": 769,
-   "targets_moved": 20,
-   "largest_move": 3.5,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3493,8 +3243,6 @@
    "load_bearing": false,
    "used_as": "the starting level's dependence on h",
    "line": 934,
-   "targets_moved": 20,
-   "largest_move": 4.5,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3516,8 +3264,6 @@
    "load_bearing": false,
    "used_as": "the day-0 value draw's per-domain SD; see VALUE_SD_G",
    "line": 611,
-   "targets_moved": 20,
-   "largest_move": 5.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3539,8 +3285,6 @@
    "load_bearing": false,
    "used_as": "world.py: Discrimination grows by DISC_G each time the choice is made, DISC_ERR times more after a wrong choice; it does not grow in blocked practice, where the block announces the component.",
    "line": 771,
-   "targets_moved": 19,
-   "largest_move": 2.8,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3562,8 +3306,6 @@
    "load_bearing": false,
    "used_as": "discovery boost after a failure (impasse)",
    "line": 714,
-   "targets_moved": 19,
-   "largest_move": 4.6,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3585,8 +3327,6 @@
    "load_bearing": false,
    "used_as": "world.py line 510 (v5a); no description beyond the code",
    "line": 723,
-   "targets_moved": 19,
-   "largest_move": 3.3,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3608,8 +3348,6 @@
    "load_bearing": false,
    "used_as": "rapid-guess logit intercept, sigmoid(RG0 + RG_K (0.4 - judged chance))",
    "line": 900,
-   "targets_moved": 19,
-   "largest_move": 4.8,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3631,8 +3369,6 @@
    "load_bearing": false,
    "used_as": "world.py line 524 (v5b); no description beyond the code",
    "line": 740,
-   "targets_moved": 19,
-   "largest_move": 4.1,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3654,8 +3390,6 @@
    "load_bearing": false,
    "used_as": "world.py line 511 (v5a); no description beyond the code",
    "line": 724,
-   "targets_moved": 18,
-   "largest_move": 4.9,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3677,8 +3411,6 @@
    "load_bearing": false,
    "used_as": "world.py line 534 (v5d: belonging, identity, agency (set before any v5d run)); no description beyond the code",
    "line": 758,
-   "targets_moved": 18,
-   "largest_move": 19.7,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -3700,8 +3432,6 @@
    "load_bearing": false,
    "used_as": "world.py: The appraisal has a stable part and a weekly part pulled toward BS_TEACH * the teacher's support for the learner + BS_PEER * help received from friends that week + BS_REC * standing in clas…",
    "line": 759,
-   "targets_moved": 18,
-   "largest_move": 3.1,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3724,8 +3454,6 @@
    "load_bearing": true,
    "used_as": "effort gained after an effort or strategy attribution",
    "line": 795,
-   "targets_moved": 18,
-   "largest_move": 3.6,
    "would_source": "A study that assigns the reason given for a failure and varies how many failures come in a row. The search is in issue 41."
   },
   {
@@ -3747,8 +3475,6 @@
    "load_bearing": false,
    "used_as": "world.py line 522 (v5b); no description beyond the code",
    "line": 738,
-   "targets_moved": 18,
-   "largest_move": 7.8,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -3770,8 +3496,6 @@
    "load_bearing": false,
    "used_as": "world.py line 521 (v5b); no description beyond the code",
    "line": 737,
-   "targets_moved": 18,
-   "largest_move": 3.1,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -3793,8 +3517,6 @@
    "load_bearing": false,
    "used_as": "world.py: The lesson is encoded with probability ENC_FLOOR + (1 - ENC_FLOOR) * sigmoid(ENC_K (A - ENC_MID)); an unencoded lesson gives G_UNANCHORED of the gain; anchored knowledge forgets more slowly…",
    "line": 724,
-   "targets_moved": 18,
-   "largest_move": 3.6,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -3816,8 +3538,6 @@
    "load_bearing": false,
    "used_as": "the argument components q6-7: science on history",
    "line": 948,
-   "targets_moved": 18,
-   "largest_move": 4.1,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3839,8 +3559,6 @@
    "load_bearing": false,
    "used_as": "proficiency gain of the chunked route per use",
    "line": 714,
-   "targets_moved": 18,
-   "largest_move": 4.7,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3862,8 +3580,6 @@
    "load_bearing": false,
    "used_as": "world.py: After each error a learner stops that domain's practice for the day with chance sigmoid(Q0 + Q_RUN x error run + Q_AB x [ability attribution] - Q_PI x conscientiousness - Q_MAP x mastery go…",
    "line": 796,
-   "targets_moved": 18,
-   "largest_move": 3.4,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -3885,8 +3601,6 @@
    "load_bearing": false,
    "used_as": "attribution softmax weight AB_BETA (world.py v6b)",
    "line": 795,
-   "targets_moved": 17,
-   "largest_move": 4.3,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -3908,8 +3622,6 @@
    "load_bearing": false,
    "used_as": "world.py line 536 (v5d: belonging, identity, agency (set before any v5d run)); no description beyond the code",
    "line": 760,
-   "targets_moved": 17,
-   "largest_move": 3.2,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -3931,8 +3643,6 @@
    "load_bearing": false,
    "used_as": "attribution softmax weight CLIM_W (world.py v6b)",
    "line": 794,
-   "targets_moved": 17,
-   "largest_move": 4.2,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -3954,8 +3664,6 @@
    "load_bearing": false,
    "used_as": "world.py line 375 (v0, set before any run); no description beyond the code",
    "line": 378,
-   "targets_moved": 17,
-   "largest_move": 13.2,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -3977,8 +3685,6 @@
    "load_bearing": false,
    "used_as": "the argument components q6-7: history on science",
    "line": 948,
-   "targets_moved": 17,
-   "largest_move": 5.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4000,8 +3706,6 @@
    "load_bearing": false,
    "used_as": "world.py: A summer break of SUMMER_DAYS calendar days separates the two school years.",
    "line": 380,
-   "targets_moved": 17,
-   "largest_move": 8.7,
    "would_source": "A study that gives one value (its range is already sourced)"
   },
   {
@@ -4023,8 +3727,6 @@
    "load_bearing": false,
    "used_as": "the day-0 value draw's shared SD (build; the v8e and v8e2 innovations take the same shape); V8E_SIG0 = hypot(VALUE_SD_G, VALUE_SD_D)",
    "line": 611,
-   "targets_moved": 17,
-   "largest_move": 15.1,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4046,8 +3748,6 @@
    "load_bearing": false,
    "used_as": "chance a handed answer is right (answer AI, a friend's answer, intrusive parent help)",
    "line": 730,
-   "targets_moved": 16,
-   "largest_move": 3.7,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -4069,8 +3769,6 @@
    "load_bearing": false,
    "used_as": "world.py line 526 (v5b); no description beyond the code",
    "line": 747,
-   "targets_moved": 16,
-   "largest_move": 5.4,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -4092,8 +3790,6 @@
    "load_bearing": false,
    "used_as": "world.py line 524 (v5b); no description beyond the code",
    "line": 740,
-   "targets_moved": 16,
-   "largest_move": 9.5,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4115,8 +3811,6 @@
    "load_bearing": false,
    "used_as": "attribution softmax weight EX0 (world.py v6b)",
    "line": 793,
-   "targets_moved": 15,
-   "largest_move": 4.3,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -4138,8 +3832,6 @@
    "load_bearing": false,
    "used_as": "value -> skip logit per SD (kept under V8E5)",
    "line": 629,
-   "targets_moved": 15,
-   "largest_move": 5.2,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4161,8 +3853,6 @@
    "load_bearing": false,
    "used_as": "world.py: Help goes to a friend chosen with weight exp(HELP_SEL * share of limit on the component), not always to the most able one, so help is exchanged across components; a learner with no friends…",
    "line": 756,
-   "targets_moved": 14,
-   "largest_move": 2.9,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4184,8 +3874,6 @@
    "load_bearing": false,
    "used_as": "world.py: A share EVERY_SHARE of each misconception component's trap items is framed in everyday terms, and everyday framing cues the correct schema less (its share of limit counts CUE_EVERY times).",
    "line": 804,
-   "targets_moved": 10,
-   "largest_move": 9.3,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4207,8 +3895,6 @@
    "load_bearing": false,
    "used_as": "world.py: A partner's answer persuades through confidence and through the reason that comes with it: ARG * (s_other - s_self), where s is the share of limit on the component for a right answer (an un…",
    "line": 756,
-   "targets_moved": 5,
-   "largest_move": 56.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4230,8 +3916,6 @@
    "load_bearing": false,
    "used_as": "world.py: A partner's answer persuades through confidence and through the reason that comes with it: ARG * (s_other - s_self), where s is the share of limit on the component for a right answer (an un…",
    "line": 756,
-   "targets_moved": 5,
-   "largest_move": 12.3,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4253,8 +3937,6 @@
    "load_bearing": false,
    "used_as": "world.py line 509 (v5a); no description beyond the code",
    "line": 722,
-   "targets_moved": 5,
-   "largest_move": 2.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4276,8 +3958,6 @@
    "load_bearing": false,
    "used_as": "world.py line 509 (v5a); no description beyond the code",
    "line": 722,
-   "targets_moved": 4,
-   "largest_move": 2.3,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4299,8 +3979,6 @@
    "load_bearing": false,
    "used_as": "world.py: Partners who disagree end on one answer: each takes the other's with probability sigmoid(SWITCH_K (own judged chance - partner's)).",
    "line": 755,
-   "targets_moved": 4,
-   "largest_move": 17.6,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4322,8 +4000,6 @@
    "load_bearing": false,
    "used_as": "world.py: Partners who are both wrong reach the right answer together with probability CO_CONSTRUCT times their mean share of limit.",
    "line": 755,
-   "targets_moved": 3,
-   "largest_move": 5.8,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4345,8 +4021,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Correction after a trap error, peers and discussion change the priority in the framing where they happen, with SPILL of the change in the other framing; a hybrid formed in a lesson is in…",
    "line": 804,
-   "targets_moved": 3,
-   "largest_move": 1.7,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -4368,8 +4042,6 @@
    "load_bearing": false,
    "used_as": "days the class practice game runs (patterns n1_tipping)",
    "line": 961,
-   "targets_moved": 2,
-   "largest_move": 9.2,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4391,8 +4063,6 @@
    "load_bearing": false,
    "used_as": "world.py: Each learner knows how to do each of N_TASK_CLASSES kinds of whole task (the procedure, materials and how the parts fit): psi, standard normal at the start (experience outside school), fixe…",
    "line": 710,
-   "targets_moved": 1,
-   "largest_move": 3.4,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -4414,8 +4084,6 @@
    "load_bearing": false,
    "used_as": "cap on a component's half-life (days) under the spacing rules",
    "line": 898,
-   "targets_moved": 1,
-   "largest_move": 1.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -4437,8 +4105,6 @@
    "load_bearing": false,
    "used_as": "world.py: A success at distance widens the span (SPAN_G x distance); a lesson case adds SPAN_CASE; comparing cases adds SPAN_CMP; inventing with contrasting cases adds SPAN_INV.",
    "line": 770,
-   "targets_moved": 1,
-   "largest_move": 92.8,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4460,8 +4126,6 @@
    "load_bearing": false,
    "used_as": "world.py line 489 (v0, set before any run); no description beyond the code",
    "line": 681,
-   "targets_moved": 1,
-   "largest_move": 15.1,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -4483,8 +4147,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Stage-environment fit: the need for autonomy AUT_NEED0 + AUT_P x P, less what the class offers (AUT_ELEM in elementary classes, AUT_MS in a middle school), lowers value (FIT_V) and master…",
    "line": 876,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4506,8 +4168,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Stage-environment fit: the need for autonomy AUT_NEED0 + AUT_P x P, less what the class offers (AUT_ELEM in elementary classes, AUT_MS in a middle school), lowers value (FIT_V) and master…",
    "line": 876,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4529,8 +4189,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Stage-environment fit: the need for autonomy AUT_NEED0 + AUT_P x P, less what the class offers (AUT_ELEM in elementary classes, AUT_MS in a middle school), lowers value (FIT_V) and master…",
    "line": 876,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4552,8 +4210,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Stage-environment fit: the need for autonomy AUT_NEED0 + AUT_P x P, less what the class offers (AUT_ELEM in elementary classes, AUT_MS in a middle school), lowers value (FIT_V) and master…",
    "line": 876,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4575,8 +4231,6 @@
    "load_bearing": false,
    "used_as": "world.py: PREREGISTRATION.md v7b; on only when w.adol is set, by adolescence.py): - A cohort runs grades 3-8 as cycles of this two-grade year (new_cycle): motivation, beliefs, goals, belonging, ident…",
    "line": 878,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4598,8 +4252,6 @@
    "load_bearing": false,
    "used_as": "world.py line 505 (v0, set before any run); no description beyond the code",
    "line": 711,
-   "targets_moved": 0,
-   "largest_move": 0.1,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4621,8 +4273,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Entering a middle school (to_middle_school): classes re-formed by level (at random when MS_CLASSES=random, v7b2), friendships re-formed, teachers less warm (WARM_DROP) and offering less a…",
    "line": 878,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4644,8 +4294,6 @@
    "load_bearing": false,
    "used_as": "world.py: **v7i: two stores per component** (complementary learning systems; on when TWO_STORE): gains from practice, lessons and experiments enter a labile store that forgets on the FSRS curve from…",
    "line": 987,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4667,8 +4315,6 @@
    "load_bearing": false,
    "used_as": "world.py line 502 (v0, set before any run); no description beyond the code",
    "line": 708,
-   "targets_moved": 0,
-   "largest_move": 0.3,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4690,8 +4336,6 @@
    "load_bearing": false,
    "used_as": "world.py: Discrimination grows by DISC_G each time the choice is made, DISC_ERR times more after a wrong choice; it does not grow in blocked practice, where the block announces the component.",
    "line": 771,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4713,8 +4357,6 @@
    "load_bearing": false,
    "used_as": "world.py: The learning rate drifts: an autoregressive term on the log rate (DRIFT_SD, half-life DRIFT_HALF days), unrelated to standing.",
    "line": 807,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4736,8 +4378,6 @@
    "load_bearing": false,
    "used_as": "world.py: The learning rate drifts: an autoregressive term on the log rate (DRIFT_SD, half-life DRIFT_HALF days), unrelated to standing.",
    "line": 807,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4759,8 +4399,6 @@
    "load_bearing": false,
    "used_as": "world.py: A share EVERY_SHARE of each misconception component's trap items is framed in everyday terms, and everyday framing cues the correct schema less (its share of limit counts CUE_EVERY times).",
    "line": 804,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -4782,8 +4420,6 @@
    "load_bearing": false,
    "used_as": "EXT_TRANSIENT (off): share of an EXT_VAL hit kept each school day",
    "line": 607,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -4805,8 +4441,6 @@
    "load_bearing": false,
    "used_as": "world.py: An external cause lowers value by EXT_VAL.",
    "line": 795,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -4828,8 +4462,6 @@
    "load_bearing": false,
    "used_as": "after feedback a failed item retrieval leaves stability of at least FB_S x S0",
    "line": 988,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -4851,8 +4483,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Stage-environment fit: the need for autonomy AUT_NEED0 + AUT_P x P, less what the class offers (AUT_ELEM in elementary classes, AUT_MS in a middle school), lowers value (FIT_V) and master…",
    "line": 876,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -4874,8 +4504,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Stage-environment fit: the need for autonomy AUT_NEED0 + AUT_P x P, less what the class offers (AUT_ELEM in elementary classes, AUT_MS in a middle school), lowers value (FIT_V) and master…",
    "line": 876,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -4897,8 +4525,6 @@
    "load_bearing": false,
    "used_as": "world.py line 600 (c4e (reviews/2026-11-01-c4-error-generation-design.md; stub), default 0: an effortful attempt at a short trap item is fragmentary with chance FRAG_H ...); no description beyond the…",
    "line": 1027,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -4920,8 +4546,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Peer weight (1 + P)(1 - RESIST_SLOPE x years past 14) multiplies classmates' work-avoidance pull and a pull of each learner's value toward their friends' (FRIEND_V).",
    "line": 877,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -4943,8 +4567,6 @@
    "load_bearing": false,
    "used_as": "F2 seconds per event",
    "line": 1051,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -4966,8 +4588,6 @@
    "load_bearing": false,
    "used_as": "R3 (MEM_INTF, off): W x gbar, how much faster a mean-gain day ticks than a gain-free day (1: twice); read only under MEM_INTF",
    "line": 985,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -4989,8 +4609,6 @@
    "load_bearing": false,
    "used_as": "base rule's near-domain assimilation weight (V8E2 off)",
    "line": 685,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5012,8 +4630,6 @@
    "load_bearing": false,
    "used_as": "base rule's far-domain contrast weight (V8E2 off)",
    "line": 680,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5035,8 +4651,6 @@
    "load_bearing": false,
    "used_as": "world.py: A new day's first successful retrieval multiplies the labile stability by 1 + LAB_G (1 - R); a failed one by LAB_FAIL.",
    "line": 987,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -5058,8 +4672,6 @@
    "load_bearing": false,
    "used_as": "world.py: A new day's first successful retrieval multiplies the labile stability by 1 + LAB_G (1 - R); a failed one by LAB_FAIL.",
    "line": 987,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -5081,8 +4693,6 @@
    "load_bearing": false,
    "used_as": "world.py: **v7i: two stores per component** (complementary learning systems; on when TWO_STORE): gains from practice, lessons and experiments enter a labile store that forgets on the FSRS curve from…",
    "line": 987,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -5104,8 +4714,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Teacher support feeds value (TV_W), more for learners below their class (LOW_W).",
    "line": 877,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5127,8 +4735,6 @@
    "load_bearing": false,
    "used_as": "R1 (MEM_FLOOR 2, off): decay exponent c in ((1 + t_prev/h)/(1 + t_now/h))^c; 1 is the current hyperbola; read only under MEM_FLOOR 2",
    "line": 981,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -5150,8 +4756,6 @@
    "load_bearing": false,
    "used_as": "SD of the per-component difficulty offset under OBS_2PL; the same .3 the 1PL model writes inline (kept)",
    "line": 418,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5173,8 +4777,6 @@
    "load_bearing": false,
    "used_as": "world.py: Pubertal status P = sigmoid((age - onset) / P_WIDTH), onset normal (ONSET_MEAN, ONSET_SD).",
    "line": 875,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5196,8 +4798,6 @@
    "load_bearing": false,
    "used_as": "world.py: Pubertal status P = sigmoid((age - onset) / P_WIDTH), onset normal (ONSET_MEAN, ONSET_SD).",
    "line": 875,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5219,8 +4819,6 @@
    "load_bearing": false,
    "used_as": "adolescence: self-concept optimism at 8.5, fading by OPT_SLOPE a year",
    "line": 877,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5242,8 +4840,6 @@
    "load_bearing": false,
    "used_as": "adolescence: self-concept optimism at 8.5, fading by OPT_SLOPE a year",
    "line": 877,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -5265,8 +4861,6 @@
    "load_bearing": false,
    "used_as": "world.py: Pubertal status P = sigmoid((age - onset) / P_WIDTH), onset normal (ONSET_MEAN, ONSET_SD).",
    "line": 875,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5288,8 +4882,6 @@
    "load_bearing": false,
    "used_as": "learned-choice starting level",
    "line": 774,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5311,8 +4903,6 @@
    "load_bearing": false,
    "used_as": "learned-choice growth per correct choice",
    "line": 774,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5334,8 +4924,6 @@
    "load_bearing": false,
    "used_as": "the durable share of restudy's component gain",
    "line": 395,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5357,8 +4945,6 @@
    "load_bearing": false,
    "used_as": "e-folding in calendar days of restudy's labile component gain, made durable by a later recalled success (retrieval vs storage strength)",
    "line": 390,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5380,8 +4966,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Learning rate. rate = exp(RATE_B * b + RATE_V * mean value) scales lesson and practice gains: capacity sets how fast expertise is gained (Stern 2017), and motivation, which follows self-c…",
    "line": 683,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5403,8 +4987,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Peer weight (1 + P)(1 - RESIST_SLOPE x years past 14) multiplies classmates' work-avoidance pull and a pull of each learner's value toward their friends' (FRIEND_V).",
    "line": 875,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5426,8 +5008,6 @@
    "load_bearing": false,
    "used_as": "world.py line 387 (Response noise structure (switch, off by default): most of an answer's noise is a persistent learner-by-item state drifting over days, with fresh logistic no...); no description be…",
    "line": 410,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5449,8 +5029,6 @@
    "load_bearing": false,
    "used_as": "world.py: - A refutation lesson (experiments) raises the cue in both framings by RF_SC and weakens the fragment by RF_PRIM, beside the ordinary lesson gain.",
    "line": 880,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5472,8 +5050,6 @@
    "load_bearing": false,
    "used_as": "world.py: - A refutation lesson (experiments) raises the cue in both framings by RF_SC and weakens the fragment by RF_PRIM, beside the ordinary lesson gain.",
    "line": 880,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5495,8 +5071,6 @@
    "load_bearing": false,
    "used_as": "weekly relaxation rate of value toward its target (base, v8e, v8e2 paths; V8F builds value from parts with no relaxation)",
    "line": 680,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -5518,8 +5092,6 @@
    "load_bearing": false,
    "used_as": "world.py line 509 (v5a); no description beyond the code",
    "line": 722,
-   "targets_moved": 0,
-   "largest_move": 0.7,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5541,8 +5113,6 @@
    "load_bearing": false,
    "used_as": "response time of the chunked route (s)",
    "line": 722,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -5564,8 +5134,6 @@
    "load_bearing": false,
    "used_as": "world.py line 509 (v5a); no description beyond the code",
    "line": 722,
-   "targets_moved": 0,
-   "largest_move": 0.3,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5587,8 +5155,6 @@
    "load_bearing": false,
    "used_as": "world.py line 509 (v5a); no description beyond the code",
    "line": 722,
-   "targets_moved": 0,
-   "largest_move": 0.7,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5610,8 +5176,6 @@
    "load_bearing": false,
    "used_as": "R2 (MEM_SAV, off): size of savings per unit of stored gain relative to the limit; 1 is the primary value of memory_discriminators.md; read only under MEM_SAV",
    "line": 983,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5633,8 +5197,6 @@
    "load_bearing": false,
    "used_as": "world.py line 391 (Self-concept formation, v7w (switch, off by default): standing mixes class- and cohort-referenced z (SC_LAMBDA on the class), comparison weights K = SC_A RHO...); no description be…",
    "line": 567,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -5656,8 +5218,6 @@
    "load_bearing": false,
    "used_as": "world.py line 391 (Self-concept formation, v7w (switch, off by default): standing mixes class- and cohort-referenced z (SC_LAMBDA on the class), comparison weights K = SC_A RHO...); no description be…",
    "line": 567,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -5679,8 +5239,6 @@
    "load_bearing": false,
    "used_as": "world.py line 394 comment: share of the residual at the broad-group level (Shavelson: maths/science, verbal/history)",
    "line": 570,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -5702,8 +5260,6 @@
    "load_bearing": false,
    "used_as": "world.py line 392 comment: weeks; 0 keeps the residual stable, > 0 lets it drift (AR(1) per weekly update)",
    "line": 568,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -5725,8 +5281,6 @@
    "load_bearing": false,
    "used_as": "world.py line 391 (Self-concept formation, v7w (switch, off by default): standing mixes class- and cohort-referenced z (SC_LAMBDA on the class), comparison weights K = SC_A RHO...); no description be…",
    "line": 567,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5748,8 +5302,6 @@
    "load_bearing": false,
    "used_as": "world.py line 391 (Self-concept formation, v7w (switch, off by default): standing mixes class- and cohort-referenced z (SC_LAMBDA on the class), comparison weights K = SC_A RHO...); no description be…",
    "line": 567,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5771,8 +5323,6 @@
    "load_bearing": false,
    "used_as": "world.py: Neighbouring components in a domain have a similarity in [0, SIM_MAX].",
    "line": 771,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -5794,8 +5344,6 @@
    "load_bearing": false,
    "used_as": "world.py: A success at distance widens the span (SPAN_G x distance); a lesson case adds SPAN_CASE; comparing cases adds SPAN_CMP; inventing with contrasting cases adds SPAN_INV.",
    "line": 770,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5817,8 +5365,6 @@
    "load_bearing": false,
    "used_as": "v7f spacing rule's gain per new-day practice (superseded by v7h; read only when SPACE_RULE = 'v7f')",
    "line": 898,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5840,8 +5386,6 @@
    "load_bearing": false,
    "used_as": "v7f spacing rule's gap scale (days)",
    "line": 898,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5863,8 +5407,6 @@
    "load_bearing": false,
    "used_as": "world.py line 375 (v0, set before any run); no description beyond the code",
    "line": 378,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -5886,8 +5428,6 @@
    "load_bearing": false,
    "used_as": "world.py line 387 (Response noise structure (switch, off by default): most of an answer's noise is a persistent learner-by-item state drifting over days, with fresh logistic no...); no description be…",
    "line": 410,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -5909,8 +5449,6 @@
    "load_bearing": false,
    "used_as": "world.py: Test items sit at TEST_DIST from the taught context, so transfer spans enter tests.",
    "line": 807,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5932,8 +5470,6 @@
    "load_bearing": false,
    "used_as": "v7a rival A: test-sitting shock SD (read only when RIVAL contains A; RIVAL is unset in every run)",
    "line": 807,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5955,8 +5491,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Teacher support feeds value (TV_W), more for learners below their class (LOW_W).",
    "line": 877,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -5978,8 +5512,6 @@
    "load_bearing": false,
    "used_as": "SUMMER_USE (off): correlation of the summer-use trait with home resources",
    "line": 969,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6001,8 +5533,6 @@
    "load_bearing": false,
    "used_as": "SUMMER_USE (off): log-normal spread of summer-use dose",
    "line": 969,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -6024,8 +5554,6 @@
    "load_bearing": false,
    "used_as": "value's practice-effort weight a_V per SD on the V8E2 path, a_S / 4 at calibration",
    "line": 628,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -6047,8 +5575,6 @@
    "load_bearing": false,
    "used_as": "test effort per SD of value on the V8E2 path (b_V; V8F replaces it with V8F_BV)",
    "line": 627,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -6070,8 +5596,6 @@
    "load_bearing": false,
    "used_as": "value -> optional practice rate per SD (V8E2 path; replaced by V8E5_OV under V8E5)",
    "line": 629,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -6093,8 +5617,6 @@
    "load_bearing": false,
    "used_as": "value -> quit logit per SD (replaced by V8E5_QV under V8E5)",
    "line": 629,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -6116,8 +5638,6 @@
    "load_bearing": false,
    "used_as": "world.py: When a board of the class's top answerers is shown, optional practice falls by exp(-VIS_COST * hide * chance of appearing on it) and rises with performance-approach for the rest (Bursztyn &…",
    "line": 762,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -6139,8 +5659,6 @@
    "load_bearing": false,
    "used_as": "world.py line 538 (v5d: belonging, identity, agency (set before any v5d run)); no description beyond the code",
    "line": 762,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -6162,8 +5680,6 @@
    "load_bearing": false,
    "used_as": "world.py: - Entering a middle school (to_middle_school): classes re-formed by level (at random when MS_CLASSES=random, v7b2), friendships re-formed, teachers less warm (WARM_DROP) and offering less a…",
    "line": 878,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -6185,8 +5701,6 @@
    "load_bearing": false,
    "used_as": "XFER (NOT REGISTERED, off): share of a direct gain passed to hyperedge partners",
    "line": 968,
-   "targets_moved": 0,
-   "largest_move": 0.0,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6208,8 +5722,6 @@
    "load_bearing": false,
    "used_as": "the lift a success gives the ability attribution, before SSB is added (attribute)",
    "line": null,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6231,8 +5743,6 @@
    "load_bearing": false,
    "used_as": "logits an assisted attempt adds to the chance of a right answer (attempt)",
    "line": null,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6254,8 +5764,6 @@
    "load_bearing": false,
    "used_as": "how many unautomated elements an assisted attempt takes off the load (attempt)",
    "line": null,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6277,8 +5785,6 @@
    "load_bearing": false,
    "used_as": "the chance that a copied answer is right",
    "line": null,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6300,8 +5806,6 @@
    "load_bearing": false,
    "used_as": "IL_D2: logits of execution per unit of commonality r x (1 - s)",
    "line": null,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6323,8 +5827,6 @@
    "load_bearing": false,
    "used_as": "IL_D2: commonality gained per same-kind attempt, D2_G (1 - r)",
    "line": null,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6346,8 +5848,6 @@
    "load_bearing": false,
    "used_as": "DUR_FORM 1: the power law's exponent",
    "line": 403,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6369,8 +5869,6 @@
    "load_bearing": false,
    "used_as": "DUR_FORM 1: the power law's time scale as a share of the component half-life h, k(t) = (1 + t/(C h))^-A",
    "line": 403,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6392,8 +5890,6 @@
    "load_bearing": false,
    "used_as": "DUR_FORM 2: the slow part's half-life as a multiple of h",
    "line": 404,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6415,8 +5911,6 @@
    "load_bearing": false,
    "used_as": "DUR_FORM 2: the share of the above-floor durable gain in the fast part",
    "line": 404,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6438,8 +5932,6 @@
    "load_bearing": false,
    "used_as": "DUR_FORM 2: the fast part's e-folding in calendar days",
    "line": 404,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6461,8 +5953,6 @@
    "load_bearing": false,
    "used_as": "attribution softmax weight EF0 (world.py v6b)",
    "line": 793,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6484,8 +5974,6 @@
    "load_bearing": false,
    "used_as": "M1's stability multiplier for a success at R = e^-1 (G9 5)",
    "line": null,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6507,8 +5995,6 @@
    "load_bearing": false,
    "used_as": "the share of the weekly change's variance common to all subjects",
    "line": null,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6530,8 +6016,6 @@
    "load_bearing": false,
    "used_as": "lesson gain G_LESSON * rate * (L_k / mean L_k) (1 - theta / L)",
    "line": 682,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -6553,8 +6037,6 @@
    "load_bearing": false,
    "used_as": "practice gain per attempt G * effort * exp(-GAMMA_L overload) (1 - theta / L)",
    "line": 375,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "A study in the model's own units (its range comes from a nearby measure)"
   },
   {
@@ -6576,8 +6058,6 @@
    "load_bearing": false,
    "used_as": "world.py: **v7d: a known state with a small slip** (PREREGISTRATION.md v7d): the response to a short item mixes a known state, kappa = sigmoid(KN_K (share of limit - AUTOMATED)), answered right but f…",
    "line": 881,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Nobody measures it directly: fit it to a published result, by a rule written first"
   },
   {
@@ -6599,8 +6079,6 @@
    "load_bearing": false,
    "used_as": "memory rival switch: 0 the current decay; 2 R1, the gain above theta0 decays as a power law with no floor; 1 (the trio) refused, not built",
    "line": 980,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6622,8 +6100,6 @@
    "load_bearing": false,
    "used_as": "memory rival switch R3 (interference clock): decay time per calendar day (1 + INTF_WG g/gbar_d)/m instead of 1",
    "line": 984,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6645,8 +6121,6 @@
    "load_bearing": false,
    "used_as": "memory rival switch R2 (storage/retrieval savings): gains below the old peak multiplied by 1 + SAV_K S/L, S the realised gains (never decays)",
    "line": 982,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6668,8 +6142,6 @@
    "load_bearing": false,
    "used_as": "how much anchor a mnemonic adds in the chance that a lesson item is rescued",
    "line": null,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6691,8 +6163,6 @@
    "load_bearing": false,
    "used_as": "PRAC_SEL: the number of items nearest the target among which one is drawn (keeps item variety)",
    "line": null,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6714,8 +6184,6 @@
    "load_bearing": false,
    "used_as": "PRAC_SEL: SD (logit) of the teacher's error in estimating a learner's ability, own random stream",
    "line": null,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6737,8 +6205,6 @@
    "load_bearing": false,
    "used_as": "the share of a component's largest prerequisite weight that a link needs to count as a direct prerequisite (form 2)",
    "line": null,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6760,8 +6226,6 @@
    "load_bearing": false,
    "used_as": "how fast a prerequisite's weight falls with each step back in the curriculum: W = PREREQ_RHO^(q-1-j)",
    "line": null,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6783,8 +6247,6 @@
    "load_bearing": false,
    "used_as": "how sharply the soft minimum follows the weakest prerequisite (form 2)",
    "line": null,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
@@ -6806,8 +6268,6 @@
    "load_bearing": false,
    "used_as": "world.py: After each error a learner stops that domain's practice for the day with chance sigmoid(Q0 + Q_RUN x error run + Q_AB x [ability attribution] - Q_PI x conscientiousness - Q_MAP x mastery go…",
    "line": 796,
-   "targets_moved": null,
-   "largest_move": null,
    "would_source": "A study that gives one value (its range is already sourced)"
   },
   {
