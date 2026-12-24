@@ -377,7 +377,7 @@ def e3_defaults(item_pool, loadings_tau, lik=False, gap_term=None, item_unc=None
 
 
 def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=print, refit_passes=2,
-              decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
+              decay_read=False, engine="own", first_encounter="default", mc_floor=None, ref_cr_only=False,
               item_pool="default", item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
               gap_refit_ftol=None, graph=None, loadings_tau="default", units=None, stage2="cells", cycles=1,
               mml_workers=1, nest="default", nest_select=None, practice=None, practice_half_life=math.inf, fading="default",
@@ -452,11 +452,16 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     given (an Att of selection learners, kept apart from the calibration learners) and the lazy read, as before, when it
     is not. "on" fits the settings of FADING_FIT (the evidence fades before each read; the gap term) and then chooses
     the fading rate on fade_select (select_fade_rate); m.meta["fade_rate"] holds it and m.meta["fading"] how it was set.
-    Without them "default" is E3_FADING_NO_SELECT, None, and calibrate logs it.
+    Without them "default" is E3_FADING_NO_SELECT, None; calibrate logs it and
+    m.meta["calibrate_defaults"] holds NO_SELECT_NOTE.
     A number in [0, 1] sets the rate by hand. None is the lazy read, byte for byte the calibration without this option;
     decay_read, gap_term and the settings beside them can still be given one by one, and then "default" is off. Where
     the read is not built or was not read, "default" is off and m.meta["calibrate_defaults"] says so; "on" or a rate
-    raises."""
+    raises.
+    first_encounter: the population prior is fitted on each learner's first `first_encounter` answers on a component, 0 on
+    all of them. "default" is FADING_FIT's 3 with the fading read, the setting it was read with, and 0 without it, as
+    before (D0090). m.meta["first_encounter"] holds it. At 0, learners who practise one component each give too narrow a
+    prior, and claims then promise too much: calibrate says so (ONE_COMPONENT_NOTE)."""
     fade_spec, fade_notes = e3_fading(fading, fade_select, decay_read=decay_read, gap_term=gap_term,
                                       gap_dose_free=gap_dose_free, gap_refit_ftol=gap_refit_ftol,
                                       lik=GS.GRADE_LIK != "off", item_unc=item_unc, graph=graph,
@@ -467,6 +472,10 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     if fade_spec is not None:
         decay_read, gap_term = FADING_FIT["decay_read"], FADING_FIT["gap_term"]
         gap_dose_free, gap_refit_ftol = FADING_FIT["gap_dose_free"], FADING_FIT["gap_refit_ftol"]
+    if isinstance(first_encounter, str):
+        if first_encounter != "default":
+            raise ValueError(f"first_encounter must be 'default' or a number of answers, not {first_encounter!r}")
+        first_encounter = 0 if fade_spec is None else FADING_FIT["first_encounter"]
     ns, ns_notes = e3_nest_default(nest, nest_select, lik=GS.GRADE_LIK != "off", gap_term=gap_term, item_unc=item_unc,
                                    graph=graph, loadings_tau=loadings_tau)
     fade = practice_fade(practice_half_life)
@@ -485,6 +494,9 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
         m.meta["practice"] = practice
         if fade is not None:
             m.meta["practice_half_life"] = fade
+    if not first_encounter and one_component(ob):            # after the fit, so that a refused setting is refused first
+        fade_notes = [*fade_notes, ONE_COMPONENT_NOTE]
+        log("  " + ONE_COMPONENT_NOTE)
     m = _apply_nest(m, ns, ns_notes, nest_select, log)
     return _apply_fading(m, fade_spec, fade_notes, fade_select, log)
 
@@ -2055,10 +2067,22 @@ def pick_nest(scores: dict):
 # learners there is no rate to use: one fixed rate, the best compromise over the corpora read, did not pass on all of
 # them, so calibrate keeps the lazy read there. The gap term lowers a forecast and never enters the stored state, and a
 # claim does not read it, as before (sites_at, posterior).
+# The read is fitted with the prior of learners' first three answers on a component (first_encounter 3), as it was read.
+# With the prior of all their answers (0) it forecast better over all answers and worse on first answers on a component.
 FADE_RATES = (1.0, 0.5, 0.25, 0.1, 0.0)
 E3_FADING_NO_SELECT = None      # fading="default" with no selection learners: the lazy read on pooled items alone
-FADING_FIT = {"decay_read": True, "gap_term": "step+dose@all", "gap_dose_free": True, "gap_refit_ftol": 1e-10}
+NO_SELECT_NOTE = "fading off: no selection learners (fade_select), so old evidence does not fade"
+FADING_FIT = {"decay_read": True, "gap_term": "step+dose@all", "gap_dose_free": True, "gap_refit_ftol": 1e-10, "first_encounter": 3}
+ONE_COMPONENT_NOTE = "learners here practise one component each: with first_encounter 0 mastery claims can promise too much; pass first_encounter=3"
 E3_POOL_FADING = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": None, "fading": "on"}   # with fade_select
+
+
+def one_component(ob) -> bool:
+    """Whether half the learners or more have answers on one component alone."""
+    S = np.asarray(ob.S)
+    row, slot = np.nonzero(S >= 0)
+    pairs = np.unique(np.stack([np.asarray(ob.l)[row], S[row, slot]], 1), axis=0)
+    return len(pairs) > 0 and float(np.median(np.unique(pairs[:, 0], return_counts=True)[1])) == 1.0
 
 
 def fade_rate_of(x) -> float:
@@ -2071,7 +2095,7 @@ def e3_fading(fading, fade_select=None, decay_read=False, gap_term=None, gap_dos
               lik=False, item_unc=None, graph=None, loadings_tau="default", units=None, practice=None, nest=None,
               stage2="cells", cycles=1) -> tuple:
     """Resolve calibrate's fading: (spec, notes), spec None (off), "select" (select_fade_rate on fade_select) or a rate.
-    notes lists a "default" with selection learners that resolved to off, with why."""
+    notes lists a "default" that resolved to off, with why: no selection learners, or a setting the read was not read with."""
     by_hand = decay_read or gap_term is not None or gap_dose_free or gap_refit_ftol is not None
     k16 = loadings_tau is not None and not (loadings_tau == "default" and E3_LOADINGS_TAU is None)
     nested = nest is not None and not (isinstance(nest, str) and nest == "default" and E3_NEST is None)
@@ -2087,7 +2111,7 @@ def e3_fading(fading, fade_select=None, decay_read=False, gap_term=None, gap_dos
             raise ValueError(f"fading {fading!r}: 'default', 'on', None or a rate in [0, 1]")
         if fading == "default":
             if fade_select is None:
-                return E3_FADING_NO_SELECT, []
+                return E3_FADING_NO_SELECT, ([] if why else [NO_SELECT_NOTE])
             return (None, [f"fading off: the fading read was not read with {why}"]) if why else ("select", [])
         if fade_select is None:
             raise ValueError("fading='on' chooses its rate on fade_select, an Att of selection learners; or give a rate")

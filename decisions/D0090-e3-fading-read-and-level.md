@@ -12,8 +12,14 @@ or fast-tier check changes, so no band review is needed.
   calibration learners). Evidence fades to the answer's time before each forecast (`decay_read`), the gap term is fitted
   (`FADING_FIT`), and the forgetting law's retention is raised to a rate chosen on the selection learners from `FADE_RATES`
   (1, .5, .25, .1, 0) by one-step log loss, ties to the larger. 1 is ACT-R's law and 0 is no fading. `m.meta["fade_rate"]` holds it.
+- **The fading read takes its starting point from learners' first three answers on a component** (`first_encounter` 3, in
+  `FADING_FIT`), the setting it was read with. `first_encounter="default"` is 3 with the read and 0, as before, without it; a number
+  given to `calibrate` wins. This is the cautious choice: see "The starting point" below.
+- **`calibrate` warns when learners practise one component each and `first_encounter` is 0** (`ONE_COMPONENT_NOTE`, also in
+  `m.meta["calibrate_defaults"]`): claims can then promise too much.
 - **With no selection learners the default is pooled items alone** (`E3_FADING_NO_SELECT` None): the read stays as it was (lazy: a
-  forecast does not know that time has passed), byte for byte, and `calibrate` logs that forecasts do not fade.
+  forecast does not know that time has passed), byte for byte. `calibrate` logs that forecasts do
+  not fade, and the model's `m.meta["calibrate_defaults"]` says so, so that a caller cannot use the fallback unknowingly.
   A rate can be set by hand (`fading=.5`), and `fading=None` turns the read off.
 - **The nested learner level (NEST) is off by default** (`E3_NEST` None). `nest="on"` is D0080's default, byte for byte
   (`E3_WITH_NEST`).
@@ -60,9 +66,21 @@ The readings and their numbers are reported with the research release that carri
 
 **Known limits.**
 
-- The readings scored forecasts, not claims. How claims at the chosen rate fare against later answers has not been read.
-- The readings calibrated with items' first encounters handled as in the programme's flights (`first_encounter` 3), not with
-  `calibrate`'s default 0.
+- **On data where nothing is forgotten the read costs a little.** `FADE_RATES` holds no step back to pooled items alone, so a rate is
+  still chosen: in simulated worlds whose evidence never fades, the read forecast slightly worse than the lazy one every time. A
+  chosen rate is therefore not evidence of how fast learners forget. All four corpora read gained from fading.
+- **The starting point.** On the development branch the read was first merged with `first_encounter` 0, which had not been read. A
+  pre-registered paired reading on the same four corpora then compared the two. With 0 forecasts were better over all answers on three
+  corpora and level on the fourth, and worse on a learner's first answer on a component on all four. On three of them that loss
+  was not shown to stay inside the stated margin, so the setting that had passed ships. On simulated learners whose knowledge is known, 0 gave better mastery claims when they practised two or six
+  components, and 3 when they practised one. **So 3 is cautious: it makes fewer wrong claims, and withholds more claims that would
+  have been right.** Neither setting won: over all answers 3 was not shown as good as 0 either, and it ships because it was the fallback fixed in advance.
+- **Claims are not better than 1.2.0's in ordinary courses.** On simulated learners who practise several components and forget very
+  little, this default withholds many more right claims than 1.2.0's, whose claims do not fade at all; with one component it makes far
+  fewer wrong ones. Learners who forget faster have not been read. Pass
+  `first_encounter=0` where withheld claims matter more than first answers, and not with one component a learner.
+- Claims at the chosen rate were read on simulated learners only, and with `first_encounter` 0, where they lost less than claims fading at ACT-R's own rate. How
+  they fare against real learners' later answers has not been read.
 - The rate is chosen by one-step forecasts, which read the earlier answers of a set that shares a timestamp.
 - D0080's own evidence has a limit that was found after it. On one of its two corpora the level's gain over a single learner level
   sits on answers logged together, and at `NEST_DEFAULT`'s variances its gain over the format offset was not shown there.
@@ -72,7 +90,8 @@ The readings and their numbers are reported with the research release that carri
 
 - `checks/test_e3_fading.py`. OFF: with no selection learners, model, filter and claims are the code before, byte for byte. ON: with
   them, the calibration is the earlier code's with the same settings given by hand, and the rate is the best on those learners. LAW:
-  a rate is the forgetting law with its retention raised to it, exactly, in the filter and in a claim. CORNERS, MONOTONE, TIES, RESOLVE. SAID:
+  a rate is the forgetting law with its retention raised to it, exactly, in the filter and in a claim. CORNERS, MONOTONE, TIES, RESOLVE. PRIOR: `first_encounter` as
+  above, and its warning. SAID:
   with no selection learners `calibrate` says so.
 - `checks/test_e3_nest_default.py`. DEFAULT: `calibrate()` is `calibrate(nest=None)` and the code before D0080, byte for byte. ON-D0080:
   `nest="on"` is D0080's default, byte for byte. The rest as in D0080, on `nest="on"`.
