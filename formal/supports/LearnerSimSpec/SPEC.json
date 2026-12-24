@@ -1092,6 +1092,13 @@
    "from": "9ad1c05e58df6f22ae8a90d35dcf7c917d89882cb95506071facbdfc3d211f52",
    "to": "e12e6700d6f02c6cfdbd5f3c0dafb42c5c13be56dad284dfae619c92c7d5e629",
    "reason": "The issue rule, a branch behind ISSUE_RULE, \"any\" by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_claim_issue_rule.py OFF, against the code before it). On, a claim withheld at an earlier read stays withheld until the next answer; the spec is of one read and assumes \"any\""
+  },
+  {
+   "file": "model/estimator.py",
+   "function": "run_filter",
+   "from": "446cc1e6a56504037274cd2b79e6384d00606b06595e445824fddddf0d167b7b",
+   "to": "a32e87414dfe55317399b984189ca6899cb77671896a2dae5580227c1e9326db",
+   "reason": "The fading rate (D0090), an option at 1 by default (run_filter(fade_rate=...), m.meta[\"fade_rate\"], set by calibrate only when it is given selection learners or a rate): at 1 the added lines are skipped, no output key is added and every line the spec covers runs as before, byte-identical (checks/test_e3_fading.py OFF, CORNERS). At a rate k below 1 the forgetting law's retention r is r^k wherever the evidence decays, which is the same step under another law (LAW); the spec's E3 step takes the retention as given"
   }
  ]
 }
