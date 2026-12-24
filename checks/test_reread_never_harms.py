@@ -59,7 +59,7 @@ def lowest(apart):
     assert w.last_prac[:, k].max() < 0, "the skill was already practised"
     idx, start = np.arange(len(w.theta)), w.theta[:, k].copy()
     low = 0.0
-    for _ in range(5):
+    for _ in range(5):  # settles: five rereads, a fixed schedule; nothing is iterated to convergence
         before = w.theta[:, k].copy()
         W.restudy(w, idx, k)
         assert (w.theta[:, k] > before).all(), "a reread taught nothing: the check would pass for no reason"
