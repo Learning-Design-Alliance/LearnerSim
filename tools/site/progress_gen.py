@@ -78,18 +78,17 @@ NEW = {
  "attendance": ("Attendance", "A check of what one missed day costs; absence concentrated in some learners, and classmates' absences, are not yet modelled."),
 }
 NEXT_NOW = {   # id -> plain "to move up" text, for a process model whose level differs from 1.2.0
- "item-memory": "Settings fitted by a stated rule: its fast memory lasts longer than tutoring records suggest, and no fitting rule is stated.",
+ "item-memory": "Settings fitted by a stated rule: its fast memory lasts longer than tutoring records suggest, and no fitting rule is stated. Checked for skill questions only: for facts, switching it off removes the short boost, not recall.",
  "lesson-attachment": "Settings fitted by a stated rule: five of its seven settings are judgment, and no statistic yet measures a lesson that shows how the topic fits together.",
- "discrimination": "Settings fitted by a stated rule: how fast the skill grows and where it starts are judgment, with no fitting rule stated.",
  "known-state": "Settings fitted by a stated rule: first a decision on whether knowing a skill should be read against a limit that moves when linked skills improve.",
  "belonging-identity": "Settings fitted by a stated rule: the weights in the weekly update have no source and no fitting rule.",
  "attribution-persistence": "Settings fitted by a stated rule: how fast helplessness grows and fades has no source for its size.",
  "cognitive-load": "Settings fitted by a stated rule: the cost of overload has no source for its size, and one route a chunked task takes is still to be ruled a defect or a choice.",
- "goals-behaviour": "Settings fitted by a stated rule: the size of the goal effects was fitted to one finding, which first needs an age correction.",
- "peer-help-networks": "Settings fitted by a stated rule: too many learners end up isolated since asking for help was cut back, so the asking rule or the count behind that finding needs a decision.",
- "option-elimination": "Settings fitted by a stated rule: how often options are ruled out has no fitting rule stated.",
+ "goals-behaviour": "Settings fitted by a stated rule: the size of the goal effects was fitted to one finding with no rule written first, and another finding needs an age correction.",
+ "peer-help-networks": "Settings fitted by a stated rule: too many learners end up isolated on one check run, and the cause is not yet established.",
+ "option-elimination": "Settings fitted by a stated rule: it has no setting of its own, and the one finding it is judged on is not met.",
 }
-NOTE_NOW = {}   # id -> a step taken since 1.2.0 that has not yet moved the level
+NOTE_NOW = {"discrimination": "The rule for confusing neighboring components now meets cases worked out by hand; its off switch still changes a second rule."}   # id -> a step taken since 1.2.0 that has not yet moved the level
 LAYERS = ["Knowledge", "Beliefs and value", "State that day", "Traits, home and growth", "Action", "Observation",
           "Estimation", "Off by default"]
 
