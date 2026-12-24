@@ -7,12 +7,13 @@ SITES     a planted chance q = .6 from the logit, and a planted share of the lim
           of producing the answer is .95 kappa + .6 (1 - kappa) = .6 + .35 kappa, in attempt, test_score, answer_short and
           answer_kind. A composite question has no known state: .6.
 OFF       USE_KNOWN 0 (consolidate.py's no_known): .6 at every share, exactly.
+NOTICED   where a question is noticed only half the time, attempt and test_score give half of each value above (checked in SITES and OFF).
 REMOVED   a run of school days, a test and both probes with USE_KNOWN 0 equal, byte for byte, those of the code with the known state taken
           out of the four lines; SLIP, KN_K and ROLE_AUTO_KNOW then change nothing; with USE_KNOWN 1 they do.
 ALIGNED   the switch changes no array and no draw when the world is built, and no number of draws in a test.
 FAULTS    each fault planted in a copy of world.py is caught by SITES or OFF.
 
-The noticing factor is held at 1 (a very wide span) and the chance is read where it enters response.observed, before guessing and
+Elsewhere the noticing factor is held at 1 (a very wide span). The chance is read where it enters response.observed, before guessing and
 recognition. Not covered: the other reader of known(), frag_share, which is off by default (FRAG 0) and with USE_KNOWN 0 would be FRAG_H
 at every share. Whether learners have such a state is not tested here.
 
@@ -50,20 +51,22 @@ def put(M, **const):
         setattr(M, k, v)
 
 
-def chances(M):
-    """The chance of producing the answer at each site, one row a learner, with q = .6 planted for the logit's answer."""
+def chances(M, half=False):
+    """The chance of producing the answer at each site, one row a learner, with q = .6 planted for the logit's answer. half: the question
+    lies .25 further from the taught context than the learner's span, so it is noticed with chance 1 / (1 + e^-(8 x -.25 + 2)) = 1/2."""
     M.N_LEARNERS = N
     w = M.build(0)
     w.day = 5
     k = M.comp(M.MATHS, 0)
     item = int(w.practice_items[k, 0])
-    w.span[:] = 100.0  # noticed for certain
+    w.span[:] = 0.0 if half else 100.0  # 100: noticed for certain
+    w.item_dist[:] = .25
     w.theta[:, k] = SHARE * w.limit()[:, k]
     np.testing.assert_allclose(w.theta[:, k] / w.limit()[:, k], SHARE, rtol=0, atol=1e-15)
     skill, none = np.full(N, k), np.full(N, -1)
     calls = {"attempt": lambda x: M.attempt(x, IDX, M.MATHS, skill, none, learn=False, log=False, help_ok=False),
              "composite": lambda x: M.attempt(x, IDX, M.MATHS, none, np.zeros(N, int), learn=False, log=False, help_ok=False),
-             "test_score": lambda x: M.test_score(x, M.MATHS, n_items=3, comps=[k], form=3),
+             "test_score": lambda x: M.test_score(x, M.MATHS, n_items=3, comps=[k], form=3, dist=.25),
              "answer_short": lambda x: M.answer_short(x, IDX, M.MATHS, item),
              "answer_kind": lambda x: M.answer_kind(x, IDX, M.MATHS, item)}
     real, logit, out = M.RSP, M.logistic_resp, {}
@@ -87,12 +90,17 @@ def sites(M):
     for name, got in chances(M).items():
         want = np.full(N, .6) if name == "composite" else WANT
         np.testing.assert_allclose(got, np.broadcast_to(want[:, None], got.shape), rtol=0, atol=1e-14, err_msg=name)
+    got = chances(M, half=True)
+    for name in ("attempt", "test_score"):  # noticing multiplies the whole chance, the known part too: .3875 at share .75
+        np.testing.assert_allclose(got[name], np.broadcast_to(WANT[:, None] / 2, got[name].shape), rtol=0, atol=1e-14, err_msg=name)
 
 
 def off(M):
     put(M, USE_KNOWN=0)
     for name, got in chances(M).items():
         assert (got == .6).all(), name
+    got = chances(M, half=True)
+    assert (got["attempt"] == .3).all() and (got["test_score"] == .3).all()
 
 
 KN = "    kn = np.where(is_short, known(w.theta[idx, k_c] / L[idx, k_c]), 0.0)\n"
@@ -115,6 +123,9 @@ FAULTS = {
     "attempt reads the level, not its share of the limit": (sites, (KN, KN.replace(" / L[idx, k_c]", ""))),
     "test_score reads the level, not its share of the limit": (sites, (SCORE, SCORE.replace("th / Lk", "th"))),
     "a composite question has a known state": (sites, (KN, "    kn = known(w.theta[idx, k_c] / L[idx, k_c])\n")),
+    "attempt: the known state goes round noticing": (sites, (ATT, "        q = respond(notice * logistic_resp(eta), kn)\n")),
+    "test_score: the known state goes round noticing": (sites, (SCORE + " + np.exp(-(NOTICE_K * (span - dist) + NOTICE_0)))\n",
+        "    q = respond(logistic_resp(eta) / (1 + np.exp(-(NOTICE_K * (span - dist) + NOTICE_0))), known(th / Lk))\n")),
     "attempt swaps q and the known state": (sites, (ATT, ATT.replace("logistic_resp(eta), kn", "kn, logistic_resp(eta)"))),
     "the switch is not read": (off, (KNOWN, KNOWN.replace("USE_KNOWN", "1"))),
     "the switch leaves the slip": (off, (RESPOND, "    return (kn + (1 - kn) * q) * (1 - SLIP)\n")),
