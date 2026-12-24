@@ -9,16 +9,17 @@ THE RULE  Components next to each other in a subject make a pair, with a similar
           pairs, and only when the learner's attempt just before, on the same day, was on another component.
 
 MISTAKE   s .6 and .8, d 0 and ln 3: the pairs give .3 and .2, so P = 1 - .7 x .8 = .44. Then a component at the start of the subject, one
-          at the end of what may be chosen, and D1_C0 at ln 3. A mistaken constructed answer is wrong.
-TEST      the same chances on a test of three neighbouring components, where a neighbour that is not on the test cannot be chosen.
+          at the end of what may be chosen, and D1_C0 at ln 3. A mistaken constructed answer is wrong, and a mistaken multiple-choice answer is a guess among four.
+ON_TEST   the same chances on a test of three neighbouring components, where a neighbour that is not on the test cannot be chosen, at
+          D1_C0 0 and ln 3.
 GROW      .092 after another component, .276 when mistaken. None after the same component, on the day's first attempt, after a task that
-          combines components, on an announced item, on an answer handed over, on a rapid guess, or without learning.
+          combines components, on an announced item, on an answer handed over, on a rapid guess, on a gamed attempt, or without learning.
 RUN       A A B B A in one day: only the first B and the last A grow. The next day starts again. A test changes nothing.
 DRAW      similarities scale with D1_SIM_MAX and do not depend on SIM_MAX; no pair crosses from one subject to the next.
 OFF       SIM_MAX 0 (the no_discrimination arm): every similarity is 0 and no item is mistaken.
 FAULTS    each fault planted in world.py's source fails at least one of the above; an unchanged copy passes them all.
 
-Not covered: the forms IL_D1 0, IL_D2, R101 and R231; attempts that are gamed (class GuessNoRetrieval in model/checks.py has those);
+Not covered: the forms IL_D1 0, R101 and R231; what a run of one kind adds to its own answers (IL_D2, on here as in the release);
 and whether D1_G or the rule is right about learners. d does not fade with time, and no check here says
 it should or should not.
 
@@ -40,7 +41,7 @@ from checks import source_variant  # noqa: E402
 
 SRC = (MODEL / "world.py").read_text()
 N, LN3 = 30, 1.09861228867
-SETTINGS = dict(N_LEARNERS=N, IL_D1=1, IL_D2=0, R101=0, R231=0, D1_C0=0.0, D1_G=.092, DISC_ERR=2.0, D1_SIM_MAX=1.0, SIM_MAX=.6,
+SETTINGS = dict(N_LEARNERS=N, IL_D1=1, IL_D2=1, R101=0, R231=0, D1_C0=0.0, D1_G=.092, DISC_ERR=2.0, D1_SIM_MAX=1.0, SIM_MAX=.6,
                 GUESS_NO_RETRIEVAL=1, PRAC_SEL=0)
 HANDED = W.ANSWER_AI
 KEEP = {}
@@ -85,8 +86,8 @@ def one(M, w, k, u, **kw):
     """One constructed answer each on component k with these uniforms."""
     n = len(u)
     w.rng = stream(u)
-    kw = dict(tau=np.zeros(n), help_ok=False, fmt="cr", sel_hi=7) | kw
-    return M.attempt(w, np.arange(n), M.MATHS, np.full(n, k), np.full(n, -1), **kw)
+    kw = dict(k_short=np.full(n, k), e_comp=np.full(n, -1), tau=np.zeros(n), help_ok=False, fmt="cr", sel_hi=7) | kw
+    return M.attempt(w, np.arange(n), M.MATHS, **kw)
 
 
 def near(got, want, tol=1e-9):
@@ -120,19 +121,29 @@ def mistake(M):
     w.sim[7] = 1.0                # the subject's last component: no pair on its right, whatever is stored there
     after(M, w, 5)
     assert one(M, w, 7, [.000001, .5]).all()
+    w = world(M)                  # multiple choice: mistaken below .44, and then right one time in four
+    after(M, w, 5)
+    assert one(M, w, 2, [.2499, .2501, .4399, .4401], fmt="mc").tolist() == [True, False, False, True]
 
 
-def test(M):
-    """Components 1, 2 and 3 on a test: P = .3 (its left neighbour is not on it), .44 and .2."""
+def on_test(M):
+    """Components 1, 2 and 3 on a test. At D1_C0 0, P = .3 (its left neighbour is not on it), .44 and .2; at ln 3, .6 x 3/4 = .45,
+    1 - .55 x .6 = .67 and .8 x 1/2 = .4."""
+    for c0, p in ((0.0, (.3, .44, .2)), (LN3, (.45, .67, .4))):
+        M.D1_C0 = c0
+        at_test(M, p)
+
+
+def at_test(M, p):
     w = world(M)
     w.sim[0] = w.sim[3] = .9  # pairs with components 0 and 4, which are not on the test
     w.f_m[:] = 9.0  # everyone tries: a test answered without effort is a guess
     d0 = w.discrim.copy()
-    u = np.tile([.1999, .2001, .2999, .3001, .4399, .4401], (N, 6))
+    u = np.tile(sorted([x - 1e-4 for x in p] + [x + 1e-4 for x in p]), (N, 6))
     w.rng = stream(u)
     y, k = M.test_score(w, M.MATHS, n_items=36, comps=[1, 2, 3], fmt="cr", raw=True)
     assert min((k == j).sum() for j in (1, 2, 3)) > 200
-    assert (y == (u > np.array([np.nan, .3, .44, .2])[k])).all()
+    assert (y == (u > np.array([np.nan, *p])[k])).all()
     w.rng = stream(u)
     y, _ = M.test_score(w, M.MATHS, n_items=36, comps=[1, 2, 3], fmt="cr", raw=True, select=False)
     assert y.all(), "an announced item was mistaken"
@@ -162,6 +173,18 @@ def grow(M):
         if "cued" in kw:
             assert y[0], "an announced item was mistaken"
         assert w.il_prev_k[0] == (last if "learn" in kw else 2)
+    w = world(M)  # gamed: the learner clicks through and pays the choice no attention
+    after(M, w, 5)
+    w.gaming[:] = 50
+    d0 = w.discrim.copy()
+    one(M, w, 2, [right], help_ok=True)
+    assert w.log["behav"][-1].tolist() == [1] and w.log["guess"][-1].all() and near(w.discrim, d0)
+    w = world(M)  # a combined task is kept as -1, so that the item after it does not follow another component
+    after(M, w, 5)
+    one(M, w, 2, [right], k_short=np.array([-1]), e_comp=np.array([0]))
+    assert w.il_prev_k[0] == -1 and w.il_prev_cal[0] == M.calendar(w.day) and near(w.discrim, d0)
+    one(M, w, 2, [right])
+    assert near(w.discrim, d0)
 
 
 def run(M):
@@ -202,7 +225,7 @@ def off(M):
     assert one(M, w, 2, [0.0, .3]).all()
 
 
-CHECKS = (mistake, test, grow, run, draw, off)
+CHECKS = (mistake, on_test, grow, run, draw, off)
 
 
 # ------------------------------------------------------------------------------------------------------------- faults
@@ -234,6 +257,9 @@ FAULTS = {
         "similarity left out": [(LEFT, LEFT.replace("w.sim[kl]", "1.0"))],
         "a component not yet open is chosen": [("choose_it & (pos < hi)", "choose_it & (pos < PER_DOMAIN - 1)")],
         "a mistaken item answered as usual": [("p = np.where(confused, RSP.floor(mc), p)", "p = p")],
+        "a mistaken choice among options always wrong": [("p = np.where(confused, RSP.floor(mc), p)", "p = np.where(confused, 0.0, p)")],
+        "grows on a gamed attempt": [("dl, dr = has_l & ~guess, has_r & ~guess", "dl, dr = has_l, has_r")],
+        "a combined task kept as a component": [("np.where(is_short, k_c, -1)", "k_c")],
         "a mistake teaches no more": [(INC, INC.replace("(1 + DISC_ERR * confused)", "1"))],
         "DISC_ERR in place of 1 + DISC_ERR": [(INC, INC.replace("(1 + DISC_ERR * confused)", "np.where(confused, DISC_ERR, 1)"))],
         "the bonus on the choices that were right": [(INC, INC.replace("* confused)", "* ~confused)"))],
@@ -255,6 +281,8 @@ FAULTS = {
         "the two chances added": [(EITHER, "< p_l + p_r")],
         "discrimination raises the chance": [(T_LEFT, T_LEFT.replace("np.exp(", "np.exp(-")), (T_RIGHT, T_RIGHT.replace("np.exp(", "np.exp(-"))],
         "the pairs swapped": [(T_LEFT, T_LEFT.replace("w.discrim, kl", "w.discrim, k")), (T_RIGHT, T_RIGHT.replace("w.discrim, k,", "w.discrim, kl,"))],
+        "the threshold's sign turned": [(T_LEFT, T_LEFT.replace("- D1_C0", "+ D1_C0"))],
+        "the threshold left out": [(T_RIGHT, T_RIGHT.replace(" - D1_C0", ""))],
         "a component not on the test is chosen": [(f"p_l = np.where((pos > 0) & in_pool[kl],\n                           {T_LEFT}", f"p_l = np.where(pos > 0,\n                           {T_LEFT}")],
         "announced items mistaken": [("    if select:\n", "    if True:\n")],
         "a test trains discrimination": [("        confused = w.rng", "        w.discrim += D1_G\n        confused = w.rng")],
