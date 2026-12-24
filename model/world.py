@@ -390,6 +390,7 @@ MEM_FAST, MEM_FAST_DAYS = 1.2, 1.2
 # R30_FLOOR_GAIN 1: decay floor = theta0 + FLOOR_FRAC (peak - theta0), a share of the gain above prior knowledge (row 25).
 # R30_LAB_DAYS > 0: restudy's component gain is labile, fading with this e-folding (calendar days) unless a later
 #   recalled success on the component makes it durable (retrieval vs storage strength).
+#   Refused beside G9 (it would fade the same gain twice); with G9 0 it still counts a little of the loss twice (open).
 # R30_RET_HALF > 0: a recalled success multiplies the component half-life by 1 + R30_RET_HALF (1 - p) on any day.
 R30_FLOOR_GAIN, R30_LAB_DAYS, R30_RET_HALF = 0, 0.0, 0.0
 # Known-answer candidates (diag/known_answers.py; 0 / False = off = HEAD behaviour):
@@ -1757,13 +1758,18 @@ def _check_memory_config():
     """The memory switches' combinations that are built. The memory rivals (MEM_FLOOR 2, MEM_SAV, MEM_INTF, TWO_STORE)
     are built on the one-store decay, not under G9's two-trace world: with G9 on they raised NotImplementedError at the
     first lesson or attempt, so the rival cards (mechanisms.yaml) say to run them with G9=0, and this refuses them at
-    build. G9_TT, G9_DL and G9_CONS are built on G9 5 (M1) only and are not combined with one another."""
+    build. G9_TT, G9_DL and G9_CONS are built on G9 5 (M1) only and are not combined with one another. R30_LAB_DAYS is
+    refused beside G9, which fades the same gain (checks/test_reread_never_harms.py)."""
     if G9:
         on = [s for s, v in (("MEM_FLOOR", MEM_FLOOR), ("MEM_SAV", MEM_SAV), ("MEM_INTF", MEM_INTF),
                               ("TWO_STORE", TWO_STORE)) if v]
         if on:
             raise ConfigError(f"{', '.join(on)} (memory rival) is built on the one-store decay, not under G9 {G9}: "
                               f"set G9=0 with it")
+        if R30_LAB_DAYS > 0:
+            raise ConfigError(f"R30_LAB_DAYS {R30_LAB_DAYS:g} with G9 {G9} takes the same reread gain away twice and can leave a "
+                              f"learner below where they began. G9 already fades what rereading teaches until the skill is "
+                              f"recalled: leave R30_LAB_DAYS at 0")
     if G9_TT and (G9 != 5 or G9_TT not in (1, 2)):
         raise ConfigError(f'G9_TT {G9_TT}: 1 (CHAIN) and 2 (SPLIT) are built, on G9 5 (M1) only (G9 is {G9})')
     if G9_DL and (G9 != 5 or G9_DL != 1 or R30_FLOOR_GAIN or SUMMER_USE):
