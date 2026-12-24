@@ -1204,12 +1204,12 @@ mechanisms:
       - rung: C2
         evidence:
         - checks/test_overload_rule.py
+        - checks/test_off_states.py
       rung_blockers: 'C3: GAMMA_R and GAMMA_L have no source for their size (#115, #116). C2 residual: the chunked route skipping
           item_ext is unsettled (known_gaps; EXT_ALL_ROUTES off): no source is given for the difference between routes,
           and it matters only at a capacity below 1.3 (one extra element) or 2.3 (two). The off state is GAMMA_R =
           GAMMA_L = 0, with no ablation of its own in clean_switches.py; response times still read the element count
-          (RT_PER_ELEM). The off state is checked on single calls; no run is compared byte for byte with the code
-          without the term'
+          (RT_PER_ELEM)'
       performance:
         held_out_targets:
         - D1_interactivity
@@ -3543,8 +3543,7 @@ mechanisms:
       rung_blockers: 'C3: 5 of 7 constants are judgement. C4: no held corpus has an organiser or lesson-skip manipulation, and no
           lesson simulator statistic exists; organiser=True is never called. C2 residual: the ablation
           no_lesson_attachment leaves L / mean L in the gain, so the registry''s null also needs LESSON_PREP 0; it also
-          leaves A in the wrong-idea rule (mu > A), and the equation does not define A. The off state is checked on
-          single calls; no run is compared byte for byte with the code without the term. Under the shipped memory rule
+          leaves A in the wrong-idea rule (mu > A), and the equation does not define A. A run with no_lesson_attachment equals, byte for byte, one of the code without the encoding gate and the half-life term only when the encoding draw is left in: the off state still makes that draw (checks/test_off_states.py); with LESSON_PREP 0 as well it equals the code without prep too. Under the shipped memory rule
           (G9 5) almost all of a lone lesson''s gain is gone within a week at any anchor strength, so signature 3.1''s
           effect at a delay needs computing again on the shipped base'
       performance:
@@ -4040,9 +4039,13 @@ mechanisms:
         - out/audit/c1-drafts-2026-11-06/discrimination.md
         - 'an earlier decision'
         - 'an earlier decision'
-      rung_blockers: 'C2: no clean off state. no_discrimination (SIM_MAX 0) also sets the dissimilarity the sequential-attention
-          term reads (IL_D2, d2_dissim) to 1 for every component, so more than confusion changes; and IL_D2, on in the
-          release base (D0063), is in no registry equation. The closed-form cases for P(confuse) and disc are done
+      rung_blockers: 'C2: IL_D2, on in the release base (D0063), is in no registry equation, and what a run of one kind adds
+          to its own answers has no hand-worked case. The off state is now no_confusion (ABL_CONFUSE 1, clean_switches.py): it
+          removes confusion and leaves the dissimilarity the sequential-attention term reads (IL_D2, d2_dissim) as drawn. A
+          run with it equals, byte for byte, one of the code without confusion only when the confusion draw is left in: the
+          off state still makes that draw, and discrimination is still kept, unread (checks/test_off_states.py).
+          no_discrimination (SIM_MAX 0) is not the code without confusion: it also sets that dissimilarity to 1 for every
+          component. Until it is written down, IL_D2 is in no registry equation. The closed-form cases for P(confuse) and disc are done
           (checks/test_discrimination_rule.py). C3: D1_G and D1_C0 have no stated fitting rule. C4: S1 needs the on-age
           harness and the confusion flag logged; S4 and S5 lean against the form on held data, weakly'
       performance:
@@ -4060,8 +4063,8 @@ mechanisms:
         level: harness
         rival: chess/typing session vs Grade 7 maths (FLAGS.yaml)
       next_step:
-        action: 'an off state that removes confusion and leaves IL_D2''s term as it was, checked against the code without
-            confusion; and IL_D2''s term written into the equation, or given its own entry'
+        action: 'IL_D2''s term written into the equation, or given its own entry, with hand-worked cases; then the rung
+            decision (the off state no_confusion is checked against the code without confusion)'
         rung_it_reaches: C2
         horizon: now
         needs_people: none
@@ -4784,12 +4787,12 @@ mechanisms:
         evidence:
         - checks.py
         - checks/test_option_elimination_rule.py
+        - checks/test_off_states.py
       rung_blockers: 'C3: no setting to fit; its one target, KPa_intuitive, fails. C4: S3 needs non-holders marked (a
           misconception-labelled response set or CR twins: an Eedi data request or an item design), S4 school-age
           stem-equivalent MC and CR, S2 coded items; S1 needs the Eedi T-or-S reading. C2 residual: a wrong answer
           handed over by a friend or by the system is logged as the learner''s own elimination error unless
-          ELIM_OWN_ONLY is on. The off state is checked on single calls; no run is compared byte for byte with the code
-          without the term'
+          ELIM_OWN_ONLY is on'
       performance:
         held_out_targets:
         - KPa_intuitive
@@ -5009,8 +5012,7 @@ mechanisms:
         - checks/test_goal_rule.py
       rung_blockers: 'C3: GOAL_SCALE fitted on G1 (goal-refit). C4: S1 needs goals, value and logged behaviour in one on-age
           sample, S3b two-wave goals (none held). C2 residual: weekly change in adolescence or under GOAL_SHOCK, who
-          explains, engagement and SKIP_FORM 2 have no hand-worked case. The off state is checked on single calls; no
-          run is compared byte for byte with the code without the term'
+          explains, engagement and SKIP_FORM 2 have no hand-worked case. A run with no_goals is not one of the code without the goal terms. It equals, byte for byte, the code with those terms cut only when friends still explain at EXPLAIN_RATE, on a draw from a stream the code as shipped never opens, and engagement keeps the cohort mean of the mastery goal (checks/test_off_states.py)'
       performance:
         held_out_targets:
         - G3_pap
@@ -5496,12 +5498,12 @@ mechanisms:
       - rung: C2
         evidence:
         - checks/test_attribution_rule.py
+        - checks/test_off_states.py
       rung_blockers: 'C3: HELP_TAU, EFF_TAU and HELP_DECAY have no source for their size (#130). C4: S1 and S6 need the
           within-learner ASSISTments harness with a floor; S2 needs mindset beside logged practice (no dataset held); S4
           needs NSLM access. C2 residual: the chance p that attempt() passes to attribute() is matched as text and by
           direction only; no_attribution keeps the quit rule except Q_AB, and the draw; copied and composite failures
-          reach quit_chance with an older cause. The off state is checked on single calls; no run is compared byte for
-          byte with the code without the term'
+          reach quit_chance with an older cause'
       performance:
         held_out_targets:
         - AT1_d
@@ -5796,8 +5798,7 @@ mechanisms:
         - checks/test_belonging_rule.py
       rung_blockers: 'C3: the weekly appraisal weights have no source and no stated fitting rule. C4: every signature needs on-age
           data (none held with belonging beside standing). C5: B1 off-age (route: ECLS-K:2011 grade 5, TIMSS 2019 grade
-          4). C2 residual: the class-climate pull and the IDC and AE rivals have no hand-worked case. The off state is
-          checked on single calls; no run is compared byte for byte with the code without the term'
+          4). C2 residual: the class-climate pull and the IDC and AE rivals have no hand-worked case. A run with no_belonging is not one of the code without belonging. It equals, byte for byte, the code with the terms cut only when identity is held at its cohort mean from the build on (effort and the class-climate pull still read it) and engagement keeps the cohort mean of belonging (checks/test_off_states.py)'
       performance:
         held_out_targets:
         - B1_test
@@ -6002,8 +6003,7 @@ mechanisms:
           (checks/reference/release-base-n500-seed0.json); no file here establishes the cause. C4: no help-nomination
           dataset is held or open (every network signature rests on published tables at ages 11-14), no corpus logs who
           explains. C2 residual: build and make_friends measure level differently; HELP_PROP, WHO_KNOWS and the EXPLAIN
-          rivals have no hand-worked case. The off state is checked on single calls; no run is compared byte for byte
-          with the code without the term'
+          rivals have no hand-worked case. A run with no_peers equals, byte for byte, one of the code without peer help and the peer source of appraisal only when the draw for asking a friend is left in: the off state still makes that draw (checks/test_off_states.py)'
       performance:
         held_out_targets:
         - H1_bottom_1101b

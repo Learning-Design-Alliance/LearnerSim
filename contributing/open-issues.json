@@ -188,7 +188,7 @@
    "rung": "C2",
    "next_rung": "C3",
    "focus_score": 96,
-   "blockers": "C3: 5 of 7 constants are judgement. C4: no held corpus has an organiser or lesson-skip manipulation, and no lesson simulator statistic exists; organiser=True is never called. C2 residual: the ablation no_lesson_attachment leaves L / mean L in the gain, so the registry's null also needs LESSON_PREP 0; it also leaves A in the wrong-idea rule (mu > A), and the equation does not define A. The off sta…",
+   "blockers": "C3: 5 of 7 constants are judgement. C4: no held corpus has an organiser or lesson-skip manipulation, and no lesson simulator statistic exists; organiser=True is never called. C2 residual: the ablation no_lesson_attachment leaves L / mean L in the gain, so the registry's null also needs LESSON_PREP 0; it also leaves A in the wrong-idea rule (mu > A), and the equation does not define A. A run with…",
    "next_step": "a lesson simulator statistic driving organiser=True, with signature 3.1's effect computed again on the shipped base; then a pre-stated fitting rule (C3)"
   },
   {
@@ -264,7 +264,7 @@
    "rung": "C2",
    "next_rung": "C3",
    "focus_score": 45,
-   "blockers": "C3: GOAL_SCALE fitted on G1 (goal-refit). C4: S1 needs goals, value and logged behaviour in one on-age sample, S3b two-wave goals (none held). C2 residual: weekly change in adolescence or under GOAL_SHOCK, who explains, engagement and SKIP_FORM 2 have no hand-worked case. The off state is checked on single calls; no run is compared byte for byte with the code without the term",
+   "blockers": "C3: GOAL_SCALE fitted on G1 (goal-refit). C4: S1 needs goals, value and logged behaviour in one on-age sample, S3b two-wave goals (none held). C2 residual: weekly change in adolescence or under GOAL_SHOCK, who explains, engagement and SKIP_FORM 2 have no hand-worked case. A run with no_goals is not one of the code without the goal terms. It equals, byte for byte, the code with those terms cut onl…",
    "next_step": "apply the G4 age correction; then a pre-stated fitting rule for GOAL_SCALE (C3)"
   },
   {
@@ -283,7 +283,7 @@
    "rung": "C2",
    "next_rung": "C3",
    "focus_score": 24,
-   "blockers": "C3: the weekly appraisal weights have no source and no stated fitting rule. C4: every signature needs on-age data (none held with belonging beside standing). C5: B1 off-age (route: ECLS-K:2011 grade 5, TIMSS 2019 grade 4). C2 residual: the class-climate pull and the IDC and AE rivals have no hand-worked case. The off state is checked on single calls; no run is compared byte for byte with the code…",
+   "blockers": "C3: the weekly appraisal weights have no source and no stated fitting rule. C4: every signature needs on-age data (none held with belonging beside standing). C5: B1 off-age (route: ECLS-K:2011 grade 5, TIMSS 2019 grade 4). C2 residual: the class-climate pull and the IDC and AE rivals have no hand-worked case. A run with no_belonging is not one of the code without belonging. It equals, byte for by…",
    "next_step": "a source or a pre-stated fitting rule for the weekly appraisal weights (C3); later (C5) an on-age belonging-achievement band"
   },
   {
@@ -435,8 +435,8 @@
    "rung": "C1",
    "next_rung": "C2",
    "focus_score": 0,
-   "blockers": "C2: no clean off state. no_discrimination (SIM_MAX 0) also sets the dissimilarity the sequential-attention term reads (IL_D2, d2_dissim) to 1 for every component, so more than confusion changes; and IL_D2, on in the release base (D0063), is in no registry equation. The closed-form cases for P(confuse) and disc are done (checks/test_discrimination_rule.py). C3: D1_G and D1_C0 have no stated fittin…",
-   "next_step": "an off state that removes confusion and leaves IL_D2's term as it was, checked against the code without confusion; and IL_D2's term written into the equation, or given its own entry"
+   "blockers": "C2: IL_D2, on in the release base (D0063), is in no registry equation, and what a run of one kind adds to its own answers has no hand-worked case. The off state is now no_confusion (ABL_CONFUSE 1, clean_switches.py): it removes confusion and leaves the dissimilarity the sequential-attention term reads (IL_D2, d2_dissim) as drawn. A run with it equals, byte for byte, one of the code without confus…",
+   "next_step": "IL_D2's term written into the equation, or given its own entry, with hand-worked cases; then the rung decision (the off state no_confusion is checked against the code without confusion)"
   },
   {
    "id": "mechanism-rung/discussion-persuasion",
