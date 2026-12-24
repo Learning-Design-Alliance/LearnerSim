@@ -14800,7 +14800,7 @@ entries:
   - unregistered-switch
   verified_by: unverified
   audit: []
-  notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band. Off, outputs are byte-identical (checks/test_elim_own_only.py). On, the main random stream is unchanged: the elimination draw is made over the same answers and dropped for the handed ones.'
+  notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band. Off, outputs are byte-identical (checks/test_elim_own_only.py). On, at the release base only the log''s miserr and miserr_elim move, and the main random stream is unchanged. Under GAP_DROP_OBS, ATT_ETA0_OBS or MISVAR (all 0 there) more of the log moves: see world.py.'
 - name: SPACE_RULE
   value: v7h
   line: 1014
@@ -20563,7 +20563,7 @@ entries:
     locator: NONE
     read_level: NONE
   quantity_measured: none (a switch)
-  quantity_used: 'what a lesson does to the half-life of a skill the learner has already practised or been taught; 0: off, it is set to KC_HALF exp(BETA_LAMBDA (A - ENC_MID)) again; 1: it keeps the larger of the two'
+  quantity_used: 'what a lesson does to the half-life of a skill the learner has already been taught; 0: off, it is set to KC_HALF exp(BETA_LAMBDA (A - ENC_MID)) again; 1: it keeps the larger of the two'
   match:
     verdict: n/a
     reason: a switch has no source number
@@ -20572,7 +20572,7 @@ entries:
   - unregistered-switch
   verified_by: unverified
   audit: []
-  notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band. Off, outputs are byte-identical (checks/test_lesson_keeps_half.py). A first lesson is the same on and off: the half-life before it is only the array''s starting value.'
+  notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band. Off, outputs are byte-identical (checks/test_lesson_keeps_half.py). A first lesson is the same on and off, also after practice or restudy. Set it before build(), which starts the record of lessons given (w.taught).'
 - name: COND_LEVEL
   value: 0.0
   line: 827

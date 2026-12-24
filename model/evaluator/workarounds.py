@@ -214,7 +214,7 @@ def _lesson_direct(W, w, idx, ks):
         W.mis_set(w, h, k, 0, mu[hybrid[:, c], c] + W.MIS_GROW * (1 - mu[hybrid[:, c], c]))
     ix = np.ix_(idx, ks)
     w.theta[ix] += np.where(hybrid, 0.5 * gain, gain)
-    had = W.earned_half(w, ix) if getattr(W, "LESSON_KEEPS_HALF", 0) else None
+    had = W.earned_half(w, ix) if hasattr(W, "earned_half") else None
     w.half[ix] = W.KC_HALF * np.exp(W.BETA_LAMBDA * (A - W.ENC_MID))
     if had is not None:
         w.half[ix] = np.maximum(w.half[ix], had)

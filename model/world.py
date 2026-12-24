@@ -810,12 +810,15 @@ R407_NEW = 0
 RT_BASE, RT_PER_ELEM, RT_CHUNK, RT_SPEED, RT_SD, RT_HINT = 4.0, 3.0, 3.0, 40.0, 0.3, 15.0
 MIS_PER_DOMAIN, MIS_PREV, TRAP_SHARE, MIS_K, MIS_GROW, MIS_CORRECT, MIS_FLOOR = 3, 0.7, 0.4, 4.0, 0.15, 0.15, 0.3
 ENC_FLOOR, ENC_K, ENC_MID, G_UNANCHORED, ACT_DAYS, BETA_LAMBDA = 0.3, 8.0, 0.3, 1 / 8, 10.0, 1.0
-# What a lesson does to the half-life of a skill already practised or taught (LESSON_KEEPS_HALF; a defect fix, OFF by default and
+# What a lesson does to the half-life of a skill already taught (LESSON_KEEPS_HALF; a defect fix, OFF by default and
 # byte-identical off: checks/test_lesson_keeps_half.py). Not fitted, not registered. Off (0): every lesson sets the half-life to
 # KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), so teaching a skill again throws away what spaced practice had earned (1500 days become
-# 144.5 at A = 0). On (1): the larger of the two. A skill never practised or taught (last_prac < 0) takes the lesson's value
-# on and off: its half-life is only the array's starting value, KC_HALF, and a maximum with that would switch off the shorter
-# half-life of a weakly attached first lesson, which is BETA_LAMBDA's rule and no defect.
+# 144.5 at A = 0). On (1): the larger of the two. A first lesson gives its own value on and off, also after practice or restudy:
+# before it the half-life starts from the array's fill, KC_HALF, and a maximum with that would switch off the shorter half-life
+# of a weakly attached first lesson, which is BETA_LAMBDA's rule and no defect. Which skills have had a lesson is kept in w.taught, made by
+# build() only with the switch on; the four lesson paths fill it (the makeup lesson is the targeted one), a branch copies it and
+# new_cycle() empties it. A world built with the switch off kept no record, so turning it on there once anything was practised or
+# taught is refused (earned_half): build with it on.
 # The ordinary school year teaches each skill once, before any practice of it, so there the switch changes nothing: it acts where
 # a design or an evaluator teaches a skill again.
 LESSON_KEEPS_HALF = 0
@@ -1288,9 +1291,12 @@ ELIM_NO_CORRECT = 1
 # Whose elimination error a handed answer is (ELIM_OWN_ONLY; a defect fix, OFF by default and byte-identical off:
 # checks/test_elim_own_only.py). Not fitted, not registered. Off (0): a wrong multiple-choice answer to a trap question that a friend
 # or the system handed over (support == ANSWER_AI) can be put on the lure by option elimination and logged as the learner's own
-# error (miserr, miserr_elim), though the misconception's own mask leaves handed answers out. On (1): it cannot. The learner's
-# state moves only under ELIM_NO_CORRECT 0, where the logged error would also correct a wrong idea. The elimination draw is made over
-# the same answers and dropped for the handed ones, so the main stream is the same on and off.
+# error (miserr, miserr_elim), though the misconception's own mask leaves handed answers out. On (1): it cannot. At the release base
+# only those two columns of the log move. Three settings, all off there, make more of the record move, because an answer marked as
+# an error is recorded wrong: under GAP_DROP_OBS correct_diag (kept at the base: C4S_DIAG 1), with ATT_ETA0_OBS as well also correct
+# and att_y_obs; and under MISVAR opt, the option chosen. The learner's state moves only under ELIM_NO_CORRECT 0 (the base has 1),
+# where the logged error would also correct a wrong idea. The elimination draw is made over the same answers and dropped for the
+# handed ones, so within a call the main stream is the same on and off.
 ELIM_OWN_ONLY = 0
 # Fix-queue row 263 (diag/row263_occ_task_fit.py; on by default since 20 Nov): a rich task's fit that varies by
 # sitting (person x task x occasion; Shavelson, Baxter & Gao 1993; Ruiz-Primo, Baxter & Shavelson 1993), own stream per
@@ -1910,6 +1916,8 @@ def build(seed: int = 0) -> World:
     w.prim = np.stack([level0, level0], axis=2)  # school, everyday framing
     w.prim_peak = w.prim.copy()
     w.half = np.full((n, K), KC_HALF)
+    if LESSON_KEEPS_HALF:
+        w.taught = np.zeros((n, K), bool)
     w.prac_n = np.zeros((n, K), np.int32)
     w.item_ext = rng.choice(3, size=n_items, p=EXT_PROBS)
     w.item_mc = rng.random(n_items) < MC_SHARE
@@ -2970,9 +2978,19 @@ def atl_mult(pi) -> np.ndarray:
 
 
 def earned_half(w: World, at):
-    """LESSON_KEEPS_HALF: the half-lives at the index at that a lesson may not shorten; 0 where the skill was never practised or
-    taught."""
-    return np.where(w.last_prac[at] >= 0, w.half[at], 0.0)
+    """LESSON_KEEPS_HALF, called by every lesson before it writes: the half-lives at the index at that it may not shorten, 0 where
+    this is the skill's first lesson; None with the switch off. It then marks the skills taught, also with the switch off in a
+    world that keeps the record (an arm of a world built with it on)."""
+    if getattr(w, "taught", None) is None:
+        if not LESSON_KEEPS_HALF:
+            return None
+        if (w.last_prac >= 0).any():
+            raise ValueError("LESSON_KEEPS_HALF was turned on in a world built with it off, which kept no record of the lessons given: "
+                             "set it before build()")
+        w.taught = np.zeros(w.half.shape, bool)
+    had = np.where(w.taught[at], w.half[at], 0.0) if LESSON_KEEPS_HALF else None
+    w.taught[at] = True
+    return had
 
 
 def lessons(w: World, idx=None, ks=None):
@@ -3012,7 +3030,7 @@ def lessons(w: World, idx=None, ks=None):
         h = every[hybrid[:, c]]
         mis_set(w, h, k, 0, mu[hybrid[:, c], c] + MIS_GROW * (1 - mu[hybrid[:, c], c]))
     w.theta[:, ks] += np.where(hybrid, 0.5 * gain, gain)
-    had = earned_half(w, np.s_[:, ks]) if LESSON_KEEPS_HALF else None
+    had = earned_half(w, np.s_[:, ks])
     w.half[:, ks] = KC_HALF * np.exp(BETA_LAMBDA * (A - ENC_MID))
     if had is not None:
         w.half[:, ks] = np.maximum(w.half[:, ks], had)
@@ -3033,7 +3051,7 @@ def _lesson_present(w: World, rows, ks, A, gain, hybrid, mu):
         mis_set(w, h, k, 0, mu[hybrid[:, c], c] + MIS_GROW * (1 - mu[hybrid[:, c], c]))
     ix = np.ix_(rows, ks)
     w.theta[ix] += np.where(hybrid, 0.5 * gain, gain)
-    had = earned_half(w, ix) if LESSON_KEEPS_HALF else None
+    had = earned_half(w, ix)
     w.half[ix] = KC_HALF * np.exp(BETA_LAMBDA * (A - ENC_MID))
     if had is not None:
         w.half[ix] = np.maximum(w.half[ix], had)
@@ -3069,7 +3087,7 @@ def _lesson_targeted(w: World, idx, ks):
         mis_set(w, h, k, 0, mu[hybrid[:, c], c] + MIS_GROW * (1 - mu[hybrid[:, c], c]))
     ix = np.ix_(idx, ks)
     w.theta[ix] += np.where(hybrid, 0.5 * gain, gain)
-    had = earned_half(w, ix) if LESSON_KEEPS_HALF else None
+    had = earned_half(w, ix)
     w.half[ix] = KC_HALF * np.exp(BETA_LAMBDA * (A - ENC_MID))
     if had is not None:
         w.half[ix] = np.maximum(w.half[ix], had)
@@ -4694,6 +4712,8 @@ def new_cycle(w: World):
     w.last_prac[:] = -1
     w.mem_S, w.ic_clk, w.ic_gain, w.ic_upto = None, None, None, 0  # memory rivals: a new curriculum starts empty
     w.half[:] = KC_HALF
+    if getattr(w, "taught", None) is not None:  # LESSON_KEEPS_HALF: none of the new curriculum has been taught
+        w.taught[:] = False
     w.prac_n[:] = 0
     w.fam = np.clip(w.theta / w.limit(), 0, 1)
     w.fam_peak = w.fam.copy()

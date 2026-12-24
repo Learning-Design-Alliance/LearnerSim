@@ -4470,12 +4470,11 @@ constants:
     - lessons
   LESSON_KEEPS_HALF:
     owner: lesson-attachment
-    reason: 'defect fix, off by default: a lesson on a skill already practised or taught never shortens its half-life; byte-identical
+    reason: 'defect fix, off by default: a lesson on a skill already taught never shortens its half-life; byte-identical
       off (checks/test_lesson_keeps_half.py)'
     read_in:
-    - _lesson_present (dead)
-    - _lesson_targeted
-    - lessons
+    - build
+    - earned_half
   FACT_ADD:
     owner: item-memory
     reason: 'added recall in the fact engine (fact_add_step, fact_recall_p, fact_update_stability), off by default: off
