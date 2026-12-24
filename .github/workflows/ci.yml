@@ -559,6 +559,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_speed.py
+      - name: "E3 notices question difficulties fitted on another set of questions: another set is refused at every seed, its own set never is, and no estimate changes (checks/test_e3_item_bank.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_item_bank.py
       - name: "The no-discrimination rival builds with IL_D1 on (checks/test_il_d1_no_discrimination.py)"
         env:
           OMP_NUM_THREADS: "1"

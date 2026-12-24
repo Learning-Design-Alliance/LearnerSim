@@ -1106,6 +1106,13 @@
    "from": "99d96e81b9ed96c5729eefe21686eed9f1df9723de477ba04f86d1e097a5f7f7",
    "to": "a10995e12c822eb06cf78ccf09d7b4ceeaa763a45d479ccdd073ff6b0704cb90",
    "reason": "Speed only. The terms of the answer's logit that neither help nor load moves are summed once and kept for p_of's later calls: nothing between the calls changes them (level is read before the first), and they are the leading terms of the same left-to-right sum, so each result is the same float. Byte-identical (the fast tier's IDENTITY; checks/fast_tier.py)"
+  },
+  {
+   "file": "model/estimator.py",
+   "function": "run_filter",
+   "from": "a32e87414dfe55317399b984189ca6899cb77671896a2dae5580227c1e9326db",
+   "to": "0a85c09dd2fc72e0d9c383434a1506b2323d0f35f204af568c84815c90b89cdb",
+   "reason": "A check of the finished output (item_check, e3_item_bank.py): it warns or raises when the question difficulties look fitted on another set of questions, and returns the output it was given. Every line the spec covers runs as before and the output is byte-identical (checks/test_e3_item_bank.py UNCHANGED)"
   }
  ]
 }
