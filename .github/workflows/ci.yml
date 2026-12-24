@@ -362,6 +362,14 @@ jobs:
           python3 checks/test_item_memory_rule.py
           python3 checks/test_fact_memory_rule.py
           python3 checks/test_known_state_off.py
+      - name: "Friends and help, telling similar problems apart, belonging, and which wrong option is picked, against hand-worked cases (checks/test_peer_help_rule.py, checks/test_discrimination_rule.py, checks/test_belonging_rule.py, checks/test_option_elimination_rule.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          python3 checks/test_peer_help_rule.py
+          python3 checks/test_discrimination_rule.py
+          python3 checks/test_belonging_rule.py
+          python3 checks/test_option_elimination_rule.py
       - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
         run: python3 checks/test_disc_v2_sealing.py
   # The state estimator's own tests, apart from `spec` so that the two run at once.
