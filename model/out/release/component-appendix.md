@@ -6,10 +6,10 @@ Inputs (SHA-256):
 
 - `model/mechanisms.yaml` baab49ee177d084c6192a653283fb15e47ce617451c0559e98d3cb57b718fc94
 - `model/code_anchors.yaml` 133cfcab6a506439b6bb87d35b00b342921a79b4bd48aea9d49d4a4bcbb2f503
-- `model/constants.yaml` f0f00d2227869fa7d86651aa933c9a2e967e4eff5eaa1288d8e16234e0258a0e
+- `model/constants.yaml` c2544b7256c5a04799763c2bce45a425d3ce06574c869e554f4119cfda0ae33e
 - `model/world.py` 14a6d5aa9a74c68320c5598d9586cc4af8159bbcf67c8ec6be2a31377aa841b2
 
-31 process models (what the code calls mechanisms), in registry order, each with its entry in full: the entry in the model's registry giving its equation, sources, rival explanations and how far it has been tested. A field the registry does not hold reads "not recorded". Line numbers inside an equation are those of the code revision the equation was written against; the Code row gives the lines its anchors resolve to in the `model/world.py` above. Paths in a process model's entry are relative to the repository root, except those beginning `out/`, `traces/` or `reviews/`, which are relative to `model/`. Read levels are printed as the registry records them (FULL, ABSTRACT, SECONDARY or NONE, given per source where a term has several).
+31 process models (what the code calls mechanisms), in registry order, each with its entry in full: the entry in the model's registry giving its equation, sources, rival explanations and how far it has been tested. A field the registry does not hold reads "not recorded". Line numbers inside an equation are those of the code revision the equation was written against; the Code row gives the lines its anchors resolve to in the `model/world.py` above. Paths in a process model's entry are relative to the repository root, except those beginning `out/`, `traces/` or `reviews/`, which are relative to `model/`. Read levels are printed as the registry records them (FULL, PARTIAL, ABSTRACT, SECONDARY or NONE, given per source where a term has several).
 
 | Process model | Status | Validation rung |
 | --- | --- | --- |
