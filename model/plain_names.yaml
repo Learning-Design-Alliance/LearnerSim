@@ -5286,6 +5286,14 @@ entries:
     When on, learners who know a little rule out options that make no sense. Off removes this, to see what it
     does.
   code: attempt
+- id: KNOWN_REF
+  kind: switch
+  part: check
+  name: Knowing a skill by itself
+  text: >-
+    When on, how well a learner knows a skill is judged from that skill and the learner's own limit for it. When
+    off, getting better at a linked skill makes the learner count as knowing this one a little less.
+  code: known_ref
 - id: USE_KNOWN
   kind: switch
   part: check
