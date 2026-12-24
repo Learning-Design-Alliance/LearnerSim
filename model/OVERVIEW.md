@@ -491,7 +491,7 @@ how many of those are fully mapped.
 |---|---|---|
 | Component models | `mechanisms.yaml` | `mechanisms_registry.py --check` |
 | Constants | `constants.yaml` | `constants_registry.py --check` |
-| The release base (the settings every study reads on) | `release_base.py` |; world.py's defaults are it since row 404 (D0026); `--check-staged` in the pre-commit hook |
+| The release base (the settings every study reads on) | `release_base.py` |; world.py's defaults are it since row 404 (D0026); `--check-staged` is run by hand |
 | Targets and staged corrections | `targets.yaml`, `targets.py` | `target_registry.py --check` |
 | Equation spans in the code | `code_anchors.yaml` | `doc_sync.py --check` |
 | Subsystems, flights, readiness | `flight.yaml` (computed block) | `flight_readiness.py --check`, `--headline` |
@@ -593,7 +593,7 @@ the items it could; what is listed here remains.
 
 Proposals, not adopted. Each names the drift or cost it answers.
 
-1. *Built 10 Nov: `overview_check.py`, in the pre-commit hook.* **Make this file checked.** A `doc_sync.py` entry that fails when a file this overview names as an authority is
+1. *Built 10 Nov where the model was first developed; the script is not in this repository, so nothing here checks this file.* **Make this file checked.** A `doc_sync.py` entry that fails when a file this overview names as an authority is
    renamed or removed, or when a term listed as older appears in a newly added document.
 2. **One decomposition.** Adopt the layers of §3 as canonical: add a `layer:` field to each subsystem in `flight.yaml`,
    checked like the other registries, and generate the model page's layer diagram from it.
@@ -613,14 +613,14 @@ Proposals, not adopted. Each names the drift or cost it answers.
 9. *Built 10 Nov: `reviews/2026-11-10-flight2-review-depth.md` (the measurement; its proposals bear on Amendment 12).*
    **Review depth scaled to risk.** Flight 2 has taken 11 amendments and 8 code-check stages. Measure which review
    stages caught real errors (the process ledger already logs them) before adding more.
-10. *Built 10 Nov: `rung_watch.py`, a warning in the pre-commit hook.* **Link items to rungs.** When an item that produces rung evidence closes, `items.py` names the component and the
+10. *Built 10 Nov: `rung_watch.py`, run by hand; it needs the item ledger (`out/ledger/items.ndjson`), which is not in this repository.* **Link items to rungs.** When an item that produces rung evidence closes, `items.py` names the component and the
     rung, and `mechanisms_registry.py --check` warns when the evidence exists but the rung was not updated (§5).
 11. *Built 10 Nov: the state-estimator benchmark §6.3.* **Use the spent-data bank for generalisation.** Leave-one-dataset-out development and results reported across the
     whole bank (§5.8).
-12. *Built 10 Nov: `target_registry.py --ladder`, shown by the pre-commit hook when targets change.* **A target ladder.** `target_registry.py --ladder` prints each target's rung (T0–T4, §5.9) and the count at each,
+12. *Built 10 Nov: `target_registry.py --ladder`, run by hand.* **A target ladder.** `target_registry.py --ladder` prints each target's rung (T0–T4, §5.9) and the count at each,
     so a target's progress, and the programme's stock of firm tests, is visible beside the component ladder.
-13. **Every finding reaches what it bears on.** *Adopted 10 Nov: `findings.yaml` and its checker; not yet in
-    the pre-commit hook.* A study's verdict that bears on a component model, target or constant
+13. **Every finding reaches what it bears on.** *Adopted 10 Nov: `findings.yaml` and its checker, `findings_registry.py`,
+    run by hand; it needs the same item ledger.* A study's verdict that bears on a component model, target or constant
     is recorded against it in `mechanisms.yaml` or `targets.yaml` with a disposition (applied, rejected with a reason,
     or deferred with a blocker), and a check lists verdicts with none. Today the discovery ledger covers work inside
     the whole-model folder only.

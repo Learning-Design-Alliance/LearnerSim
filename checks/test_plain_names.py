@@ -52,6 +52,28 @@ def planted() -> list[tuple[str, dict, dict, str]]:
     return out
 
 
+def planted_withheld() -> list[tuple[str, dict, dict, str]]:
+    """(what, names, withheld rows, words the refusal must hold): the wordings these targets first had, and row fields."""
+    key, out = "SS1_session_carry_r", []
+
+    def case(what, want, entry=None, row=None):
+        n, rows = copy.deepcopy(P.load()), copy.deepcopy(P.withheld_rows())
+        next(e for e in n["entries"] if e["id"] == key).update(entry or {})
+        rows[key].update(row or {})
+        out.append((what, n, rows, want))
+
+    neutral = "not which way it came out"
+    case("an unpublished result in a plain name", neutral, {"name": "Good spells last between sessions"})
+    case("an unpublished result in a plain text", neutral,
+         {"text": "When a learner does better than expected in one session, they tend to do so in the next."})
+    case("a plain text that states and does not ask", neutral, {"text": "Surprise carries from one session to the next."})
+    case("an unpublished verdict in a locator", "quotes an estimate or a verdict", row={"source": {"locator": "R2 (DOES NOT CARRY)"}})
+    case("an unpublished estimate in a row", "quotes an estimate or a verdict", row={"band_basis": "point +0.5"})
+    case("a sign in a row", "`sign` says which way", row={"sign": "positive"})
+    case("clauses in a row", "clauses would state", row={"clauses": [{"id": "dir", "text": "It carries."}]})
+    return out
+
+
 def main() -> int:
     bad = 0
     p = P.check()
@@ -62,6 +84,10 @@ def main() -> int:
         ok = any(want in g for g in got)
         bad += not ok
         print(f"{'ok ' if ok else 'BAD'} refuses {what}" + ("" if ok else f": wanted {want!r}, got {got[:3]}"))
+    for what, names, rows, want in planted_withheld():
+        ok = any(want in g for g in P.check(names, withheld=rows))
+        bad += not ok
+        print(f"{'ok ' if ok else 'BAD'} refuses {what}")
     held = [P.lookup(k) for k in sorted(P.held_out()[0])]
     same = len({(h["name"], h["text"]) for h in held}) == 1 and all(set(h) == {"id", "kind", "held_out", "part", "name", "text"} for h in held)
     print(f"{'ok ' if same else 'BAD'} every held-out target reads the same")

@@ -20,15 +20,15 @@ Built by blind_excerpts.py. Grade from this file and the primary papers it names
 - estimand.observed_or_latent: observed residual (probability scale, standardised)
 - age_status: unspecified
 - age_note: XES3G5M is a primary-school mathematics platform (TAL Education); learner ages are not in the corpus; not in the age catalogue
-- uncertainty.source_se: [removed by the filter]
+- uncertainty.source_se: Withheld until the study it comes from is published; the setting stands as set.
 - uncertainty.reference_reliability: unspecified: a residual correlation has no test-retest reference; the study's ceiling is its own model-world null (see estimand.estimator)
 
 ## Clauses to grade
 
 Grade each clause below by its id (evidence grade firm | soft | hazy | contested, with its codes). If the source supports a clause not listed, add it with a new id from dir, size, no-effect, interaction, ordering and say it is new.
 
-- `dir`: within one sitting, consecutive answers' standardised residuals correlate positively (a momentary state), beyond a within-learner shuffled null and beyond null worlds that have no state
-- `size`: for consecutive answers submitted separately, the excess lag-1 residual correlation is about +0.045 (95% CI +0.040 to +0.049)
+- `dir`: Withheld until the study it comes from is published; the setting stands as set.
+- `size`: Withheld until the study it comes from is published; the setting stands as set.
 
 ## Literature-note passages (filtered)
 

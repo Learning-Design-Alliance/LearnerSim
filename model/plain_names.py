@@ -1,7 +1,8 @@
 """Plain names: a short friendly name and a one- or two-sentence definition for every id a reader meets.
 
     python3 plain_names.py --check          exit 1 if a registry holds an id with no plain entry, an entry has no
-                                            registry id, a held-out target has an entry, or an entry breaks a style rule
+                                            registry id, a held-out target has an entry, an entry breaks a style rule, or
+                                            an unpublished study's target says which way it came out
     python3 plain_names.py --show ID ...    print entries, with where each comes from
     python3 plain_names.py --json           every id, held-out targets included, as one JSON object for a page to read
 
@@ -17,6 +18,9 @@ The source is plain_names.yaml, one entry per id:
 
 The entries are written by an AI model from the registry entry and the code that reads the id. No person has checked
 them. checks/test_plain_name_directions.py runs the directions ("Higher means ...") on a small simulated world.
+
+A target whose source is withheld until its study is published (WITHHELD in its registry row) is described neutrally: what
+is measured, never which way it came out. withheld_problems() holds its entry and its registry row to that.
 
 A held-out target has no entry, on purpose: a name or a sentence could hint at its statement. lookup() gives it the same
 words as every other held-out target, its key and its role. The names of the held-out targets are checks/sealed-keys.json's.
@@ -48,6 +52,16 @@ HELD_OUT = {"name": "Held-out finding",
 CODE_RX = re.compile(r"_|`|\b[A-Z]{2,}\d*\b|\b[A-Za-z]+\d+[A-Za-z]*\b|\b(theta|logit|sigmoid|lognormal|Zipf|AR\(1\)|SD)\b")
 CODE_OK = {"AI"}
 MAX_TEXT = 340
+# The registries' wording for a source that is not public yet, and the words that would tell its result.
+WITHHELD = "Withheld until the study it comes from is published; the setting stands as set."
+NEUTRAL_START = re.compile(r"^(On [^,.]+, the (share|difference)|The (share|difference)|How (much|far|large|often|closely)|Whether) ")
+RESULT_RX = re.compile(r"\b(tends?|more|less|fewer|mostly|only|slightly|almost|nothing|minority|majority|higher|lower|larger|"
+                       r"smaller|better|worse|harder|easier|small|last|lasts|fades?|gone|good|bad|rises?|falls?|positive|"
+                       r"negative)\b", re.I)
+FIGURE_RX = re.compile(r"[+\u2212-]\d*\.\d|\b(DOES NOT|CARRIES|DETECTED|NEGATIVE|SIGN:|verdict \w+ [A-Z]{4,})")
+# Withheld rows whose clauses state the result. A clause is what the graders graded, so its wording changes only with a
+# band review (tools/check_band_review.py). Their plain entries are held to the rule; the list may only shrink.
+CLAUSES_STAND = frozenset({"C4S_bottom", "C4S_gap", "C4_bottom", "C4_gap", "C4_top", "P5_item_repeat", "P7_item_ratio"})
 
 
 @lru_cache(maxsize=None)
@@ -175,7 +189,48 @@ def style(e: dict, parts: dict) -> list[str]:
     return p
 
 
-def check(names: dict | None = None, ids: dict | None = None, readers: dict | None = None) -> list[str]:
+def _strings(o):
+    if isinstance(o, dict):
+        for v in o.values():
+            yield from _strings(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _strings(v)
+    elif isinstance(o, str):
+        yield o
+
+
+@lru_cache(maxsize=None)
+def withheld_rows() -> dict:
+    """{key: registry row} for every open target whose citation or locator is WITHHELD."""
+    import targets_files
+    return {t["key"]: t for t in targets_files.load(HERE)["entries"] if not is_held_out(t["key"])
+            and isinstance(t.get("source"), dict) and WITHHELD in (t["source"].get("citation"), t["source"].get("locator"))}
+
+
+def withheld_problems(entries: list, rows: dict) -> list[str]:
+    p, by = [], {e.get("id"): e for e in entries}
+    for k, row in rows.items():
+        e = by.get(k) or {}
+        name, text = str(e.get("name") or ""), str(e.get("text") or "")
+        told = RESULT_RX.search(name) or RESULT_RX.search(text)
+        if e and (told or not NEUTRAL_START.match(text)):
+            p.append(f"{k}: its study is not published, so its entry says what is measured, not which way it came out"
+                     + (f" ({told.group(0)!r})" if told else " (start with How, Whether, or The share or difference)"))
+        if k in CLAUSES_STAND:
+            continue
+        if row.get("clauses"):
+            p.append(f"{k}: its study is not published, and its clauses would state the result")
+        if row.get("sign") not in (None, WITHHELD):
+            p.append(f"{k}: its study is not published, and `sign` says which way it came out")
+        if any(FIGURE_RX.search(s) for s in _strings(row)):
+            p.append(f"{k}: its study is not published, and its registry row quotes an estimate or a verdict")
+    return p + [f"{k}: listed in CLAUSES_STAND, but its source is no longer withheld; take it off the list"
+                for k in sorted(CLAUSES_STAND - set(rows))]
+
+
+def check(names: dict | None = None, ids: dict | None = None, readers: dict | None = None,
+          withheld: dict | None = None) -> list[str]:
     names = load() if names is None else names
     ids = registry_ids() if ids is None else ids
     readers = world_readers() if readers is None else readers
@@ -210,7 +265,7 @@ def check(names: dict | None = None, ids: dict | None = None, readers: dict | No
         if kind != "held-out" and i not in seen:
             p.append(f"{i}: no plain entry ({kind}, {f}:{line}). Add one to plain_names.yaml: a name of 2 to 6 plain words "
                      "and one or two sentences, written from the registry entry and the code that reads it")
-    return p
+    return p + withheld_problems(entries, withheld_rows() if withheld is None else withheld)
 
 
 def as_json() -> dict:

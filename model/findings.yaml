@@ -148,11 +148,11 @@ findings:
 
   - id: F-residual-structure
     source: 'a separate study'
-    verdict: "state does not carry across sessions; a momentary state DETECTED (+0.095 on XES3G5M); item-specific stability DETECTED"
+    verdict: 'Withheld until the study it comes from is published; the setting stands as set.'
     bears_on: {mechanisms: [item-memory, effort-state], targets: [], e3: false}
     found: partly
     disposition: target
-    next: "register targets for no carry-over across sessions, the momentary state and item-specific stability, for effort-state and item-memory"
+    next: "register targets for carry-over between sessions, within-session state and item-specific stability, for effort-state and item-memory"
     item: finding-session-structure
     flight2: "no"
 
