@@ -12,9 +12,9 @@
 #   Yeager 2019: Europe PMC full-text XML, PMC6786290 (main text; Supplementary Information NOT read).
 #   Baker 2008: JILR 19(2) 185-224 full article PDF (papers-we-love GitHub mirror), 40 pp.
 #   Mezulis 2004: abstract only (PubMed 15367078). No open copy: Unpaywall/OpenAlex closed, Semantic Scholar
-#     openAccessPdf CLOSED, no repository copy found, not on Drive or in uploads.
+#     openAccessPdf CLOSED, no repository copy found, no copy held.
 #   Schwinger 2014: abstract only (OpenAlex/APA abstract). OpenAlex oa_status closed,
-#     any_repository_has_fulltext false; not on Drive or in uploads.
+#     any_repository_has_fulltext false; no copy held.
 
 AT1_d:
   estimand.reliability:

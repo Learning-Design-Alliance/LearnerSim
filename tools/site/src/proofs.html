@@ -15,6 +15,7 @@
   <li><a href="#conjunctive">When every part must be passed</a></li>
   <li><a href="#audit">Where each condition comes from</a></li>
   <li><a href="#memory">The memory proofs</a></li>
+  <li><a href="#new">New in version 1.2.0: what records can tell apart</a></li>
   <li><a href="#limits">What the proofs do not show</a></li>
   <li><a href="#lean">For researchers: the Lean names</a></li>
 </ul>
@@ -56,7 +57,10 @@
     <p>Among the learners a claim is issued to, the estimator's confidence is right: it is not more sure than the
       results bear out.</p>
     <p class="check">Needs: a test on data held out from the estimator, in the population, context and time horizon the
-      claim names. A learner's record alone cannot settle it.</p></li>
+      claim names. A learner's record alone cannot settle it.</p>
+    <p class="check">Version 1.2.0's reading, on simulated learners: not met. E3's claims promise more than the claimed
+      learners deliver, by +0.069 [+0.064, +0.072], above the tolerance of .05. Claims read through a model of lapses
+      meet it, but are issued for few learners (<a href="methods.html#mastery">mastery claims</a>).</p></li>
   <li><b>P5</b><span class="chip open">Not yet supported</span>
     <p>The use a claim is put to names the same tasks, weights, context and horizon as the claim itself.</p>
     <p class="check">Needs: a function that reads a claim against a requirement. LearnerSim has none yet.</p></li>
@@ -149,6 +153,45 @@
   actually sit comes from its run records, not from the proofs.</p>
 </section>
 
+<section aria-labelledby="new">
+<p class="eyebrow">New in version 1.2.0</p>
+<h2 id="new">What records can tell apart, and the claim readers</h2>
+<p class="plain">Version 1.2.0 adds proofs of a different kind: not about when a claim holds, but about what a record of
+  learners' answers can and cannot show. Two worlds that produce exactly the same records cannot be told apart by any
+  study of those records, however large. Each result below is proved for a small stated world. It says what a kind of
+  record cannot settle wherever the world's form can hold, not that real learners take that form.</p>
+<div class="cards uses">
+  <div class="card"><h3>Both prerequisites, or either?</h3><p>If a curriculum offers a skill only after both of its
+    prerequisites are mastered, every record gives the same picture whether the skill needs both, either one, a mix,
+    or neither. Rates for every pair of skills can show that a skill needs both prerequisites, but can never show that
+    it needs only one.</p></div>
+  <div class="card"><h3>Help that learners choose</h3><p>When learners choose help for reasons the record does not
+    show, every such world has a twin with the same record in which help's effect is simply the difference the record
+    shows. In the worked example help raises success by 3 in 20, while the record shows learners who took help doing worse by 29 in 100.</p></div>
+  <div class="card"><h3>Spillover or a common cause?</h3><p>Two subjects that rise together because of one shared cause
+    can look, in a record read one step apart, exactly like one subject spilling over into the other. A record read
+    two steps apart separates them.</p></div>
+  <div class="card"><h3>Answers given another way</h3><p>When some correct answers may have been copied, guessed or
+    supplied, a learner's own success can only be bounded: within the share of such answers either side of what the
+    record shows. At 9 in 10 correct with 1 in 10 given another way, it lies between 4 in 5 and 1, and both ends can
+    happen.</p></div>
+  <div class="card"><h3>Several claims at once</h3><p>Four claims that each hold for 9 in 10 learners hold together for
+    somewhere between 3 in 5 and 9 in 10 of them, and both ends can happen. A joint claim needs a joint reading.</p></div>
+  <div class="card"><h3>Averages over a skill</h3><p>An average of a learner's parts over a skill can be planned from as
+    if it were a state of its own only in special cases; in the worked model, only when practice on one part does not
+    help the others.</p></div>
+  <div class="card"><h3>Merging two skills</h3><p>Treating two skills as one, mastered only when both are, is never
+    exact: it always puts together two learners who differ in what they can be offered next.</p></div>
+  <div class="card"><h3>The claim readers, specified</h3><p>The rules LearnerSim uses to issue a mastery claim are now
+    written in Lean and tied to the code by tests. Among the results: the default reader, which allows for lapses on
+    tasks that do not announce the skill, is never more sure than E3's own reader, so wherever it issues a claim E3
+    would issue one or send it for review.</p></div>
+</div>
+<p class="small muted">The examples are made up; no study number is in them. The release's own results on what records
+  can show, worked out in small stated worlds and in the simulator, are on <a href="methods.html#observability">the
+  methods page</a>.</p>
+</section>
+
 <section aria-labelledby="limits">
 <p class="eyebrow">Limits</p>
 <h2 id="limits">What the proofs do not show</h2>
@@ -159,6 +202,8 @@
   <li>Anything about floating-point error, or how many samples are enough.</li>
   <li>That a claim about now holds later or in another setting, unless the claim names them and P4 is checked
     there.</li>
+  <li>That real learners take the form of any stated world, or how many learners a design needs to separate two
+    worlds that a proof says it can.</li>
 </ul>
 </div>
 </section>
@@ -186,6 +231,15 @@
   <code>independent_more_components_hurt</code>, <code>majority_strict</code>). The memory proofs are
   <code>MemoryM1</code> (<code>one_loss_path</code>) and <code>MemoryReach</code> (<code>labile_cone</code>,
   <code>one_labile_cannot_set_both</code>).</p>
+<p>New in version 1.2.0, in <code>formal/supports/</code>: <code>ObservationTies</code> (<code>gated_and_or_add_none_tie</code>,
+  <code>and_clause_pairwise_certified</code>, <code>or_clause_not_pairwise_certified</code>, <code>twin_logged_eq</code>,
+  <code>factor_twin_lag1</code>, <code>factor_twin_lag2_separates</code>), <code>MergeExactness</code>
+  (<code>and_merge_not_exact</code>), <code>ProjectionBound</code>, <code>RouteProvenance</code>
+  (<code>indep_bounds</code>, <code>zpd_bounds</code>), the attained bound <code>four_claims_frechet</code> in
+  <code>MultipleClaims</code>, and <code>Lumpability</code>. In the specification of the code,
+  <code>LearnerSimSpec</code>: <code>ClaimReader</code>, the claim readers (E3's and LAPSE-RLC) with 59 theorems, and
+  <code>DecayGap</code> (a constant gap in log recall between two learners at two delays means equal decay
+  rates).</p>
 <p>Both packages build in continuous integration with warnings as errors, and an axiom audit admits only Lean's
   standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>); there is no
   <code>sorry</code>. The audit files were drafted with OpenAI's ChatGPT and ported and checked with Claude Code; the

@@ -3,7 +3,7 @@
 CLAUDE.md requires every number taken from learning-wiki to be checked against the paper the
 wiki cites before it sets a constant, a plant, a band or a known-answer size. This file records
 those checks: the setting, the number the code used, what the paper prints and where, and what
-follows. David supplied the four papers on 16 Nov 2026. The PDFs are not committed (copyright);
+follows. The maintainer supplied the four papers on 16 Nov 2026. The PDFs are not committed (copyright);
 the citations below are enough to find them.
 
 Page numbers are journal pages. Ratios and the d below were computed from the printed values,
@@ -169,7 +169,7 @@ Row 56's constant is also checked.
 ## G9 F2 constants (row 59), `diag/g9_memory.py` `F2`
 
 **Verdict: the five constants match the paper exactly.** Source: Pavlik & Anderson 2005, *Cognitive Science* 29(4),
-559-586, doi:10.1207/s15516709cog0000_14 (PDF supplied by David, 16 Nov).
+559-586, doi:10.1207/s15516709cog0000_14 (PDF supplied by the maintainer, 16 Nov).
 - **Table 1, p. 572, "Experiment" column:** decay intercept a 0.177, decay scale c 0.217, threshold tau -0.704,
   noise s 0.255, interference scalar h 0.025. These are the values the code uses.
 - **Equation 4, p. 570:** d_i = c e^(m_(i-1)) + a.
@@ -187,7 +187,7 @@ population-specific, and it should carry that range as its uncertainty if it is 
 
 ## Interleaving with spacing held equal (a proposed known answer), Kang & Pashler 2012
 
-Source: Kang & Pashler 2012, *Applied Cognitive Psychology* 26, 97-103, doi:10.1002/acp.1801 (PDF supplied by David,
+Source: Kang & Pashler 2012, *Applied Cognitive Psychology* 26, 97-103, doi:10.1002/acp.1801 (PDF supplied by the maintainer,
 16 Nov). Undergraduates learned three artists' painting styles and were tested on new paintings after a 20-minute
 filler, with no feedback (three-alternative forced choice).
 
@@ -226,7 +226,7 @@ not children on maths.
 ## Reading from screens versus paper (16 Nov): sizes for the reading-media rivals (Wolf interview; rival audit)
 
 These are not yet settings. They are the sizes the reading-media rivals would be checked against. The two PDFs were
-supplied by David on 16 Nov.
+supplied by the maintainer on 16 Nov.
 
 **Delgado, Vargas, Ackerman & Salmerón 2018**, *Educational Research Review* 25, 23-38,
 doi:10.1016/j.edurev.2018.09.003. Read in the authors' preprint; page numbers are the preprint's.
@@ -262,7 +262,7 @@ Neither meta-analysis tests notifications or interruptions directly.
 ## Interruptions during reading (row 167): Foroughi, Werner, Barragán & Boehm-Davis 2015
 
 Source: *Journal of Experimental Psychology: General* 144(3), 704-709, doi:10.1037/xge0000074. Read 16 Nov from the
-copy at interruptions.net that David pointed to; it was not committed.
+copy at interruptions.net that the maintainer pointed to; it was not committed.
 
 **Participants and design.** 24 undergraduates per experiment, with every condition run on every participant. Each
 interruption was a short maths task that hid the passage between paragraphs. There was no time limit for reading.
@@ -295,7 +295,7 @@ resumption cost on transient working memory.
 
 ## Row 193 (17 Nov): gaming and hint abuse against goals, for `goals/no-harvest-link` and G4_wa
 
-Both papers supplied by David on 17 Nov; not committed. The question: is there a published relation between a
+Both papers supplied by the maintainer on 17 Nov; not committed. The question: is there a published relation between a
 work-avoidance (or performance-avoidance) goal and hint abuse or gaming that could replace G4_wa's construct proxy
 (Fritz et al. 2023, self-reported dishonesty), and at what size?
 
@@ -374,7 +374,7 @@ PDF page + 98).
 
 ## Row 194 (17 Nov): problem solving or exploration before instruction, on transfer, ages near 8-11
 
-Both papers supplied by David on 17 Nov; not committed. The question: is there a published far-transfer ratio or
+Both papers supplied by the maintainer on 17 Nov; not committed. The question: is there a published far-transfer ratio or
 contrast after invention against telling, at ages near 8-11, that could replace TG_ratio's grade-8 band (Schwartz et
 al. 2011)?
 
@@ -446,7 +446,7 @@ rather small number of studies", p. 701). Read in the online-first PDF; journal 
 
 ## Row 196 (17 Nov): split attention, a known answer for `load/extraneous-design`
 
-All four papers supplied by David on 17 Nov (Mwangi & Sweller later the same day); not committed.
+All four papers supplied by the maintainer on 17 Nov (Mwangi & Sweller later the same day); not committed.
 
 **Ginns 2006**, *Learning and Instruction* 16(6), 511-525, doi:10.1016/j.learninstruc.2006.10.001. Read in the
 accepted manuscript; the page numbers are the manuscript's.
@@ -552,7 +552,7 @@ mathematics; novices.
 
 ## Row 176 (17 Nov): the settings in use whose primary had not been read
 
-David supplied the five papers on 17 Nov; not committed. Each is read here against the value the code uses.
+The maintainer supplied the five papers on 17 Nov; not committed. Each is read here against the value the code uses.
 `diag/known_answers.py` is not edited (H1's patch agent reads it). The differences go to row 175's list.
 
 ### Roediger & Karpicke 2006 (KAPPA .694; B1_0d's same-day expectation)
@@ -682,7 +682,7 @@ LE_d's own source record moves under row [sealed]
 
 ## B6_reversal: Kalyuga, Ayres, Chandler & Sweller 2003 (17 Nov)
 
-*Educational Psychologist* 38(1), 23-31, doi:10.1207/S15326985EP3801_4. Read on 17 Nov from the PDF David supplied.
+*Educational Psychologist* 38(1), 23-31, doi:10.1207/S15326985EP3801_4. Read on 17 Nov from the PDF the maintainer supplied.
 
 This is a narrative review, so it gives directions but no effect sizes.
 
@@ -704,7 +704,7 @@ direction of that miss is now confirmed against a checked source.
 ## B6 sizes: Kalyuga, Chandler, Tuovinen & Sweller 2001 (17 Nov)
 
 *Journal of Educational Psychology* 93(3), 579-588, doi:10.1037/0022-0663.93.3.579. Read on 17 Nov from the page
-images of the scanned PDF David supplied.
+images of the scanned PDF the maintainer supplied.
 
 **Design.** 24 trade apprentices, 12 per group, all with at least Year 10 schooling. One group studied worked
 examples, the other solved problems. The tasks were PLC programming (Exp 1) and Boolean switching equations (Exp 2).
@@ -750,7 +750,7 @@ and a checked rough size behind it.
 
 ## Interleaving, two further sources for rows 190 and 230 (18 Nov)
 
-Both PDFs were fetched from the links David supplied and were not committed.
+Both PDFs were fetched from the links the maintainer supplied and were not committed.
 
 **Rohrer, Dedrick, Hartwig & Cheung (2020; online 2019).** *Journal of Educational Psychology* 112(1), 40-52,
 doi:10.1037/edu0000367.
@@ -797,7 +797,7 @@ What it gives the simulator:
 
 Conway, M. A., Cohen, G., & Stanhope, N. (1991). On the very long-term retention of knowledge acquired through formal
 education: Twelve years of cognitive psychology. *Journal of Experimental Psychology: General, 120*(4), 395-409.
-https://doi.org/10.1037/0096-3445.120.4.395 (full text supplied by David).
+https://doi.org/10.1037/0096-3445.120.4.395 (full text supplied by the maintainer).
 
 Not a blind read: the reader had seen the model values (1.81 under Vbc, 1.37 with G9_R102, 1.27 at HEAD). The
 rule for the band was fixed before any of them (PREREGISTRATION "LB restated by test format", 31 Oct), and the
@@ -935,13 +935,13 @@ Fig. 2a:
 (delayed_7 after end_day 7). Under any rule in which a repetition's value rises with the time since the last
 presentation, with the lesson counted as one (v7f's half-life rule in world.py, row 72's labile switch), that design
 makes the massed arm a spaced repetition of the lesson and so cannot show the spacing effect the source measured. A
-source amendment to B2's design (as Source Amendment 3 did for B5) is David's decision; `diag/row72_73_switches.py`
+source amendment to B2's design (as Source Amendment 3 did for B5) is the maintainer's decision; `diag/row72_73_switches.py`
 Amendment 1 reads B2 on the source's design beside the registered read, without editing `known_answers.py`.
 
 ## SU2 and SU5: Kuhfeld 2019, the print article (row 89, read 20 Nov 2026)
 
 Kuhfeld, M. (2019). Surprising new evidence on summer learning loss. *Phi Delta Kappan*, 101(1), 25–29.
-doi:10.1177/0031721719871560. David supplied the print PDF (JSTOR) on 20 Nov. The SU5 blind review
+doi:10.1177/0031721719871560. The maintainer supplied the print PDF (JSTOR) on 20 Nov. The SU5 blind review
 (reviews/2026-11-04-su5-blind-target-review.md §1.1) had read the KappanOnline web text; row 89 had read
 only an abstract and a summary.
 
@@ -1095,7 +1095,7 @@ Same population caveat.
    and py-fsrs 6.3.3 with the locators above, read_level FULL for the software, quantity "e^w8 (11 - D), same-day rule
    separate", verdict "different form" rather than "outside range". S0: FSRS-6 w0-w3 (.21-8.3) for the first-success
    role; post-lapse .15-.6 for the feedback-floor role; flag "one constant, three roles".
-4. **Articles received and read (David, 21 Nov, Denver).** Ye, Su & Cao (2022), *KDD '22*, doi:10.1145/3534678.3539081:
+4. **Articles received and read (the maintainer, 21 Nov, Denver).** Ye, Su & Cao (2022), *KDD '22*, doi:10.1145/3534678.3539081:
    eq. 12, p. 4387, prints h' = h (exp(3.81) d^-0.534 h^-0.127 (1 - p)^0.970 + 1), equal to the SSP-MMC code above, so
    the code is the paper's fit. Su, Ye, Nie, Cao & Chen (2023), *IEEE TKDE*, doi:10.1109/TKDE.2023.3251721 (accepted
    manuscript): DHP-HLR refit, eq. 18, p. 8, h' = h (e^3.25 d^-0.386 h^-0.147 (1 - p)^0.821 + 1), fitted to "220
@@ -1131,7 +1131,7 @@ Read in full (text extracted from the PDF):
   - The child category is not broken down by age or subject in the tables.
   - MISMATCH: prequestions on text or video, mostly with adults; "grade school" is not an age band. The outcome is the
     prequestioned material, as in B7's checks, which read the pretested components.
-  - What it would give if David chose to use it (stated here, not done): the children's specific effect over the
+  - What it would give if the maintainer chose to use it (stated here, not done): the children's specific effect over the
     adults' is .22 / .62 = .355, as a multiplier on the potentiation gain (R56_POT × .355: .317 → .112). The children's
     interval [-.11, .56] crosses 0. A moderator built on it needs an amendment registered before its run.
 - **Yu, L., Heng, J. T., Arden-Gardner, L. S., Ding, X. P., & Pan, S. C. (2025).** Prequestioning with feedback
@@ -1168,9 +1168,9 @@ articles:**
   Secondary sources describe it as fourth and fifth graders with cloze prequestions on an encyclopaedic text; that
   description is unchecked.
 
-### Row 56: the two child studies, received from David and read (22 Nov 2026)
+### Row 56: the two child studies, received from the maintainer and read (22 Nov 2026)
 
-Both read in full from the PDFs David supplied (raw files in a working copy only).
+Both read in full from the PDFs the maintainer supplied (raw files in a working copy only).
 
 - **de Lima, N. K., & Jaeger, A. (2020).** The effects of prequestions versus postquestions on memory retention in
   children. *JARMAC*, 9(4), 555-563. doi:10.1016/j.jarmac.2020.08.005 (in-press pagination in the copy read). 4th and
@@ -1197,7 +1197,7 @@ before instruction, is the candidate to register. Nothing built or run.
 
 ## Row 267: Pyc & Rawson 2009, retention by number of successful retrievals (read 22 Nov 2026)
 
-Supplied by David on 22 Nov (PDF, author's personal copy with journal pagination; not committed). The copy is the
+Supplied by the maintainer on 22 Nov (PDF, author's personal copy with journal pagination; not committed). The copy is the
 article named: Pyc, M. A., & Rawson, K. A. (2009). Testing the retrieval effort hypothesis: Does greater difficulty
 correctly recalling information lead to higher levels of memory? *Journal of Memory and Language*, 60(4), 437-447.
 doi:10.1016/j.jml.2009.01.004.
@@ -1232,7 +1232,7 @@ by a run.
 
 ## Row 267: Rawson & Dunlosky 2011, initial criterion and relearning (read 22 Nov 2026)
 
-Supplied by David on 22 Nov (PDF, journal copy; not committed). The copy is the article named: Rawson, K. A., &
+Supplied by the maintainer on 22 Nov (PDF, journal copy; not committed). The copy is the article named: Rawson, K. A., &
 Dunlosky, J. (2011). Optimizing schedules of retrieval practice for durable and efficient learning: How much is enough?
 *Journal of Experimental Psychology: General*, 140(3), 283-302. doi:10.1037/a0023956.
 
@@ -1267,7 +1267,7 @@ value for G9_AR.
 
 ## Row 267 and B1: Rowland 2014, moderators of the testing effect (re-read 22 Nov 2026)
 
-Supplied by David on 22 Nov (PDF, the online-first copy; not committed). The copy is the article named: Rowland, C. A.
+Supplied by the maintainer on 22 Nov (PDF, the online-first copy; not committed). The copy is the article named: Rowland, C. A.
 (2014). The effect of testing versus restudy on retention: A meta-analytic review of the testing effect. *Psychological
 Bulletin*, 140(6). doi:10.1037/a0037559. Page numbers are the online-first copy's printed pages, as in "B1 published
 size" above, whose numbers this re-read confirms.
@@ -1305,7 +1305,7 @@ the number of tests, and test arms whose retrievals mostly failed, without feedb
 
 ## Row 267 and B1: Adesope, Trevisan & Sundararajan 2017, moderators of practice testing (re-read 22 Nov 2026)
 
-Supplied by David on 22 Nov (PDF, journal copy; not committed). The copy is the article named: Adesope, O. O., Trevisan,
+Supplied by the maintainer on 22 Nov (PDF, journal copy; not committed). The copy is the article named: Adesope, O. O., Trevisan,
 D. A., & Sundararajan, N. (2017). Rethinking the use of tests: A meta-analysis of practice testing. *Review of
 Educational Research*, 87(3), 659-701. doi:10.3102/0034654316689306. It confirms every number in "Row 176 ... Adesope"
 above; additions below. All moderator analyses are fixed effects (p. 671), and the moderator rows compare testing with
@@ -1332,7 +1332,7 @@ number-of-tests split is confounded and is not a dose curve.
 
 ## Row 245 (SA1): Ginns 2006, split attention (re-read 22 Nov 2026)
 
-Supplied by David on 22 Nov (PDF, the accepted manuscript; not committed). The copy is the article named: Ginns, P.
+Supplied by the maintainer on 22 Nov (PDF, the accepted manuscript; not committed). The copy is the article named: Ginns, P.
 (2006). Integrating information: A meta-analysis of the spatial contiguity and temporal contiguity effects. *Learning and
 Instruction*, 16(6), 511-525. doi:10.1016/j.learninstruc.2006.10.001. The PDF's metadata title reads "Integration Aids
 Learning: A Meta-Analysis of the Split Attention Effect"; its title page carries the published title and reference.
@@ -1367,7 +1367,7 @@ delayed-test or expertise moderator, so the delay and the age have to come from 
 
 ## Row 245 (SA1): Mwangi & Sweller 1998, the children's experiments (re-read 22 Nov 2026)
 
-Supplied by David on 22 Nov (PDF, JSTOR copy with journal pagination; not committed). The copy is the article named:
+Supplied by the maintainer on 22 Nov (PDF, JSTOR copy with journal pagination; not committed). The copy is the article named:
 Mwangi, W., & Sweller, J. (1998). Learning to solve compare word problems: The effect of example format and generating
 self-explanations. *Cognition and Instruction*, 16(2), 173-199. doi:10.1207/s1532690xci1602_2. Every number in "Row 196"
 above is confirmed; additions below. d is computed from the printed means and SDs with the pooled SD; g adds the
@@ -1401,11 +1401,11 @@ small-sample correction; SE is the large-sample SE of d.
 
 For SA1 (integrated minus split, near items, 10 days, ages 9-10): Ginns's .78 lies inside every on-age reading. The
 on-age delayed size depends on which Exp 3 arm is pooled with Exp 2, .47 or .88, each with SE .30, and the one arm that
-repeats Exp 2's procedure reversed. A judgement for David; nothing is changed here.
+repeats Exp 2's procedure reversed. A judgement for the maintainer; nothing is changed here.
 
 ## Row 401: Gais, Lucas & Born 2006, sleep soon after learning against wake first (read 22 Nov 2026)
 
-Supplied by David on 22 Nov (PDF, publisher's copy downloaded from learnmem.cshlp.org with a cover page and journal
+Supplied by the maintainer on 22 Nov (PDF, publisher's copy downloaded from learnmem.cshlp.org with a cover page and journal
 pagination; not committed). The copy is the article named: Gais, S., Lucas, B., & Born, J. (2006). Sleep after learning
 aids memory recall. *Learning & Memory*, 13(3), 259-262. doi:10.1101/lm.132106 (Crossref match on title, authors,
 volume, issue and pages). A Brief Communication; read in full (pp. 259-262). Scores below are words out of the 20
@@ -1475,7 +1475,7 @@ prints no percentage-point values.
 
 ## Row 401: the linked isiarticles copy (No. 71583), not fetched (22 Nov 2026)
 
-Link supplied by David on 22 Nov:
+Link supplied by the maintainer on 22 Nov:
 `https://web.archive.org/web/20231204004610if_/https://isiarticles.com/bundles/Article/pre/pdf/71583.pdf`.
 
 - **Not fetched.** Every request to web.archive.org was refused by this session's network proxy (connection closed
@@ -1485,7 +1485,7 @@ Link supplied by David on 22 Nov:
 - **Most likely identity, not confirmed from its first page:** Backhaus, J., Hoeckesfeld, R., Born, J., Hohagen, F., &
   Junghanns, K. (2008). Immediate as well as delayed post learning sleep but not wakefulness enhances declarative memory
   consolidation in children. *Neurobiology of Learning and Memory*, 89(1), 76-80. doi:10.1016/j.nlm.2007.08.010. Basis:
-  the upload David supplied on 21 Nov, `-71583.pdf`, carries the same isiarticles number, its PDF metadata name
+  the upload the maintainer supplied on 21 Nov carries the same isiarticles number, its PDF metadata name
   ISIArticles.com as creator with that title, and its first page is Backhaus et al. 2008.
 - **Version:** the path's `/pre/` is isiarticles' preview. The 21 Nov upload with the same number is three pages:
   journal pp. 76-77 and a vendor advert. If the archived file is that preview, it holds no results (pp. 78-80), so
@@ -1495,7 +1495,7 @@ Link supplied by David on 22 Nov:
 
 ## Row 401: Rubin & Wenzel 1996, the shape of short-delay forgetting (read 22 Nov 2026)
 
-Linked by David on 22 Nov (not uploaded): `https://users.cs.northwestern.edu/~paritosh/papers/KIP/100YearsOfForgetting.pdf`,
+Linked by the maintainer on 22 Nov (not uploaded): `https://users.cs.northwestern.edu/~paritosh/papers/KIP/100YearsOfForgetting.pdf`,
 fetched 22 Nov into an empty scratch folder (SHA-256..., 2,941,831 bytes; not committed). The copy is the
 published version: a 27-page scan with the journal's pagination (pp. 734-760) and its 1996 APA copyright line. Rubin, D. C.,
 & Wenzel, A. E. (1996). One hundred years of forgetting: A quantitative description of retention. *Psychological Review*,
@@ -1536,7 +1536,7 @@ logarithmic or power (r^2 .89) rather than exponential (.48), in line with R&W's
 
 ## Rows 55 and 188: Kalyuga, Chandler, Tuovinen & Sweller 2001, re-read for the mechanism (22 Nov 2026)
 
-Supplied by David on 22 Nov (upload `-kalyuga.pdf`, SHA-256...; not committed). The copy is the
+Supplied by the maintainer on 22 Nov (not committed). The copy is the
 article named: Kalyuga, S., Chandler, P., Tuovinen, J., & Sweller, J. (2001). When problem solving is superior to
 studying worked examples. *Journal of Educational Psychology*, 93(3), 579-588. doi:10.1037/0022-0663.93.3.579. It is
 a scan of the printed journal, pp. 579-588, with the APA copyright line, and was read from the page images in full.
@@ -1594,7 +1594,7 @@ and B6 checks at 7 days where Kalyuga tested in the session.
 
 ## Rows 55 and 188: Kalyuga, Ayres, Chandler & Sweller 2003, re-read (22 Nov 2026)
 
-Supplied by David on 22 Nov (upload `-kayluga_ayres.pdf.pdf`, SHA-256...; not committed). The copy is
+Supplied by the maintainer on 22 Nov (not committed). The copy is
 the article named: Kalyuga, S., Ayres, P., Chandler, P., & Sweller, J. (2003). The expertise reversal effect.
 *Educational Psychologist*, 38(1), 23-31. doi:10.1207/S15326985EP3801_4. It is the publisher's typeset pages 23-31
 (Lawrence Erlbaum) from a database, with a final copyright-notice page. Read in full. This confirms "B6_reversal:
@@ -1631,7 +1631,7 @@ Kalyuga, Ayres, Chandler & Sweller 2003" (17 Nov).
 
 ## Rows 55, 188 and 213: Barbieri, Miller-Cotto, Clerjuste & Chawla 2023 (read 22 Nov 2026)
 
-Linked by David on 22 Nov:
+Linked by the maintainer on 22 Nov:
 <https://www.danamillercotto.com/uploads/4/7/7/2/47725475/barbieri_et_al__2023__we_meta-analysis.pdf>. It was fetched
 with curl (HTTP 200, 1,154,449 bytes, SHA-256...) into a scratch folder and not committed.
 - **Identity.** The copy is the article named: Barbieri, C. A., Miller-Cotto, D., Clerjuste, S. N., & Chawla, K.
@@ -1807,9 +1807,9 @@ PROF_RATE; both paywalled, no author copy found); Delaney, Reder, Staszewski & R
 load); Halford, Baker, McCredden & Bain (2005) for accuracy against the number of interacting variables (GAMMA_R;
 abstract only, not used). Abstracts were not used for any number.
 
-## Row 26, part 2: the four articles David supplied, for PK0, PROF_RATE and GAMMA_R (read 22 Nov 2026, Denver)
+## Row 26, part 2: the four articles the maintainer supplied, for PK0, PROF_RATE and GAMMA_R (read 22 Nov 2026, Denver)
 
-David supplied the four articles row 26 asked for (22 Nov): three by link to author copies, Halford et al. by upload
+The maintainer supplied the four articles row 26 asked for (22 Nov): three by link to author copies, Halford et al. by upload
 (the ResearchGate link returned a web page, not the PDF). Each was read in full, as below; PDFs are not committed. The
 mapping to each constant and the outcome are in a file not in this repository "Row 26, part 2".
 
@@ -1865,7 +1865,7 @@ page images; no text layer)
 
 **Halford, G. S., Baker, R., McCredden, J. E., & Bain, J. D. (2005). How many variables can humans process?
 *Psychological Science*, 16(1), 70-76. doi:10.1111/j.0956-7976.2005.00782.x** (read in full: the published PDF, as
-uploaded by David, text layer)
+uploaded by the maintainer, text layer)
 - Experiment 1 (p. 73): 30 academic staff and graduate students in psychology and computer science, experienced with
   such graphs; a single session; each participant solved two experimental problems of each type, a binary choice
   ("greater" or "smaller"), so chance is 50%.
@@ -1883,7 +1883,7 @@ Every DOI above was checked against the article's own first page. Abstracts were
 
 ## Row 401 rivals: the seven articles for the clock-and-sleep rival set (read 23 Nov 2026)
 
-Read in full for `diag/row401_rivals.py`: the sizes each rival is scored against. Local copies (David's
+Read in full for `diag/row401_rivals.py`: the sizes each rival is scored against. Local copies (the maintainer's
 uploads of 22 Nov, and the two Regensburg author copies fetched 22 Nov) were read through their text layers, and one
 figure (Abel et al. Fig. 5) from the rendered page. PDFs are not committed. Every DOI below was resolved against
 Crossref on 23 Nov with title, first author, year, journal, volume and pages matching. "Points" are percentage points
@@ -2006,8 +2006,8 @@ What follows for row 401 (the pooled targets are in `diag/row401_rivals.py`'s do
 ## Rows 55/188 follow-up: the five articles for the worked-example and expertise-reversal rivals (read 23 Nov 2026)
 
 Read for `diag/row188_followup.py` (the follow-up to): what the sources say about the threshold, the aggregation
-over steps, the size of the redundancy load, element interactivity and the motivational account. Local copies (David's
-uploads, and three author copies from the library list; keys in `data/articles.json`) were read through their text
+over steps, the size of the redundancy load, element interactivity and the motivational account. Local copies (the maintainer's
+uploads, and three author copies from the library list) were read through their text
 layers. PDFs are not committed. Chen et al. 2015 and 2017 are accepted manuscripts, so their pages are manuscript pages,
 not journal pages. Values marked "derived" are computed here from printed values, with the arithmetic; all else is
 printed.
@@ -2120,7 +2120,7 @@ Psychology Review, 19*(4), 509-539. doi:10.1007/s10648-007-9054-3** (key `kalyug
 work queue row 410: the source's measurement definitions, read to decide how the model's prior and gain map onto its
 r_NG (diag/row410_prior_mapping.py). Read in full: the publisher's PDF (version of record, online-first pagination 1-24)
 on the last author's University of Trier page, `SimonsmeierEtAl2021.pdf`; journal page = online page + 30, and the pages
-below are journal pages. Supplementary Table S1 (supplement file sm4700, supplied by David) read as a text conversion.
+below are journal pages. Supplementary Table S1 (supplement file sm4700, supplied by the maintainer) read as a text conversion.
 Not committed. Searches used topic terms only.
 
 **Simonsmeier, B. A., Flaig, M., Deiglmayr, A., Schalk, L., & Schneider, M. (2022). Domain-specific prior knowledge and
@@ -2164,7 +2164,7 @@ What follows for the model (the mapping, registered in diag/row410_prior_mapping
 work queue row 414: the source's measurement, read to replicate it in the model (diag/row414_measurement.py). Read: the
 publisher's PDF on the last author's University of Trier page (`SimonsmeierEtAl2021.pdf`; online-first pagination,
 journal page = online page + 30; pages below are journal pages), and Supplementary Table S1 (supplement file sm4700,
-supplied by David) as a text conversion. Neither is committed. The supplement page on the publisher's site, for SM1
+supplied by the maintainer) as a text conversion. Neither is committed. The supplement page on the publisher's site, for SM1
 (the study list) and SM3 (the pooling equations), refused the request (HTTP 403); not routed around.
 
 | what | the source | where |
@@ -2181,7 +2181,7 @@ supplied by David) as a text conversion. Neither is committed. The supplement pa
 | the shared pretest error in NG | not discussed; the ceiling argument (p. 48) is about room to improve, not about the pretest's error entering both the prior and the gain | p. 48 |
 
 What follows for row 414 (registered before any run):
-- **Sample size cannot be taken from the source** for the rNG studies. The primary n is David's example, 20; n 50 and
+- **Sample size cannot be taken from the source** for the rNG studies. The primary n is the maintainer's example, 20; n 50 and
   the database mean 184 are sensitivities.
 - **Reliability is a range justified from the source, not printed in it.** Under classical test theory an observed
   same-test pre-post r cannot exceed the geometric mean of the two reliabilities, so rP+ .642 bounds a typical same-test
@@ -2198,7 +2198,7 @@ What follows for row 414 (registered before any run):
 ## Row 411: Simonsmeier et al. 2022's supplement SM3, the statistical equations, against row 414's pooling (read 24 Nov 2026)
 
 work queue row 411 (diag/row411_prior_gain.py). Read: SM3, "Equations of statistical analyses" (supplement file sm4684),
-supplied by David as a text conversion; not committed. It is the file the publisher's page refused row 414 (HTTP 403).
+supplied by the maintainer as a text conversion; not committed. It is the file the publisher's page refused row 414 (HTTP 403).
 
 | what | SM3 | row 414's pooling | agree? |
 |---|---|---|---|
