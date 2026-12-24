@@ -810,6 +810,15 @@ R407_NEW = 0
 RT_BASE, RT_PER_ELEM, RT_CHUNK, RT_SPEED, RT_SD, RT_HINT = 4.0, 3.0, 3.0, 40.0, 0.3, 15.0
 MIS_PER_DOMAIN, MIS_PREV, TRAP_SHARE, MIS_K, MIS_GROW, MIS_CORRECT, MIS_FLOOR = 3, 0.7, 0.4, 4.0, 0.15, 0.15, 0.3
 ENC_FLOOR, ENC_K, ENC_MID, G_UNANCHORED, ACT_DAYS, BETA_LAMBDA = 0.3, 8.0, 0.3, 1 / 8, 10.0, 1.0
+# What a lesson does to the half-life of a skill already practised or taught (LESSON_KEEPS_HALF; a defect fix, OFF by default and
+# byte-identical off: checks/test_lesson_keeps_half.py). Not fitted, not registered. Off (0): every lesson sets the half-life to
+# KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), so teaching a skill again throws away what spaced practice had earned (1500 days become
+# 144.5 at A = 0). On (1): the larger of the two. A skill never practised or taught (last_prac < 0) takes the lesson's value
+# on and off: its half-life is only the array's starting value, KC_HALF, and a maximum with that would switch off the shorter
+# half-life of a weakly attached first lesson, which is BETA_LAMBDA's rule and no defect.
+# The ordinary school year teaches each skill once, before any practice of it, so there the switch changes nothing: it acts where
+# a design or an evaluator teaches a skill again.
+LESSON_KEEPS_HALF = 0
 # A provided mnemonic as a constructed anchor for lesson attachment (MNEMONIC; the mnemonics candidate of the
 # new-mechanism process). A calibrated input with no counted test, off by default and byte-identical off
 # (checks/test_mnemonic_identity.py; its invariants as property tests in checks/test_mnemonic.py). On, a lesson on a
@@ -2947,6 +2956,12 @@ def atl_mult(pi) -> np.ndarray:
     return np.exp(ATL_G * ((pi - pi.mean()) / sd if sd > 0 else np.zeros_like(pi)))
 
 
+def earned_half(w: World, at):
+    """LESSON_KEEPS_HALF: the half-lives at the index at that a lesson may not shorten; 0 where the skill was never practised or
+    taught."""
+    return np.where(w.last_prac[at] >= 0, w.half[at], 0.0)
+
+
 def lessons(w: World, idx=None, ks=None):
     """The curriculum's lesson on its schedule; with ks given, the same attachment path for learners idx (default every
     learner) on components ks, on any day (fix-queue row 11; _lesson_targeted)."""
@@ -2984,7 +2999,10 @@ def lessons(w: World, idx=None, ks=None):
         h = every[hybrid[:, c]]
         mis_set(w, h, k, 0, mu[hybrid[:, c], c] + MIS_GROW * (1 - mu[hybrid[:, c], c]))
     w.theta[:, ks] += np.where(hybrid, 0.5 * gain, gain)
+    had = earned_half(w, np.s_[:, ks]) if LESSON_KEEPS_HALF else None
     w.half[:, ks] = KC_HALF * np.exp(BETA_LAMBDA * (A - ENC_MID))
+    if had is not None:
+        w.half[:, ks] = np.maximum(w.half[:, ks], had)
     w.last_prac[:, ks] = calendar(w.day)
     if WD_CLOCK:  # row 401: the lesson takes WD_LESSON_S
         w.wd_t = np.minimum(w.wd_t + WD_LESSON_S, WD_DAY_MAX)
@@ -3002,7 +3020,10 @@ def _lesson_present(w: World, rows, ks, A, gain, hybrid, mu):
         mis_set(w, h, k, 0, mu[hybrid[:, c], c] + MIS_GROW * (1 - mu[hybrid[:, c], c]))
     ix = np.ix_(rows, ks)
     w.theta[ix] += np.where(hybrid, 0.5 * gain, gain)
+    had = earned_half(w, ix) if LESSON_KEEPS_HALF else None
     w.half[ix] = KC_HALF * np.exp(BETA_LAMBDA * (A - ENC_MID))
+    if had is not None:
+        w.half[ix] = np.maximum(w.half[ix], had)
     w.last_prac[ix] = calendar(w.day)
     if WD_CLOCK:
         w.wd_t[rows] = np.minimum(w.wd_t[rows] + WD_LESSON_S, WD_DAY_MAX)
@@ -3035,7 +3056,10 @@ def _lesson_targeted(w: World, idx, ks):
         mis_set(w, h, k, 0, mu[hybrid[:, c], c] + MIS_GROW * (1 - mu[hybrid[:, c], c]))
     ix = np.ix_(idx, ks)
     w.theta[ix] += np.where(hybrid, 0.5 * gain, gain)
+    had = earned_half(w, ix) if LESSON_KEEPS_HALF else None
     w.half[ix] = KC_HALF * np.exp(BETA_LAMBDA * (A - ENC_MID))
+    if had is not None:
+        w.half[ix] = np.maximum(w.half[ix], had)
     w.last_prac[ix] = calendar(w.day)
     if WD_CLOCK:  # row 401: the lesson takes WD_LESSON_S
         w.wd_t[idx] = np.minimum(w.wd_t[idx] + WD_LESSON_S, WD_DAY_MAX)

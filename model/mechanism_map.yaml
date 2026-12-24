@@ -4,6 +4,7 @@
 # '(dead)' when every read there is under a switch that is off at world.py's defaults.
 version: 1
 functions:
+  earned_half: lesson-attachment
   ability: observation-measurement
   age: age-development
   age_precycles: age-development
@@ -4456,6 +4457,14 @@ constants:
     read_in:
     - _lesson_targeted
     - build
+    - lessons
+  LESSON_KEEPS_HALF:
+    owner: lesson-attachment
+    reason: 'defect fix, off by default: a lesson on a skill already practised or taught never shortens its half-life; byte-identical
+      off (checks/test_lesson_keeps_half.py)'
+    read_in:
+    - _lesson_present (dead)
+    - _lesson_targeted
     - lessons
   FACT_ADD:
     owner: item-memory

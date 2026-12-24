@@ -20513,6 +20513,26 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'Registered 26 Nov 2026 at the V1 freeze. Row 422 from row 411 K11 (proposal P2, held). world.py''s comment still says NOT REGISTERED (a pinned file, not edited).'
+- name: LESSON_KEEPS_HALF
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: 'what a lesson does to the half-life of a skill the learner has already practised or been taught; 0: off, it is set to KC_HALF exp(BETA_LAMBDA (A - ENC_MID)) again; 1: it keeps the larger of the two'
+  match:
+    verdict: n/a
+    reason: a switch has no source number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band. Off, outputs are byte-identical (checks/test_lesson_keeps_half.py). A first lesson is the same on and off: the half-life before it is only the array''s starting value.'
 - name: COND_LEVEL
   value: 0.0
   line: 827
