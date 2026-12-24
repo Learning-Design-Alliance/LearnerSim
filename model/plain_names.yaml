@@ -140,6 +140,14 @@ entries:
     How much a learner gains from explaining something to a friend, as a share of practicing it. Higher means
     more.
   code: attempt
+- id: EXPLAIN_EACH
+  kind: switch
+  part: help
+  name: Every explanation teaches the explainer
+  text: >-
+    When on, a learner who explains the same skill to several classmates at once gains from each
+    explanation. When off, only one counts.
+  code: attempt
 - id: FAIL_LEARN
   kind: constant
   part: growth

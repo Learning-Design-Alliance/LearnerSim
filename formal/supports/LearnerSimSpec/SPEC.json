@@ -896,7 +896,8 @@
    "R231": 0,
    "HELP_DAY": 0,
    "G9_M1_FB": 0.0,
-   "RECALL_SPLIT": 0
+   "RECALL_SPLIT": 0,
+   "EXPLAIN_EACH": 0
   },
   "model/e3_core.py": {
    "GRADE_EPS0": 0.0,
@@ -1128,6 +1129,13 @@
    "from": "a10995e12c822eb06cf78ccf09d7b4ceeaa763a45d479ccdd073ff6b0704cb90",
    "to": "15830a8006b3401ca90f34596ae11b143920b74730c249e7b4b5718dd20959f0",
    "reason": "A branch behind RECALL_SPLIT, 0 by default: off, via_recall is the line the spec covers and the outputs are byte-identical (checks/test_recall_split.py OFF, against the code before the switch). On, the recalled share of correct multiple-choice answers is q / p and a replaced chance is never a recall; the spec assumes RECALL_SPLIT 0"
+  },
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "15830a8006b3401ca90f34596ae11b143920b74730c249e7b4b5718dd20959f0",
+   "to": "1d8e5a4b7bd5bb1e81d49c143ece2fa5d7cfdc39cfba87cd4173928de129aaf7",
+   "reason": "A branch behind EXPLAIN_EACH, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_explain_each.py OFF, against the code before the switch). On, an explainer's repeats in one call are added after the first; the spec assumes EXPLAIN_EACH 0"
   }
  ]
 }

@@ -8921,6 +8921,26 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
+- name: EXPLAIN_EACH
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: 'what a learner gains who explains the same skill to several askers in one call; 0: off, one explanation''s gain; 1: each explanation''s, one after another'
+  match:
+    verdict: n/a
+    reason: a switch has no source number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band. Off, outputs are byte-identical (checks/test_explain_each.py). On, each explanation takes the shipped gain at the level the one before it left, so the level never passes the limit.'
 - name: MIS_PASS
   value: 0.1
   line: 750

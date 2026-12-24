@@ -931,6 +931,12 @@ LOW_STOP, LOW_EASE = 0.1, 0.0
 # v5c
 GAME_DISP_SD, HARV_DISP_SD = 1.2, 1.5
 N_FRIENDS, PEER_SHARE, TEACHER_KNOWS, EXPLAIN_GAIN, MIS_PASS = 4, 0.4, 0.5, 0.3, 0.10
+# What a friend gains who explains one skill to several askers in the same call of attempt (EXPLAIN_EACH; a defect fix, OFF by
+# default and byte-identical off: checks/test_explain_each.py). Not fitted, not registered. Off (0): one explanation's gain however
+# many asked, because numpy's += writes a repeated index once; help_given counts them all. On (1): one gain for each explanation,
+# each at the level the one before it left, as if the askers had come one at a time. Not np.add.at, which would give every
+# explanation the first one's gain: the gain shrinks as the level nears the limit, and equal gains could carry it past.
+EXPLAIN_EACH = 0
 # Fix-queue row 50: MIS_PASS's two jobs, a friend passing a fragment while helping and a discussion partner's wrong
 # answer adopted; < 0 = MIS_PASS (bit-identical). MIS_PASS_HELP 0 is the selection-only-peers rival's setting.
 MIS_PASS_HELP, MIS_PASS_DISC = -1.0, -1.0
@@ -3518,6 +3524,15 @@ def fact_update_stability(w: World, idx, item, success, p, cal, study=False, fee
         add[idx, item], n[idx, item] = fact_add_step(add[idx, item], n[idx, item], seen, not study)
 
 
+def explain_again(w: World, eb, ek, L):
+    """EXPLAIN_EACH: the gains of the second and later explanations by the same friend of the same skill in one call (eb, ek: who
+    explained which skill, one entry an asker), one after another; the first is already in w.theta."""
+    pairs, times = np.unique(np.column_stack([eb, ek]), axis=0, return_counts=True)
+    for t in range(2, times.max(initial=0) + 1):
+        b, k = pairs[times >= t].T
+        w.theta[b, k] += EXPLAIN_GAIN * G_PRACTICE * ROLE_GAIN_SOCIAL * np.maximum(0, 1 - w.theta[b, k] / L[b, k])
+
+
 def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True, tau=None, support=None,
             help_ok=True, cued=None, fmt=None, sel_hi=None, hints=True, feedback=None):
     """One attempt per learner in idx. feedback: the feedback-type lever (FEEDBACK_TYPES; None = the default, answer
@@ -3666,6 +3681,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             if learn:
                 eb, ek = best[explains], ak[explains]
                 w.theta[eb, ek] += EXPLAIN_GAIN * G_PRACTICE * ROLE_GAIN_SOCIAL * np.maximum(0, 1 - w.theta[eb, ek] / L[eb, ek])
+                if EXPLAIN_EACH:
+                    explain_again(w, eb, ek, L)
                 if w.day >= SUMMER_AT:
                     w.help_edges.append(np.column_stack([best, ai]))
     hinted = (support == HINT) | (support == HINT_AI)
