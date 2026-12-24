@@ -84,8 +84,8 @@ The readings and their numbers are reported with the research release that carri
   `first_encounter=0` where withheld claims matter more than first answers, and not with one component a learner.
 - Claims at the chosen rate were read on simulated learners only, and with `first_encounter` 0, where they lost less than claims fading at ACT-R's own rate.
 - **The prior's fit is stopped, not settled.** `e3_core.fit_dense` takes 40 steps whatever happens. Each component's own variance is pulled toward the median of
-  them all, a centre that falls with them, so where answers say little it can go on falling, and the fit gets no better for it. Whether
-  that may stand is being decided. Results so far were all scored with 40 steps.
+  them all, a centre that falls with them, so where answers say little it can go on falling, and the fit gets no better for it. No rule
+  chose 40. It stays for the next release because every result was scored with it, and a better fit is being worked on.
 - The rate is chosen by one-step forecasts, which read the earlier answers of a set that shares a timestamp.
 - D0080's own evidence has a limit that was found after it. On one of its two corpora the level's gain over a single learner level
   sits on answers logged together, and at `NEST_DEFAULT`'s variances its gain over the format offset was not shown there.

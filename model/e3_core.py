@@ -33,7 +33,8 @@ MIN_CELLS = 20         # a skill with fewer TRAIN cells keeps the prior (mean lo
 MIN_J = 0.02           # a cell with less likelihood information is dropped
 # fit_dense stops here whether or not it has settled (D0090, "The prior's fit is stopped, not settled"). Its pull is toward the median of
 # the D_k, which falls with them, so where the data say little more steps go on lowering D and do not improve the fit. On one public
-# corpus the number of steps moves forecasts slightly. Whether this may stand is under decision; do not change it in passing.
+# corpus the number of steps moves forecasts slightly. No rule chose 40; every result was scored with it, so it stays until a better
+# fit is shown. Do not change it in passing.
 EM_ITERS = 40
 D_LO, D_HI = 0.01, 25.0
 
