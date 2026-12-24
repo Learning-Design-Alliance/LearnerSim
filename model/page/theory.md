@@ -286,12 +286,12 @@ What the literature adds to the picture:
 - **Far transfer is rare,** so many tasks build specific components more than a general trait ([Sala & Gobet 2017](https://doi.org/10.1177/0963721417712760)).
 - **Starting level predicts where learners end up, not how much they gain** ([Simonsmeier et al. 2022](https://doi.org/10.1080/00461520.2021.1939700)).
 
-What our studies found:
+What our studies ask (their results are withheld until the studies are published):
 
-- Practice raises success on the practised skill (+0.065 and +0.146 per log unit of practice on two corpora).
-- Change in the general level does not track practice volume: +0.10 \[−0.07, +0.24\] on XES3G5M, −0.12 on Eedi.
-- A fixed general level forecasts as well as a changing one over 30 days.
-- Relations inside one learner differ from those between learners by 6–33 times. For 15% of ASSISTments learners, practice and success move in the opposite direction to the population's.
+- How far practice changes success on the practised skill.
+- Whether change in the general level tracks practice volume.
+- Whether a changing general level forecasts better than a fixed one over 30 days.
+- Whether relations between learners hold inside one learner.
 
 The decisive test is a randomised comparison of practice amount or kind, measuring the domain level afterwards. No archive can give it.
 
@@ -328,7 +328,7 @@ A flat skill graph, or a tree from general to topic, cannot hold what the sectio
 | Growth in one domain feeding another | Mutualism; economics of skill formation, where skills raise later skills in their own and other domains ([Cunha & Heckman 2007](https://doi.org/10.1257/aer.97.2.31)) | Coupled growth equations with a coupling matrix | Yes: vocabulary and reasoning ([Kievit et al. 2017](https://doi.org/10.1177/0956797617710785)) | Design written; never fitted |
 | A large hidden state seen through sparse observations | Weather forecasting: forecast, observe, update ([Evensen 1994](https://doi.org/10.1029/94JC00572)) | A state-space model with sequential updates | In low dimension (Elo ratings, knowledge tracing) | Coupling helps forecasts for skills never attempted, but almost all of it is one domain level |
 | Interaction sizes change with the population | Genetics: gene × family-income effects on intelligence differ across countries ([Tucker-Drob & Bates 2016](https://doi.org/10.1177/0956797615612727)) | Report every interaction as conditional on the sample | Yes | Variance shares change with platform design |
-| The average learner is no learner | Idiographic science ([Molenaar 2004](https://doi.org/10.1207/s15366359mea0204_1)) | Each learner's own dynamics, from many repeated measures | Yes | Between-learner slopes differ from within-learner slopes on 6 of 7 relations |
+| The average learner is no learner | Idiographic science ([Molenaar 2004](https://doi.org/10.1207/s15366359mea0204_1)) | Each learner's own dynamics, from many repeated measures | Yes | Withheld until the study it comes from is published |
 
 Combined, the object is a state-space model. Each learner's hidden state is a vector over components and layers, at that learner's own grain: what an expert has chunked counts as one element. Growth couples components and domains, and chunking changes the grain over time. Each task observes the state through the set of elements it requires for that learner, weighted by domain membership. The response depends on learner, task and context traits together. Context, practice and assessment are inputs that change the state, and forecasts are checked against later observations.
 
@@ -437,7 +437,7 @@ Each open question needs designed or linked data, not more archives. A competenc
 
 The model does not yet explain several of our findings:
 
-- relations inside one learner differ from those between learners by 6–33 times;
+- how relations inside one learner compare with those between learners (withheld until the study is published);
 - the platform's design changes where the variation sits (learners on teacher-set quizzes, items on self-paced practice);
 - misconceptions grow more systematic and more confident as ability rises;
 - an external test (MCAS) carries a component our practice data does not see.
