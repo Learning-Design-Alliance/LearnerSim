@@ -1,4 +1,4 @@
-name: Rung C6 - a second dataset or a steward run
+name: "For a listed issue: evidence for rung C6, a second dataset or a steward run"
 description: 'Supply the evidence for rung C6: the same claim passes on a second dataset.'
 title: 'C6: <mechanism id> - <what>'
 labels:
@@ -36,6 +36,6 @@ body:
 - type: textarea
   id: governance
   attributes:
-    label: Licence and consent basis of the second dataset
+    label: License and consent basis of the second dataset
   validations:
     required: true

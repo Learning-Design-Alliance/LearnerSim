@@ -1,45 +1,46 @@
-name: Add an article or source
-description: Bring a published article, dataset or report that bears on a mechanism, a target or a constant.
-title: "Source: <first author> <year>, <short title>"
+name: Add a paper
+description: A published paper or report that bears on how the model says learning works. No code, no files.
+title: "Paper: <first author> <year>, <short title>"
 labels: ["kind:source"]
 body:
   - type: markdown
     attributes:
-      value: >
-        A figure the simulator uses must trace to a public record. Give the article, what it measured and where in
-        it the number is. If you only have the article, say so; an agent can map it to mechanisms, targets and rivals.
-        A number read off a secondary page (a wiki page, a review's summary) is a lead, not a source: give the primary.
-  - type: input
+      value: |
+        Tell us what the paper found, in your own words. **Please do not attach the PDF, paste the abstract, or copy a table or test questions**: they belong to someone else and this page is public. A single number with its table or page is fine, and so is a short quotation.
+
+        Comfortable with GitHub? You can [add a small file yourself](https://github.com/Learning-Design-Alliance/LearnerSim/blob/dev/contributing/papers/README.md) instead.
+  - type: textarea
     id: reference
     attributes:
-      label: Reference (APA) and DOI
-      placeholder: "Author, A. (2024). Title. Journal, 1(2), 3-4. https://doi.org/10...."
+      label: The paper
+      description: Author, year, title and journal, and the DOI if it has one. The DOI is on the first page or the paper's web page.
+      placeholder: "Rivera, A., & Osei, B. (2021). Title. Journal, 12(3), 45-67. https://doi.org/10...."
+    validations: {required: true}
+  - type: textarea
+    id: figures
+    attributes:
+      label: What did it find?
+      description: In your own words. For each number, give it as printed and say where it is (table, figure or page).
+      placeholder: "Pupils who mixed problem types did better a week later: d = 0.42 [0.21, 0.63], Table 3."
+    validations: {required: true}
+  - type: textarea
+    id: who
+    attributes:
+      label: Who took part, and how was it measured?
+      description: Their ages, how many, the country, the test used, and how people came to be in each group. Skip what you do not know.
+  - type: textarea
+    id: bears_on
+    attributes:
+      label: What should it change, or make us check?
+      description: Plain words. "Not sure" is fine.
+  - type: dropdown
+    id: read_level
+    attributes:
+      label: How much of it have you read?
+      options: [full text, the parts I cite, abstract only, someone else's summary]
     validations: {required: true}
   - type: input
     id: open_copy
     attributes:
-      label: A legal open copy, if there is one (publisher, repository, author page)
-  - type: textarea
-    id: figures
-    attributes:
-      label: Figures and their locations
-      description: Each number, as printed, with its table, figure or page; the population (ages, setting, country), the measure and its reliability, and the design.
-      placeholder: "d = 0.42 [0.21, 0.63], Table 3, grade 4 pupils (ages 9-10), researcher test, alpha .81, cluster RCT (24 classes)"
-    validations: {required: true}
-  - type: textarea
-    id: bears_on
-    attributes:
-      label: What it bears on
-      description: Ids from model/mechanisms.yaml, model/targets.yaml or model/constants.yaml, or a row of contributing/open-issues.md. "Not sure" is fine.
-  - type: dropdown
-    id: read_level
-    attributes:
-      label: How much of the source you read
-      options: [full text, abstract only, a secondary account of it]
-    validations: {required: true}
-  - type: checkboxes
-    id: wiki
-    attributes:
-      label: learning-wiki
-      options:
-        - label: I will (or the kit's agent will) open the matching learning-wiki pull request for the figure's record
+      label: A free legal copy, if you know one
+      description: The publisher's page, a university repository, or the author's own page.
