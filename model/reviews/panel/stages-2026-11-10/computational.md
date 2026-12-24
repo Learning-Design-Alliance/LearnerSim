@@ -2,7 +2,7 @@
 
 *2026-11-10. One of seven independent reviews. Written by Claude (claude-opus-5-5, the orchestrating session), in a
 pass of its own, before any other lens file was read. Read: out/phase-selfcheck/RESULT.json and the README section
-"Phase self-check"; phase_selfcheck.py's docstring; out/audit/cusp-literature-2026-11-10.md; data/ATLAS.md C29;
+"Phase self-check"; phase_selfcheck.py's docstring; out/audit/cusp-literature-2026-11-10.md;
 reviews/2026-11-10-p10-source-search.yaml; data/data-sources.json (xes3g5m entry). Ran one synthetic probe,
 `probe/series_floor.py` (no corpus; output `probe/series_floor.txt`; 400 series per cell, so Monte Carlo SE about
 .025; seed 7, exploratory). Not opened: out/ledger/model-map.json, out/discrimination.json, [PREREGISTRATION.md](../../../PREREGISTRATION.md),

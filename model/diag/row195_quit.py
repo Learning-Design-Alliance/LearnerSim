@@ -133,7 +133,7 @@ k = 2, t <= 6, and the count of k = 1 failures put down to ability (last_attr 1,
   data byte, positivity on structure first (learners with >= 10 sittings of >= 2 attempts, timestamps only; bar 500),
   a synthetic floor on its structure, and then the outcome. Otherwise the verdict on data is "SH AS A TARGET: NOT
   FETCHED (the simulator statistic does not separate the rival)" with what it would take.
-  AT3_quit (r(mindset, quit rate)) needs a mindset measure beside stopping logs: data/ATLAS.md C15 lists pisa2022
+  AT3_quit (r(mindset, quit rate)) needs a mindset measure beside stopping logs: the maintainer's dataset index lists pisa2022
   (GROSAGR, age 15; cross-section, no logs), PISA 2018 (candidate), the National Study of Learning Mindsets
   (restricted, not pursued) and ECLS-K:2011 grade 5 grit; none joins a mindset measure with per-attempt stopping.
 

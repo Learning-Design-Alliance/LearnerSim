@@ -148,7 +148,7 @@ PLACEMENT (section 11; local only; the limit is the bash cgroup's 13,674 MB).
   launched detached at nice 10 with a tracked watcher restarted until it ends.
 
 SU2 AS A TARGET (step 2; the data-expert agent cannot be started from this session, so its one-pass check is done by
-  hand from data/ATLAS.md and data/data-sources.json, written here before any data byte is read).
+  hand from the maintainer's dataset index and data/data-sources.json, written here before any data byte is read).
   What answers it: the same learners assessed on the same scale just before and just after a summer, with the
   measurement error of each score (SU2 is a TRUE share: observed scores rise for many learners by noise alone) and the
   school calendar (a spring test weeks before the last day of school and a fall test weeks after the first day
@@ -167,7 +167,7 @@ SU2 AS A TARGET (step 2; the data-expert agent cannot be started from this sessi
     eedi-neurips2020  SPENT; one UK summer (2019) inside; latest answer per question only, different questions either
                       side: as assist17. Does not answer.
     junyi2020         SPENT; Aug 2018 - Jul 2019 brackets no summer. Does not answer.
-    edmcup2023        SPENT; logs only; 93 events span a summer at 90-120 d (ATLAS C26). Does not answer.
+    edmcup2023        SPENT; logs only; 93 events span a summer at 90-120 d. Does not answer.
     kddcup bridge06 / algebra0607 (spent, half B spent by flight 2), ednet-kt1 (spent, adults, no school summer),
     oulad (adults): no school summer with a common assessment. Do not answer.
     assist2012        RESERVED for flight 3: logs, the same content problem as assist17; structure not

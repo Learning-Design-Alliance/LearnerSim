@@ -5,10 +5,12 @@ on. No simulation, no corpus, no file outside ontology/out/ is written.
 
 WHAT IT CHECKS
   shape        every claim has id (unique slug), status (checked | not-checked), source {key, citation, doi, design},
-               X {variable, index, reference, direction}, C {population, age, task, setting}, G {outcome, horizon},
+               X {variable, index, reference, direction, effect (optional), moderator}, C {population, age, task, setting}, G {outcome, horizon},
                size {type in size_types, value}, location, primary_check, used_by. A checked claim's primary_check has
                by, at (a date) and a location; `not established`, `unreported` and `not recorded` are legal values
-               elsewhere and are counted, never filled in. A DOI has the 10.x/... form, or is `none` with a `doi_basis`. No TODO anywhere.
+               elsewhere and are counted, never filled in. X.direction starts with +, - or 0, or is `not applicable`.
+               X.effect is `main` (assumed when absent) or `interaction`; an interaction names its X.moderator, and
+               only an interaction has one. A known answer's expectation is one _sign_ok can compare. A DOI has the 10.x/... form, or is `none` with a `doi_basis`. No TODO anywhere.
   arithmetic   every size.computed_from is recomputed (se from a 95% CI, d from means and SEs at n a group, d from
                means and SDs, d from means and an MSE, the SE of d, ratios, a mean ratio; per-stage ds from means and
                SDs, the mean of stage ds, a stage d minus the mean of others, the SE of a difference) and must match
@@ -21,7 +23,8 @@ WHAT IT CHECKS
                               expectation is also compared with the claim's own direction. The module is imported, not
                               edited: importing it runs no job (PUBLISHED_A0 is what joint_fit.py reads, by its own rule).
                constant       a top-level literal in the named file, read by ast (known_answers.py's by attribute);
-               rival          the id exists in rival_audit.yaml;
+               rival          the id exists in rival_audit.yaml; that file is not in the public repository, and
+                              without it these ids are listed in the notes as not compared;
                candidate-known-answer  whether SPECS has the design yet.
                Coverage: every PUBLISHED key and every CONTRASTS id is named by some claim.
                Differences with the code are REPORTED, not errors; --strict makes them fail, except entries naming
@@ -30,7 +33,7 @@ WHAT IT CHECKS
                --strict guards that link: the tables it imports must equal the ones built here, entry by entry.
                Kind `context` (a checked estimate that bears on a known answer without setting it) is not compared.
   principles   rests_on, qualified_by and side-effect claims exist; table_id is in principles/principles.yaml (v0); a principle none of whose rests_on claims is checked must be
-               labelled a hypothesis; certainty is `not yet computed` until the ensemble computes it.
+               labelled a hypothesis; no status or qualification calls a claim unchecked when every claim it names is checked; certainty is `not yet computed` until the ensemble computes it.
 
     python3 ontology/check.py            # report -> ontology/out/check.json; exit 1 on a shape or arithmetic error
     python3 ontology/check.py --strict   # also exit 1 on any difference with the code
@@ -56,6 +59,10 @@ OUT = HERE / "out" / "check.json"
 KA_FILE = "diag/known_answers.py"
 TOL_SIZE, TOL_SPREAD = 0.01, 0.02
 Z = 1.959963984540054
+DIRECTION = re.compile(r"[+\-0]($|[\s(])|not applicable$")  # the leading sign, then nothing or words that qualify it
+EFFECTS = ("main", "interaction")
+EXPECTATIONS = ("+", "-", "null", "-or0")  # the ones _sign_ok compares with a direction
+STALE = re.compile(r"unchecked|not checked|not yet read")
 EMPTY = ("not established", "unreported", "not recorded")
 
 
@@ -244,6 +251,19 @@ def check_shape(Y) -> tuple[list, dict]:
             for k in keys:
                 if _blank((c[blk] or {}).get(k)):
                     errs.append(f"{cid}: {blk}.{k} empty (write `not established` or `unreported`)")
+        x = c["X"] or {}
+        if not _blank(x.get("direction")) and not DIRECTION.match(str(x["direction"])):
+            errs.append(f"{cid}: X.direction {x['direction']!r} does not start with +, - or 0 (or say `not applicable`)")
+        effect = x.get("effect", "main")
+        if effect not in EFFECTS:
+            errs.append(f"{cid}: X.effect {effect!r} is not one of {', '.join(EFFECTS)}")
+        if effect == "interaction" and _blank(x.get("moderator")):
+            errs.append(f"{cid}: X.effect is interaction, but no X.moderator is named")
+        if effect != "interaction" and "moderator" in x:
+            errs.append(f"{cid}: X.moderator is named, but X.effect is not interaction")
+        for u in c["used_by"] if isinstance(c["used_by"], list) else []:
+            if "expectation" in u and u["expectation"] not in EXPECTATIONS:
+                errs.append(f"{cid}: used_by {u.get('ref')} expectation {u['expectation']!r} is not one of {', '.join(EXPECTATIONS)}")
         doi = str(c["source"].get("doi", ""))
         if doi == "none" and not _blank(c["source"].get("doi_basis")):
             pass  # a source with no DOI says why (doi_basis), e.g. a journal that assigns none
@@ -317,7 +337,8 @@ def check_code(Y) -> tuple[list, list, dict]:
     K = load_ka()
     contrasts = {c[0]: c for c in K.CONTRASTS}
     tables = {"PUBLISHED": K.PUBLISHED, "PUBLISHED_SENS": K.PUBLISHED_SENS, "PUBLISHED_A0": K.PUBLISHED_A0}
-    rivals = {r["id"] for r in yaml.safe_load((WM / "rival_audit.yaml").read_text())["rivals"]}
+    audit = WM / "rival_audit.yaml"  # kept privately: None here means the ids cannot be compared, which the notes say
+    rivals = {r["id"] for r in yaml.safe_load(audit.read_text())["rivals"]} if audit.exists() else None
     ka_src = (WM / KA_FILE).read_text()
     diffs, notes, named = [], [], {"PUBLISHED": set(), "CONTRASTS": set()}
 
@@ -397,7 +418,9 @@ def check_code(Y) -> tuple[list, list, dict]:
                     diffs.append({"claim": c["id"], "used_by": f"{u['file']} {u['name']}", "field": "source",
                                   "code": "in use", "claims_yaml": "primary not checked", "kind": "unchecked source"})
             elif k == "rival":
-                if u["ref"] not in rivals:
+                if rivals is None:
+                    notes.append(f"{c['id']}: rival {u['ref']} NOT COMPARED (rival_audit.yaml is not in this repository)")
+                elif u["ref"] not in rivals:
                     diff(c, u, "rival id", "absent from rival_audit.yaml", u["ref"], "missing in code")
             elif k == "candidate-known-answer":
                 base = u["ref"].split("-")[0]
@@ -452,6 +475,11 @@ def check_principles(Y) -> list:
             for cid in s.get("claims", []):
                 if cid not in status:
                     errs.append(f"principle {pid}: side effect claim {cid} is not a claim")
+            if s.get("claims") and all(status.get(c) == "checked" for c in s["claims"]) and STALE.search(str(s.get("status"))):
+                errs.append(f"principle {pid}: side effect status {s['status']!r}, but every claim it names is checked")
+        cited = p.get("rests_on", []) + p.get("qualified_by", [])
+        if all(status.get(c) == "checked" for c in cited) and STALE.search(str(p.get("qualification"))):
+            errs.append(f"principle {pid}: the qualification calls a source unchecked, but every claim it names is checked")
         checked = [c for c in p.get("rests_on", []) if status.get(c) == "checked"]
         if not checked and p.get("standing") != "hypothesis":
             errs.append(f"principle {pid}: no checked claim for its G, so standing must be `hypothesis`")

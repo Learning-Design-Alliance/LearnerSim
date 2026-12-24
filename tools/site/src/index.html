@@ -1,9 +1,9 @@
-<p class="kicker">An open simulator of learning · Version 1</p>
-<h1>LearnerSim</h1>
+<p class="kicker">An open simulator of learning · Version {{version}}</p>
+<h1 class="hero-title">LearnerSim</h1>
 <p class="lede">An open computer model of how people learn. Its simulated learners remember and forget, grow more or
   less confident, try harder on some days than others, ask for help, and are measured by tests that are never perfect.
   Each process follows a rule taken from published research.</p>
-<p class="plain">Version 1 is its first slice: school mathematics, for learners aged about 8 to 11. Later versions are
+<p class="plain">This first version covers school mathematics, for learners aged about 8 to 11. Later versions are
   to add ages, subjects and settings, each tested on evidence of its own.</p>
 
 <section aria-labelledby="what">
@@ -34,10 +34,10 @@
   <div class="card">
     <h3>The model</h3>
     <ul class="stats">
-      <li><b>{{pm_now}}</b><span>[[process-model|process models]]: version 1's {{pm_v1}}, and {{pm_off}} added since
+      <li><b><a class="open" href="progress.html#st-knowledge">{{pm_now}}</a></b><span>[[process-model|process models]]: version 1.2.0's {{pm_v1}}, and {{pm_off}} added since
         behind [[switch|switches]] that are off by default</span></li>
-      <li><b>{{subsystems}}</b><span>[[subsystem|subsystems]] for testing, from knowledge to motivation</span></li>
-      <li><b>{{set_total}}</b><span>[[setting|settings]], each with a stated role: sourced, fitted, judgment or structural</span></li>
+      <li><b><a class="open" href="explorer.html#subsystems">{{subsystems}}</a></b><span>[[subsystem|subsystems]] for testing, from knowledge to motivation</span></li>
+      <li><b><a class="open" href="progress.html#settings">{{set_total}}</a></b><span>[[setting|settings]], each with a stated role: sourced, fitted, judgment or structural</span></li>
       <li><b>1,500</b><span>learners in a standard run, followed over two school years</span></li>
     </ul>
   </div>
@@ -54,7 +54,7 @@
       <a href="progress.html#process-models">The ladder</a></p>
     <h3>Grounded in research</h3>
     <ul class="stats">
-      <li><b>{{src_named}}</b><span>sources named in the simulator's own records</span></li>
+      <li><b><a class="open" href="explorer.html#sources">{{src_named}}</a></b><span>sources named in the simulator's own records</span></li>
       <li><b>{{articles}}</b><span>articles in the programme's register</span></li>
     </ul>
   </div>
@@ -64,7 +64,7 @@
 <section aria-labelledby="chain">
 <p class="eyebrow">How it fits together</p>
 <h2 id="chain">From a learner's state to a claim about them</h2>
-<p class="small muted">The number in a box is how many of version 1's {{pm_v1}} process models sit there.</p>
+<p class="small muted">The number in a box is how many of version 1.2.0's {{pm_v1}} process models sit there.</p>
 <ol class="chain">
   <li class="who"><b>{{pm_learner}}</b><h3>Learner state</h3><p>Traits, beliefs, effort, actions and knowledge.</p></li>
   <li class="set"><h3>Knowledge model</h3><p>Which skills exist, and which build on which.</p></li>
@@ -83,9 +83,11 @@
     schools are settings, not process models.</p>
 </div>
 <p class="note"><strong>Proved in Lean:</strong> if each stated premise holds, a [[mastery-claim|mastery claim]] is
-  right at least as often as its threshold, less a stated margin. Three premises are checked in the code; the
-  estimator's calibration is an empirical question; matching a claim's scope to its use, and the step to real
-  learners, are not yet supported. <a href="proofs.html">What is proved</a></p>
+  right at least as often as its threshold, less a stated margin. Three premises are checked in the code. The
+  estimator's calibration is an empirical question, and on version 1.2.0's simulated learners it is not yet met: E3's
+  claims promise more than the claimed learners deliver. Matching a claim's scope to its use, and the step to real
+  learners, are not yet supported. Version 1.2.0 adds proofs of what the records a tutor keeps can and cannot tell
+  apart. <a href="proofs.html">What is proved</a></p>
 </section>
 
 <section aria-labelledby="run">
@@ -125,12 +127,13 @@
 </div>
 <div class="panels">
   <div class="card">
-    <h3>Version 1's 153 [[target|targets]]</h3>
-    <div class="stack" aria-hidden="true"><i class="k1" style="width:24.2%"></i><i class="k2" style="width:30.1%"></i><i class="k4" style="width:45.8%"></i></div>
-    <p class="key small"><span><i class="k1"></i>37 [[tuned-target|tuned]]</span>
-      <span><i class="k2"></i>46 [[held-out|held out]]</span><span><i class="k4"></i>70 reported only</span></p>
-    <p class="small muted">A target is a published finding the model must reproduce, with a range taken from the
-      study before the model is read.</p>
+    <h3>Version 1.2.0's 161 [[target|targets]]</h3>
+    <div class="stack" aria-hidden="true"><i class="k1" style="width:31.7%"></i><i class="k2" style="width:28.0%"></i><i class="k4" style="width:40.4%"></i></div>
+    <p class="key small"><span><i class="k1"></i><a href="explorer.html#targets?role=tuned">51 tuned</a></span>
+      <span><i class="k2"></i><a href="explorer.html#targets?role=held-out">45 held out</a></span><span><i class="k4"></i><a href="explorer.html#targets?role=diagnostic">65 reported only</a></span></p>
+    <p class="small muted">A target is a finding the model must reproduce, with a range set from its source
+      before the model is read. Some are [[tuned-target|tuned]] and some [[held-out|held out]]. Most are published; the
+      programme computed 27 of them from public datasets. <a href="explorer.html#targets?role=">List all 161</a></p>
   </div>
   <div class="card">
     <h3>How far each of the {{tg_total}} targets is trusted now</h3>
@@ -148,16 +151,20 @@
 </section>
 
 <section aria-labelledby="found">
-<p class="eyebrow">How well it fits</p>
-<h2 id="found">Calibration and rival explanations</h2>
+<p class="eyebrow">How well it fits · version 1.2.0</p>
+<h2 id="found">Calibration, known answers and rival explanations</h2>
 <ul class="stats wide">
-  <li><b>22 <small>/ 27</small></b><span>scored [[tuned-target|tuned findings]] reproduced within their ranges, at
-    version 1</span></li>
-  <li><b>25 <small>/ 38</small></b><span>[[held-out|findings it never saw]] reproduced; these readings describe the
-    model rather than pass or fail it</span></li>
-  <li><b>{{emu_trusted}} <small>/ {{emu_rows}}</small></b><span>[[emulator|emulators]] trusted in the latest search
-    wave, now</span></li>
+  <li><b><a class="open" href="methods.html#calibration">26 <small>/ 32</small></a></b><span>scored [[tuned-target|tuned findings]] reproduced within their ranges. A fit,
+    not a prediction: these are the findings the settings were chosen to reproduce</span></li>
+  <li><b><a class="open" href="methods.html#known">7 <small>/ 8</small></a></b><span>scored designs with a published answer that give their registered result; for
+    spacing the size is far below the published one</span></li>
+  <li><b><a class="open" href="progress.html#search">{{emu_trusted}} <small>/ {{emu_rows}}</small></a></b><span>[[emulator|emulators]] trusted in the third search
+    wave, published with version 1.0.0; the results of later waves are not yet published</span></li>
 </ul>
+<p class="small muted">Both counts were read on seeds already used to build the model, and the release rates each
+  claim low. Version 1.2.0 does not carry version 1.0.0's reading of the findings held out from tuning: it was read on
+  an earlier base and has not been read on this one. <a href="methods.html#calibration">Calibration</a> ·
+  <a href="methods.html#known">known answers</a></p>
 <div class="card">
   <h3>{{rivals}} rival explanations, now</h3>
   <div class="meter compact">
@@ -171,37 +178,32 @@
 </section>
 
 <section aria-labelledby="flights">
-<p class="eyebrow">Predicting real learners · version 1</p>
+<p class="eyebrow">Predicting real learners · version 1.2.0</p>
 <h2 id="flights">Flights against held-out data</h2>
 <p class="plain">A [[flight|flight]] tests the part that estimates what a learner knows, [[e3|E3]], on real tutoring
-  records it never saw, registered first and scored once. The first flight missed its bound and was fixed; the
-  re-flight and the second flight passed.</p>
+  records it never saw, registered first and scored once. The first flight failed and E3 was fixed; the second, on
+  records held untouched until then, gave the result registered for it.</p>
 <div class="panels">
   <div class="card">
     <h3>Drop after a break that each model missed</h3>
     <p class="small muted">After a break of a day or more; zero is best. Second flight, algebra tutor records.</p>
     <div class="meter compact tbar">
-      <span class="m-label"><strong>E3</strong></span><span class="bar" aria-hidden="true"><i class="alt" style="width:3.3%"></i></span><span class="m-val">+0.003</span>
-      <span class="m-label">AKT</span><span class="bar" aria-hidden="true"><i style="width:34.4%"></i></span><span class="m-val">&minus;0.031</span>
-      <span class="m-label">simpleKT</span><span class="bar" aria-hidden="true"><i style="width:37.8%"></i></span><span class="m-val">&minus;0.034</span>
-      <span class="m-label">LPKT</span><span class="bar" aria-hidden="true"><i style="width:44.4%"></i></span><span class="m-val">&minus;0.040</span>
-      <span class="m-label">IEKT</span><span class="bar" aria-hidden="true"><i style="width:45.6%"></i></span><span class="m-val">&minus;0.041</span>
-      <span class="m-label">DKT</span><span class="bar" aria-hidden="true"><i style="width:46.7%"></i></span><span class="m-val">&minus;0.042</span>
-      <span class="m-label">[[best-lr|Best-LR]]</span><span class="bar" aria-hidden="true"><i style="width:70.0%"></i></span><span class="m-val">&minus;0.063</span>
-      <span class="m-label">Elo</span><span class="bar" aria-hidden="true"><i style="width:76.7%"></i></span><span class="m-val">&minus;0.069</span>
-      <span class="m-label">IRT</span><span class="bar" aria-hidden="true"><i style="width:86.7%"></i></span><span class="m-val">&minus;0.078</span>
-      <span class="m-label">BKT</span><span class="bar" aria-hidden="true"><i style="width:90.0%"></i></span><span class="m-val">&minus;0.081</span>
-      <span class="m-label">PFA</span><span class="bar" aria-hidden="true"><i style="width:92.2%"></i></span><span class="m-val">&minus;0.083</span>
-      <span class="m-label">Running proportion</span><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="m-val">&minus;0.090</span>
+      <span class="m-label"><strong>E3</strong></span><span class="bar" aria-hidden="true"><i class="alt" style="width:4.8%"></i></span><span class="m-val">+0.003</span>
+      <span class="m-label">[[best-lr|Best-LR]]</span><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="m-val">&minus;0.063</span>
     </div>
+    <p class="small muted">E3: +0.003 [&minus;0.003, +0.008], inside the registered band of &plusmn;.03. Best-LR, a
+      logistic model: &minus;0.063 [&minus;0.068, &minus;0.058]. Version 1.1.0 gives the other models scored beside
+      them.</p>
   </div>
   <div class="card">
     <h3>Next answers</h3>
-    <p>Level with the best logistic model ([[auc|AUC]] 0.802 against 0.801). Two attention-based models still rank
-      next answers better.</p>
+    <p>On logs from a tutor not used to develop it (EDM Cup 2023), E3 ranks fourth of eight models at predicting the
+      next answer ([[auc|AUC]] 0.8344), about .001 below the model above it. The rank is not a tested difference,
+      and it holds under that comparison's protocol only: it trained the deep models for at most 20 epochs and did not record
+      where each stopped, so the order could change with longer training.</p>
     <h3>What it does not show</h3>
-    <p>That the drop is forgetting: other explanations were not ruled out. Both flights used one subject and one
-      tutor.</p>
+    <p>That the drop is forgetting: three other explanations were ruled out only as the cause of the whole drop, not
+      of part of it. The flight used one subject and one tutor.</p>
     <h3>Next</h3>
     <p>Flights on motivation over a term, and on outcomes over a year or more.</p>
     <p><a href="methods.html#flights">The flights in full</a></p>
@@ -209,21 +211,53 @@
 </div>
 </section>
 
+<section aria-labelledby="claims">
+<p class="eyebrow">Mastery claims and what records can show · version 1.2.0</p>
+<h2 id="claims">When can a system say a learner has mastered something?</h2>
+<div class="panels">
+  <div class="card">
+    <h3>Mastery claims promise too much, so far</h3>
+    <p>On simulated learners, whose true level is known, E3's [[mastery-claim|mastery claims]] promise more than the
+      claimed learners deliver: the shortfall is +0.069 [+0.064, +0.072], above the tolerance of .05 the guarantee
+      allows. A claim about tasks that do not announce the skill they need keeps its promise when read through a model
+      of lapses, but it is issued for few learners. From version 1.2.0 that is how LearnerSim reads a mastery claim by
+      default.</p>
+    <p class="small muted">Simulated learners only; none of this has been read on real learners.
+      <a href="methods.html#mastery">Mastery claims</a></p>
+  </div>
+  <div class="card">
+    <h3>What a tutor's records cannot tell apart</h3>
+    <p>Exact results in small stated worlds, several proved in Lean, show that the records a tutor commonly keeps cannot
+      tell whether a skill needs both of its prerequisites or either one, when the curriculum offers it only after
+      both; a spillover from a common cause, in a log read at one lag; or the effect of help learners choose for
+      themselves. A gain in forecasting the next answer is not evidence of transfer or of mastery. Changing what is
+      observed (an assigned order, a second lag, assigned help, a pretest) separates them in those worlds.</p>
+    <p class="small muted">In a LearnerSim simulation of seven observation designs, no design separated a gate's form,
+      and none separated a prerequisite's direction at 1,500 learners. <a href="methods.html#observability">What records
+      can show</a></p>
+  </div>
+</div>
+</section>
+
 <section aria-labelledby="design">
-<p class="eyebrow">What it says about design, and how it is checked</p>
-<h2 id="design">Design comparisons, tested in the open</h2>
+<p class="eyebrow">What it says about design, and how it is checked · version 1.2.0</p>
+<h2 id="design">Teaching designs, tested in the open</h2>
 <ul class="stats wide">
-  <li><b>8</b><span>comparisons of teaching designs, run on the same simulated learners</span></li>
-  <li><b>0</b><span>reversed by any of the 39 rival explanations built in at version 1</span></li>
-  <li><b>4</b><span>keep the same clear direction in all eight versions of the [[ensemble|world ensemble]]</span></li>
+  <li><b>+0.006 <small>to +0.024</small></b><span>the advantage of spaced practice at one week on simulated adults,
+    in standard deviations, against the source's .617: the model does not reproduce the spacing effect</span></li>
+  <li><b>+0.093</b><span>gain in simulated adults' accuracy on the first problems after a lesson, from a lesson form
+    adopted in the programme's studies; the form is not part of LearnerSim</span></li>
+  <li><b>0</b><span>designs recommended for mixing earlier skills into practice after each switch of topic: its gain
+    in mastery claims did not hold when read again, so the recommendation was withdrawn</span></li>
 </ul>
-<p class="plain">The firmest advice: spaced retrieval practice beats massed practice at a month. The advice is better at
-  ranking designs than at saying how much one helps. <a href="methods.html#advice">The design advice</a></p>
+<p class="plain">Version 1.2.0 does not carry version 1.0.0's design advice or its sort of rival explanations: both were
+  read on an earlier base and have not been read on this one. They remain results of versions 1.0.0 and 1.1.0.
+  <a href="methods.html#advice">The design advice</a></p>
 <div class="panels">
   <div class="card"><h3>Held-out data stays sealed</h3><p>Findings and datasets set aside for testing are read once,
     against predictions fixed in advance. <a href="progress.html#testing">How testing works</a></p></div>
-  <div class="card"><h3>Published openly</h3><p>Version 1.0.0 has a DOI. The code is under the MIT License; the text
-    and records under CC BY 4.0. <a href="#cite">The release</a></p></div>
+  <div class="card"><h3>Published openly</h3><p>Version 1.2.0 has a DOI, as have 1.0.0 and 1.1.0. The code is under the
+    MIT License; the text and records under CC BY 4.0. <a href="#cite">The release</a></p></div>
 </div>
 </section>
 
@@ -231,7 +265,7 @@
 <p class="eyebrow">Where it is weak</p>
 <h2 id="left">The gaps we know about</h2>
 <ul class="stats wide">
-  <li><b>15 <small>/ 153</small></b><span>version 1 targets from learners of the simulated ages (48 more in
+  <li><b>33 <small>/ 161</small></b><span>targets from learners of the simulated ages, in version 1.2.0 (45 more in
     part)</span></li>
   <li><b>0</b><span>targets graded by a person; two families of AI model graded them</span></li>
   <li><b>{{ds_held}}</b><span>datasets held out for later tests, now; most practice records are mathematics
@@ -241,8 +275,9 @@
   <li><b>{{issues_open}}</b><span>open tasks anyone can take on, now</span></li>
 </ul>
 <p class="note caution"><strong>Memory is the weakest part.</strong> The simulator predicts much smaller benefits from
-  [[spacing|spacing]] and [[interleaving|interleaving]] than research shows, and its forgetting over long gaps is off.
-  Proofs in review show why one memory setting cannot fix both a long gap and the summer break.
+  [[spacing|spacing]] than research shows: +0.036 at equal dose, against a range of 0.4 to 1.5, and almost none on
+  simulated adults. The fall in accuracy after a long gap lies outside its range. Proofs show why one memory setting
+  cannot fix both a long gap and the summer break.
   <a href="proofs.html#memory">The memory proofs</a> · <a href="progress.html#left">what is left to do</a></p>
 </section>
 
@@ -271,21 +306,24 @@
   <a class="card" href="theory.html"><h3>The theory of learning</h3><p>What each process model says, and the research
     behind it.</p></a>
   <a class="card" href="progress.html"><h3>Progress</h3><p>Where each part stands now, and what it needs.</p></a>
-  <a class="card" href="methods.html"><h3>Methods and results</h3><p>How version 1 was built and tested, and
-    everything it found.</p></a>
+  <a class="card" href="methods.html"><h3>Methods and results</h3><p>How the simulator was built and tested, and
+    what version 1.2.0 found.</p></a>
   <a class="card" href="proofs.html"><h3>Proofs</h3><p>What is proved about mastery claims, and what each condition
     needs.</p></a>
 </div>
 </section>
 
 <section aria-labelledby="cite">
-<h2 id="cite">The version 1 release</h2>
+<h2 id="cite">The version 1.2.0 release</h2>
 <div class="prose">
-<p>Porcaro, D. S. (2026). <cite>An open, bottom-up simulator of learning</cite> (LearnerSim version 1.0.0)
+<p>Porcaro, D. S. (2026). <cite>An open, bottom-up simulator of learning</cite> (LearnerSim version 1.2.0)
   [Research release]. Learning Design Alliance.
-  DOI: <a id="v1-doi" href="https://doi.org/10.5281/zenodo.24693808">10.5281/zenodo.24693808</a></p>
-<p><a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0">The
-  release: the article, its report and its code package</a> ·
+  DOI: <a id="v1-doi" href="https://doi.org/10.5281/zenodo.25579774">10.5281/zenodo.25579774</a></p>
+<p>It is a new version of version 1.1.0 (DOI <a href="https://doi.org/10.5281/zenodo.24987476">10.5281/zenodo.24987476</a>),
+  itself a new version of version 1.0.0 (DOI <a href="https://doi.org/10.5281/zenodo.24693808">10.5281/zenodo.24693808</a>),
+  which keep the results read on the base used before version 1.2.0.</p>
+<p><a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.2.0">The
+  release: the article, its study cards and claims, its report and its code package</a> ·
   <a href="https://github.com/Learning-Design-Alliance/LearnerSim">The simulator's repository</a></p>
 </div>
 </section>

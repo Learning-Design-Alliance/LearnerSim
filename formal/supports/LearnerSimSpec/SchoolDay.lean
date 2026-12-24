@@ -2,7 +2,7 @@ import LearnerSimSpec.Observation
 import LearnerSimSupports.RivalBacklog
 
 /-!
-# Spec of version 1.1.0: the school day's call structure (`model/world.py` `school_day`, `effort`, `attribute`)
+# Spec of version 1.2.0: the school day's call structure (`model/world.py` `school_day`, `effort`, `attribute`)
 
 What `school_day` calls, and when, on the 1.1.0 release base (SIT_SCHED 0, SIT_MASS 0, TWO_STORE off, ABSENT_DAYS 0):
 
