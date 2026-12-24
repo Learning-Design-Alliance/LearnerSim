@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
-# Spec of version 1.1.0: the practice gain (`model/world.py`, `attempt`)
+# Spec of version 1.2.0: the practice gain (`model/world.py`, `attempt`)
 
 `attempt`'s learning path for a short (one-component) item on the 1.1.0 release base: R188_RED 2 with R188_NOHALF 1,
 so `_r188_no_halving()` is true and an assisted attempt's gain is **not** halved; R188_GAIN 0, R55_WE 0, SLOPE_HET 0,

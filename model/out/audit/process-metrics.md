@@ -248,7 +248,7 @@ Each time David had to correct how the work was run. A correction that recurs af
 | 2026-11-03 | machines idle while a question waited | PROCESS 22 | unknown | — |
 | 2026-11-04 | agent type not found: agents defined mid-session launched by name | PROCESS 23 'How to call it' | yes | 2026-11-02, 2026-11-03, 2026-11-04 |
 | 2026-11-04 | data options found one at a time (data expert not used) | PROCESS 23 | yes | 2026-11-04 |
-| 2026-11-04 | David's shared data links not remembered | CLAUDE.md 'Data David shares by link'; data/ATLAS.md | unknown | — |
+| 2026-11-04 | David's shared data links not remembered | the maintainer's dataset index | unknown | — |
 | 2026-11-04 | published views stale after changes | PLAYBOOK 9 (refresh.py --check by the heartbeat) | yes | 2026-11-04 |
 | 2026-11-04 | a study waited on an outside party (ASSISTments) | PROCESS 24; | unknown | — |
 | 2026-11-04 | no hill switch scored where one happened | reach-rescore-2026-11-04.json | unknown | — |

@@ -103,7 +103,7 @@ python3 rival_audit.py --write-md   # regenerate the section below from the YAML
   - **"Partly" usually means the target reads the construct but not the contrast.** For example, H1 reads help after
     errors by attainment, not the matched within-learner contrast. P5_rich_pt is Shavelson's own G-study share, so it
     cannot separate generalizability-only from the schema term.
-  - **Candidate targets.** 64 are named. 44 have an open or registered corpus that may hold them (from data/ATLAS.md;
+  - **Candidate targets.** 64 are named. 44 have an open or registered corpus that may hold them (from the maintainer's dataset index;
     no corpus was opened); 20 have none. 10 are marked DEVELOPMENT ONLY because their data are spent or reserved, or the
     statistic is already published.
 - **Rivals that are one gap.** `same_gap_as` in the YAML records them. The clearest groups:
@@ -277,54 +277,54 @@ These are proposals only. The work queue file is written by other sessions, so n
 | rival | class | missing (ABSENT) / partial pieces | registered target that sees it | candidate target (open data) |
 |---|---|---|---|---|
 | `coupling/no-intrinsic-growth` | A | none | IAFM_theta, IAFM_delta (partial) | none needed |
-| `coupling/directed` | C | `x.prereq_gate` | none | antisymmetric part of component-level cross-lagged residual structure (prerequisite to dependent minus reverse), net of exposure order; primary maths (8-11); data: xes3g5m (ATLAS C21; reserved, holdout.yaml); eedi-neurips2020 backward transfer (spent, read); DEVELOPMENT ONLY |
-| `coupling/signed` | C | `x.negative_coupling` | K55a_near_d (partial) | change in an untaught confusable neighbour after teaching its pair, against a non-confusable control pair; 8-11; data: none open at component grain with confusability coded (ATLAS C21 gap); xes3g5m backward/sideways transfer at the floor's bias scale |
-| `coupling/conjunctive` | C | `x.and_gate_growth` | none | interaction of prerequisite masteries in later gain on the dependent (not in concurrent accuracy); primary maths; data: xes3g5m (ATLAS C21; reserved); responses-only evidence is already read; DEVELOPMENT ONLY |
+| `coupling/directed` | C | `x.prereq_gate` | none | antisymmetric part of component-level cross-lagged residual structure (prerequisite to dependent minus reverse), net of exposure order; primary maths (8-11); data: xes3g5m (reserved, holdout.yaml); eedi-neurips2020 backward transfer (spent, read); DEVELOPMENT ONLY |
+| `coupling/signed` | C | `x.negative_coupling` | K55a_near_d (partial) | change in an untaught confusable neighbour after teaching its pair, against a non-confusable control pair; 8-11; data: none open at component grain with confusability coded (a known gap in open data); xes3g5m backward/sideways transfer at the floor's bias scale |
+| `coupling/conjunctive` | C | `x.and_gate_growth` | none | interaction of prerequisite masteries in later gain on the dependent (not in concurrent accuracy); primary maths; data: xes3g5m (reserved); responses-only evidence is already read; DEVELOPMENT ONLY |
 | `coupling/common-cause` | B | (`sw.growth_coup`) | P2_achievement, K55a_near_d (partial) | within-person cross-lag of maths and reading thetas net of random intercepts (RI-CLPM), grades 3-5; 8-11; data: ECLS-K:2011 half B (sealed, registry ecls-k2011-k5puf; early-grade cross-lags already published, G3-G5 plausibly unseen per work queue 8) |
-| `coupling/shared-opportunity` | C | `x.class_term_input` | none | share of the cross-domain gain correlation between classes, and its change across a summer; 8-11; data: ECLS-K:2011 (classes, summer dates; ATLAS C3, C21); eedi-neurips2020 GroupId (spent) |
+| `coupling/shared-opportunity` | C | `x.class_term_input` | none | share of the cross-domain gain correlation between classes, and its change across a summer; 8-11; data: ECLS-K:2011 (classes, summer dates); eedi-neurips2020 GroupId (spent) |
 | `coupling/overlap` | B | (`sw.growth_coup`) | K55a_near_d, K55a_near_ratio_dm (partial) | none needed |
-| `coupling/motivation` | C | `x.cross_domain_value_spill` | none | within-learner change in attempt volume and rapid-guess share on B after a success run on A, same session; middle school; data: assist2012 (RT, attempts; ATLAS C7; spent for P3 only) |
+| `coupling/motivation` | C | `x.cross_domain_value_spill` | none | within-learner change in attempt volume and rapid-guess share on B after a success run on A, same session; middle school; data: assist2012 (RT, attempts; spent for P3 only) |
 | `coupling/measurement-overlap` | C | `x.test_cross_domain_items` | none | effect of practising B on later accuracy of items tagged A+B against items tagged A only; primary; data: xes3g5m multi-tag items (reserved); ednet-kt1 (adult); DEVELOPMENT ONLY |
-| `self-concept/individual-comparison` | C | `x.comparison_weights_learner` | none | random-slope variance of the maths-to-verbal self-concept cross-path, learners within classes; 8-11; data: TIMSS & PIRLS 2011 combined G4 (candidate, one wave; ATLAS C13); ECLS-K (1998) SDQ G3/G5 (candidate) |
+| `self-concept/individual-comparison` | C | `x.comparison_weights_learner` | none | random-slope variance of the maths-to-verbal self-concept cross-path, learners within classes; 8-11; data: TIMSS & PIRLS 2011 combined G4 (candidate, one wave); ECLS-K (1998) SDQ G3/G5 (candidate) |
 | `self-concept/perceived-similarity` | C | `x.similarity_map_learner` | none | moderation of the cross-path by rated subject similarity; 8-14; data: none open with similarity ratings (needs a survey or experiment) |
 | `self-concept/general-anchor` | B | (`st.sc_residual`) | RE4_coef, RE4_r (partial) | none needed |
 | `self-concept/reflected-appraisal` | C | `x.grade_signal` | DC1_near, DC2_far (partial) | none needed |
 | `self-concept/general-factor-noise` | B | (`st.sc_residual`) | DC2_far, DC3_far_ratio | none needed |
-| `self-concept/suppression-artefact` | A | none | none | self-concept change after randomised feedback in one domain, measured in the other; any; data: none (experimental DCT studies; no open data recorded in ATLAS) |
-| `self-concept/age-dependent-comparison` | C | `x.age_comparison_edge` | DV1_r_maths_verbal (partial) | I/E cross-path by grade, grades 2-6; 7-12; data: TIMSS/PIRLS 2011 G4 and TIMSS G8 (different cohorts, ATLAS C13); ECLS-K (1998) SDQ G3/G5 |
+| `self-concept/suppression-artefact` | A | none | none | self-concept change after randomised feedback in one domain, measured in the other; any; data: none (experimental DCT studies; no open data recorded in the maintainer's dataset index) |
+| `self-concept/age-dependent-comparison` | C | `x.age_comparison_edge` | DV1_r_maths_verbal (partial) | I/E cross-path by grade, grades 2-6; 7-12; data: TIMSS/PIRLS 2011 G4 and TIMSS G8 (different cohorts); ECLS-K (1998) SDQ G3/G5 |
 | `effort/no-rate-drift` | A | none | none | none needed |
-| `effort/short-day-state` | A | none | SS1_session_carry_r | next-day carry of a timing index, learners 6-14; 6-14; data: quop-l2 (registered, G2, per-item RT; ATLAS C7, C27); assist2012 |
-| `effort/state-by-difficulty` | B | none | D1_interactivity (partial) | interaction of a state measure (anxiety, fatigue position) with item difficulty in accuracy; 15 (PISA) or 10 (eTIMSS screen times); data: pisa2022 ANXMAT with item difficulty (ATLAS C8, C15; age 15 only); eTIMSS 2019 G4 (C8) |
-| `effort/attention-separate` | C | `x.attention_state` | none | within-session correlation of slow-tail share and rapid-guess share; middle school; data: assist2012 ms_first_response (ATLAS C7); junyi2020 RTs (15-min grid, weak) |
+| `effort/short-day-state` | A | none | SS1_session_carry_r | next-day carry of a timing index, learners 6-14; 6-14; data: quop-l2 (registered, G2, per-item RT); assist2012 |
+| `effort/state-by-difficulty` | B | none | D1_interactivity (partial) | interaction of a state measure (anxiety, fatigue position) with item difficulty in accuracy; 15 (PISA) or 10 (eTIMSS screen times); data: pisa2022 ANXMAT with item difficulty (age 15 only); eTIMSS 2019 G4 (C8) |
+| `effort/attention-separate` | C | `x.attention_state` | none | within-session correlation of slow-tail share and rapid-guess share; middle school; data: assist2012 ms_first_response; junyi2020 RTs (15-min grid, weak) |
 | `effort/task-value` | C | `x.task_value_state` | none | within-child between-task share of rated interest, and its prediction of the task's quiz score; grades 3-5; data: none open with task-level ratings (Rutherford's data not registered) |
 | `effort/activity-layer` | D | `x.activity_layer` | none | none possible until a model-coded activity has a blind human reference (CLAUDE.md); any; data: none (every corpus observes traces only; DataShop steps and TalkMoves are the nearest) |
-| `effort/slip-asymptote` | C | `x.context_slip` | none | within-sitting accuracy by item difficulty against a day-state proxy, three forms fitted; middle school; data: assist2012 (ATLAS C7); xes3g5m (reserved) |
+| `effort/slip-asymptote` | C | `x.context_slip` | none | within-sitting accuracy by item difficulty against a day-state proxy, three forms fitted; middle school; data: assist2012; xes3g5m (reserved) |
 | `load/relational-complexity` | C | `x.item_relations` | D1_interactivity (partial) | error and time by coded relational complexity at fixed element count; 8-11; data: xes3g5m items (reserved; Chinese items, no human reference possible per work queue 3); DEVELOPMENT ONLY |
 | `load/extraneous-design` | A | none | P4_expert, P4_novice (partial) | none needed |
 | `load/context-cued-chunks` | C | `x.chunk_context_cue` | none | accuracy drop of fluent learners on a reformatted item of a mastered composite, and recovery after a naming hint; any; data: none (needs a designed contrast) |
 | `load/significance-moderator` | C | `x.significance` | none | none possible (significance is unobserved in every corpus); any; data: none |
-| `memory/power-no-floor` | A | none | P13_summer_loss, P7_level_ratio (partial) | share of a gain kept at 2 and 5+ years, same learners; any (no school-age corpus spans years per component); data: none open at component grain (ATLAS C26 C1 retired on EDM Cup counts) |
-| `memory/storage-retrieval` | A | none | none | accuracy on return attempts 2-3 after a failed first return at 7-28 days (ATLAS C26 discriminator A); middle school; data: edmcup2023 (58,413 events at >= 7 d; positivity counted, outcomes unread; re-run separability first) |
-| `memory/interference` | A | none | P13_summer_loss (partial) | per-day loss over a summer against matched 90-120 d term gaps, same components (ATLAS C26 discriminator B); 6-11; data: none at component level (ATLAS C3 gap); ECLS-K:2011 at domain level only |
-| `memory/forgetting-trait` | C | `x.forgetting_trait` | P2_achievement (partial) | test-retest correlation of fitted per-learner forgetting rates across two content sets; any; data: duolingo-hlr / MaiMemo (adults, ages unreported; ATLAS C2) |
+| `memory/power-no-floor` | A | none | P13_summer_loss, P7_level_ratio (partial) | share of a gain kept at 2 and 5+ years, same learners; any (no school-age corpus spans years per component); data: none open at component grain (C1 retired on EDM Cup counts) |
+| `memory/storage-retrieval` | A | none | none | accuracy on return attempts 2-3 after a failed first return at 7-28 days (discriminator A); middle school; data: edmcup2023 (58,413 events at >= 7 d; positivity counted, outcomes unread; re-run separability first) |
+| `memory/interference` | A | none | P13_summer_loss (partial) | per-day loss over a summer against matched 90-120 d term gaps, same components (discriminator B); 6-11; data: none at component level (a known gap in open data); ECLS-K:2011 at domain level only |
+| `memory/forgetting-trait` | C | `x.forgetting_trait` | P2_achievement (partial) | test-retest correlation of fitted per-learner forgetting rates across two content sets; any; data: duolingo-hlr / MaiMemo (adults, ages unreported) |
 | `memory/floor-share-of-gain` | B | none | P13_summer_loss (partial) | none needed |
-| `spacing/v7f-deficient-processing` | A | none | P8_pre_post (partial) | later retention after a spaced failed-with-feedback retrieval against a spaced success at matched level; middle school; data: edmcup2023 (answer display after a request; ATLAS C1, C5; spent for P3); DEVELOPMENT ONLY |
-| `spacing/m1f-failure-as-study` | A | none | none | accuracy at a 7+ day return after a failure with the answer shown, against no answer; middle school; data: none open with documented answer display and ordered times (ATLAS C1 gap; assist-longitudinal FAIL, EdNet KT3 adult) |
+| `spacing/v7f-deficient-processing` | A | none | P8_pre_post (partial) | later retention after a spaced failed-with-feedback retrieval against a spaced success at matched level; middle school; data: edmcup2023 (answer display after a request; spent for P3); DEVELOPMENT ONLY |
+| `spacing/m1f-failure-as-study` | A | none | none | accuracy at a 7+ day return after a failure with the answer shown, against no answer; middle school; data: none open with documented answer display and ordered times (a known gap in open data; assist-longitudinal FAIL, EdNet KT3 adult) |
 | `spacing/forgetting-only` | A | none | P8_pre_post | none needed |
 | `item-memory/none` | A | none | SS3_item_stability_r, P5_item_repeat | none needed |
-| `item-memory/multiscale` | B | (`x.multiscale_trace`) | none | optimal inter-study gap by retention interval, item level; any; data: duolingo-hlr (adult, ~2 weeks of lags); kremer-bbs0sh (topic-level schedule, primary; ATLAS C2) |
-| `item-memory/persistent-recall-state` | B | (`sw.resp_persist`) | none | agreement of two answers to the same item with no feedback between, against two items of the component; any; data: none (ATLAS C4 gap) |
+| `item-memory/multiscale` | B | (`x.multiscale_trace`) | none | optimal inter-study gap by retention interval, item level; any; data: duolingo-hlr (adult, ~2 weeks of lags); kremer-bbs0sh (topic-level schedule, primary) |
+| `item-memory/persistent-recall-state` | B | (`sw.resp_persist`) | none | agreement of two answers to the same item with no feedback between, against two items of the component; any; data: none (a known gap in open data) |
 | `item-memory/labile-restudy` | C | `x.restudy_labile`, (`sw.two_store`) | P9_testing, LE_d (partial) | none needed |
 | `item-memory/teaching-value` | C | `x.item_teaching_value` | none | item-specific residual effect of the practised item on the next answer of the component (LR-recent residual); middle school; data: assist2012 or xes3g5m for confirmation (work queue row 34; xes3g5m reserved); bridge06 and half A spent; DEVELOPMENT ONLY |
 | `response/common-rate` | A | none | IAFM_delta, IAFM_delta_positive | none needed |
-| `response/per-task-conjunctivity` | B | none | none | per item type, error predicted by min versus mean of component estimates; middle school and up; data: datashop step exports (ATLAS C23); xes3g5m multi-KC items (reserved) |
+| `response/per-task-conjunctivity` | B | none | none | per item type, error predicted by min versus mean of component estimates; middle school and up; data: datashop step exports; xes3g5m multi-KC items (reserved) |
 | `response/compensatory-m2pl` | B | none | none | none needed |
 | `response/pfa-success-failure` | B | none | IAFM_delta (partial) | none needed |
-| `response/step-process` | D | `x.step_process` | none | next-opportunity gain after failed attempts by number of repairs, matched on prior estimate; middle school; data: datashop step exports (ATLAS C23; per-dataset terms); KDD Cup 2010 (candidate) |
+| `response/step-process` | D | `x.step_process` | none | next-opportunity gain after failed attempts by number of repairs, matched on prior estimate; middle school; data: datashop step exports (per-dataset terms); KDD Cup 2010 (candidate) |
 | `observation/2pl-items` | A | none | none | none needed |
-| `observation/many-facet-rater` | D | `x.rater_entity`, (`e.rater_error`) | NWi_wicked (partial) | rater variance share and halo on double-rated school work; 10 (TIMSS ASR) or older; data: TIMSS 2019 ASR double-scored CR (ATLAS C24); asap2 |
+| `observation/many-facet-rater` | D | `x.rater_entity`, (`e.rater_error`) | NWi_wicked (partial) | rater variance share and halo on double-rated school work; 10 (TIMSS ASR) or older; data: TIMSS 2019 ASR double-scored CR; asap2 |
 | `estimation/low-dimensional-state` | A | none | P1_gain_1101b, P1_share_1101b (partial) | none needed |
-| `estimation/within-task-observations` | D | `x.step_process` | none | held-out log loss of step-updated against attempt-updated estimates; middle school; data: datashop step exports (ATLAS C23) |
+| `estimation/within-task-observations` | D | `x.step_process` | none | held-out log loss of step-updated against attempt-updated estimates; middle school; data: datashop step exports |
 | `estimation/per-learner-dynamics` | A | none | none | none needed |
 | `estimation/nonlinear-link` | A | none | none | none needed |
 | `estimation/class-prior` | A | none | none | cold-start log-loss gain from a class prior, first 20 answers; middle school; data: assist2012 (class field; not on this machine); eedi-neurips2020 (spent, Eedi only so far) |
@@ -333,7 +333,7 @@ These are proposals only. The work queue file is written by other sessions, so n
 | `value/R2-own-baseline` | C | `x.value_baseline` | V8E_ach_to_value | none needed |
 | `value/R3-realism-rises` | A | none | V8E2_r_sc_pre, V8E_r_value_pre (partial) | none needed |
 | `value/R4-reliability` | A | none | none | none needed |
-| `value/two-timescales` | C | `x.value_fast_state` | V8E6_VS6_within_ar (partial) | session-to-session and week-to-week carry of momentary value or interest, ages 8-14; 8-14; data: Finnish school ESM (sweep candidate, ATLAS C7 / 6.1); none registered |
+| `value/two-timescales` | C | `x.value_fast_state` | V8E6_VS6_within_ar (partial) | session-to-session and week-to-week carry of momentary value or interest, ages 8-14; 8-14; data: Finnish school ESM (sweep candidate); none registered |
 | `lesson/curriculum-ceiling` | A | none | P8_pre_gain | none needed |
 | `lesson/rate-only` | B | none | P8_pre_gain | none needed |
 | `chunking/relational-state` | D | `x.recombination_tasks` | none | accuracy on new combinations of practised components against practised combinations; any; data: xes3g5m multi-KC items (reserved); datashop |
@@ -341,47 +341,47 @@ These are proposals only. The work queue file is written by other sessions, so n
 | `transfer/tap` | C | `x.processing_type` | TF_ratio, TG_ratio (partial) | none needed |
 | `transfer/no-span` | A | none | TF_ratio, TG_ratio, TG_routine | none needed |
 | `transfer/structure-mapping` | D | `x.relational_structure` | TF_ratio (partial) | none needed |
-| `transfer/multidimensional-distance` | C | `x.distance_vector` | none | transfer by coded distance dimension in a meta-analytic table; any; data: none (needs coding of studies; wwc effect sizes are aggregate, ATLAS 1a) |
+| `transfer/multidimensional-distance` | C | `x.distance_vector` | none | transfer by coded distance dimension in a meta-analytic table; any; data: none (needs coding of studies; wwc effect sizes are aggregate) |
 | `transfer/instruction-age-driven` | C | `x.age_span_edge` | none | transfer success by grade at matched instruction; 8-14; data: none recorded |
-| `discrimination/spacing-only` | A | none | IL1_d1 (partial) | interleaving benefit by rated similarity of the interleaved pairs; 12; data: osf-pfeg4 (Rohrer G7, item level; ATLAS C18; codebook partial) |
+| `discrimination/spacing-only` | A | none | IL1_d1 (partial) | interleaving benefit by rated similarity of the interleaved pairs; 12; data: osf-pfeg4 (Rohrer G7, item level; codebook partial) |
 | `discrimination/none` | A | none | IL1_d1 | none needed |
-| `misconceptions/coherent-theory` | B | none | KPg_gap (partial) | association between different fragments' intuitive answers conditional on attainment; 8-14; data: none open with answer content over time at school age (ATLAS C9; eedi spent whole) |
-| `misconceptions/coherent-rule` | B | none | KPg_gap (partial) | within-component cross-item consistency of the buggy rule (code stability); 9-14; data: datashop school-age tutor with typed input and buggy-rule feedback (ATLAS C9 route b, unread) |
+| `misconceptions/coherent-theory` | B | none | KPg_gap (partial) | association between different fragments' intuitive answers conditional on attainment; 8-14; data: none open with answer content over time at school age (eedi spent whole) |
+| `misconceptions/coherent-rule` | B | none | KPg_gap (partial) | within-component cross-item consistency of the buggy rule (code stability); 9-14; data: datashop school-age tutor with typed input and buggy-rule feedback (unread) |
 | `misconceptions/none` | B | none | KPa_diff, KPa_intuitive | none needed |
 | `known-state/logistic-only` | A | none | SL1_err (partial) | none needed |
 | `known-state/bkt-slip-per-skill` | B | none | SL1_err (partial) | none needed |
-| `known-state/contextual-slip` | C | `x.context_slip` | none | within-skill variance of contextual slip estimates and its held-out gain; middle school; data: assist2012 (ATLAS C7); datashop |
+| `known-state/contextual-slip` | C | `x.context_slip` | none | within-skill variance of contextual slip estimates and its held-out gain; middle school; data: assist2012; datashop |
 | `known-state/instance-automatization` | C | `x.instance_known` | LF_rt (partial) | none needed |
 | `familiarity/single-process` | B | none | LA_diff, LB_ratio | none needed |
 | `familiarity/none` | A | none | LA_diff, LB_ratio | none needed |
-| `familiarity/continuous-sdt` | B | none | LB_ratio_k (partial) | confidence-rated recognition ROC slope; any; data: eedi-neurips2020 confidence subset (spent; ATLAS C10); DEVELOPMENT ONLY |
+| `familiarity/continuous-sdt` | B | none | LB_ratio_k (partial) | confidence-rated recognition ROC slope; any; data: eedi-neurips2020 confidence subset (spent); DEVELOPMENT ONLY |
 | `options/misconception-only` | A | none | C4S_gap, C4S_bottom, C4S_top | none needed |
 | `options/re-solve-format` | C | `x.option_params` | C4S_gap (partial) | none needed |
-| `options/nominal-response` | C | `x.option_params` | none | per-distractor choice slope on ability, ages 8-11; 8-11; data: eedi-neurips2020 option chosen (spent whole for misconceptions; ATLAS C9); TIMSS 2019 ASA codes (C24); DEVELOPMENT ONLY |
-| `options/plausibility-floor` | C | `x.option_params` | none | share of non-functioning distractors per 4-option item; 8-11; data: TIMSS 2019 ASA (ATLAS C24, open); eedi-neurips2020 (spent) |
-| `goals/value-common-cause` | C | `x.value_goal_edge` | G1_map, G3_value (partial) | partial r of goals with gaming or effort given value; 12-15; data: none joining goals, value and behaviour (ATLAS C15 G3 gap; pisa2022 has goals and value, no behaviour log) |
+| `options/nominal-response` | C | `x.option_params` | none | per-distractor choice slope on ability, ages 8-11; 8-11; data: eedi-neurips2020 option chosen (spent whole for misconceptions); TIMSS 2019 ASA codes (C24); DEVELOPMENT ONLY |
+| `options/plausibility-floor` | C | `x.option_params` | none | share of non-functioning distractors per 4-option item; 8-11; data: TIMSS 2019 ASA (open); eedi-neurips2020 (spent) |
+| `goals/value-common-cause` | C | `x.value_goal_edge` | G1_map, G3_value (partial) | partial r of goals with gaming or effort given value; 12-15; data: none joining goals, value and behaviour (a known gap in open data; pisa2022 has goals and value, no behaviour log) |
 | `goals/none` | B | none | G1_map, G3_pap, G4_map, G4_wa | none needed |
 | `goals/no-harvest-link` | A | none | G4_map, G4_wa | none needed |
-| `gaming/hard-item` | A | none | none | problem-level r(gamed share, problem accuracy), flags deranged within problem; 12-14; data: assist2012 rule proxies (ATLAS C28); assist-longitudinal detector outputs (model, not logged) |
+| `gaming/hard-item` | A | none | none | problem-level r(gamed share, problem accuracy), flags deranged within problem; 12-14; data: assist2012 rule proxies; assist-longitudinal detector outputs (model, not logged) |
 | `gaming/content-placed` | C | `x.content_propensity` | none | content against learner variance share of gaming flags, world-matched decomposition; 12-14; data: assist2012 rule proxies, already read in the guessing-gaming study G3; assist-longitudinal detector outputs; DEVELOPMENT ONLY |
-| `gaming/boredom-onset` | C | `x.boredom_state` | none | within-learner gaming onset on (yesterday's accuracy, last-3 errors, easy-success run) with learner fixed effects; 12-14; data: assist2012 (bottom-out speed flags; ATLAS C28) |
-| `gaming/competence-threat-help` | C | `x.help_triggers` | none | partial r(self-efficacy, help requests / prior attainment); 11-13; data: none (ASSISTments has no attitudes; ATLAS 1f gap) |
-| `gaming/error-triggered-help` | C | `x.help_triggers` | H1_bottom, H1_top (partial) | within-learner OR of help after an error against a success, matched on predicted success; 12-14; data: assist2012 skill builders (ATLAS C6) |
-| `attribution/content-driven-quitting` | C | `x.content_propensity` | PS2_quit, PS2_share (partial) | share of quit variance carried by problem template; 12-14; data: assist2012 (ATLAS C19) |
+| `gaming/boredom-onset` | C | `x.boredom_state` | none | within-learner gaming onset on (yesterday's accuracy, last-3 errors, easy-success run) with learner fixed effects; 12-14; data: assist2012 (bottom-out speed flags) |
+| `gaming/competence-threat-help` | C | `x.help_triggers` | none | partial r(self-efficacy, help requests / prior attainment); 11-13; data: none (ASSISTments has no attitudes; a known gap in open data) |
+| `gaming/error-triggered-help` | C | `x.help_triggers` | H1_bottom, H1_top (partial) | within-learner OR of help after an error against a success, matched on predicted success; 12-14; data: assist2012 skill builders |
+| `attribution/content-driven-quitting` | C | `x.content_propensity` | PS2_quit, PS2_share (partial) | share of quit variance carried by problem template; 12-14; data: assist2012 |
 | `attribution/mindset-mediator` | A | none | AT4_r, AT3_quit (partial) | none needed |
 | `attribution/error-run-quitting` | A | none | PS2_quit (partial) | none needed |
-| `attribution/R1-reverse-causation` | C | `x.mindset_formation` | AT4_r, AT5_d (partial) | prior achievement predicting later mindset change, two waves; 10-15; data: National Study of Learning Mindsets (candidate, randomised; ATLAS C15); none registered |
+| `attribution/R1-reverse-causation` | C | `x.mindset_formation` | AT4_r, AT5_d (partial) | prior achievement predicting later mindset change, two waves; 10-15; data: National Study of Learning Mindsets (candidate, randomised); none registered |
 | `attribution/R2-home-common-cause` | C | `x.mindset_formation` | AT4_r (partial) | none needed |
 | `belonging/standing-only` | A | none | B1_test (partial) | none needed |
 | `belonging/none` | A | none | B1_test, G4_skip | none needed |
 | `peers/teacher-only` | A | none | M4_density, M4_reciprocity | none needed |
 | `peers/nominations-not-help` | A | none | M4_reciprocity, M4_density | none needed |
-| `peers/selection-only` | B | none | none | change in friends' misconception agreement after a tie forms, against non-friends of equal level; 12-14; data: none (help nominations at school age are an ATLAS C16 gap) |
-| `peers/elaboration-quality` | B | none | none | post-help gain by coded elaboration level; any; data: talkmoves, qatd2k (ATLAS C22; outcomes thin) |
+| `peers/selection-only` | B | none | none | change in friends' misconception agreement after a tie forms, against non-friends of equal level; 12-14; data: none (help nominations at school age are a known gap in open data) |
+| `peers/elaboration-quality` | B | none | none | post-help gain by coded elaboration level; any; data: talkmoves, qatd2k (outcomes thin) |
 | `discussion/confidence-only` | A | none | M1_switch_rw, M1_asymmetry (partial) | none needed |
 | `discussion/truth-wins` | B | none | M1_neither_gain (partial) | none needed |
-| `discussion/regression-possible` | B | none | none | delayed change of the more able partner after forced agreement with no feedback; 5-9; data: none (Tudge's data not open; ATLAS C17 gap at school age) |
-| `parental/selection` | C | `x.help_responsive` | PH_intrusive, PH_supportive (partial) | standardised path achievement(t1) -> help frequency(t2), two waves a year apart; 9-14; data: ECLS-K:2011 parent homework-help items (unverified; ATLAS 1f); half B sealed |
+| `discussion/regression-possible` | B | none | none | delayed change of the more able partner after forced agreement with no feedback; 5-9; data: none (Tudge's data not open; a known gap in open data at school age) |
+| `parental/selection` | C | `x.help_responsive` | PH_intrusive, PH_supportive (partial) | standardised path achievement(t1) -> help frequency(t2), two waves a year apart; 9-14; data: ECLS-K:2011 parent homework-help items (unverified); half B sealed |
 | `parental/frequency-harm` | C | `x.help_amount_cost` | PH_intrusive (partial) | none needed |
 | `parental/none` | A | none | PH_supportive (partial) | none needed |
 | `parental/type-by-grade` | C | `x.parent_age_edge` | PH_intrusive, PH_supportive (partial) | none needed |
@@ -389,16 +389,16 @@ These are proposals only. The work queue file is written by other sessions, so n
 | `task-class/none` | B | none | P5_rich_pt | none needed |
 | `task-class/generalizability-only` | B | none | P5_rich_pt | none needed |
 | `summer/use` | A | none | P13_summer_loss (partial) | none needed |
-| `summer/measurement-artefact` | A | none | P13_summer_loss (partial) | summer change on one form given at the last and first school days; 6-11; data: ECLS-K:2011 assessment dates (ATLAS C3; domain level) |
-| `summer/gain-loss-coupling` | C | `x.summer_gain_loss_edge` | none | r(school-year gain, summer change), grades K-2; 5-8; data: ECLS-K:2011 school-year and summer rate correlations (already published, so known in advance; ATLAS C3); DEVELOPMENT ONLY |
-| `summer/student-persistent-loss` | C | `x.summer_loss_trait` | none | r(summer 1 change, summer 2 change) within student; 5-9; data: ECLS-K:2011 (two summers; ATLAS C3, C12) |
-| `age/grade-not-puberty` | B | none | none | motivation change across grade 6-7 in K-8 against middle-school tracks; 11-14; data: none registered (NEPS or ECLS-K (1998) candidates; ATLAS C13) |
+| `summer/measurement-artefact` | A | none | P13_summer_loss (partial) | summer change on one form given at the last and first school days; 6-11; data: ECLS-K:2011 assessment dates (domain level) |
+| `summer/gain-loss-coupling` | C | `x.summer_gain_loss_edge` | none | r(school-year gain, summer change), grades K-2; 5-8; data: ECLS-K:2011 school-year and summer rate correlations (already published, so known in advance); DEVELOPMENT ONLY |
+| `summer/student-persistent-loss` | C | `x.summer_loss_trait` | none | r(summer 1 change, summer 2 change) within student; 5-9; data: ECLS-K:2011 (two summers) |
+| `age/grade-not-puberty` | B | none | none | motivation change across grade 6-7 in K-8 against middle-school tracks; 11-14; data: none registered (NEPS or ECLS-K (1998) candidates) |
 | `age/no-age-input` | B | none | V8E_stab_value (partial) | none needed |
 | `age/schooling-capacity` | C | `x.birthdate` | none | within-grade age slope against the between-grade step in achievement or working memory; 5-11; data: ECLS-K:2011 (age at assessment; work queue 8 lists within-grade age slopes of gains as plausibly unseen; half B sealed) |
-| `age/decline-from-entry` | B | none | V8E_stab_value (partial) | within-learner slope of maths value grades 1-5; 6-11; data: ECLS-K:2011 SDQ (G3 only; ATLAS C13); TIMSS G4/G8 cohorts |
+| `age/decline-from-entry` | B | none | V8E_stab_value (partial) | within-learner slope of maths value grades 1-5; 6-11; data: ECLS-K:2011 SDQ (G3 only); TIMSS G4/G8 cohorts |
 | `age/decelerating-capacity` | B | none | none | none needed |
 | `support/handed-answer-by-source` | B | none | Z1_answer_test (partial) | none needed |
-| `development/threshold-reorganisation` | D | `x.reorganisation` | P10_spurt, P10_var_ratio (partial) | bimodality and jump detectors on dense per-component accuracy; 4-11; data: none open with dense enough sampling (ATLAS C30) |
+| `development/threshold-reorganisation` | D | `x.reorganisation` | P10_spurt, P10_var_ratio (partial) | bimodality and jump detectors on dense per-component accuracy; 4-11; data: none open with dense enough sampling |
 | `reading-media/depth-of-processing` | C | `x.study_depth`, `x.reading_medium` | none | screen-minus-paper comprehension at equal reading time (the reading-media known answer, proposed; fix-queue row 166); mostly older readers in both meta-analyses; Delgado finds educational level not a significant moderator; age composition not read for 8-11; data: none at learner grain; the known answer is the meta-analytic contrast (not a corpus) |
 | `reading-media/interruptions` | C | `x.attention_state`, `x.interruption_event`, `x.resumption_cost`, `x.session_time_budget` | SS2_momentary_lag1_r, PS2_quit (partial) | accuracy and stop hazard on the attempt after a long within-session gap against before, net of position in session; 8-11; data: assist2012 / XES3G5M timestamps (gaps as a proxy; no notification record); development use of spent data only |
 | `reading-media/time-pressure-genre` | C | `x.time_limit`, `x.text_genre`, `x.reading_medium`, `x.study_depth` | none | medium x time-limit and medium x genre interactions in comprehension (known-answer interactions, proposed); as the meta-analyses (mostly older readers); widen for 8-11; data: none at learner grain; meta-analytic moderators only |

@@ -6,7 +6,7 @@ any corpus is sought or read. Simulator output only: no corpus outcome is read, 
 `a separate study` is opened, and `world.py` defaults are not changed. Inputs read:
 `traces/p3_misclassification.md` and `.py` (machinery reused), `reviews/2026-11-03-memory-trio-design.md` §7,
 `reviews/2026-11-04-adversary-memory-trio-rereview.md`, `mechanisms.yaml` (`memory-forgetting`, `spacing`),
-`data/ATLAS.md` (§1a, §2.1, C1-C3) and `a separate study` (positivity counts only).
+the maintainer's dataset index (§1a, §2.1, C1-C3) and `a separate study` (positivity counts only).
 Script: `traces/memory_discriminators.py`. Output: `traces/memory_discriminators.json`.
 
 ## 1. The rule (written 4 Nov 2026, before the script was written or run)

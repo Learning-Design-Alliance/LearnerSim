@@ -1,7 +1,7 @@
 {
- "spec_version": "1.1.0",
- "about": "The Lean specification of LearnerSim's code at version 1.1.0 (tag v1.1.0; its simulator_commit below), checked by tools/check_spec_drift.py. Each definition names the functions it specifies; hashes are SHA-256 of each function's source (all module-level definitions of the name, in file order). The switches are the module defaults the transcribed branches assume. Hashes are of main at the time the spec was written; the functions' release-base behaviour is 1.1.0's (see README.md, 'Since the tag').",
- "simulator_commit": "650ff54dfa67c250977b18bcda8c8f59339015c1",
+ "spec_version": "1.2.0",
+ "about": "The Lean specification of LearnerSim's code at version 1.2.0 (tag v1.2.0; its simulator_commit below is the code commit the release branch was cut from, whose specified functions the tag carries unchanged), checked by tools/check_spec_drift.py. Each definition names the functions it specifies; hashes are SHA-256 of each function's source (all module-level definitions of the name, in file order). The switches are the module defaults the transcribed branches assume. Hashes were re-recorded at that commit for 1.2.0; the `unchanged` records are kept as the history of each change since 1.1.0 (see README.md, 'Since the tag').",
+ "simulator_commit": "8bef95a9104643c1dfe4b8758a165d7018cd47c6",
  "lean": {
   "package": "formal/supports",
   "library": "LearnerSimSpec"
@@ -802,16 +802,16 @@
    "_g9_decay": "0f98f4e7dded6bb149ee03a6a92699ed9ef8656e4e7aed636e102bf37d5df684",
    "dur_kept": "6b3ad62157f160197a2aa7cb835c2743fabf0f9debcf06b83fd0738c7d5dd95a",
    "decay_to": "11aa7b1035e880ebd05fa7ad3fa72fc18eca948a61562a52e1310655515c8378",
-   "school_day": "68c3aaf4120f2a78a20e0d15b79f8ae5d518f498790a6b0b28228f11fef13f16",
-   "_g9_m1_event": "6c9a414f1b67e0b1d662e8b305136a969bfc96ebb56afcd0371ee826746e7a29",
+   "school_day": "ec367ab48b7b766353340e23137de5beb94d9ec12679cbe13c75c4c6ace1073b",
+   "_g9_m1_event": "410b9f8d71758347ff534f08d84a24b88da832d0eaf7526cedfbc583fe4de564",
    "_g9_event": "b5138729463de29b547f9e5b32eda018642604c6b2c2d72f4e92a06dcd3d0ba8",
    "_g9_add": "6a6dd89132b3eff1fc89176333871625ee6f9a32dbaf8cfcfa2d72ab85f04c1f",
    "space": "f169cf98ce7f8b6e8d86e74913d2de6c55df1240c9ce3ff758d967a7b0bf0417",
-   "attempt": "c28cc7f2794fa500442f0881d0b81c29b542ec3f9a9617c15b902b9c555678bf",
+   "attempt": "4994dce59a78fba073a14d54c5f5e886cc50e9a763066079426ac67f5ab3ac38",
    "_mem_wrap": "b31f0c0cb4d41390d1ce83728da01ca20181017887273b567ff5affa91c86a08",
    "_g9_tick": "21772e6cff1688984de374c61e90e41484036e4fa56413664ff181e98664908a",
    "_r188_no_halving": "822ea49cf7c71912660295984c854cdce34e811012aaebb81d087d8391617797",
-   "rate": "2d86894897f1df24e4dffa99ba64c69523d2b2d0ba1ff81e0e5658ee32286209",
+   "rate": "41b641ba8497efae3e4e9a16dfb6ff2f4020807c8ad1a246af949e1b8a96285e",
    "ability": "7aa2c564bb1b86ab6d0d246b01705ea9fd18e6e9831c685bbdc38c5d72b1bbfa",
    "known": "9de5c1f95258810ef174371a5234a47621bfe127fc186ab42f6e855fd5908e3b",
    "auto_at": "a04025054b39e3dd9bc25d006a628fab5954384c40402356f06275bce343c40e",
@@ -828,7 +828,7 @@
    "mis_set": "a1208f7e4c6207f26e12e82dce6e00616b7a2abbf6ff51df0defa510970dec42",
    "quit_chance": "02d750a6069ebe74e4374af33284a1aeaa901fb7054df028f158b1abd1e51db2",
    "effort": "7a45091f4c0f120d8d7b4f7651fa65e9b4136e87dc5afac4759c90b693034e83",
-   "attribute": "9d47054ccdb594a3193bce2b3879b52435bcb81e3828ff953dd267dd8f0088a4"
+   "attribute": "912b9e65148c71cd6be8cec17399be7d38de88e4428d9bbc375e058678f38806"
   },
   "model/response.py": {
    "observed": "35cbf3cdc221fb775b2b4a1ac1fa350d67f59e3b02a1faf85629fde4b6ea403b",
@@ -838,7 +838,7 @@
    "step": "818d00d0c629d94d1c293d1f1947cef9410f8977220eaee4e11ce66a527d9032"
   },
   "model/estimator.py": {
-   "run_filter": "4812d49bf61de49b889d1a400f97a510b49d3aa1b69123f6947c95cb3ab8d45e"
+   "run_filter": "4a634589f46db2c0e77175101cfbe4d9edc73cebce9e01d7dd515dd254acfb72"
   },
   "model/claim_reader.py": {
    "decide": "1a595322881f688b68bb6bedd013b4ce3b6696b666ada0cf52503dc917122d94",
@@ -906,10 +906,18 @@
    "GRADE_LIK": "off"
   },
   "model/claim_reader.py": {
-   "CLAIM_READER": "lapse-rlc"
+   "CLAIM_READER": "lapse-rlc",
+   "ISSUE_RULE": "any"
   }
  },
  "unchanged": [
+  {
+   "file": "model/world.py",
+   "function": "decay_to",
+   "from": "11aa7b1035e880ebd05fa7ad3fa72fc18eca948a61562a52e1310655515c8378",
+   "to": "e30b8ffb25c3dc9e7871d3230ac03b7f15712c9e43a00299dc571a7e19391cf1",
+   "reason": "G9_GFIX 2 and 3 (D0089), two other splits of the component decay's loss between the labile and the durable part, computed by _gfix_kept: at 1, the default, G is multiplied by the same factor as before, every line the spec covers runs as before and the outputs are byte-identical (the fast tier). The spec's compStep is form 1"
+  },
   {
    "file": "model/world.py",
    "function": "attempt",
@@ -1070,6 +1078,13 @@
    "from": "ec367ab48b7b766353340e23137de5beb94d9ec12679cbe13c75c4c6ace1073b",
    "to": "13a7772fcb32d6ef5e87a40483b7f4c73a0cca16ed3c8f0f524f2047d2ee2b66",
    "reason": "Stopping a sitting after a correct answer, a branch behind QUIT_SUCC, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_quit_after_success.py OFF, against the pre-switch world.py). On, a correct answer can end the sitting too; the spec assumes QUIT_SUCC 0"
+  },
+  {
+   "file": "model/claim_reader.py",
+   "function": "read_claims",
+   "from": "9ad1c05e58df6f22ae8a90d35dcf7c917d89882cb95506071facbdfc3d211f52",
+   "to": "e12e6700d6f02c6cfdbd5f3c0dafb42c5c13be56dad284dfae619c92c7d5e629",
+   "reason": "The issue rule, a branch behind ISSUE_RULE, \"any\" by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_claim_issue_rule.py OFF, against the code before it). On, a claim withheld at an earlier read stays withheld until the next answer; the spec is of one read and assumes \"any\""
   },
   {
    "file": "model/world.py",

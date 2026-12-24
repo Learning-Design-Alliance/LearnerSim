@@ -11,7 +11,7 @@ copy `reviews/2026-11-04-playbook-internal-audit.md`) and a review of how other 
 modelling, economics calibration, metrology, sensitivity analysis, ABM docking, cognitive modelling). Several of that
 review's cornerstone sources are read SECONDARY; their details are checked before a rule here leans on them.
 
-**Standing principle (David, 11 Nov): model the fuzziness, do not gate on it.** The research we build on is fuzzy in its concepts, theories, methods, age ranges, context alignment, results and reporting. Where knowledge is not hard, carry it as uncertainty (intervals, Gaussian processes, Bayesian probabilities, forecasting horizons) that narrows as evidence arrives, instead of a pass/fail gate or a hard rule that stops work because validated tests, clean age bands or fully labelled data are scarce. Hard gates stay only where the thing is hard: data terms, sealed and reserved data, the flight hold, pre-registration and controls. Every reading reports its interval and the probability of the claim beside any verdict string; a target short of an on-age estimate carries widened uncertainty rather than being dropped. Existing registrations change by amendment.
+**Standing principle (the maintainer, 11 Nov): model the fuzziness, do not gate on it.** The research we build on is fuzzy in its concepts, theories, methods, age ranges, context alignment, results and reporting. Where knowledge is not hard, carry it as uncertainty (intervals, Gaussian processes, Bayesian probabilities, forecasting horizons) that narrows as evidence arrives, instead of a pass/fail gate or a hard rule that stops work because validated tests, clean age bands or fully labelled data are scarce. Hard gates stay only where the thing is hard: data terms, sealed and reserved data, the flight hold, pre-registration and controls. Every reading reports its interval and the probability of the claim beside any verdict string; a target short of an on-age estimate carries widened uncertainty rather than being dropped. Existing registrations change by amendment.
 
 ## 1. The core idea: say what kind of miss it is before touching anything
 
@@ -51,12 +51,12 @@ holds).
 |---|---|
 | **Orchestrator** (the main session) | the state of every item, triage, calibration decisions (PROCESS 19b), the logs |
 | **repo-memory** agent | what the repository already holds, tried, decided or rejected |
-| **data-expert** agent | what data exists (held or not), its shape and grain, verified fields, access, licence, blockers, the atlas (`data/ATLAS.md`) |
+| **data-expert** agent | what data exists (held or not), its shape and grain, verified fields, access, licence, blockers |
 | **Blind target reviewer** | whether a band is right for our ages and our statistic; never sees simulator output |
 | **Same-family reviewer** | a design or result, read cold |
 | **Cross-model adversary** (`adversary.py`) | the strongest objections, from another model family |
 | **The data** | rival mechanisms, through a pre-stated test |
-| **David** | scope, rule structure, §10 conflicts, explain-back; never calibration |
+| **the maintainer** | scope, rule structure, §10 conflicts, explain-back; never calibration |
 
 ## 3. The states
 
@@ -82,9 +82,9 @@ NOTICED -> TRIAGED -> EXPLAINED -> DESIGNED -> REVIEWED -> DATA-TESTED -> BUILT 
 | **BUILT** | admissible | switch default off; byte-identity; checks.py; constants registered with fit rules | commit; checks pass | orchestrator |
 | **CALIBRATED** | built | fit by rules written first, on spent seeds; frontier shown when two rows pull against each other | `traces/<switch>_fit.md`; decision event | orchestrator (19b) |
 | **SCREENED** | calibrated | every pattern under the gated harm rule; test rows vs fitted rows kept apart | harm table; paired differences vs rivals on test rows | rule |
-| **REGISTERED** | screened, reviewed | preregistration with frozen arm choice, fresh seeds | PREREGISTRATION entry; prior row | review + David where §10 applies |
+| **REGISTERED** | screened, reviewed | preregistration with frozen arm choice, fresh seeds | PREREGISTRATION entry; prior row | review + the maintainer where §10 applies |
 | **ADOPTED** | counted batch passes | apply staged corrections that ride on it; update the registries and rebuild a working note not in this repository (STATUS retired; board history paused) | verdict event | rule |
-| **PARKED** | a blocker only a person or time removes | put it on David's list with what it unlocks | a working note not in this repository entry | orchestrator |
+| **PARKED** | a blocker only a person or time removes | put it on the maintainer's list with what it unlocks | a working note not in this repository entry | orchestrator |
 | **REJECTED / PRUNED** | a test or a rule says so | record why; keep the history | decision event | rule or reviewer |
 
 Two rules on transitions:
@@ -128,7 +128,7 @@ headline count of **counted, credited, age-matched, discriminating** targets bes
 pruning toward report-only is visible.
 
 ### 4.4 Grading a target's evidence (the main session's proposal, 5 Nov 2026, as calibrated by; built as `target_grades.py`)
-David, 4 Nov: "we're going to have lots of issues where the research target is hazy due to poor methods or low p
+The maintainer, 4 Nov: "we're going to have lots of issues where the research target is hazy due to poor methods or low p
 values, etc. we'll want to have a good way of handling that in the future." Until now a target's role (acceptance
 test, fit-only band, report-only) was set case by case, twice after the model's result was known: made IL1's
 delay clause report-only knowing it was the only clause the model failed. The honest version already existed: on 2 Nov
@@ -149,7 +149,7 @@ section makes that the procedure. `target_grades.py` holds the rules; `target_re
   (not `out/`, not `traces/`, not a review or ledger row that quotes the model's values). The grade is recorded before
   the target is first scored. A grade written or changed after a model outcome for the target has been read is in force
   only with two blind grades by different graders, both recorded. At least one of the two graders is from a different
-  model family than the other (PROCESS §47, David 10 Nov 2026): two Claude graders do not make the pair.
+  model family than the other (PROCESS §47, the maintainer, 10 Nov 2026): two Claude graders do not make the pair.
 - **What a blind grader is given (6 Nov 2026).** The clean excerpt for each target (`blind_excerpts.py`, one file per
   target under `blind_excerpts/<date>/`) and the primary papers it names; nothing else. Never the literature notes
   (...), [PREREGISTRATION.md](PREREGISTRATION.md), targets.yaml or the full `--grade-worklist`: the notes and the
@@ -206,7 +206,7 @@ section makes that the procedure. `target_grades.py` holds the rules; `target_re
 - **Downstream.** Only an acceptance-test key passes or blocks a counted test, readiness or a flight
   (`flight_readiness.py`, revision 5 of flight.yaml). A fit band or report-only key never blocks and never credits; a
   subsystem whose criterion (d) is met only because none of its targets is a test is flagged `d_vacuous`. Ungraded keys
-  are read as before. **(David):** from the next registration, STATUS.md's headline and the no-harm rule count
+  are read as before. **(the maintainer):** from the next registration, STATUS.md's headline and the no-harm rule count
   only patterns whose graded deciding keys are real tests (`status.py --graded`, `Spec.graded_scoring`); every other
   graded pattern is printed as fit-only or report-only with its counterfactual, its harm is reported but never vetoes,
   and the first registration under the rule prints the old and new headlines side by side. A pattern mixing real-test
@@ -362,7 +362,7 @@ mechanism up a rung comes first, and long-horizon steps are started early, becau
 --check` (rivals and null, rung evidence, conditions, next step, targets and constants that exist, computed fields not
 stale) and `--export` (out/ledger/model-map.json, with per-target claim type and aggregation and the coverage matrix).
 
-**Validation hierarchy: isolated, then subsystem, then integrated** (David, 4 Nov: get the parts with fewer
+**Validation hierarchy: isolated, then subsystem, then integrated** (the maintainer, 4 Nov: get the parts with fewer
 dependencies right before integrating them). A mechanism is tested at three levels, and its rung is reported per level:
 - **isolated:** the mechanism alone, its inputs driven by a harness (planted state, a fixed schedule, inputs replayed
   from a full run, or real data), judged against a target of its own;
@@ -398,7 +398,7 @@ timescale separation and sloppiness, econometric identification, co-simulation, 
    (random-intercept cross-lagged models), signs are checked at each lag, and predictions under a new policy carry
    the Lucas caveat.
 
-## 5d. Test rigs: from balsa prototype to flight test (David, 4 Nov 2026)
+## 5d. Test rigs: from balsa prototype to flight test (the maintainer, 4 Nov 2026)
 
 Learning theories are screened through rigs of rising cost, so that only the best candidates reach the expensive
 ones. A candidate theory, rival or connection that fails a rig is retired there, with the reason recorded. One
@@ -411,12 +411,12 @@ that passes moves to the next rig; passing a cheap rig never stands in for a lat
 | **2. Scale model** | the whole model at N = 500 (`windtunnel.py`; the PROCESS section on it calls it the wind tunnel) | screening many variants on the statistics proven safe at that size | about 2 minutes |
 | **3. Full model** | the whole model at full size on spent seeds | harm to any pattern, calibration, held-out rows | about 4 minutes a run |
 | **3b. Pre-flight check** | a registration on the simulator: fresh seeds, pre-stated, reviewed | the counted verdict on the simulator's own targets | hours |
-| **4. Flight test** | the real-world test: a registered, pre-stated prediction on real learners' data the model was never fitted to (David, 4 Nov: "take it for a test flight in the real world"); scoped narrowly, one hop at a time, in `flight.yaml` | whether the model predicts real learners | days to weeks |
+| **4. Flight test** | the real-world test: a registered, pre-stated prediction on real learners' data the model was never fitted to (the maintainer, 4 Nov: "take it for a test flight in the real world"); scoped narrowly, one hop at a time, in `flight.yaml` | whether the model predicts real learners | days to weeks |
 
 The simulator registration (rig 3b) is the pre-flight check: a flight test requires one first, on the subsystems the
 flight needs (`flight_readiness.py`, "airworthy for this hop").
 
-**Readiness words** (flight.yaml revision 8; David, 6 Nov: "we're 0 of whatever ready for flight but we're still doing
+**Readiness words** (flight.yaml revision 8; the maintainer, 6 Nov: "we're 0 of whatever ready for flight but we're still doing
 flight tests"). A flight's status is `planned`, `flown-failed` or `flown-passed`; the next flight is the first not
 flown-passed, so a failed flight is next again as its re-flight (new corpus, the fix bundle). Each subsystem the flight
 needs is one of three words, computed by `flight_readiness.py`:
@@ -440,7 +440,7 @@ Rules:
 - **The funnel is logged.** Each candidate's furthest rig and why it stopped there goes in the item ledger, so the
   record shows how many candidates each rig removed and at what cost.
 
-## 5e. The gates: when to run each rig, what it may decide, when to pass on (David, 4 Nov 2026)
+## 5e. The gates: when to run each rig, what it may decide, when to pass on (the maintainer, 4 Nov 2026)
 
 Each rig is a gate. A candidate (a theory, rival, connection, constant change or fix) enters a gate only when it
 meets the entry rule, and leaves it in one of three ways: **passes** to the next gate, is **retired** (with the
@@ -495,14 +495,14 @@ reproduces a pattern its rivals cannot, or a data test separates them. Common ri
 for a different error, and selection.
 
 When no test or open data separates the rivals, the order is prune, explore, flag, and only after convergence a new
-study (PROCESS 27). Flagging is a way of carrying a rival, not an end state (§12.0; David, 16 Nov): run the
+study (PROCESS 27). Flagging is a way of carrying a rival, not an end state (§12.0; the maintainer, 16 Nov): run the
 model under each surviving rival as a default-off switch, report the spread of every target and every design-relevant
 prediction, and mark which outputs depend on the choice. Each flagged rival is OPEN with a fix-queue row naming what
 would settle it (a target, a discriminating design, or a measured advice spread that changes no recommendation, which
 makes it SETTLED FOR ADVICE). A study that would separate them is one paragraph in `COMMUNITY-STUDIES.md` and the
 same row. Applies from the next registration; flight 2 is judged under the rule it was registered under.
 
-**A causal claim from observational data names its graph first** (David 13 Nov, after Weidlich, Gašević & Drachsler
+**A causal claim from observational data names its graph first** (the maintainer, 13 Nov, after Weidlich, Gašević & Drachsler
 2022). Before the run, the pre-registration draws the DAG the analysis assumes (from `balsa.py`'s graph where the
 quantities are the simulator's), and from it: the adjustment set the estimand needs, the colliders it must not
 condition on (a filter that keeps learners who stayed, attempted or reached an item is conditioning on behaviour that
@@ -527,7 +527,7 @@ while an env var is unregistered).
   which cost time; amend this file, dated.
 - **Mechanise what recurs.** A rule that has been broken twice gets a checker.
 
-**Keep the published views current** (David, 4 Nov 2026). Every finding, decision or item move reaches the dashboard
+**Keep the published views current** (the maintainer, 4 Nov 2026). Every finding, decision or item move reaches the dashboard
 within the hour. `python3 a working note not in this repository --check` fails when any dashboard dataset is behind the ledgers.
 The heartbeat runs it every hour; when it fails, the heartbeat uploads the stale datasets and records them with
 `--mark-uploaded`. The model page is held current by `doc_sync.py --check`. A view that lags its ledger is a defect,
@@ -535,7 +535,7 @@ the same as a registry that lags its code. The heartbeat records the oldest stal
 (`refresh.py --check` prints it, `--stale-hours` alone; `process_log.py --heartbeat` stores it as
 `stale_views.oldest_h`), and `process_metrics.py` reports the worst per Denver day.
 
-**Focus next** (the main session's calibration, 5 Nov 2026; David: the dashboard "is how I get the high level overview
+**Focus next** (the main session's calibration, 5 Nov 2026; the maintainer: the dashboard "is how I get the high level overview
 of how we're doing and what to focus on next"). The Overview tab's three "focus next" lines are computed, never chosen
 by hand (`a working note not in this repository`), by this rule, in order: (1) the next flight's open items, blocking items
 before flagged gaps, each group in the shortest path's order (most subsystems held back, then nearest horizon); (2) open triage items (NOTICED,
@@ -546,7 +546,7 @@ or the tiers is calibration: log it with `roles.py --add` and change `overview.p
 
 ## 10. What to mechanise next (in order of the misses it would prevent)
 
-1. **Target records with a source-to-harness mapping**, and a checker (largest non-form class). *Adopted by David,
+1. **Target records with a source-to-harness mapping**, and a checker (largest non-form class). *Adopted by the maintainer,
    4 Nov; a band without a complete mapping is provisional.*
 2. **Target roles** tuned / held-out / diagnostic set before fitting, enforced by the scorer. *Adopted.*
    *Built 4 Nov for items 1-2:* `targets.yaml` (one record per banded statistic) and `target_registry.py`
@@ -571,7 +571,7 @@ or the tiers is calibration: log it with `roles.py --add` and change `overview.p
 
 ## 11. Measuring and refining the process (the main session's proposal, 4 Nov 2026 Denver; built: `process_metrics.py`, `out/ledger/process.ndjson`, first retrospective `reviews/2026-11-04-retro.md`)
 
-David, 4 Nov: "We also need mechanisms to be reflecting on and improving our process. For instance, if the wiki isn't
+The maintainer, 4 Nov: "We also need mechanisms to be reflecting on and improving our process. For instance, if the wiki isn't
 bringing value, we should know. If our panel or expert agents need improvement, we should know. If our funnel from
 prototype through wind tunnel etc isn't moving progress forward, we should know. I want to really measure and refine
 our process as well as our outcome (so we can do other research like this if needed)." §9 said "measure it"; this
@@ -614,7 +614,7 @@ harness, arithmetic, code, ...); confirmed; no effect; introduced an error; wast
    hours between, and the levels skipped.
 4. **Decision quality**: the supersession and retraction rate, by who made the reversed decision; post-hoc
    loosening caught; calibration calls later reversed.
-5. **David's corrections as process-failure signals**: each correction, the rule it produced, and whether the failure
+5. **The maintainer's corrections as process-failure signals**: each correction, the rule it produced, and whether the failure
    recurred after the rule. A recurrence means the rule did not take, and by §9 it gets a checker.
 6. **Outcome over time**: the next flight's readiness (READY / CLEARED-FLAGGED / BLOCKING of needed, blocking items and
    flagged gaps; one mixed blocker count before 6 Nov) and the certainty rungs per mechanism, by Denver day.
@@ -642,7 +642,7 @@ summary runs; it is never hand-edited.
   5: its verdicts become advisory (they no longer retire a candidate) until it is recalibrated.
 - **A correction that recurs.** The rule behind it gets a checker or a hook (§9 "mechanise what recurs").
 Thresholds are calibration and are the orchestrator's to re-set, with the reason logged; the rules' existence and
-what they act on are rule structure, David's.
+what they act on are rule structure, the maintainer's.
 
 ### 11.4 The weekly retrospective
 Once a week (and after any line of work that ends unadopted, as §9 asks), an agent **with no part in the week's work**
@@ -652,7 +652,7 @@ runs `python3 process_metrics.py --report`, reads `out/audit/process-metrics.md`
 - **the three process changes with the most leverage**, each naming the metric it should move and by how much;
 - each change classed as **calibration** (a threshold, a brief, an order of steps, a default: the main session adopts
   it and logs it with `roles.py --add`, decided_by agent) or **rule structure** (what counts as evidence, who decides,
-  what a rig may retire: David's call, put on his list with the retro's reasoning);
+  what a rig may retire: the maintainer's call, put on his list with the retro's reasoning);
 - **a check of last week's changes**: did each one move its named metric? A change that did not is reverted or
   revised, and that is recorded too.
 The orchestrator logs the retro itself as a process event (component fresh-eyes-auditor). The first retro, on the
@@ -664,18 +664,18 @@ agent work outside reviews: repo-memory 41%, adversary 48%, fresh-eyes auditor 5
 blind graders and the heartbeat 100%. The wiki: 3 searches since rule 25 (4 Nov), none surfacing a source later used.
 Rig predictions: balsa signs 10 of 10 decided (but it decided 10 of 57 moves), rig 1 1 of 1, N = 500 safe for 132 of
 225 statistics, spent-seed GO held at the counted registration 1 of 7. Five of ten resolved misses were found below the
-level triage started at (about 35 hours). Decisions reversed: 13 of 121 (11%). David's process corrections: 23 in three
+level triage started at (about 35 hours). Decisions reversed: 13 of 121 (11%). The maintainer's process corrections: 23 in three
 days, 9 recurring after their first rule.
 
 ## 12. The discovery loop: from a failure to a fix the main session can apply (16 Nov 2026; proposed, not adopted)
 
-*Written at David's request (15-16 Nov) from the first pass through each piece: emulator runs 1-4
+*Written at the maintainer's request (15-16 Nov) from the first pass through each piece: emulator runs 1-4
 (`emulator/README.md`), the world-ensemble pilot (WORLD-ENSEMBLE-DESIGN.md), the row 30 clone diagnosis
 (a file not in this repository, "Row 30") and the discriminating-design search (`emulator/discriminate_v1.py`, in progress). Each was
 built and run once, by hand, on spent seeds and spent targets. This section puts them in order so the main
 session can run them at scale after flight 2. Under §9 it is an amendment, dated; its stages and exit tests are
 calibration the orchestrator may adopt and log (`roles.py --add`); the decision points below marked **rule structure**
-are David's. It does not restate PROCESS.md's steps or the ensemble how-to; it says which comes when and what each must
+are the maintainer's. It does not restate PROCESS.md's steps or the ensemble how-to; it says which comes when and what each must
 show before the next starts.*
 
 **Tooling.** `lab/clone_lab.py` holds the machinery the three studies each rebuilt: freeze a clone with recorded
@@ -695,9 +695,9 @@ design exists) on a clone, and `ka_table` scores it with known_answers.py's own 
 verdict, P(expected sign), z against the published size with its spread and widening, or NOT EXPRESSIBLE where the
 compile logs an unread lever (B9). `Lab.ka_side_effects(spec)` reads it on head/ against the fix, beside the 33 targets.
 On the base clone it reproduces the committed battery bit for bit and flips B1 under known_answers' plant
-(`lab/ka_repro.py`, `lab/out/ka-repro.json`). It is a readout, not a target class (§12.5: that is David's decision).
+(`lab/ka_repro.py`, `lab/out/ka-repro.json`). It is a readout, not a target class (§12.5: that is the maintainer's decision).
 
-### 12.0 No outcome ends the work unless it is settled (David, 16 Nov; the rule every stage below obeys)
+### 12.0 No outcome ends the work unless it is settled (the maintainer, 16 Nov; the rule every stage below obeys)
 
 The screen exists to find what the model lacks: a missing switch, a missing target, a mechanism that cannot produce
 its researched effect, an effect too small for one readout to see. Those findings are its product. Four times the
@@ -745,7 +745,7 @@ Two other channels find those: **known-answer tests** (evaluator designs whose a
 found this way) and **residual checks on data** (a model's misfit read against a real corpus; row 34's item teaching
 value was found this way). Both are entries to stage 1 below, and both keep running whatever the ensembles say.
 
-### 12.2 A rival enters by a cheaper route (David, 16 Nov)
+### 12.2 A rival enters by a cheaper route (the maintainer, 16 Nov)
 
 A rival (another form of a component, from the literature or a review) is not built into an ensemble first. In order:
 1. **Rival audit, no simulation.** Write the rival as a world configuration spec: the state it reads and writes, its
@@ -757,7 +757,7 @@ A rival (another form of a component, from the literature or a review) is not bu
 2. **Clone screen of every class-A rival at defaults** (`clone_lab`), including those that need a reading of a
    simulator statistic or an estimator form: each rival on a clone, flag off bit-identical, read on the evaluator
    designs (the known-answer ones included) and the 33 targets. Minutes each (a design readout about 15 s per seed at
-   N 400, a target run about 90 s at N 1500). **A rival with no switch is a discovery, not an exclusion** (David,
+   N 400, a target run about 90 s at N 1500). **A rival with no switch is a discovery, not an exclusion** (the maintainer,
    16 Nov): it names a reading, state, edge or estimator form the model lacks. Build the switch on the clone behind a
    default-off flag, or write the patch and a fix-queue row when it needs a pinned file. Exit: does the rival change
    any design advice (a comparison's sign at the pre-stated rule), and does it move any target beyond seed SD; and
@@ -785,7 +785,7 @@ A rival (another form of a component, from the literature or a review) is not bu
    target, and the discriminating-design search runs on it. It becomes SETTLED FOR ADVICE only when the advice spread
    it adds has been measured and changes no recommendation (§12.0).
 4. **New targets** where the search finds a separating statistic (stage 6).
-5. **Estimators and benchmark models enter as rival mechanisms, not as contestants** (David, 16 Nov). A
+5. **Estimators and benchmark models enter as rival mechanisms, not as contestants** (the maintainer, 16 Nov). A
    knowledge-tracing model is a hypothesis about learning: BKT (two-state mastery; learn, slip, guess), PFA (additive
    credit for successes and failures), IAFM (logistic growth per opportunity), DKVMN (a memory per concept), AKT and
    HawkesKT (decay over time, which is forgetting; attention to similar items, which is transfer or interference).
@@ -849,7 +849,7 @@ a designer would act on.
 | **A switch that does nothing at HEAD**: `effort/no-rate-drift` set a constant read only under another flag, and was read as equifinal | rival screen Amendment 3 | Check that a switch changes the readout digest; an identical digest means IS THE BASE, not PARK |
 | **A setting taken from a wiki page and used before the paper was read**: row 56's ×1.331 matched its papers but one input was not time-equated; B2's .80 was a conversion the paper's SEs put at about .62; B5's basis named the wrong grade | `diag/SOURCE-CHECKS.md`, fix-queue rows 82-84 | CLAUDE.md's wiki rule: read the primary, record the number with its page beside the constant; where it cannot be read, mark it "wiki-sourced, unverified" and widen its spread |
 
-### 12.5 Uncertainties the loop carries, not gates (David, 16 Nov; standing principle)
+### 12.5 Uncertainties the loop carries, not gates (the maintainer, 16 Nov; standing principle)
 
 The questions first written here as yes/no rules are uncertainties. Education has too few hard results for them to be
 gates, and the aim is the model, or set of models, with the least uncertainty, not one that clears a checklist. Each
@@ -875,7 +875,7 @@ contributes to the final uncertainty, so the next piece of work goes where it na
   then.
 
 Hard gates stay only where the thing is hard: data terms, sealed and reserved data, the flight hold, pre-registration
-and controls. **Budget** (machine time for discovery beside flight work) is David's call.
+and controls. **Budget** (machine time for discovery beside flight work) is the maintainer's call.
 The stage order, the exit thresholds, the discrepancy settings and the sign rule are calibration: the orchestrator sets
 them and logs the reason (§11.3).
 
@@ -885,11 +885,11 @@ Each stage run is one process-ledger event (§11.1) naming its stage, its item a
 say which stages produce findings per hour. The first numbers to record are this section's costs, and the share of
 floors that needed an amendment (2 of 3 so far).
 
-## 13. A new idea: from a hunch to a tested change (David, 21 Nov 2026)
+## 13. A new idea: from a hunch to a tested change (the maintainer, 21 Nov 2026)
 
-*Written at David's request (21 Nov: "I want to make sure we have a good way of testing ideas and potential inputs like
+*Written at the maintainer's request (21 Nov: "I want to make sure we have a good way of testing ideas and potential inputs like
 this. How do we do lit review, think through mechanisms, identify and ladder up targets, define configurations, pretest
-to make sure they fit, test on development data, etc."). Adopted by David the same day. It adds no new state: it puts the
+to make sure they fit, test on development data, etc."). Adopted by the maintainer the same day. It adds no new state: it puts the
 existing steps (§3-§5e) in order for an idea that starts from outside the model, and adds three cheap gates at the front.*
 
 **When it applies.** An idea that does not start from a failure: a question (row 264, imagination and creativity), a

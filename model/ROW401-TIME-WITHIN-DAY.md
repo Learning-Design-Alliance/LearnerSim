@@ -234,16 +234,15 @@ a literature note.
 | 8 | Effort decline per minute (only if STAMINA moves from position to time) | state | Sievertsen, Gino & Piovesan 2016 (K50 §1.5, read as a summary through PMC: read in full) | per position only |
 | 9 | FSRS same-day stability rule (w17-w19), for row 19's comparison | row 19 | the FSRS algorithm specification (H2 §5.9 read FULL; the w17-w19 default values not recorded: record them); Ye, Su & Cao 2022, doi:10.1145/3534678.3539081 (ABS) | form recorded, values not |
 
-**Corpora with within-session time** (data/ATLAS.md, data/data-sources.json, holdout.yaml; none loaded for this note):
+**Corpora with within-session time** (data/data-sources.json, holdout.yaml; none loaded for this note):
 - Usable to set or check (spent): `assist17` (ASSISTments Longitudinal; timestamps; set SIT_BREAK and SIT_P2);
-  `bridge06` (step-level; set SIT_GAP and SIT_START); `edmcup2023` (`action_logs`, UNIX seconds at ms grain;
-  ATLAS row "action_logs.csv"); `ednet-kt1` (adult; 267,348 same-item repeats within 24 h, median gap 14 min, row 28;
+  `bridge06` (step-level; set SIT_GAP and SIT_START); `edmcup2023` (`action_logs`, UNIX seconds at ms grain); `ednet-kt1` (adult; 267,348 same-item repeats within 24 h, median gap 14 min, row 28;
   under the "no model training" rule, so diagnostics only); `duolingo-hlr` (adult; last lag only).
 - Not usable at this grain: `algebra0607` and `junyi2020` (98.9% of rows on a 15-minute grid).
 - Reserved, never to set a constant: `xes3g5m` and `slepemapy` (generalisation level 2), `assist2012`
   (flight 3).
 - Untouched and worth a metadata check: DataShop `ds5513` (Statistics Cloze, a randomised practice schedule; its
-  conditions are UNVERIFIED, ATLAS "DataShop college sets"). It is the only randomised schedule with timestamps on
+  conditions are UNVERIFIED). It is the only randomised schedule with timestamps on
   record; if its conditions are within-session lags, it is the best check for setting 5.
 
 ## 5. What re-runs with the switch on (step (d)), and the cost
