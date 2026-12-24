@@ -930,7 +930,7 @@ entries:
       month [-0.10, -0.05] from a linear random-effects meta-regression on months 0-24 (60- and 120-month outliers dropped,
       pp. 31-32); p. 36, acquisition d 1.49 [1.39, 1.58]; p. 18, adults 17 and up, tasks with a non-verbal motor component;
       pp. 48-49, residual skill d 1.12 after a year (the true curve flattens); p. 54, form beyond 24 months open'
-    read_level: FULL
+    read_level: PARTIAL
   quantity_measured: 'time for half of a procedural skill''s initial acquisition gain to be lost under non-use, accuracy
     measures; meta-analysis of 457 reports (1,344 effect sizes) of trained skills (memory.md section 14: ''lab skills'');
     the samples are adults 17 and up (manuscript p. 18); 30% laboratory tasks, 40% medical and dental (p. 32)'
