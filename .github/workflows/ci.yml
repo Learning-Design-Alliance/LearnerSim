@@ -579,6 +579,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_week_kept.py
+      - name: "A claim's chance of later success, fitted on later answers, off (checks/test_claim_layer.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_claim_layer.py
       - name: "The gain passed to an untaught neighbour, the read-out of K55a_near_ratio_dm (checks/test_near_transfer.py, #375)"
         env:
           OMP_NUM_THREADS: "1"
