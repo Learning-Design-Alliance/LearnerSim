@@ -43,9 +43,12 @@ LAYERS = [
         "run."),
   dict(id="memory-forgetting", name="Forgetting",
    claim="What a learner has gained on a knowledge component fades while it is not used, quickly at first and then more "
-         "slowly, down to a floor that is kept for a very long time. How high that floor sits depends on how many sessions "
-         "the knowledge was practiced in and how they were spaced. A failed attempt followed by the answer does not shorten "
-         "the memory.",
+         "slowly. In the theory it fades down to a floor that is kept for a very long time, and how high that floor sits "
+         "depends on how many sessions the knowledge was practiced in and how they were spaced. A failed attempt followed "
+         "by the answer does not shorten the memory. This version of the simulator does not yet do all of that. Its floor "
+         "is a fixed share of the highest level reached, or the starting level if that is higher. It also has a second "
+         "process, on by default, that fades a short-lived part of what was learned toward the starting level, and the "
+         "floor does not hold that one back.",
    research=["Bahrick and Phelps (1987) and Bahrick et al. (1993), on knowledge retained for decades after study (the permanent store, or permastore)",
              "Tatel and Ackerman (2025), a meta-analysis of skill loss while unused",
              "Wixted and Ebbesen (1991) and Rubin and Wenzel (1996), on the shape of forgetting curves"],
