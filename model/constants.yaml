@@ -1292,8 +1292,11 @@ entries:
   verified_by: unverified
   audit:
   - reviews/2026-11-01-v8f-r2-design-and-stub.md (ranges, rows, selection rule; amendments 1-2)
-  notes: v0 judgement. Halving ZETA brought r(SC, pre) and r(value, pre) into band in the r3 probe (v8f stub amendment 2);
-    left unchanged because it governs practice too.
+  notes: "v0 judgement. Halving ZETA brought r(SC, pre) and r(value, pre) into band in the r3 probe (v8f stub amendment 2);
+    left unchanged because it governs practice too. Open, 25 Dec 2026: the range's top divides by STATE_SD 0.3 alone, but
+    effort() also draws DAILY_SD 0.45 for each learner, subject and day, so the day-to-day SD of tau in practice is
+    sqrt(.3^2 + .45^2) = .54 (measured on seed 0: .536 to .542 within a week). Divided by that, the top is about .94, not 1.7,
+    and .50 to .83 with weekly engagement counted. The range is left for a maintainer to change."
 - name: MEM_FAST
   value: 1.2
   line: 384
