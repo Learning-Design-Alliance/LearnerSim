@@ -1162,6 +1162,13 @@
   },
   {
    "file": "model/world.py",
+   "function": "attempt",
+   "from": "bffc5edda4ed309879263952c39e33b73f6c05c11ed61845fa6577376c65c32b",
+   "to": "09af611d2feef4266a08eb699bb83c138e55e58d61c3baea6c3519986561edf7",
+   "reason": "A branch behind ABL_GOALS_CUT, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_off_states.py test_nothing_left, against the code before the switch). On, no goal decides which friend explains, with the same draws; the spec assumes ABL_GOALS_CUT 0"
+  },
+  {
+   "file": "model/world.py",
    "function": "correct_error",
    "from": "91e20dddf2b7d12c946ff72230859e64a51d0f6819e6a3f2e721a1cc607709b9",
    "to": "f587642daf8fe4eda12db489bd5c88451e147a3aa7830935099ef7dfa073cc1f",

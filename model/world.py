@@ -1522,6 +1522,18 @@ ABL_GOALS = 0
 # sequential attention's term (IL_D2, d2_dissim) is what it was: SIM_MAX 0, the older arm, sets that dissimilarity to 1 as well.
 # Default off and byte-identical when off; checked against the code without confusion in checks/test_off_states.py.
 ABL_CONFUSE = 0
+# ABL_GOALS_CUT, ABL_BELONGING_CUT (25 Dec 2026): off states that leave nothing of the mechanism in the two places a constant could
+# not reach. Default off and byte-identical when off; each arm is checked against the code with the terms cut (checks/test_off_states.py).
+#   ABL_GOALS_CUT 1: no goal decides who explains (every friend who has the component automatic and passes on no wrong idea explains;
+#     no draw is added), and agentic engagement has no goal term (half the belonging logit plus noise; AE_PAP's term goes too). It
+#     takes precedence over ABL_GOALS, EXPLAIN_GOAL_SCALE, EXPLAIN_PROB, AE_GOAL_SCALE and AE_SRC. The arm no_goal_reads is this with
+#     GOAL_SCALE_GB 0. Goals are still built and still move each week; help-seeking, quitting and the board keep their goal terms.
+#   ABL_BELONGING_CUT 1: identity is 0 for everyone from the build on and never updated, so effort's identity term (IDC) is exactly
+#     0; the class-climate pull is GOAL_CLIMATE for everyone (its identity factor, 2 sigmoid(2 identity) - 1/2, left out); and
+#     engagement has no belonging term. The arm no_belonging_reads is this with BS_TEACH, BS_PEER, BS_REC, BS_STEREO, BEL_SKIP,
+#     PROT_K 0. It takes precedence over ABL_BELONGING.
+ABL_GOALS_CUT = 0
+ABL_BELONGING_CUT = 0
 # Row 222 (19 Nov 2026; pre-registration and sources: diag/_row222.py; reviews/2026-11-19-row222-briefing.md):
 # agentic engagement and who explains as rival explanations, each a default-off switch with a prior weight (the centre
 # of a sourced interval, mechanisms.yaml) and a scale of 1. Every switch off and every scale 1: byte-identical.
@@ -2023,6 +2035,8 @@ def build(seed: int = 0) -> World:
     w.ident = bel_logit(w)
     if ABL_BELONGING:  # ablation: identity at its cohort mean per domain, never updated (weekly_belonging)
         w.ident = np.broadcast_to(w.ident.mean(0), w.ident.shape).copy()
+    if ABL_BELONGING_CUT:  # ablation: no identity (0 for everyone, never updated)
+        w.ident = np.zeros_like(w.ident)
     w.fam = np.clip(theta / w.limit(), 0, 1)
     if KNOWN_REF:
         w.fam = np.clip(theta / known_ref(w, w.limit()), 0, 1)
@@ -3765,7 +3779,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             passes = on_trap & fires(w, best, ak, item[to_peer], frac_h)  # telling, not answering: FRAG does not apply
             g_best = goals(w, _goal_derange(w)[best] if ABL_GOALS else best, d)  # ABL_GOALS: another learner's goal
             s_ex = EXPLAIN_GOAL_SCALE * GOAL_SCALE_GB
-            if ABL_GOALS or (s_ex == 1 and not EXPLAIN_PROB):
+            if ABL_GOALS_CUT:  # ablation: no goal decides who explains
+                explains = ~passes & (frac_h > auto_at(ROLE_AUTO_BEHAV))
+            elif ABL_GOALS or (s_ex == 1 and not EXPLAIN_PROB):
                 explains = ~passes & (frac_h > auto_at(ROLE_AUTO_BEHAV)) & (g_best[:, MAP] > 0)
             else:  # who explains as a probability among automated friends (row 222)
                 explains = _explain_draw(w, best, d, ~passes & (frac_h > auto_at(ROLE_AUTO_BEHAV)), g_best, s_ex)
@@ -4625,6 +4641,8 @@ def weekly_beliefs(w: World):
     clim = w.climate[w.cls]
     total = w.goal_trait + gs
     pull = GOAL_CLIMATE * (2 / (1 + np.exp(-2 * w.ident)) - 0.5)  # low identity: away from the climate
+    if ABL_BELONGING_CUT:  # ablation: no identity, so one pull for everyone
+        pull = GOAL_CLIMATE
     gs[:, :, MAP] += pull * (clim[:, None, 0] - total[:, :, MAP])
     gs[:, :, PAP] += pull * (clim[:, None, 1] - total[:, :, PAP])
     gs[:, :, PAV] += pull * (clim[:, None, 1] - total[:, :, PAV])
@@ -4716,7 +4734,7 @@ def weekly_belonging(w: World, z):
         peer = np.zeros_like(peer)
     target = BS_TEACH * w.tsup[:, None] + BS_PEER * peer + BS_REC * z - BS_STEREO * w.stereo * low
     w.app_state += RHO_APP * (target - w.app_state)
-    if not ABL_BELONGING:  # ablation: identity held at its built cohort mean
+    if not ABL_BELONGING and not ABL_BELONGING_CUT:  # ablation: identity held at its built cohort mean, or at 0
         w.ident += RHO_ID * (bel_logit(w) + ID_REC * z - w.ident)
     w.help_recv_year += w.help_recv
     w.help_recv[:] = 0
@@ -4728,8 +4746,13 @@ def weekly_belonging(w: World, z):
     bel_ae = bel_logit(w)[:, list(TAUGHT)].mean(1)
     if ABL_BELONGING:  # ablation: no between-learner belonging term in engagement, the cohort mean kept
         bel_ae = np.full_like(bel_ae, bel_ae.mean())
+    if ABL_BELONGING_CUT:  # ablation: no belonging term in engagement
+        bel_ae = np.zeros_like(bel_ae)
     s_ae = AE_GOAL_SCALE * GOAL_SCALE_GB
-    if not ABL_GOALS and (AE_SRC or s_ae != 1):  # (row 222): the goal term scaled, or at the sources' size
+    if ABL_GOALS_CUT:  # ablation: no goal term in engagement
+        s_ae = 0.0
+        ae_now = 0.5 * bel_ae + w.rng.normal(scale=0.5, size=N_LEARNERS)
+    elif not ABL_GOALS and (AE_SRC or s_ae != 1):  # (row 222): the goal term scaled, or at the sources' size
         m = g_map.mean()
         slope = AE_SD_REF * AE_MAP_W / (g_map.std() + 1e-9) if AE_SRC else 0.5
         g_term = 0.5 * m + s_ae * slope * (g_map - m)

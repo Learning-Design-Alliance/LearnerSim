@@ -362,10 +362,14 @@ jobs:
           python3 checks/test_item_memory_rule.py
           python3 checks/test_fact_memory_rule.py
           python3 checks/test_known_state_off.py
-      - name: "Eight mechanisms switched off, each run compared byte for byte with the code without the mechanism's term (checks/test_off_states.py)"
+      - name: "Eight mechanisms switched off, goals and belonging in two ways, each run compared byte for byte with the code without the mechanism's term (checks/test_off_states.py)"
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_off_states.py
+      - name: "Goals and identity in the weekly change, engagement, who explains, skipping's second form and effort, and the two off states that leave nothing of goals or belonging, against hand-worked cases (checks/test_goal_identity_rest.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_goal_identity_rest.py
       - name: "Friends and help, telling similar problems apart, belonging, and which wrong option is picked, against hand-worked cases (checks/test_peer_help_rule.py, checks/test_discrimination_rule.py, checks/test_belonging_rule.py, checks/test_option_elimination_rule.py)"
         env:
           OMP_NUM_THREADS: "1"

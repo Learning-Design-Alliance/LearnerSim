@@ -3984,7 +3984,7 @@ mechanisms:
         about -.01 (power .56 at 10 points); Patel, Liu & Koedinger 2016 Exp. 2 asymmetric (K49 DI7)'
       repo_evidence: 'weak, for: extras/confusion-errors/README.md (ds1190)'
     certainty:
-      equation: P(confuse) = 1 - (1 - sim_l sigmoid(D1_C0 - disc_l)) (1 - sim_r sigmoid(D1_C0 - disc_r)), sim ~ U(0, D1_SIM_MAX); disc += D1_G (1 + DISC_ERR confused) on an uncued choice whose previous attempt that day was on a different component, 0 on any other (IL_D1 1, the release base since D0063, with D1_C0 0, D1_SIM_MAX 1 and D1_G .092). At IL_D1 0, the 1.0 form, there is no D1_C0, sim ~ U(0, SIM_MAX) and disc += DISC_G (1 + DISC_ERR confused) on every uncued choice
+      equation: P(confuse) = 1 - (1 - sim_l sigmoid(D1_C0 - disc_l)) (1 - sim_r sigmoid(D1_C0 - disc_r)), sim ~ U(0, D1_SIM_MAX); disc += D1_G (1 + DISC_ERR confused) on an uncued choice whose previous attempt that day was on a different component, 0 on any other (IL_D1 1, the release base since D0063, with D1_C0 0, D1_SIM_MAX 1 and D1_G .092). At IL_D1 0, the 1.0 form, there is no D1_C0, sim ~ U(0, SIM_MAX) and disc += DISC_G (1 + DISC_ERR confused) on every uncued choice. Sequential attention (IL_D2 1, the release base since D0063, with D2_G .1 and D2_B .5) keeps a commonality r for each learner and component, which starts at 0; r += D2_G (1 - r) on every attempt at one component, with learning on, whose previous attempt that day was on the same component (announced or not, answered, guessed, gamed or handed over); r never decays and a test does not change it. The response logit of an item on one component gains D2_B r (1 - max(sim_l, sim_r) / D1_SIM_MAX), in attempt and in test_score (at IL_D1 0 the divisor is SIM_MAX)
       sources:
       - term: discriminative contrast
         source: Taylor & Rohrer 2010; Rohrer 2012; Rohrer et al. 2014; Brunmair & Richter 2019 (manuscript) (K49)
@@ -4039,12 +4039,15 @@ mechanisms:
         - out/audit/c1-drafts-2026-11-06/discrimination.md
         - 'an earlier decision'
         - 'an earlier decision'
-      rung_blockers: 'C2: IL_D2, on in the release base (D0063), is in no registry equation, and what a run of one kind adds to its
-          own answers has no hand-worked case. The off state is now no_confusion (ABL_CONFUSE 1, clean_switches.py): a
-          run with it equals, byte for byte, one of the code without confusion when the confusion draw is left in, which
-          the off state still makes (checks/test_off_states.py). no_discrimination (SIM_MAX 0) is not that code: it also
-          sets the dissimilarity IL_D2 reads (d2_dissim) to 1 for every component. The closed-form cases for P(confuse)
-          and disc are done (checks/test_discrimination_rule.py). C3: D1_G and D1_C0 have no stated fitting rule. C4: S1
+      rung_blockers: 'C2: a reviewer''s decision. The two things that held it are done (25 Dec 2026). IL_D2''s rule is in the
+          equation above, written from the code, and has hand-worked cases with planted faults (checks/test_discrimination_rule.py
+          COMMON, BOTH, UNLIKE, GAIN, GAIN_TEST: how r grows, that it does not fade, and its gain in practice and in
+          a test). The off state is no_confusion (ABL_CONFUSE 1, clean_switches.py): a run with it equals, byte for
+          byte, one of the code without confusion when the confusion draw is left in, which the off state still makes
+          (checks/test_off_states.py). no_discrimination (SIM_MAX 0) is not that code: it also sets the dissimilarity
+          IL_D2 reads (d2_dissim) to 1 for every component. Left open: IL_D2 has no off state of its own that is compared
+          with the code without it (IL_D2 0 is checked on single answers only); the forms IL_D1 0, R101 and R231 have
+          no hand-worked case; new_cycle sets disc to 0 and, as the code reads, leaves r, which no check runs. C3: D1_G and D1_C0 have no stated fitting rule. C4: S1
           needs the on-age harness and the confusion flag logged; S4 and S5 lean against the form on held data, weakly'
       performance:
         held_out_targets: []
@@ -4061,8 +4064,8 @@ mechanisms:
         level: harness
         rival: chess/typing session vs Grade 7 maths (FLAGS.yaml)
       next_step:
-        action: 'IL_D2''s term written into the equation, or given its own entry, with hand-worked cases; then the rung
-            decision (the off state no_confusion is checked against the code without confusion)'
+        action: 'the rung decision by a reviewer: IL_D2 is in the equation with hand-worked cases, and the off state no_confusion
+            is checked against the code without confusion; then (C3) a stated fitting rule for D1_G and D1_C0'
         rung_it_reaches: C2
         horizon: now
         needs_people: none
@@ -5017,11 +5020,19 @@ mechanisms:
         - diag/c1_goals_pp.py
         - 'an earlier decision'
         - 'an earlier decision'
-      rung_blockers: 'C2: no clean off state. A run with no_goals equals, byte for byte, the code with the goal terms cut only when
-          friends still explain at EXPLAIN_RATE, on a draw the shipped code never makes, and engagement keeps the cohort
-          mean of the mastery goal (checks/test_off_states.py). The closed-form cases for the goal terms are done
-          (checks/test_goal_rule.py); weekly change in adolescence or under GOAL_SHOCK, who explains, engagement and
-          SKIP_FORM 2 have none. C3: GOAL_SCALE fitted on G1 (goal-refit). C4: S1 needs goals, value and logged
+      rung_blockers: 'C2: a reviewer''s decision. The two things that held it are done (25 Dec 2026). There is an off state with
+          nothing of goals left in what this mechanism does: no_goal_reads (GOAL_SCALE_GB 0, ABL_GOALS_CUT 1, clean_switches.py).
+          A run with it equals, byte for byte, one of the code from which the goal terms were cut, the goal in who explains
+          and engagement''s goal term included, with no draw added (checks/test_off_states.py). Without the goal every
+          friend who has the component automatic and passes on no wrong idea explains (116 of 116 asked in that run,
+          against 61 of 126 at the defaults); the reading that nobody explains was not taken, because it removes
+          explaining, which is peer help''s. no_goals, the null the stored results were made with, is unchanged and
+          still keeps a draw of its own and the cohort''s mean goal. The hand-worked cases now cover the goal terms (checks/test_goal_rule.py),
+          who explains as shipped (checks/test_peer_help_rule.py GATE) and, in checks/test_goal_identity_rest.py, weekly
+          change in adolescence and under GOAL_SHOCK, engagement, who explains under EXPLAIN_GOAL_SCALE and EXPLAIN_PROB,
+          and SKIP_FORM 2. Left open: goals are still built and still move each week under the off state, and asking
+          for help, gaming, stopping and the board still read them (other mechanisms'' terms); SKIP_FORM 2 is reached
+          by no whole run. C3: GOAL_SCALE fitted on G1 (goal-refit). C4: S1 needs goals, value and logged
           behaviour in one on-age sample, S3b two-wave goals (none held)'
       performance:
         held_out_targets:
@@ -5055,8 +5066,8 @@ mechanisms:
         level: unspecified
         rival: value-common-cause
       next_step:
-        action: 'an off state that removes the goal terms from explaining and engagement too, compared byte for byte with
-            the code without them; later (C3) the G4 age correction and a pre-stated fitting rule for GOAL_SCALE'
+        action: 'the rung decision by a reviewer: the off state no_goal_reads equals the code with the goal terms cut, and the
+            missing hand-worked cases are written; later (C3) the G4 age correction and a pre-stated fitting rule for GOAL_SCALE'
         rung_it_reaches: C2
         horizon: now
         needs_people: none
@@ -5804,11 +5815,20 @@ mechanisms:
         - diag/c1_belonging_pp.py
         - 'an earlier decision'
         - 'an earlier decision'
-      rung_blockers: 'C2: no clean off state. A run with no_belonging equals, byte for byte, the code with the terms cut only when
-          identity is held at its cohort mean from the build on (effort and the class-climate pull still read it) and
-          engagement keeps the cohort mean of belonging (checks/test_off_states.py). The closed-form cases for belonging
-          and the weekly updates are done (checks/test_belonging_rule.py); the class-climate pull and the IDC and AE
-          rivals have none. C3: the weekly appraisal weights have no source and no stated fitting rule. C4: every
+      rung_blockers: 'C2: a reviewer''s decision. The two things that held it are done (25 Dec 2026). There is an off state with
+          nothing of belonging or identity left: no_belonging_reads (no_belonging''s constants with ABL_BELONGING_CUT
+          1 in place of ABL_BELONGING, clean_switches.py). A run with it equals, byte for byte, one of the code from
+          which the terms were cut: skipping''s and protest''s, the weekly appraisal and identity, identity in effort,
+          identity''s factor in the class-climate pull, and belonging in engagement (checks/test_off_states.py). Identity
+          is 0 for everyone, and the pull is GOAL_CLIMATE for everyone: its identity factor has mean 1.02 in the built
+          cohort of that run, so the mean pull hardly moves, where reading identity 0 would halve it. The arm therefore
+          also removes effort-state''s identity path (IDC). no_belonging, the null the stored results were made with,
+          is unchanged and still keeps the cohort''s mean identity and belonging. The hand-worked cases now cover belonging
+          and the weekly updates (checks/test_belonging_rule.py) and, in checks/test_goal_identity_rest.py, the class-climate
+          pull at five identities, identity in effort (both forms) and the AE_GOAL_SCALE, AE_SRC and AE_PAP forms of
+          engagement. Left open: AE_INT, AE_EFF, AE_AUT and RELATIONAL 0 have no hand-worked case; belonging is still
+          computed from the lasting appraisal under the off state and the harnesses still read it; practice_game, which
+          reads identity, is run by no check here. C3: the weekly appraisal weights have no source and no stated fitting rule. C4: every
           signature needs on-age data (none held with belonging beside standing). C5: B1 off-age (route: ECLS-K:2011
           grade 5, TIMSS 2019 grade 4)'
       performance:
@@ -5834,9 +5854,9 @@ mechanisms:
         level: target
         rival: off-age band (age status OFF)
       next_step:
-        action: 'an off state that removes belonging and identity from effort, the climate pull and engagement, compared
-            byte for byte with the code without them; later (C3) a source or a pre-stated fitting rule for the weekly
-            appraisal weights'
+        action: 'the rung decision by a reviewer: the off state no_belonging_reads equals the code with the terms cut, and
+            the class-climate pull and identity in effort have hand-worked cases; later (C3) a source or a pre-stated fitting
+            rule for the weekly appraisal weights'
         rung_it_reaches: C2
         horizon: now
         needs_people: none
