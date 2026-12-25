@@ -5521,38 +5521,22 @@ entries:
   type_basis: 'band shape: a scalar band'
   source:
     citation: Bastani et al. 2025 (PR l.85)
-    locator: 'Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakci, O., & Mariman, R. (2025). Generative AI without guardrails
-      can harm learning: Evidence from high school mathematics. PNAS, 122(26), e2422633122. https://doi.org/10.1073/pnas.2422633122;
-      Table 1, column 2, row ''GPT base'', and Eq. 1. Main text at Europe PMC (PMC12232635), read 25 Dec 2026. Not opened: the
-      SI Appendix (the download failed). The published correction (PNAS 122(34), e2518204122; PMC12403119) changes one
-      author''s affiliation only.'
-    read_level: FULL
+    locator: unspecified
+    read_level: unspecified
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
-    read_note: FULL is the main text only; the SI Appendix, which holds the grading details (A.5) and the session materials,
-      was not read
   wiki:
     pending: ingest
   estimand:
     population_age: Turkish high school, grades 9–11
-    unit: Difference in exam score between the GPT Base arm (a chat tutor that would give answers, with no safeguard
-      against it) and the control arm, on a grade normalised to 0-1,
-      per student per session; 2,848 student-session observations over all three arms, GPT Tutor included; classrooms
-      randomised (Table 1; Eq. 1).
+    unit: unspecified
     instrument: test (catalogue code T)
-    reliability: 'unspecified: the main text gives no agreement between graders and no test reliability; independent graders
-      used a teacher-designed rubric and were balanced across arms within each grade and session (Experimental design). The
-      SI Appendix (A.5, grading) could not be opened, so this is not established.'
-    timing_lag: 'The exam follows the assisted practice in the same 90-minute session: teacher review, assisted practice, then
-      a closed-book, closed-laptop exam. Four sessions in the Fall semester of 2023-2024; the estimate pools them. There is
-      no later test in the main text.'
-    contrast: GPT Base (a chat interface to GPT-4 during practice) against control (textbook and notes only), intention to treat.
-      Each exam problem matches a conceptually similar practice problem.
-    controls: Previous-year grade point average; session, grader, grade-level and teacher fixed effects; standard errors clustered
-      by classroom, the unit of randomisation; honours classrooms left out (Eq. 1 and the text after it).
-    estimator: Ordinary least squares coefficient on the GPT Base indicator, with its clustered standard error and the control
-      arm's mean and SD printed beside it (Table 1, column 2).
-    observed_or_latent: 'Observed: paper exam answers graded against a rubric.'
+    reliability: unspecified
+    timing_lag: unspecified
+    contrast: unspecified
+    controls: unspecified
+    estimator: unspecified
+    observed_or_latent: unspecified
   harness:
     statistic: 'Z1_answer_test_unit under HARNESS_1104 (on by default since D0038; Z1_answer_test with it off): unit test
       on the practised components, answer arm minus control'

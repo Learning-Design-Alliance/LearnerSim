@@ -6819,6 +6819,33 @@
    "rung": "T2"
   },
   {
+   "id": "target-estimand/KPbT_weak_n",
+   "kind": "target-estimand",
+   "title": "KPbT_weak_n: state its estimand",
+   "labels": [
+    "kind:target",
+    "kind:target-estimand",
+    "ladder:T1"
+   ],
+   "template": "add-source.yml",
+   "missing": [
+    "unit",
+    "reliability",
+    "timing_lag",
+    "contrast",
+    "controls",
+    "estimator",
+    "observed_or_latent"
+   ],
+   "source": "Bao & Redish 2006 (PR l.241, restated l.2080–2120)",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "KPbT_weak_n"
+   },
+   "role": "diagnostic",
+   "rung": "T0"
+  },
+  {
    "id": "target-estimand/KPb_weak_n",
    "kind": "target-estimand",
    "title": "KPb_weak_n: state its estimand",
@@ -7470,6 +7497,33 @@
     "id": "P5_item_repeat"
    },
    "role": "tuned",
+   "rung": "T0"
+  },
+  {
+   "id": "target-estimand/P5_rich_pt",
+   "kind": "target-estimand",
+   "title": "P5_rich_pt: state its estimand",
+   "labels": [
+    "kind:target",
+    "kind:target-estimand",
+    "ladder:T1"
+   ],
+   "template": "add-source.yml",
+   "missing": [
+    "unit",
+    "reliability",
+    "timing_lag",
+    "contrast",
+    "controls",
+    "estimator",
+    "observed_or_latent"
+   ],
+   "source": "Shavelson et al. 1993 (PR l.19)",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "P5_rich_pt"
+   },
+   "role": "diagnostic",
    "rung": "T0"
   },
   {
@@ -8170,7 +8224,13 @@
    ],
    "template": "add-source.yml",
    "missing": [
-    "reliability"
+    "unit",
+    "reliability",
+    "timing_lag",
+    "contrast",
+    "controls",
+    "estimator",
+    "observed_or_latent"
    ],
    "source": "Bastani et al. 2025 (PR l.85)",
    "entry": {

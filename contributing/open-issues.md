@@ -8,14 +8,14 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 |---|---:|---|
 | [Help a mechanism climb a rung](#mechanism-rung) | 31 | per rung (`rung-c*.yml`) |
 | [Source a constant](#unsourced-constant) | 270 | `add-source.yml` |
-| [Fill a target's estimand (T1)](#target-estimand) | 23 | `add-source.yml` |
+| [Fill a target's estimand (T1)](#target-estimand) | 25 | `add-source.yml` |
 | [Give a target a fingerprint](#target-fingerprint) | 75 | `rung-c4-data-test.yml` |
 | [Confirm a target's age match](#target-age) | 0 | `add-source.yml` |
 | [Build or score a rival](#rival-unscored) | 60 | `propose-rival.yml` |
 | [Run an experiment that separates a rival](#experiment) | 21 | `experiment.yml` |
 | [New targets waiting for data](#maintenance) | 2 | none |
 
-482 rows in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
+484 rows in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
 
 ## Help a mechanism climb a rung
 
@@ -344,6 +344,7 @@ The constants the model's results lean on most come first.
 | C4_top | diagnostic | T0 | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Withheld until the study it comes from is published; the setting stands as set. |  |
 | G2_share_time | diagnostic | T0 | reliability | Ocumpaugh, J., Baker, R. S. J. d., Gaudino, S., Labrum, M. J., & Dezendorf, T. (2013). Field observations of engagement in Reasoning Mind. In Artificial Intell… |  |
 | G3_pap | held-out | none | reliability |  |  |
+| KPbT_weak_n | diagnostic | T0 | unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Bao & Redish 2006 (PR l.241, restated l.2080–2120) |  |
 | KPb_weak_n | diagnostic | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |  |
 | LE_d | diagnostic | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |  |
 | LF_rt | held-out | none | reliability |  |  |
@@ -354,6 +355,7 @@ The constants the model's results lean on most come first.
 | P10_spurt | held-out | none | unit, reliability, timing_lag, controls, estimator |  |  |
 | P10_var_ratio | held-out | none | unit, reliability, controls, estimator |  |  |
 | P5_item_repeat | tuned | T0 | unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Withheld until the study it comes from is published; the setting stands as set. |  |
+| P5_rich_pt | diagnostic | T0 | unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Shavelson et al. 1993 (PR l.19) |  |
 | SS1_session_carry_r | diagnostic | T0 | reliability | Withheld until the study it comes from is published; the setting stands as set. |  |
 | SS2_momentary_lag1_r | diagnostic | T0 | reliability | Withheld until the study it comes from is published; the setting stands as set. |  |
 | SS3_item_stability_r | diagnostic | T0 | reliability | Withheld until the study it comes from is published; the setting stands as set. |  |
@@ -361,7 +363,7 @@ The constants the model's results lean on most come first.
 | T1_pass_share | diagnostic | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |  |
 | TREP0_same_day_repeat_adv | diagnostic | T0 | reliability | as TREP1_same_day_repeat_adv |  |
 | TREP1_same_day_repeat_adv | diagnostic | T0 | reliability | Internal: diag/row28_data.py (fix-queue row 28, pre-registered an earlier commit, read 20 Nov 2026): the programme's own analysis of EdNet KT1 (Riiid; Choi et… |  |
-| Z1_answer_test | diagnostic | T0 | reliability | Bastani et al. 2025 (PR l.85) |  |
+| Z1_answer_test | diagnostic | T0 | unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Bastani et al. 2025 (PR l.85) |  |
 | persistence_1y | diagnostic | T0 | reliability | Chetty, R., Friedman, J. N., & Rockoff, J. E. (2014). Measuring the impacts of teachers II: Teacher value-added and student outcomes in adulthood. American Eco… |  |
 
 ## Give a target a fingerprint
