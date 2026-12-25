@@ -228,10 +228,11 @@ theorem pairs_differ_by_parity {μ ν : Law3} (h01 : ∀ x y, m01 μ x y = m01 �
   have a00 := h01 false false
   have a01 := h01 false true
   have a10 := h01 true false
+  have a11 := h01 true true
   have b01 := h02 false true
   have c01 := h12 false true
   have c10 := h12 true false
-  simp only [m01, m02, m12] at a00 a01 a10 b01 c01 c10
+  simp only [m01, m02, m12] at a00 a01 a10 a11 b01 c01 c10
   intro x y z
   cases x <;> cases y <;> cases z <;> simp [parity] <;> linarith
 
