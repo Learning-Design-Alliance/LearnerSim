@@ -1,0 +1,252 @@
+{
+ "checks": 48,
+ "failed": [],
+ "floors": {
+  "floor 1 (verdict rules)": [
+   {
+    "check": "isolates plant: .05",
+    "ok": true,
+    "detail": "x ISOLATES IN BAND (expected where requests rise; not support for the mechanism)"
+   },
+   {
+    "check": "isolates plant: .16",
+    "ok": true,
+    "detail": "x ISOLATES STILL ABOVE"
+   },
+   {
+    "check": "isolates plant: .01",
+    "ok": true,
+    "detail": "x ISOLATES BELOW THE BAND"
+   },
+   {
+    "check": "isolates plant: mean exactly .10",
+    "ok": true,
+    "detail": "x ISOLATES NOT SETTLED"
+   },
+   {
+    "check": "isolates plant: mean .095, interval over the edge",
+    "ok": true,
+    "detail": "x ISOLATES NOT SETTLED"
+   },
+   {
+    "check": "isolates plant: six seeds use t at 5 degrees of freedom",
+    "ok": true,
+    "detail": "x ISOLATES IN BAND (expected where requests rise; not support for the mechanism)"
+   },
+   {
+    "check": "requests plant: 24 more",
+    "ok": true,
+    "detail": "x RAISES PEER REQUESTS"
+   },
+   {
+    "check": "requests plant: 24 fewer (an unsigned rule would call it a rise)",
+    "ok": true,
+    "detail": "x LOWERS PEER REQUESTS"
+   },
+   {
+    "check": "requests plant: the same",
+    "ok": true,
+    "detail": "x PEER REQUESTS NOT SHOWN TO MOVE"
+   },
+   {
+    "check": "calibration plant: 2.5 named",
+    "ok": true,
+    "detail": "x ON CALIBRATION"
+   },
+   {
+    "check": "calibration plant: 1.5 named",
+    "ok": true,
+    "detail": "x OFF CALIBRATION"
+   },
+   {
+    "check": "calibration plant: 3.6 named",
+    "ok": true,
+    "detail": "x OFF CALIBRATION"
+   },
+   {
+    "check": "practice plant: unchanged",
+    "ok": true,
+    "detail": "x KEEPS PRACTICE ACCURACY"
+   },
+   {
+    "check": "practice plant: practice accuracy .70",
+    "ok": true,
+    "detail": "x MOVES PRACTICE ACCURACY"
+   },
+   {
+    "check": "practice plant: practice accuracy .91",
+    "ok": true,
+    "detail": "x MOVES PRACTICE ACCURACY"
+   },
+   {
+    "check": "practice plant: first attempts .04 lower",
+    "ok": true,
+    "detail": "x MOVES PRACTICE ACCURACY"
+   },
+   {
+    "check": "practice plant: first attempts .04 higher is kept (the margin is one-sided)",
+    "ok": true,
+    "detail": "x KEEPS PRACTICE ACCURACY"
+   },
+   {
+    "check": "practice plant: first attempts exactly .01 lower",
+    "ok": true,
+    "detail": "x PRACTICE ACCURACY NOT SETTLED"
+   },
+   {
+    "check": "practice plant: practice accuracy at the range's edge",
+    "ok": true,
+    "detail": "x PRACTICE ACCURACY NOT SETTLED"
+   },
+   {
+    "check": "fall-back plant: release outside the range, candidate unchanged",
+    "ok": true,
+    "detail": "x KEEPS PRACTICE ACCURACY (paired, this study's definition)"
+   },
+   {
+    "check": "fall-back plant: definition not reproduced, practice .03 higher",
+    "ok": true,
+    "detail": "x MOVES PRACTICE ACCURACY (paired, this study's definition)"
+   },
+   {
+    "check": "fall-back plant: first attempts .03 lower",
+    "ok": true,
+    "detail": "x MOVES PRACTICE ACCURACY (paired, this study's definition)"
+   },
+   {
+    "check": "fall-back plant: exactly .01",
+    "ok": true,
+    "detail": "x PRACTICE ACCURACY NOT SETTLED"
+   },
+   {
+    "check": "final plant: all five hold",
+    "ok": true,
+    "detail": "x PASSES"
+   },
+   {
+    "check": "final plant: the paired practice form also passes",
+    "ok": true,
+    "detail": "x PASSES"
+   },
+   {
+    "check": "final plant: off calibration and a target out",
+    "ok": true,
+    "detail": "x FAILS: OFF CALIBRATION; TAKES TARGETS OUT OF BAND"
+   },
+   {
+    "check": "final plant: isolates still above",
+    "ok": true,
+    "detail": "x FAILS: ISOLATES STILL ABOVE"
+   },
+   {
+    "check": "final plant: below the band",
+    "ok": true,
+    "detail": "x FAILS: ISOLATES BELOW THE BAND"
+   },
+   {
+    "check": "final plant: requests fall",
+    "ok": true,
+    "detail": "x FAILS: LOWERS PEER REQUESTS"
+   },
+   {
+    "check": "final plant: practice moves",
+    "ok": true,
+    "detail": "x FAILS: MOVES PRACTICE ACCURACY"
+   },
+   {
+    "check": "final plant: isolates open",
+    "ok": true,
+    "detail": "x NOT SETTLED"
+   },
+   {
+    "check": "final plant: requests not shown to move",
+    "ok": true,
+    "detail": "x NOT SETTLED"
+   },
+   {
+    "check": "final plant: a target lost",
+    "ok": true,
+    "detail": "x NOT SETTLED"
+   },
+   {
+    "check": "overall plant: only a",
+    "ok": true,
+    "detail": "ONLY THE RULE WITHOUT ATT_ETA0 PASSES"
+   },
+   {
+    "check": "overall plant: a and a b",
+    "ok": true,
+    "detail": "BOTH PASS: these outcomes do not tell the rule without ATT_ETA0 from a larger ASK_DT"
+   },
+   {
+    "check": "overall plant: only a b",
+    "ok": true,
+    "detail": "ONLY A LARGER ASK_DT PASSES: a refit with no source"
+   },
+   {
+    "check": "overall plant: a open, a b passes",
+    "ok": true,
+    "detail": "ONLY A LARGER ASK_DT PASSES: a refit with no source"
+   },
+   {
+    "check": "overall plant: all fail",
+    "ok": true,
+    "detail": "NO CANDIDATE PASSES"
+   },
+   {
+    "check": "overall plant: one open, none passes",
+    "ok": true,
+    "detail": "NOT SETTLED"
+   }
+  ],
+  "floor 2 (leave rule)": [
+   {
+    "check": "code-corrections study.py floor()",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "the leave rule at 8 seeds, at least 6: same, leaves, enters, lost",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "the leave rule at 4 seeds, at least 4: same, leaves, enters, lost",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "floor 3 (held-out refusal)": [
+   {
+    "check": "the clean record passes",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "planted: a pair count is refused",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "planted: the same count under the patterns key is refused",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "planted: a held-out key among the targets is refused",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "planted: a sweep over thresholds is refused",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "no held-out key among the registry targets stored",
+    "ok": true,
+    "detail": ""
+   }
+  ]
+ }
+}

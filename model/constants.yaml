@@ -18354,6 +18354,26 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'added off 4 Dec 2026; release base 0.220698 (D0064)'
+- name: ASK_NO_ETA0
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: 'what the help-ask rule judges; 0: off, the chance of answering as attempted (with ATT_ETA0); 1: the same chance with ATT_ETA0 taken off, for the ask rule only'
+  match:
+    verdict: n/a
+    reason: a switch has no source number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Entered 25 Dec 2026 with the switch, for experiments/ask-rule. Not fitted; no band; not adopted. Off, outputs are byte-identical (checks/test_ask_no_eta0.py). On, no draw is added; the answer, the rapid-guess rule and the confidence in a corrected error still read the chance with ATT_ETA0. No source says which chance a learner judges when deciding to ask.'
 - name: IL_D1
   value: 1
   role: structural

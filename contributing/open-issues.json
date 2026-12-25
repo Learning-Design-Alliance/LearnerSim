@@ -151,7 +151,7 @@
    "next_rung": "C3",
    "focus_score": 264,
    "blockers": "C3: M4N_isolates (diagnostic, off-age) reads .144 against [.02, .10] (checks/reference/release-base-n500-seed0.json); the cause is that D0064 lowered peer requests (experiments/isolates-cause/README.md: .161 on the release, .031 with its constants put back, 12 seeds of the fast world): ATT_ETA0 raises judged success, so learners ask less, and ASK_DT brings back only part. C4: no help-nomination d…",
-   "next_step": "a registered study that brings peer requests back without undoing D0064's practice accuracy: a larger ASK_DT, or a judged chance of success that leaves ATT_ETA0 out, with practice accuracy and the help-seeking targets read; then narrow the M4 band to the mean's uncertainty"
+   "next_step": "a registered study of a change to who asks, not only how often: a larger ASK_DT, or a judged chance of success that leaves ATT_ETA0 out (ASK_NO_ETA0, off), brings M4N_isolates into band and takes H1_top out (experiments/ask-rule/README.md); not tried: HELP_PROP, PEER_SHARE, the count threshold M4_C. Then narrow the M4 band to the mean's uncertainty"
   },
   {
    "id": "mechanism-rung/coupling",

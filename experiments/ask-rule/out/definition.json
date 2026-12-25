@@ -1,0 +1,9 @@
+{
+ "arm": "release",
+ "seed": 0,
+ "n_learners": 500,
+ "practice_acc": 0.7789730469748386,
+ "first_acc": 0.7394593207563308,
+ "attempts": 1975845,
+ "first_attempts": 374122
+}

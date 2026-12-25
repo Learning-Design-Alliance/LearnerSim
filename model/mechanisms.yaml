@@ -6161,9 +6161,10 @@ mechanisms:
         level: target
         rival: band is single-class range, harness a mean (FLAGS.yaml)
       next_step:
-        action: 'a registered study that brings peer requests back without undoing D0064''s practice accuracy: a larger
-            ASK_DT, or a judged chance of success that leaves ATT_ETA0 out, with practice accuracy and the help-seeking
-            targets read; then narrow the M4 band to the mean''s uncertainty'
+        action: 'a registered study of a change to who asks, not only how often: a larger ASK_DT, or a judged chance of
+            success that leaves ATT_ETA0 out (ASK_NO_ETA0, off), brings M4N_isolates into band and takes H1_top out
+            (experiments/ask-rule/README.md); not tried: HELP_PROP, PEER_SHARE, the count threshold M4_C. Then narrow
+            the M4 band to the mean''s uncertainty'
         rung_it_reaches: C3
         horizon: weeks
         needs_people: none
