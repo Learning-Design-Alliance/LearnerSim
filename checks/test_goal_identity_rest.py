@@ -14,14 +14,15 @@ ENGAGE       engagement = half the mastery goal + half logit(belonging), means o
 EXPLAIN      which able friend explains. As shipped: the friend's mastery goal above 0, and no draw. EXPLAIN_GOAL_SCALE s: with chance
              s (goal above 0) + (1 - s) EXPLAIN_RATE. EXPLAIN_PROB 1: with chance sigmoid(logit(EXPLAIN_RATE) - s EXPLAIN_PAP_W z), z the
              friend's performance goal in SDs of the cohort; the mastery goal is not read. A friend without the component automatic never.
+             The goals are those of the question's subject (shown in maths and in science); the draws come from a stream of the world's own seed.
 SKIP2        SKIP_FORM 2: the skip logit is the goal-only logit, less belonging's and value's terms, plus
              s SKIP_PAV (2 (V (1 - p) - P p) - V) + SKIP_K (-z of value - z of day state) / sqrt 2, p yesterday's accuracy in the subject.
 CLIMATE      the pull of the class climate on M, P and V is GOAL_CLIMATE (2 sigmoid(2 identity) - 1/2) of the distance: identities that
              give -1/2 (away from the climate), 0, 1/2, 1 and 3/2 of GOAL_CLIMATE, by learner and by subject, in two classes.
 IDENTITY     effort gains IDC x (identity - the cohort's mean) x (yesterday's share wrong - the cohort's mean) (V8E4, as shipped), and
-             IDC x identity x yesterday's share wrong in the older form (V8E4 0).
-CUT          the off states. ABL_GOALS_CUT 1: every able friend explains whatever any goal is, on no draw, and engagement is half
-             logit(belonging). ABL_BELONGING_CUT 1: identity is built at 0 and stays, engagement is half the goal, and the pull is
+             IDC x identity x yesterday's share wrong in the older form (V8E4 0). The means are the cohort's when only some learners practise.
+CUT          the off states. ABL_GOALS_CUT 1: every able friend explains whatever any goal is, on no draw, unless they pass on a wrong
+             idea, and engagement is half logit(belonging). ABL_BELONGING_CUT 1: identity is built at 0 and stays, engagement is half the goal, and the pull is
              GOAL_CLIMATE for every learner whatever the identity array holds.
 FAULTS       each fault planted in world.py's source fails at least one of the above; an unchanged copy passes them all.
 
@@ -247,34 +248,43 @@ class Own:
 ASKERS, FRIENDS = np.arange(6), np.arange(6, 12)
 
 
-def asked(M, u, **const):
+def asked(M, u, d=None, trap=False, **const):
     """Six learners each ask their one friend about the first maths component. Friends 6 to 10 have it automatic (.8 of the limit), friend
     11 has not (.7). Mastery goals: +.3 for friends 6, 7, 10 and 11, -.3 for 8 and 9, each as a lasting part and a state of opposite
     sign; every asker has the opposite of their friend's. Performance goals are 3 and -1 by turns over the cohort: mean 1, SD 2.
+    d: another subject in place of maths, whose goals then say the opposite. trap: friends 6 and 8 hold the item's wrong idea and pass it on.
     Returns who explained, and how many times the stream of its own was drawn from."""
     for k, v in dict(HELP_PROP=1e9, PEER_SHARE=1.0, RG0=-50.0, **const).items():
         setattr(M, k, v)
     judged, M.judged = M.judged, lambda w_, i, d, p: np.zeros(len(i))  # everyone thinks they will fail, and asks
     try:
         w = world(M)
-        k = M.comp(M.MATHS, 0)
+        d = M.MATHS if d is None else d
+        k = M.comp(d, 0)
         w.friends[:] = -1
         w.friends[ASKERS, 0] = FRIENDS
         w.theta[:, k] = .5 * w.limit()[:, k]
         w.theta[FRIENDS, k] = np.array([.8, .8, .8, .8, .8, .7]) * w.limit()[FRIENDS, k]
         w.goal_trait[:], w.goal_state[:] = 0, 0
+        if d != M.MATHS:
+            w.goal_trait[FRIENDS, M.MATHS, M.MAP] = -np.array([.3, .3, -.3, -.3, .3, .3])
+            w.goal_trait[:, M.MATHS, M.PAP] = np.where(ALL % 2 == 0, -7, 5)
         mastery = np.array([.3, .3, -.3, -.3, .3, .3])
         for who, sign in ((FRIENDS, 1), (ASKERS, -1)):
-            w.goal_trait[who, M.MATHS, M.MAP], w.goal_state[who, M.MATHS, M.MAP] = -.2 * sign * mastery / .3, .5 * sign * mastery / .3
-        w.goal_trait[:, M.MATHS, M.PAP], w.goal_state[:, M.MATHS, M.PAP] = np.where(ALL % 2 == 0, 4, -2), np.where(ALL % 2 == 0, -1, 1)
+            w.goal_trait[who, d, M.MAP], w.goal_state[who, d, M.MAP] = -.2 * sign * mastery / .3, .5 * sign * mastery / .3
+        w.goal_trait[:, d, M.PAP], w.goal_state[:, d, M.PAP] = np.where(ALL % 2 == 0, 4, -2), np.where(ALL % 2 == 0, -1, 1)
         w.game_disp[:], w.harv_disp[:] = -99, -99
-        w.item_trap[:] = False
+        w.item_trap[:] = trap
         w.readout_u[:] = 1.0
+        if trap:
+            w.prim_of = np.where(np.arange(len(w.prim_of)) == k, 0, w.prim_of)  # a wrong idea about this component
+            w.prim[:] = 0.0
+            w.prim[[6, 8]], w.readout_u[[6, 8]] = .5, 0.0
         w.day = M.SUMMER_AT
         w.rng = Same(np.random.PCG64(1))
         w.rng.u = np.full(6, .5)
         w._explain_rng = own = Own(u)
-        M.attempt(w, ASKERS, M.MATHS, np.full(6, k), np.full(6, -1), tau=np.zeros(6))
+        M.attempt(w, ASKERS, d, np.full(6, k), np.full(6, -1), tau=np.zeros(6))
         assert (w.log["ask"][-1] == 2).all(), "a request did not reach a friend"
         return (w.log["help"][-1] == 1).tolist(), own.calls  # an explanation is logged as a hint; an answer handed over is not
     finally:
@@ -296,6 +306,14 @@ def explain(M):
     assert asked(M, [.4075, .6230, .4077, .6228, .4075, 0], EXPLAIN_PROB=1) == ([T, F, F, T, T, F], 1)
     # at s .5 the step is .219: sigmoid(-.154978141) = .461332827 and sigmoid(.283021859) = .570286917
     assert asked(M, [.4612, .5704, .4614, .5702, .4612, 0], EXPLAIN_PROB=1, EXPLAIN_GOAL_SCALE=.5) == ([T, F, F, T, T, F], 1)
+    assert asked(M, [0] * 6, d=M.SCIENCE) == ([T, T, F, F, T, F], 0)                       # the subject's own goals, not those in maths
+    assert asked(M, [.4075, .6230, .4077, .6228, .4075, 0], d=M.SCIENCE, EXPLAIN_PROB=1) == ([T, F, F, T, T, F], 1)
+    w = world(M)
+    w.seed = 3
+    M._explain_draw(w, FRIENDS, M.MATHS, np.ones(6, bool), M.goals(w, FRIENDS, M.MATHS), .5)
+    want = np.random.default_rng([3, 7412])
+    want.random(6)
+    assert w._explain_rng.bit_generator.state == want.bit_generator.state, "not one uniform a friend from the stream [seed, 7412]"
 
 
 # ------------------------------------------------------------------------------------------------------------ skipping
@@ -367,7 +385,7 @@ class Quiet:
         return getattr(self.rng, k)
 
 
-def tau(M, ident):
+def tau(M, ident, who=ALL):
     d = M.SCIENCE
     w = world(M)
     w.ident[:] = 3 * (ALL % 2 == 1)[:, None]  # the other subjects say the opposite, and more
@@ -375,7 +393,7 @@ def tau(M, ident):
     w.yesterday_acc[:] = .2
     w.yesterday_acc[:, d] = np.where(ALL < 6, .9, .5)  # .1 and .5 wrong: mean .3
     w.rng = Quiet(w.rng)
-    return M.effort(w, ALL, d)
+    return M.effort(w, who, d)
 
 
 def identity(M):
@@ -383,6 +401,8 @@ def identity(M):
     # identity 1 or 0, mean .5: .4 x (+.5 or -.5) x (-.2 or +.2)
     assert near(tau(M, even * 1.0) - tau(M, .5), np.where(even == first, -.04, .04))
     assert near(tau(M, 7.0), tau(M, .5))                                # the same identity for everyone moves nobody
+    some = np.array([0, 2, 7])                                          # the first two have identity 1, all three are compared with everyone
+    assert near(tau(M, even * 1.0, some) - tau(M, .5, some), [-.04, -.04, -.04])
     M.V8E4 = 0
     assert near(tau(M, even * 1.0) - tau(M, 0.0), np.where(even, np.where(first, .04, .2), 0))  # .4 x 1 x .1 or .5
 
@@ -392,6 +412,7 @@ def cut(M):
     M.ABL_GOALS_CUT = 1
     for const in ({}, dict(GOAL_SCALE_GB=0.0), dict(EXPLAIN_PROB=1), dict(EXPLAIN_GOAL_SCALE=.5), dict(ABL_GOALS=1)):
         assert asked(M, [.999] * 6, **const) == ([T, T, T, T, T, F], 0), const         # every able friend, on no draw
+    assert asked(M, [.999] * 6, trap=True) == ([F, T, F, T, T, F], 0)                  # but not one who passes on a wrong idea
     for const in ({}, dict(GOAL_SCALE_GB=0.0), dict(AE_SRC=1), dict(AE_PAP=1), dict(ABL_GOALS=1)):
         assert near(engaged(M, belong=True, **const), BEL), const                      # half logit(belonging) and nothing of the goal
     M.ABL_GOALS_CUT, M.ABL_BELONGING_CUT = 0, 1
@@ -480,6 +501,10 @@ FAULTS = {
     "explaining: as shipped, a draw at the rate": [("(s_ex == 1 and not EXPLAIN_PROB):", "False:")],
     "explaining: the off state keeps the goal": [("            if ABL_GOALS_CUT:  # ablation: no goal decides who explains\n", "            if False:\n")],
     "explaining: the off state lets anyone explain": [("                explains = ~passes & (frac_h > auto_at(ROLE_AUTO_BEHAV))\n            elif", "                explains = ~passes\n            elif")],
+    "explaining: the off state lets a friend who passes on a wrong idea explain": [("                explains = ~passes & (frac_h > auto_at(ROLE_AUTO_BEHAV))\n            elif", "                explains = frac_h > auto_at(ROLE_AUTO_BEHAV)\n            elif")],
+    "explaining: the friend's goal in maths, whatever the subject": [("if ABL_GOALS else best, d)", "if ABL_GOALS else best, MATHS)")],
+    "explaining: performance compared with the cohort's in maths": [("d)[:, PAP]\n        zp", "MATHS)[:, PAP]\n        zp")],
+    "explaining: one stream for every world": [("np.random.default_rng([int(w.seed), 7412])", "np.random.default_rng([0, 7412])")],
     "skipping, form 2: avoidance and performance swapped": [(FORM2, FORM2.replace("g[:, PAV] * (1 - p) - g[:, PAP] * p", "g[:, PAP] * (1 - p) - g[:, PAV] * p"))],
     "skipping, form 2: performance raises it": [(FORM2, FORM2.replace("- g[:, PAP] * p", "+ g[:, PAP] * p"))],
     "skipping, form 2: avoidance not taken off again": [(FORM2, FORM2.replace(" - g[:, PAV]) + SKIP_K", ") + SKIP_K"))],
@@ -490,6 +515,8 @@ FAULTS = {
     "skipping, form 2: over root 3": [(FORM2, FORM2.replace("np.sqrt(2)", "np.sqrt(3)"))],
     "effort: identity not from the cohort's mean": [(CENTRED, CENTRED.replace("(ident[idx] - ident.mean())", "ident[idx]"))],
     "effort: difficulty not from the cohort's mean": [(CENTRED, CENTRED.replace("(diff[idx] - diff.mean())", "diff[idx]"))],
+    "effort: identity from the mean of those practising": [(CENTRED, CENTRED.replace("ident.mean()", "ident[idx].mean()"))],
+    "effort: difficulty from the mean of those practising": [(CENTRED, CENTRED.replace("diff.mean()", "diff[idx].mean()"))],
     "effort: the identity term's sign turned": [(CENTRED, CENTRED.replace("+ IDC", "- IDC"))],
     "effort: identity from maths": [("ident, diff = w.ident[:, d], 1 - w.yesterday_acc[:, d]", "ident, diff = w.ident[:, MATHS], 1 - w.yesterday_acc[:, d]")],
     "effort: yesterday's share right": [("ident, diff = w.ident[:, d], 1 - w.yesterday_acc[:, d]", "ident, diff = w.ident[:, d], w.yesterday_acc[:, d]")],

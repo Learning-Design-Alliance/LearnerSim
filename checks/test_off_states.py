@@ -1,4 +1,4 @@
-"""Eight mechanisms switched off, two of them in two ways, each compared with the code that does not have the mechanism's term: a whole
+"""Eight mechanisms switched off, three of them in two ways, each compared with the code that does not have the mechanism's term: a whole
 run, byte for byte.
 
 For each mechanism the same short world is run twice. Once on world.py as it is, with the mechanism's off state set. Once on a copy of
@@ -31,6 +31,8 @@ KEEPS     the off state is the code without the term only when the cut leaves in
           peer-help-networks      clean_switches no_peers               the draw for asking a friend is still made
           discrimination          clean_switches no_confusion (new:     the confusion draw is still made; discrimination is still
                                   ABL_CONFUSE 1)                        kept, and is the only array that differs without it
+          discrimination, with sequential attention  ABL_CONFUSE 1, IL_D2 0 (two settings, no arm of their own)   the confusion draw;
+                                  sequential attention's gain and growth are gone, and discrimination is still kept, unread
 ALSO      lesson-attachment with LESSON_PREP 0 as well (the registry's null: prep 1) equals the cut with prep taken out too.
           discrimination: SIM_MAX 0 (no_discrimination) is not the code without confusion, and sets every dissimilarity read by
           sequential attention to 1; ABL_CONFUSE leaves them as drawn. At ABL_CONFUSE 0 the run is that of the code before the switch.
@@ -214,6 +216,10 @@ UNKEPT = ((KEPT, "            pass\n"), (NOW, "            pass\n"))
 NO_ATTR = dict(AB_BETA=0.0, AB_PAV=0.0, HELP_TAU=0.0, EFF_TAU=0.0, EXT_VAL=0.0, Q_AB=0.0)
 NO_BEL = dict(BEL_SKIP=0.0, PROT_K=0.0, BS_TEACH=0.0, BS_PEER=0.0, BS_REC=0.0, BS_STEREO=0.0, ABL_BELONGING=1)
 NO_BEL_READS = dict(BEL_SKIP=0.0, PROT_K=0.0, BS_TEACH=0.0, BS_PEER=0.0, BS_REC=0.0, BS_STEREO=0.0, ABL_BELONGING_CUT=1)
+# sequential attention (IL_D2): its gain in practice and in tests, and how commonality grows; the array is kept, at 0
+D2_CUT = (("    eta_d2 = np.where(is_short, d2_eta(w, idx, k_c), 0.0) if IL_D2 else None\n", ""),
+          ("        if IL_D2:\n            eta = eta + eta_d2\n", ""), ("    if IL_D2:\n        eta = eta + d2_eta_grid(w, k)\n", ""),
+          (piece("        if IL_D2 and learn:  # a same-kind run builds the component's commonality\n", "= r0 + D2_G * (1 - r0)\n"), ""))
 # name: (the off state, the cut it equals, {what the off state keeps: the cut without it}, where the off state is defined[, days])
 CASES = {
     "cognitive-load": (dict(GAMMA_R=0.0, GAMMA_L=0.0), LOAD, {}, None),
@@ -228,6 +234,8 @@ CASES = {
                             "engagement keeps the cohort's mean belonging": BEL_PLAIN + ID_MEAN + AE_NONE}, "no_belonging"),
     "goals-behaviour, nothing left": (dict(GOAL_SCALE_GB=0.0, ABL_GOALS_CUT=1), GOALS_CUT, {}, "no_goal_reads"),
     "belonging-identity, nothing left": (NO_BEL_READS, BEL_CUT, {}, "no_belonging_reads"),
+    "discrimination, with sequential attention": (dict(ABL_CONFUSE=1, IL_D2=0), CONF_DRAW + D2_CUT,
+                                                  {"the confusion draw": CONF_NONE + D2_CUT}, None),
     "peer-help-networks": (dict(PEER_SHARE=0.0, ABL_PEERS=1), PEERS_PLAIN + ASK_DRAW,
                            {"the draw for asking a friend": PEERS_PLAIN + ASK_NONE}, "no_peers"),
     "discrimination": (dict(ABL_CONFUSE=1), CONF_DRAW, {"the confusion draw": CONF_NONE, "discrimination is still kept": CONF_DRAW + UNKEPT},
@@ -245,6 +253,7 @@ FAULTS = {
     "belonging-identity, nothing left": ("ABL_BELONGING_CUT", ("    if ABL_BELONGING_CUT:  # ablation: no belonging term in engagement\n", "    if False:\n")),
     "peer-help-networks": ("ABL_PEERS", ("(w.rng.random(n) < PEER_SHARE)\n", "(w.rng.random(n) < 0.4)\n")),
     "discrimination": (None, (SWITCH_T, "")),
+    "discrimination, with sequential attention": ("IL_D2", ("    if IL_D2:\n        eta = eta + d2_eta_grid(w, k)\n", "    eta = eta + .05\n")),
 }
 
 
@@ -482,4 +491,4 @@ if __name__ == "__main__":
     test_nothing_left()
     test_reached()
     test_faults()
-    print("OFF STATES: PASS (five equal the code without the term; five equal it only with what is listed kept; every planted fault caught)")
+    print("OFF STATES: PASS (five equal the code without the term; six equal it only with what is listed kept; every planted fault caught)")

@@ -259,7 +259,8 @@ def common(M):
     cases = [(2, 0, {}, .05), (5, 0, {}, 0), (2, 1, {}, 0), (-1, 0, {}, 0), (2, 0, dict(learn=False), 0),
              (2, 0, dict(k_short=np.array([-1]), e_comp=np.array([0])), 0),          # a task that combines components
              (0, 0, dict(k_short=np.array([-1]), e_comp=np.array([0])), 0),          # the same, after the subject's first component
-             (2, 0, dict(cued=n > 0), .05), (2, 0, dict(support=HANDED * n), .05), (2, 0, dict(tau=-9 * n), .05)]
+             (2, 0, dict(cued=n > 0), .05), (2, 0, dict(support=HANDED * n), .05), (2, 0, dict(tau=-9 * n), .05),
+             (2, 0, dict(support=W.HINT * n), .05)]
     for last, ago, kw, want in cases:
         w = world(M)
         w.d2_r[:] = .5
@@ -268,6 +269,11 @@ def common(M):
         expect[0, a] += want
         one(M, w, a, [.5], **kw)
         assert near(w.d2_r, expect), (last, ago, kw, w.d2_r[0, :4])
+    w = world(M)
+    w.day = 3  # the first week of the first year
+    after(M, w, a)
+    one(M, w, a, [.5])
+    assert near(w.d2_r[0, a], .1)
     w = world(M)  # gamed: the learner clicks through, and the run still counts
     after(M, w, a)
     w.gaming[:] = 50
@@ -301,7 +307,9 @@ def unlike(M):
     assert near(M.d2_dissim(w, np.array([0, 1, 2, 3, 6, 7, 8])), [.25, .25, .2, .2, .5, .5, .7])
     M.D1_SIM_MAX = 2.0
     assert near(M.d2_dissim(w, np.array([2, 0])), [.6, .625])
-    M.D1_SIM_MAX = 1.0
+    M.D1_SIM_MAX, M.IL_D1 = 1.0, 0
+    assert near(M.d2_dissim(w, np.array([1, 6])), [-.25, 1 / 6])  # the older form's scale tops at SIM_MAX .6: 1 - .75 / .6, 1 - .5 / .6
+    M.IL_D1 = 1
     w.d2_r[4, 2], w.d2_r[4, 3], w.d2_r[5, 2] = .5, .9, .7
     assert near(M.d2_eta(w, np.array([4, 4, 5, 6]), np.array([2, 3, 2, 2])), [.05, .09, .07, 0])  # .5 x r x .2
     assert near(M.d2_eta_grid(w, np.array([[2, 3]] * 4 + [[2, 3], [3, 2]] + [[2, 2]] * (N - 6)))[3:7], [[0, 0], [.05, .09], [0, .07], [0, 0]])
@@ -350,6 +358,8 @@ def gain(M):
     assert near(at(1, r=.5), at(1, more=.1), 1e-10)                                       # .5 x .5 x .4
     assert near(at(0, r=.8, sim=[(0, .75)]), at(0, more=.1, sim=[(0, .75)]), 1e-10)       # .5 x .8 x .25
     assert near(at(7, r=.4, sim=[(6, .5), (7, .9)]), at(7, more=.1, sim=[(6, .5), (7, .9)]), 1e-10)   # .5 x .4 x .5
+    for kw in (dict(fmt="mc"), dict(cued=None), dict(cued=np.zeros(1, bool)), dict(help_ok=True)):  # multiple choice, not announced, help at hand
+        assert np.abs(at(2, more=.05, **kw) - at(2, **kw)).max() > 1e-4 and near(at(2, r=.5, **kw), at(2, more=.05, **kw), 1e-10), kw
     M.D1_SIM_MAX = 2.0
     assert near(at(2, r=.5), at(2, more=.15), 1e-10)                                      # .5 x .5 x .6
     M.D1_SIM_MAX = 1.0
@@ -370,13 +380,15 @@ class Watched(np.random.Generator):
 
 
 def gain_test(M):
-    def chances(r, offset=0.0):
+    def chances(r, offset=0.0, d=M.MATHS, fmt="cr"):
         w = world(M)
         w.f_m[:] = 9.0
         w.d2_r[:] = r
+        if d != M.MATHS:  # the same pairs in the other subject
+            w.sim[M.comp(d, 1)], w.sim[M.comp(d, 2)] = w.sim[1], w.sim[2]
         w.rng = Watched(np.random.PCG64(1))
         Shown.seen = []
-        _, k = M.test_score(w, M.MATHS, n_items=36, comps=[1, 2, 3], fmt="cr", raw=True, select=False, offset=offset)
+        _, k = M.test_score(w, d, n_items=36, comps=[M.comp(d, j) for j in (1, 2, 3)], fmt=fmt, raw=True, select=False, offset=offset)
         assert len(Shown.seen) == 1, "the test no longer compares one draw a question with its chance"
         return Shown.seen[0], k
     none = np.zeros((N, W.K))
@@ -386,6 +398,10 @@ def gain_test(M):
     r[:, 1], r[:, 2], r[:, 3], r[:, 4] = .25, .5, .5, .9      # .5 x .25 x .4 and .5 x .5 x .2: .05 logits on each of the three
     easier = chances(none, -.05)[0]
     assert np.abs(easier - plain).min() > 1e-5 and near(chances(r)[0], easier, 1e-10)
+    there = np.roll(r, M.comp(M.SCIENCE, 0), 1)                 # the same in science, and in multiple choice
+    for grown, kw in ((there, dict(d=M.SCIENCE)), (r, dict(fmt="mc"))):
+        more = chances(none, -.05, **kw)[0]
+        assert np.abs(more - chances(none, **kw)[0]).max() > 1e-4 and near(chances(grown, **kw)[0], more, 1e-10), kw
     one_row = none.copy()
     one_row[3] = r[3]
     got = chances(one_row)[0]
@@ -458,6 +474,11 @@ FAULTS = {
         "commonality grows without learning": [("        if IL_D2 and learn:", "        if IL_D2:")],
         "commonality not on a guess": [(RUN_, RUN_.replace("is_short & ", "is_short & ~guess & "))],
         "commonality not on an announced item": [(RUN_, RUN_.replace("is_short & ", "is_short & ~np.asarray(cued) & "))],
+        "commonality not after a hint": [(RUN_, RUN_ + " & (support != HINT)")],
+        "commonality not in the first year": [(RUN_, RUN_ + " & (w.day >= SUMMER_AT)")],
+        "the gain on constructed answers only": [("np.where(is_short, d2_eta(w, idx, k_c), 0.0) if IL_D2", "np.where(is_short & ~mc, d2_eta(w, idx, k_c), 0.0) if IL_D2")],
+        "the gain on announced items only": [("np.where(is_short, d2_eta(w, idx, k_c), 0.0) if IL_D2", "np.where(is_short & (cued is not None), d2_eta(w, idx, k_c), 0.0) if IL_D2")],
+        "the gain only where no help is at hand": [("np.where(is_short, d2_eta(w, idx, k_c), 0.0) if IL_D2", "np.where(is_short & (not help_ok), d2_eta(w, idx, k_c), 0.0) if IL_D2")],
         "the gain left out of practice": [("            eta = eta + eta_d2\n", "            pass\n")],
         "the gain taken away in practice": [("            eta = eta + eta_d2\n", "            eta = eta - eta_d2\n")],
         "the gain on tasks that combine components": [("np.where(is_short, d2_eta(w, idx, k_c), 0.0) if IL_D2", "d2_eta(w, idx, np.maximum(k_c, 2)) if IL_D2")],
@@ -474,6 +495,8 @@ FAULTS = {
         "announced items mistaken": [("    if select:\n", "    if True:\n")],
         "a test trains discrimination": [("        confused = w.rng", "        w.discrim += D1_G\n        confused = w.rng")],
         "a test builds commonality": [("        eta = eta + d2_eta_grid(w, k)\n", "        eta = eta + d2_eta_grid(w, k)\n        w.d2_r += D2_G * (1 - w.d2_r)\n")],
+        "the gain in tests on constructed answers only": [("    if IL_D2:\n        eta = eta + d2_eta_grid", "    if IL_D2 and fmt == \"cr\":\n        eta = eta + d2_eta_grid")],
+        "the gain in tests in maths only": [("    if IL_D2:\n        eta = eta + d2_eta_grid", "    if IL_D2 and d == MATHS:\n        eta = eta + d2_eta_grid")],
         "the gain left out of tests": [("        eta = eta + d2_eta_grid(w, k)\n", "        pass\n")],
         "the gain taken away in tests": [("        eta = eta + d2_eta_grid(w, k)\n", "        eta = eta - d2_eta_grid(w, k)\n")],
         "the gain in tests after the answer's curve": [("        eta = eta + d2_eta_grid(w, k)\n", "        pass\n"),
@@ -483,6 +506,7 @@ FAULTS = {
         "the smaller of the two similarities": [("np.maximum(s_l, s_r)", "np.minimum(s_l, s_r)")],
         "the two similarities added": [("np.maximum(s_l, s_r)", "(s_l + s_r)")],
         "similarity not over the top of its scale": [(" / top", "")],
+        "the older form on the newer scale": [("top = D1_SIM_MAX if IL_D1 else (R101_SIM_MAX if R101 else SIM_MAX)", "top = D1_SIM_MAX")],
         "likeness, not unlikeness": [("return 1 - np.maximum(s_l, s_r) / top", "return np.maximum(s_l, s_r) / top")],
         "the pair on the left ignored": [("s_l = np.where(pos > 0, w.sim[np.maximum(k - 1, 0)], 0.0)", "s_l = 0.0")],
         "the pair on the right ignored": [("s_r = np.where(pos < PER_DOMAIN - 1, w.sim[np.minimum(k, K - 1)], 0.0)", "s_r = 0.0")],
