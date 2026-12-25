@@ -101,7 +101,7 @@ Parameters are set by judgement before the first run (v0) and are not tuned to t
 - Components forget only while unused. The learned gain above a floor shrinks hyperbolically with
   calendar days since the component was last practised or taught, losing half in KC_HALF days (about
   6.5 months: Tatel & Ackerman 2025); the floor is the higher of the starting level and FLOOR_FRAC of the
-  highest level reached. A second process (G9, on by default) fades toward the start; no floor holds it.
+  highest level reached. The v0-v3 flat FORGET per school day is gone.
 - The domain level has no decay of its own; it follows its components. A summer break of SUMMER_DAYS
   calendar days separates the two school years.
 
