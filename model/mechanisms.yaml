@@ -667,7 +667,8 @@ mechanisms:
           two subjects of the other family, near = zs in the paired subject (FAMILY); S, SIGMA, A, C = V8E2_S .57,
           V8E2_SIGMA 2, V8E2_A .4, V8E2_C 0. Fixed point S (own + SIGMA resid - A (far - own) + C (near - own)). resid
           = sqrt(PHI) general + sqrt(PSI) family + sqrt(1 - PHI - PSI) subject, each an AR(1) of V8E2_TAU weeks on its
-          own stream. Once adolescence is started, own is raised by OPT0 - OPT_SLOPE (age - 8.5) (age-development)'
+          own stream. Once adolescence is started, own is raised by OPT0 - OPT_SLOPE (age - 8.5) (age-development)
+          (world.py 1994-2036; near domain from FAMILY 391)'
       sources:
       - term: internal/external and dimensional comparison (far contrast, near assimilation)
         source: Moller & Marsh 2013 (K14); Marsh, Kuyper et al. 2014; Guo et al. 2018 (K53)
@@ -6157,7 +6158,8 @@ mechanisms:
           share. revise, a bare answer held with confidence c'': taken with chance sigmoid(SWITCH_K (c'' - c) - ARG
           share R). _discussion_learning: wrong to right, theta += G_PRACTICE ROLE_GAIN_SOCIAL max(0, 1 - share) and
           misconception x (1 - REFUTE REFUTE_DISC share); right to wrong on a trap question, misconception += MIS_PASS
-          (1 - misconception); the other wording follows by SPILL of the change'
+          (1 - misconception); the other wording follows by SPILL of the change (world.py reason 2087, revise 2095,
+          discuss_pairs 2108-2127, _discussion_learning 2128)'
       sources:
       - term: confidence and reasons
         source: K6 (Laughlin & Ellis 1986; Tudge 1992)
@@ -6487,7 +6489,7 @@ mechanisms:
           exp(psi_class)) when a task class is given, then less 2 (not below 0) with support; tau = .5 value (cohort
           units, mean over the task''s subjects) + .4 pi + state + N(0, DAILY_SD). With a task class a wrong turn has
           chance 1 / (1 + exp(eta)) and costs CASCADE. Score = eta + N(0, .3). weekly_task: psi of class (day // 5)
-          mod 12 rises by G_TASK x rate (G_TASK 0: psi is fixed at entry)'
+          mod 12 rises by G_TASK x rate (G_TASK 0: psi is fixed at entry) (world.py 2457-2488; OCC_PT_SD row 263)'
       sources:
       - term: person x task variance
         source: C-task (generalisability studies; Shavelson, Baxter & Gao 1993 p x r x t x o study)
@@ -6735,7 +6737,8 @@ mechanisms:
           FIT_G gap, value += TV_W support (1 + LOW_W max(0, -z_class)); then, in every subject, value += FRIEND_V
           peer weight (friends'' mean value - value); own standing in self-concept += OPT0 - OPT_SLOPE (age - 8.5).
           new_cycle: theta = theta_start exp(CARRY z(attainment in taught components)). to_middle_school: classes by
-          level plus noise, warmth ~ N(-WARM_DROP, .5), offer AUT_MS, climate moved by CLIM_SHIFT'
+          level plus noise, warmth ~ N(-WARM_DROP, .5), offer AUT_MS, climate moved by CLIM_SHIFT (world.py 805-806,
+          2156-2157)'
       sources:
       - term: stage-environment fit
         source: Eccles et al.; Simmons & Blyth (K5)
