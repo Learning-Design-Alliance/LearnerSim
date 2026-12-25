@@ -379,44 +379,51 @@ is about: real learners may disengage more than the world's, and the reading con
 item "12 logits harder of the same component" is hard to show to be an item of that component. The arms are the
 same learners copied, not random thirds, so the seeds show no arm-sampling noise.
 
-### S6. Against the process rival itself: repairs inside a failed attempt (added after the reviews)
+### S6. Against the process rival itself: repairs inside a failed attempt (added after the reviews; reworked after the final reviews)
 
 **The record's prediction.** "Step-level logs: learning after failed attempts with many repairs exceeds learning
 after failed attempts without; final correctness predicts later performance less than the step trajectory does."
 
-**The two accounts as equations.** A failed attempt at a multi-step task, the answer shown afterwards.
-- Form: its gain is `K x F`, whatever happened inside it. Steps and repairs are not in the model.
-- Process rival: its gain is `K x (g_0 + g_r x repairs)`, `g_r > 0`: a failure with repairs teaches more than one
-  without, and can teach more than a fluent success.
+**What the form says, from the code as it is.** Steps and repairs are not in the model. Two of its lines apply.
+- A multi-step task is a composite item. Its gain does not depend on the outcome: the factor that is the bonus
+  after a recalled success and FAIL_LEARN after a failure is applied to single-component items only, and is 1 for a
+  composite (`attempt()` in world.py). So a failed composite task teaches what a solved one does, whatever happened
+  inside it. The first version's "K x F" for a failed multi-step task was wrong, and so was its .19 (first reviewer).
+- One try at one step is an ordinary attempt at a single-component item: gain `K x a(p)` after a success and
+  `K x F` after a failure, with the answer shown.
 
-**Design.** Multi-step constructed-response tasks on a platform that logs steps. Learners who fail a task are
-assigned at random, attempt by attempt or by learner: **repair** (the first wrong step is flagged and the learner
-tries that step again before the answer is shown) or **no repair** (the answer is shown at once, and the time saved
-goes to an unrelated filler task, so the arms are equal in tasks and in time). Observable: fresh-item check score of
-the component, repair arm minus no-repair arm, in logits, among learners with the same number of failed attempts.
+**Design.** Multi-step constructed-response tasks on a platform that logs steps. After each failed task, at random:
+- **repair**: the first wrong step is flagged and the learner tries that step again, then the answer is shown;
+- **matched step**: the learner tries the same kind of step in a like item (same component, a second try of equal
+  standing), then the answers are shown.
+Both arms therefore make the same number of task attempts and of step attempts on the same component, with the
+answer shown after each. Observable: fresh-item check of the component, repair arm minus matched-step arm, in
+logits, over ten failed tasks.
 
-**Predictions.** Form: **0**. The repair is not a further attempt as the form counts attempts (one first answer to
-one task), so both arms hold the same number of failures with the answer shown. Rival: positive. Its size is not in
-the record. If a repaired failure teaches what a success at one in two does and an unrepaired one what the form's
-failure does, ten failed attempts differ by **+.19 logits** between the arms (`closed`; .19 is the world's gain from
-ten failing attempts).
+**Predictions.**
+- Form: the task attempts teach the same in both arms (outcome-free). The step attempts differ only through their
+  success rates `s`: the difference is `10 K (E[a] - F) (s_repair - s_matched)`. With the like items chosen so that
+  the two arms' step success rates are within .05 of each other, the form's value is **0, within .02 logits** over
+  RE_C's range (`closed`: 10 K = .38 logits from the world's ten-failure gain of .19 at F = .5; `a - F` is at most
+  1 at RE_C 2). The form has no other term in which a retry of the same step and a try at a like step differ.
+- Process rival: **positive**. A repair teaches something a fresh step does not. The record gives no size. If a
+  repair is worth one more failed step with feedback as the form counts it, the difference is `10 K F` = +.19
+  logits; that size is this writer's assumption and not the record's.
 
-**Sink rule.** Decision point **+.09**, half that size. The form is sunk in favour of the process rival if the
-difference's 95% lower bound is above .09. The rival, at the size just stated or more, is sunk if the interval
-contains 0 and its upper bound is below .09. About 1,700 learners an arm by section 3's formula (`sqrt(1.4 / n)`
-= .029).
+**Sink rule.** The form is sunk in favour of the process rival if the difference's 95% lower bound is above **.02**
+(the form's largest value under the reading condition). The rival, at the assumed size or more, is sunk if the
+upper bound is below .09. **Read only if** the two arms' step success rates are within .05; they are reported.
+About 1,700 learners an arm for an interval of half-width .06 (section 3's formula).
 
-**Not run, and why.** The world has no steps, so it can make neither the rival nor the repair arm; the form's value
-is 0 by construction and not a simulator result. This is a signature from the record's own prediction with a
-closed-form size, as the rule allows. The line is the writer's reading of "can teach more than a fluent success";
-the record should confirm or replace it.
+**Not run.** The world has no steps and cannot make the rival; a retry and a like-item try are the same call in it.
+The form's value is read off its gain line, which is what the rule asks; nothing here is a simulator result.
 
-**What would spoil it.** If a study counts the repair as a second attempt at the item, the form itself predicts a
-gain (one more failure with feedback): the no-repair arm must then get a second failed attempt at a like item.
-Repairs that happen without being assigned go with ability and effort, so the observational version in the record
-(many repairs against none) is not a test without the random assignment. The record's second clause (the step
-trajectory predicts later performance beyond final correctness) has the form's value 0 given prior level and
-outcome, and no size for the rival: no line is set on it.
+**What would spoil it.** A retry of the very step just failed is easier or harder than a like step for reasons
+outside the form (the flag is a hint; the learner is discouraged): that moves `s_repair`, which the reading
+condition bounds, but a flag that teaches by itself would read as the rival. Repairs that happen without being
+assigned go with ability and effort: the record's observational version is not a test without the random
+assignment. The record's second clause (the step trajectory predicts beyond final correctness) has no size and no
+line is set on it.
 
 ### S5. Against a task-specific combination rule
 
@@ -470,14 +477,27 @@ independent; in the world each learner gave about four a task.
 **.09 to .14**: the line at .07 leaves about .02 on either side, not the .04 to .07 the table above suggests. The
 rule is for **ten tasks**; an SD over fewer is too loose. The line is not moved.
 
+**After the final reviews: S5 does not stand as written.** The first reviewer showed that training which carries
+over to task j by a factor of its own, **independent in the two arms** (SD .2, one rule for all), reaches the line
+with uncorrelated gains, so the condition "the two gains do not rise and fall together" lets it through. The cure
+asked for was a clearly negative correlation of the two arms' task gains (below -.63 is the 5% two-sided point for
+ten tasks). Run (`blend_obs`, seeds 5 and 6, 4,000 draws of the factors on each world):
+
+| | H | correlation of the two arms' gains over tasks | independent transfer SD .2 planted: share of draws with H over .07 | ... and correlation below -.63 |
+|---|---|---|---|---|
+| form | .01 / .03 | +.80 / +.73 | .64 / .77 | **.000 / .001** |
+| rival: 2 of 10 tasks min | .29 / .26 | **-.49 / -.27** | | |
+| rival: weights spread, SD .21 | .14 / .14 | **+.04 / -.04** | | |
+
+So with the condition the artefact no longer passes (1 draw in 1,000 or fewer). **But a true task-specific rule
+does not meet the condition either**: its gains correlate -.49 to +.04, not below -.63, because the tasks' own
+difficulty and discrimination move both arms' gains together (+.73 to +.80 under the form) and the rule only
+partly undoes that. Without the condition independent transfer passes as the rival in two draws of three; with it
+a true rival is unreadable. **The task-specific rule has no sound signature here.** H stays a description: under
+the form it is .01 to .05.
+
 **Plain artefacts.**
-- *Training that transfers unequally across tasks* (first review). If the trained material carries over to task j
-  by a factor t_j with an SD of .2 across tasks, d_j has an SD of about .07 with one rule for all (closed form:
-  `.2 x` the weak arm's effect of about .33). That is the line. **Read only if** the two arms' gains on a task,
-  each against the no-practice arm, do not rise and fall together across tasks: a task-specific rule moves them in
-  opposite directions (a min task gains more from the weak arm and less from the strong one), unequal transfer and
-  unequal discrimination move them the same way. The correlation of the two gains over tasks is reported with H; a
-  positive one makes H unreadable. This check was not run in the world.
+- *Training that transfers unequally across tasks*: see above; not separated.
 - *Load.* Where the stronger component is near automatic for many learners, load is over capacity on some tasks and
   not on others, and training moves it. Run on day 60 under the form (`blend_obs`, "not to be read"), H was .04, -.03
   and .01 with a mean d of .02 to .04: below the line there, but the gains are a quarter of the design's, so the rule
@@ -494,10 +514,11 @@ the record gives a share of conjunctive triples, not a distribution of weights.
 
 ### What this changes in the verdict
 
-- Signed here: the task-specific rule (S5) and the process rival (S6, from the record's own prediction, closed form
-  only). S4 is kept as a test of the failure weight, which is a constant's value and not a rival in the record.
-- S2 is now claimed at the default constants only (note added in section 3).
-- Whether that meets C1 is the lead's and the reviewers' call. The rung is not moved.
+- Process rival: S6, reworked so that the form's value follows from its own gain line. Not yet seen by a reviewer.
+- Task-specific rule: **no sound signature** (S5 fails against independent transfer, and its cure hides a true
+  rival).
+- S4 tests the failure weight, a constant's value. S2 is claimed at the default constants only.
+- The mechanism stays at C0. The rung is not moved.
 
 ### Record of the two reviews of commit 3fdd798 (25 Dec 2026) and what changed
 
@@ -522,3 +543,10 @@ is narrowed instead.
 `response_obs` on seed 5. S1: the easy arm's gain was +.29 (+.33 at RE_C .5, +.24 at RE_C 2), line .12. S2: the form
 read -.24 at the defaults and between -.36 and -.07 over the ranges and corners run; errorless read -.59 and between
 -.64 and -.49; line -.44. Both hold. The nearest cases were .09 (form) and .05 (errorless) from the line.
+
+### Final reviews of commit f1d4021 (25 Dec 2026)
+
+Both: not met for this mechanism. The first reviewer confirmed the commonality-state account of S4 (with the term
+off in the check, the form's Q on seed 5 falls from 1.10 to .83). Asked for: S6's control arm to make a matched
+step attempt and the form's value to follow from the code (done above; needs a reviewer's yes); S5 to require a
+clearly negative correlation (done, and it shows S5 does not separate: recorded as unsigned).

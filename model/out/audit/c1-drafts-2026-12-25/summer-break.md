@@ -389,3 +389,12 @@ explained; the forty-draw run is this writer's, and it is not a third confirming
 
 `summer_obs` on seed 5: D on topic scores was -.30 for the form (standard error .023), -.33 and -.31 under summer
 use, -.26 and -.28 under unequal forgetting; line -.12. S1 holds, and as section 3 says it does not separate use.
+
+### Final reviews of commit f1d4021 (25 Dec 2026): met
+
+Both reviewers read the revised S3 as meeting the rule. Their own runs: seed 8, forty draws, form .0001 and coded
+rival .0047 (line .0025); seed 9, form -.0007, rival .0052 (.0049 with half the uses following the prompt), the
+three do-nothing artefacts -.0007 to -.0010. Both read seed 10's value on the line as noise of eight draws. One
+condition from the second reviewer: "forgetting differs by learner, no use" is an **artefact control**, not a
+rival: it has no signature against the form and is not claimed to have one. The need for about 17,000 learners is
+a later rung's matter.

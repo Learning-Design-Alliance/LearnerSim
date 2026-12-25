@@ -15,7 +15,14 @@
   "mean_d": 0.091,
   "sd_of_d_over_tasks": 0.038,
   "error_sd_of_one_d": 0.037,
-  "H": 0.01
+  "H": 0.01,
+  "correlation_over_tasks_of_the_two_arms_gains": 0.796,
+  "with_independent_transfer_sd_.2": {
+   "median_H": 0.078,
+   "share_of_draws_with_H_above_.07": 0.643,
+   "median_correlation": 0.402,
+   "share_with_H_above_.07_and_correlation_below_-.63": 0.0
+  }
  },
  "rival: 2 of 10 tasks min, 8 mean (the record's 21.6% conjunctive) seed 5": {
   "day": 20,
@@ -33,7 +40,14 @@
   "mean_d": 0.074,
   "sd_of_d_over_tasks": 0.29,
   "error_sd_of_one_d": 0.038,
-  "H": 0.288
+  "H": 0.288,
+  "correlation_over_tasks_of_the_two_arms_gains": -0.488,
+  "with_independent_transfer_sd_.2": {
+   "median_H": 0.297,
+   "share_of_draws_with_H_above_.07": 1.0,
+   "median_correlation": -0.334,
+   "share_with_H_above_.07_and_correlation_below_-.63": 0.051
+  }
  },
  "rival: task weights spread evenly from .17 to .83 (SD .21) seed 5": {
   "day": 20,
@@ -51,7 +65,14 @@
   "mean_d": 0.117,
   "sd_of_d_over_tasks": 0.144,
   "error_sd_of_one_d": 0.037,
-  "H": 0.139
+  "H": 0.139,
+  "correlation_over_tasks_of_the_two_arms_gains": 0.037,
+  "with_independent_transfer_sd_.2": {
+   "median_H": 0.159,
+   "share_of_draws_with_H_above_.07": 0.996,
+   "median_correlation": 0.021,
+   "share_with_H_above_.07_and_correlation_below_-.63": 0.006
+  }
  },
  "form: every task .5 min + .5 mean seed 6": {
   "day": 20,
@@ -69,7 +90,14 @@
   "mean_d": 0.139,
   "sd_of_d_over_tasks": 0.048,
   "error_sd_of_one_d": 0.037,
-  "H": 0.029
+  "H": 0.029,
+  "correlation_over_tasks_of_the_two_arms_gains": 0.733,
+  "with_independent_transfer_sd_.2": {
+   "median_H": 0.088,
+   "share_of_draws_with_H_above_.07": 0.765,
+   "median_correlation": 0.386,
+   "share_with_H_above_.07_and_correlation_below_-.63": 0.001
+  }
  },
  "rival: 2 of 10 tasks min, 8 mean (the record's 21.6% conjunctive) seed 6": {
   "day": 20,
@@ -87,7 +115,14 @@
   "mean_d": 0.097,
   "sd_of_d_over_tasks": 0.258,
   "error_sd_of_one_d": 0.038,
-  "H": 0.256
+  "H": 0.256,
+  "correlation_over_tasks_of_the_two_arms_gains": -0.269,
+  "with_independent_transfer_sd_.2": {
+   "median_H": 0.266,
+   "share_of_draws_with_H_above_.07": 1.0,
+   "median_correlation": -0.187,
+   "share_with_H_above_.07_and_correlation_below_-.63": 0.016
+  }
  },
  "rival: task weights spread evenly from .17 to .83 (SD .21) seed 6": {
   "day": 20,
@@ -105,7 +140,14 @@
   "mean_d": 0.164,
   "sd_of_d_over_tasks": 0.144,
   "error_sd_of_one_d": 0.037,
-  "H": 0.139
+  "H": 0.139,
+  "correlation_over_tasks_of_the_two_arms_gains": -0.036,
+  "with_independent_transfer_sd_.2": {
+   "median_H": 0.163,
+   "share_of_draws_with_H_above_.07": 0.999,
+   "median_correlation": -0.018,
+   "share_with_H_above_.07_and_correlation_below_-.63": 0.005
+  }
  },
  "not to be read, day 60: form: every task .5 min + .5 mean seed 5": {
   "day": 60,
@@ -123,7 +165,14 @@
   "mean_d": 0.023,
   "sd_of_d_over_tasks": 0.028,
   "error_sd_of_one_d": 0.042,
-  "H": -0.031
+  "H": -0.031,
+  "correlation_over_tasks_of_the_two_arms_gains": 0.786,
+  "with_independent_transfer_sd_.2": {
+   "median_H": 0.0,
+   "share_of_draws_with_H_above_.07": 0.0,
+   "median_correlation": 0.716,
+   "share_with_H_above_.07_and_correlation_below_-.63": 0.0
+  }
  },
  "not to be read, day 60: form: every task .5 min + .5 mean seed 6": {
   "day": 60,
@@ -141,6 +190,13 @@
   "mean_d": 0.043,
   "sd_of_d_over_tasks": 0.044,
   "error_sd_of_one_d": 0.042,
-  "H": 0.013
+  "H": 0.013,
+  "correlation_over_tasks_of_the_two_arms_gains": 0.189,
+  "with_independent_transfer_sd_.2": {
+   "median_H": 0.022,
+   "share_of_draws_with_H_above_.07": 0.0,
+   "median_correlation": 0.168,
+   "share_with_H_above_.07_and_correlation_below_-.63": 0.0
+  }
  }
 }

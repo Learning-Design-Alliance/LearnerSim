@@ -561,10 +561,18 @@ sessions, of the two shares.
 by .04 and moves the slow-tenth share from .100 to .079 (`closed`), while the guess share rises. Rival: positive;
 the record gives no within-learner size.
 
-**Sink rule.** On the sign. The form is sunk in favour of two states if the within-learner correlation's 95% lower
-bound is above 0. The two-states rival, as the record states it, is sunk if the upper bound is below 0. **Not run
-in the world** (the coupling's size per session was not computed, so no sample size is given), and the world cannot
-make the rival.
+**After the final reviews: helped and gamed attempts are left out, and the line is positive.** The first reviewer
+ran the statistic in the world: with every unflagged answer kept the true form read +.011 to +.016 (standard error
+.002), which a rule on the sign would count against it. A hinted answer is slow by construction and gaming rises
+when effort is low. Without helped and gamed attempts the form read about 0: the closed-form fall above is real
+but small beside noise. So the statistic is taken over answers that are **not rapid guesses, not helped and not
+gamed**.
+
+**Sink rule.** Decision point **+.05**, this writer's choice: three times the largest value the form gave with the
+artefact left in, and well under the between-person size in the record's source (.30). The form is sunk in favour
+of two states if the within-learner correlation's 95% lower bound is above .05. A two-states rival of that size or
+more is sunk if the upper bound is below .05. The record gives no within-learner size, so a smaller true rival is
+not separated. **Not run here** (the reviewer's run is the only one), and the world cannot make the rival.
 
 **What would spoil it.** Flagged guesses must be left out of the times, or they pull the slow share down by
 themselves. Harder sessions are slower and have more guessing, a positive correlation under the form: times must be
@@ -601,7 +609,9 @@ is by construction.
   rapid-guess share, time on task and attempt count, a random assignment of the *activity* (for example explain a
   worked step against re-read it) leaves the later check score unchanged under the form (0) and moves it under the
   rival. The record gives no size and says it is "not testable on any corpus held". No line can be set without a
-  size, so this is a stated direction and not a full signature. **Cannot be signed here.**
+  size, but the rule asks for the outcome and not a size: **an interval for the arm difference in the later check
+  score that excludes 0 sinks the form in favour of an activity layer.** Not testable on any corpus held, which is
+  a later rung's matter.
 - **The withheld rival**: withheld, not read, no signature.
 
 ### What this changes in the verdict
@@ -613,7 +623,8 @@ is by construction.
 - Block slope: S6, for a spread of 1 logit a block or more only.
 - Ceiling, two states, task value: signatures written from the record's predictions (S7 to S9), sized in closed
   form where the record or the form gives a size, none run in the world because the world cannot make those rivals.
-- Activity layer: direction only. Withheld rival: withheld.
+- Activity layer: direction and sinking outcome, no size. Withheld rival: withheld.
+- **The mechanism stays at C0**: the recorded fatigue trait has no signature.
 - Whether that meets C1 on the stricter reading is the lead's and the reviewers' call. For fatigue and the activity
   layer the open question is the maintainers': record them as not distinguishable on the observables in hand, or
   not. It is not decided here. The rung is not moved.
@@ -642,3 +653,9 @@ One doubt about S1 that the runs cannot settle: on self-reports, a learner's rat
 lowers every rating without lowering effort) is shared by that day's subjects and would read as the day state. The
 class-by-day step does not remove it, because it is the learner's own. The guess-share version of S1 does not have
 this problem.
+
+### Final reviews of commit f1d4021 (25 Dec 2026)
+
+Both: not met for this mechanism, because per-learner fatigue has no signature. S7 and S9 were accepted as
+written. S8 now leaves out helped and gamed attempts and has a positive line; the activity layer has its sinking
+outcome. Effort stays at C0.

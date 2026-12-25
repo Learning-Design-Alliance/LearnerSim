@@ -273,9 +273,11 @@ def closed():
     # ------------------------------------------------------------ after the reviews of 3fdd798 (second revision)
     # S4 with engaged attempts equalised by design: half-arm gain .23, line .89
     need("P.se_of_Q_at_30000_learners_an_arm_revised_design", se_q(30000, 0.89, 0.23), 0.028, 0.001)
-    # the step-level signature: if a failure with a repair teaches what a success at p = .5 does (1) and one without
-    # teaches the form's .5, ten failing attempts (gain .19 at .5 in the world) differ by .19 logits between the arms
-    need("P.repair_arm_minus_no_repair_arm_if_a_repaired_failure_teaches_as_a_success", 0.19 * (1.0 / 0.5 - 1), 0.19, 1e-9)
+    # the step-level signature (S6, reworked): ten K = .19 / F logits; both arms make one step attempt after each failed
+    # task, so the form's difference is 10 K (a - F) x (difference in step success rates), a at most (1 + RE_C) / (1 + RE_C / 2)
+    need("P.S6_form_largest_value_step_success_within_.05_RE_C_2", (0.19 / 0.5) * ((1 + 2.0) / (1 + 2.0 / 2) - 0.5) * 0.05, 0.019, 0.0005)
+    need("P.S6_rival_if_a_repair_is_worth_one_failed_step_ten_tasks", (0.19 / 0.5) * W.FAIL_LEARN, 0.19, 1e-9)
+    need("P.S5_two_sided_5pc_point_of_a_correlation_over_ten_tasks", 2.306 / sqrt(8 + 2.306 ** 2), 0.632, 0.001)
     # effort, the day state lowers the ceiling: P = (1 - c) logistic(eta) on a low day, c set so that an item of pass
     # rate .7 falls by ZETA x STATE_SD = .12 logits, as under the form. Fall on easy (.9) and hard (.4) items; ratio G.
     fall_c = lambda p_, c_: lgt_(p_) - lgt_((1 - c_) * p_)
@@ -1483,6 +1485,20 @@ def blend_case(seeds, day=20, e=0, reps=40, shift=0.0, tag="", rules=None):
                     "pass_rate_no_practice": round(float(c["none"][0].sum() / c["none"][1].sum()), 3), "answers_a_task_an_arm": int(c["weak"][1].mean()),
                     "mean_d": round(float(d.mean()), 3), "sd_of_d_over_tasks": round(float(d.std(ddof=1)), 3),
                     "error_sd_of_one_d": round(float(sqrt(se2.mean())), 3), "H": round(float(np.sign(h2) * sqrt(abs(h2))), 3)}
+                # added after the final reviews: the two arms' gains on a task, each against the no-practice arm, and
+                # their correlation over the ten tasks. Then the planted artefact "training carries over to task j by
+                # a factor of its own, independent in the two arms, SD .2, one rule for all": each gain times N(1, .2).
+                lg = {nm: np.log(p[nm] / (1 - p[nm])) for nm in p}
+                gw, gs = lg["weak"] - lg["none"], lg["strong"] - lg["none"]
+                r["correlation_over_tasks_of_the_two_arms_gains"] = round(float(np.corrcoef(gw, gs)[0, 1]), 3)
+                tr = np.random.default_rng([s, 61]).normal(1, 0.2, (4000, 2, 10))
+                dw, ds_ = gw * tr[:, 0], gs * tr[:, 1]
+                hh = (dw - ds_).var(1, ddof=1) - se2.mean()
+                rr = np.array([np.corrcoef(x, y_)[0, 1] for x, y_ in zip(dw, ds_)])
+                r["with_independent_transfer_sd_.2"] = {
+                    "median_H": round(float(np.sqrt(np.maximum(np.median(hh), 0))), 3), "share_of_draws_with_H_above_.07": round(float((hh > 0.07 ** 2).mean()), 3),
+                    "median_correlation": round(float(np.median(rr)), 3),
+                    "share_with_H_above_.07_and_correlation_below_-.63": round(float(((hh > 0.07 ** 2) & (rr < -0.63)).mean()), 3)}
                 print(s, tag + name, json.dumps(r), flush=True)
         finally:
             W.composite_item, W.elements, W.item_eta_v = ci, el, iev
