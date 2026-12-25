@@ -1108,6 +1108,32 @@ WARM_DROP, CLIM_SHIFT, CARRY = 0.6, 0.5, 0.4
 # v7c: conceptual change by prevalence (set before any v7c run)
 SC_MAX, SC_REF, SC_ERR, RF_SC, RF_PRIM = 1.6, 0.04, 0.10, 0.3, 0.4
 SLIP, KN_K = 0.05, 12.0  # v7d
+# What "how well a skill is known" is read against (KNOWN_REF; a rival for the known state, OFF by default and byte-identical
+# off: checks/test_known_reference.py). NOT FITTED, NOT REGISTERED. Off (0, the release): theta / L, with L = k_tilde + M theta.
+# L rises when a linked skill improves, so a learner whose own skill has not changed counts as knowing it less and answers it
+# worse (up to -.044 in the chance of a right answer for L up 10%; experiments/coupling-membership-trial). On, the answer to a
+# skill reads that skill's theta and a reference that the learner's other skills cannot move:
+#   1: k_tilde, the learner's own limit: the part of L that does not move. No new state, and what a world without growth
+#      coupling (ABL_GROWTH_COUP) already reads, so there 1 changes nothing. In the release L / k_tilde is 1.10 at the start
+#      and 1.33 after a school year (1.51 after two), so more skills count as known: over the taught skills the mean known
+#      state is about twice the release's at the end of year 1 (.30 for .14, read on one release world of 600) and four times
+#      it at day 360 (.53 for .13); theta is past the reference in about a fifth of them, then a third. No constant was added
+#      to bring that back.
+#   2: k_tilde x (the other learners' summed L / their summed k_tilde), per skill. The reference follows the cohort's mean L
+#      as it grows and through the summer, so the known state moves least (.16 for .14, the same read; .20 for .13 at day
+#      360); a learner's own other skills still cannot move it. But it reads the other learners in the world (two at least), and practice given to all moves it for all.
+# Set aside: L as it was at build (within 10% of 1, and one more stored array); the limit with every skill at its limit,
+# (I - M)^-1 k_tilde (3 to 7 times k_tilde: nothing would count as known); one reference for all learners (knowing would
+# then follow ability, where the release reads a share of the learner's own limit).
+# What follows the reference (known_ref): every read in world.py of theta / L as a level of knowing (and the evaluator's two
+# copies, model/evaluator; the estimator's and the harness's own reads of theta / L are not changed). That is known(), the automation
+# thresholds, the elements a skill poses, the trap readout and its fragment share, elimination, which misconception, careless
+# slips, who is asked and who explains, how far a correction, a teacher's refutation or a discussion lands, familiarity at the
+# start, the attainment that sets friends, classes and the next cycle's start, tests, probes and rich tasks. What keeps L:
+# every gain's room to grow (1 - theta / L), a lesson's preparation and anchor, and the memory rules' caps, savings and
+# degree of learning. Reasons: knowledge tracing gives each skill a known state of its own (the v7d convention; Corbett &
+# Anderson 1995), and near transfer in the registry's K55 sources is zero or positive, not negative.
+KNOWN_REF = 0
 # ATT_ETA0 (practice observation intercept, D0064; 0.0 = the base before D0064): a constant added to attempt()'s
 # response logit, i.e. every item's difficulty as attempt() sees it shifted by -ATT_ETA0 (1PL). test_score's checks do
 # not read it. Release base: fitted jointly with C4_ETA0, ASK_DT and the learning rates (D0064).
@@ -1998,6 +2024,8 @@ def build(seed: int = 0) -> World:
     if ABL_BELONGING:  # ablation: identity at its cohort mean per domain, never updated (weekly_belonging)
         w.ident = np.broadcast_to(w.ident.mean(0), w.ident.shape).copy()
     w.fam = np.clip(theta / w.limit(), 0, 1)
+    if KNOWN_REF:
+        w.fam = np.clip(theta / known_ref(w, w.limit()), 0, 1)
     w.fam_peak = w.fam.copy()
     w.span = np.full((n, K), SPAN0)
     w.discrim = np.zeros((n, K))  # pair (k, k + 1) within a domain, stored at k
@@ -2568,6 +2596,29 @@ def respond(q, kn):
     return kn * (1 - SLIP) + (1 - kn) * q
 
 
+def _others_sum(x):
+    """Per column, the sum over every row but the row's own: the rows before plus the rows after, so that a row's own value
+    never enters its sum (the column's sum less the row's own would let it in through rounding)."""
+    zero = np.zeros((1, x.shape[1]))
+    return np.concatenate([zero, np.cumsum(x, 0)[:-1]]) + np.concatenate([np.cumsum(x[::-1], 0)[::-1][1:], zero])
+
+
+def known_ref(w, L):
+    """What a skill's level is divided by wherever the question is how well the learner knows it (KNOWN_REF). L is
+    limit(), never a reference this function returned. 0: L itself, the same array. 1: the learner's own limit k_tilde.
+    2: k_tilde times, per skill, the other learners' summed L over their summed k_tilde. A gain's room to grow
+    (1 - theta / L) does not call this: it keeps L."""
+    if not KNOWN_REF:
+        return L
+    if KNOWN_REF == 1:
+        return w.k_tilde
+    if KNOWN_REF == 2:
+        if len(L) < 2:
+            raise ValueError("KNOWN_REF 2 reads the other learners: it needs at least two")
+        return w.k_tilde * (_others_sum(L) / _others_sum(w.k_tilde))
+    raise ValueError(f"KNOWN_REF {KNOWN_REF!r}: 0, 1 or 2")
+
+
 def frag_share(frac):
     """c4e: chance an effortful trap attempt is fragmentary; coherent in the known state."""
     return FRAG_H * (1 - known(frac))
@@ -2605,6 +2656,7 @@ def cue_after(sc: np.ndarray, step: np.ndarray) -> np.ndarray:
 def correct_error(w: World, i, k, item, conf, L):
     """After a trap error with feedback: the fragment weakens and the schema's cue rises in the error's
     framing, both more after a confident error (v7c)."""
+    L = known_ref(w, L)  # KNOWN_REF: read here as a level of knowing only
     c = w.item_ctx[item]
     hyper = 0.5 + conf
     frac = w.theta[i, k] / L[i, k]
@@ -2653,6 +2705,7 @@ def who_knows(w: World, idx, k, to_peer, L):
     stream [seed, 8336]; the main stream is untouched."""
     if WHO_FORM not in ("tie", "ask"):
         raise ValueError(f"WHO_FORM {WHO_FORM!r}: tie or ask")
+    L = known_ref(w, L)  # KNOWN_REF: read here as a level of knowing only
     out = np.full(len(idx), -1)
     rng = getattr(w, "_who_rng", None)
     if rng is None:
@@ -3342,6 +3395,7 @@ def elements(w: World, idx, k_short, e_comp, L, alt=None):
     n = len(idx)
     if alt is not None:
         alt.update(un=np.zeros(n), auto=np.zeros(n), prof=np.ones(n))
+    L = known_ref(w, L)  # KNOWN_REF: read here as a level of knowing only
     level = np.empty(n)
     n_un = np.zeros(n)
     n_auto = np.zeros(n)
@@ -3386,6 +3440,7 @@ def _r188_no_halving() -> bool:
 
 
 def readiness(w: World, idx, e, L):
+    L = known_ref(w, L)  # KNOWN_REF: read here as a level of knowing only
     comps = list(w.hyper[e][1])
     ix = np.ix_(idx, comps)
     frac = (w.theta[ix] / L[ix]).min(1)
@@ -3403,6 +3458,7 @@ def _r188_known(frac):
 
 def _r188_kbar(w: World, idx, k_short, e_comp, is_short, L):
     """Rows 55/188 follow-up (H4-MOT): the mean of clip(theta / L) over each attempt's components."""
+    L = known_ref(w, L)  # KNOWN_REF: read here as a level of knowing only
     out = np.zeros(len(idx))
     if is_short.any():
         ks = k_short[is_short]
@@ -3580,6 +3636,11 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         assist = np.zeros(n, bool)
     L = w.limit()
     is_short = k_short >= 0
+    Lkn = known_ref(w, L)  # KNOWN_REF: what a level of knowing is read against; L stays the limit, for the gains
+
+    def kn_at(a, b):  # the level of knowing now, read again beside each line that reads theta / L as one
+        return w.theta[a, b] / Lkn[a, b]
+
     item = np.where(is_short, short_item(w, np.maximum(k_short, 0), idx), composite_item(w, np.maximum(e_comp, 0)))
     var = None
     if SPARSE_ITEMS:  # the logged variant (own stream); its base item carries format, memory, lure and noise
@@ -3598,6 +3659,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     notice = np.where(is_short, 1 / (1 + np.exp(-(NOTICE_K * (w.span[idx, k_c] - w.item_dist[item]) + NOTICE_0))), 1.0)
     fam_f = FAM_REC * w.fam[idx, k_c] * (1 - w.lure[item])
     kn = np.where(is_short, known(w.theta[idx, k_c] / L[idx, k_c]), 0.0)
+    if KNOWN_REF:
+        kn = known(kn_at(idx, k_c)) * is_short
     cal = calendar(w.day)
     lag = item_lag(w, idx, item, cal)  # row 401: off, cal - w.last_seen[idx, item]
     R = retrievability(w.stab[idx, item], item_age(w, idx, item, cal))  # off, cal - w.rev_day[idx, item]
@@ -3626,10 +3689,14 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         if is_short.any():
             ks = k_short[is_short]
             kstep[is_short] = _r188_known(w.theta[idx[is_short], ks] / L[idx[is_short], ks])
+            if KNOWN_REF:
+                kstep[is_short] = _r188_known(kn_at(idx[is_short], ks))
         for e8 in np.unique(e_comp[~is_short]):
             m8 = (~is_short) & (e_comp == e8)
             c8 = list(w.hyper[e8][1])
             k8 = _r188_known(w.theta[np.ix_(idx[m8], c8)] / L[np.ix_(idx[m8], c8)])
+            if KNOWN_REF:
+                k8 = _r188_known(kn_at(*np.ix_(idx[m8], c8)))
             kstep[m8] = k8.max(1) if R188_KNOWN == 2 else (k8.mean(1) if R188_KNOWN == 3 else k8.sum(1))
         red = R188_RED_C * kstep * assist
         if R188_EI:  # rows 55/188 follow-up H2-EI: weighted by how far the attempt fits in working memory
@@ -3683,12 +3750,16 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             has = fr >= 0
             fr0 = np.maximum(fr, 0)
             wgt = np.where(has, np.exp(HELP_SEL * w.theta[fr0, ak[:, None]] / L[fr0, ak[:, None]]), 0.0)
+            if KNOWN_REF:
+                wgt = has * np.exp(HELP_SEL * kn_at(fr0, ak[:, None]))
             cum = np.cumsum(wgt, 1)
             pick = (cum < w.rng.random(len(ai))[:, None] * cum[:, -1:]).sum(1)
             best = fr0[np.arange(len(ai)), pick]
             if WHO_KNOWS:
                 best = np.where(who[to_peer] >= 0, who[to_peer], best)
             frac_h = w.theta[best, ak] / L[best, ak]
+            if KNOWN_REF:
+                frac_h = kn_at(best, ak)
             on_trap = w.item_trap[item[to_peer]]
             ctx_p = w.item_ctx[item[to_peer]]
             passes = on_trap & fires(w, best, ak, item[to_peer], frac_h)  # telling, not answering: FRAG does not apply
@@ -3797,6 +3868,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     if trap.any():
         i, k = idx[trap], k_short[trap]
         frac = w.theta[i, k] / L[i, k]
+        if KNOWN_REF:
+            frac = kn_at(i, k)
         miserr[trap], frag[trap], fired[trap] = readout(w, i, k, item[trap], frac, None if u_frag is None else u_frag[0][trap])
     u_y = w.rng.random(n)
     p_y = p
@@ -3827,6 +3900,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     pick = is_short & mc & w.item_trap[item] & ~(u_y < p_y) & ~fired & ~guess & bool(USE_ELIM)
     if pick.any():
         fr = np.clip(w.theta[idx[pick], k_c[pick]] / L[idx[pick], k_c[pick]], 0, 1)
+        if KNOWN_REF:
+            fr = np.clip(kn_at(idx[pick], k_c[pick]), 0, 1)
         miserr[pick] = w.rng.random(pick.sum()) < RSP.lure_pick(np.where(frag[pick], 0.0, fr))
     land = frag & fired & ~y & mc & bool(USE_ELIM)
     if land.any():
@@ -3836,6 +3911,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     if MISVAR:  # c4m: the option a misconception error would land on, fixed before learning moves frac: the fragment's
         # own answers (readout's fired & ~frag) on j, elimination and FRAG's landing on the lure (j = 1)
         land_on = np.where(fired & ~frag, mis_which(w, idx, k_c, w.theta[idx, k_c] / L[idx, k_c]), 1)
+        if KNOWN_REF:
+            land_on = np.where(fired & ~frag, mis_which(w, idx, k_c, kn_at(idx, k_c)), 1)
     # goal-driven behaviours (v5b), only on ordinary practice
     behav = np.zeros(n, np.int8)
     copied = None  # COPY: who copied this answer
@@ -3851,6 +3928,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         w.gaming[idx[on], d] -= 1
         k_c = np.where(is_short, np.maximum(k_short, 0), 0)
         automated = is_short & (w.theta[idx, k_c] / L[idx, k_c] > auto_at(ROLE_AUTO_BEHAV))
+        if KNOWN_REF:
+            automated = is_short & (kn_at(idx, k_c) > auto_at(ROLE_AUTO_BEHAV))
         careless = ~on & automated & (w.rng.random(n) < CARELESS * np.exp(GOAL_SCALE * GOAL_SCALE_GB * CARELESS_PAP * g[:, PAP]))
         harvest = ~on & ~careless & (w.rng.random(n) < 1 / (1 + np.exp(-(HARV_BASE + w.harv_disp[idx] + GOAL_SCALE * GOAL_SCALE_GB * (HARV_WA * g[:, WA]
                                                                           + HARV_PAP * g[:, PAP] - HARV_MAP * g[:, MAP])))))
@@ -3937,9 +4016,15 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
                 if R188_GAIN:
                     g = g * np.where(assist[is_short], np.maximum(
                         0.0, 1 - R188_RHO * np.clip(w.theta[i, k] / L[i, k], 0.0, 1.0)), 1.0)
+                if R188_GAIN and KNOWN_REF:
+                    g = gain[is_short] * np.where(assist[is_short], np.maximum(
+                        0.0, 1 - R188_RHO * np.clip(kn_at(i, k), 0.0, 1.0)), 1.0)
             elif R55_WE:  # row 55: halved only where automated (redundant study), as the composite branch does
                 g = gain[is_short] * np.where(assist[is_short], R55_GAIN, 1.0) * np.where(
                     assist[is_short] & (w.theta[i, k] / L[i, k] > auto_at(ROLE_AUTO_LOAD)), 0.5, 1.0)
+                if KNOWN_REF:
+                    g = gain[is_short] * np.where(assist[is_short], R55_GAIN, 1.0) * np.where(
+                        assist[is_short] & (kn_at(i, k) > auto_at(ROLE_AUTO_LOAD)), 0.5, 1.0)
             else:
                 g = gain[is_short] * np.where(assist[is_short], 0.5, 1.0)
             if SLOPE_HET:
@@ -3997,9 +4082,15 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             i = idx[m]
             th, Lm = w.theta[np.ix_(i, comps)], L[np.ix_(i, comps)]
             automated = th / Lm > auto_at(ROLE_AUTO_LOAD)
+            if KNOWN_REF:
+                automated = kn_at(*np.ix_(i, comps)) > auto_at(ROLE_AUTO_LOAD)
             mult = np.where(assist[m][:, None] & automated & (not _r188_no_halving()), 0.5, 1.0)  # rows 188, 406
+            mult0 = mult  # KNOWN_REF: before the graded cost, which reads a level of knowing
             if R188_GAIN:  # rows 55/188 H3: graded gain cost per component on an assisted attempt
                 mult = mult * np.where(assist[m][:, None], np.maximum(0.0, 1 - R188_RHO * np.clip(th / Lm, 0.0, 1.0)), 1.0)
+            if R188_GAIN and KNOWN_REF:
+                mult = mult0 * np.where(assist[m][:, None], np.maximum(
+                    0.0, 1 - R188_RHO * np.clip(kn_at(*np.ix_(i, comps)), 0.0, 1.0)), 1.0)
             if SLOPE_HET:
                 mult = mult * w.slope_mult[np.ix_(i, comps)]
             w.theta[np.ix_(i, comps)] = th + 0.7 * gain[m][:, None] * mult * np.maximum(0, 1 - th / Lm)
@@ -4299,6 +4390,7 @@ def end_of_day(w: World):
 
 def weekly_teaching(w: World, L):
     """A teacher who knows a taught component's misconception teaches against it once a week."""
+    L = known_ref(w, L)  # KNOWN_REF: read here as a level of knowing only
     q_cur = min(PER_DOMAIN - 1, w.day // DAYS_PER_COMP)
     for k in w.mis_comps:
         if k % PER_DOMAIN > q_cur:
@@ -4333,6 +4425,7 @@ def answer_short(w: World, idx, d, item, inst=None, var=None):
     per learner, whose difficulty replaces the base item's; None: the item's own."""
     k = item // ITEMS_PER_COMP
     L = w.limit()
+    L = known_ref(w, L)  # KNOWN_REF: a probe reads L as a level of knowing only
     tau = effort(w, idx, d)
     eta = item_eta_v(w, ability(w.theta[idx, k]), item, var) + w.idio[idx, item] + ZETA * tau + v8e4_es(w, idx, d)
     q = respond(logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
@@ -4350,6 +4443,8 @@ def intuitive_fires(w: World, idx, item, L=None, with_frag=False):
     """Whether the intuitive fragment answers a trap item instead of the schema (False on other items); with_frag:
     (that, fragmentary). With FRAG on, n decision uniforms are drawn on every call, trap item or not, so the frag
     stream stays aligned across FRAG_H arms."""
+    if L is None and KNOWN_REF:  # a caller hands over what it reads a level of knowing against; here there is none
+        L = known_ref(w, w.limit())
     n = len(idx)
     u = w.frag_rng.random(n) if FRAG else None
     if not w.item_trap[item]:
@@ -4369,6 +4464,7 @@ def answer_kind(w: World, idx, d, item, inst=None, with_option=False):
     elimination onto the lure and at MISVAR 0. Draws nothing more."""
     k = item // ITEMS_PER_COMP
     L = w.limit()
+    L = known_ref(w, L)  # KNOWN_REF: a probe reads L as a level of knowing only
     eta = item_eta(w, ability(w.theta[idx, k]), item) + w.idio[idx, item] + ZETA * effort(w, idx, d) + v8e4_es(w, idx, d)
     q = respond(logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
     mc, opt = (w.item_mc[item], {}) if inst is None else (inst.mc, dict(options=inst.options, keyed=inst.keyed))
@@ -4392,6 +4488,8 @@ def reason(w: World, idx, item, y):
     """Strength of the reason a learner can give for their answer to a short item (v5c2)."""
     k = item // ITEMS_PER_COMP
     frac = w.theta[idx, k] / w.limit()[idx, k]
+    if KNOWN_REF:
+        frac = w.theta[idx, k] / known_ref(w, w.limit())[idx, k]
     wrong = MIS_ARG * mis_get(w, idx, k, w.item_ctx[item]) if w.item_trap[item] else 0.0
     return np.where(y, frac, wrong)
 
@@ -4402,6 +4500,8 @@ def revise(w: World, idx, item, y, c, other_y, other_c):
     k = item // ITEMS_PER_COMP
     differ = y != other_y
     own = w.theta[idx, k] / w.limit()[idx, k]
+    if KNOWN_REF:
+        own = w.theta[idx, k] / known_ref(w, w.limit())[idx, k]
     pull = SWITCH_K * (other_c - c) - ARG * own * reason(w, idx, item, y)
     take = differ & (w.rng.random(len(idx)) < 1 / (1 + np.exp(-pull)))
     new = np.where(take, other_y, y)
@@ -4415,6 +4515,9 @@ def discuss_pairs(w: World, a, b, item, y, c):
     k = item // ITEMS_PER_COMP
     ya, yb = y[a], y[b]
     follow = 0.5 * (w.theta[a, k] / w.limit()[a, k] + w.theta[b, k] / w.limit()[b, k])  # the pair settles on one answer
+    if KNOWN_REF:
+        Lkn = known_ref(w, w.limit())
+        follow = 0.5 * (w.theta[a, k] / Lkn[a, k] + w.theta[b, k] / Lkn[b, k])
     pull = SWITCH_K * (c[b] - c[a]) + ARG * follow * (reason(w, b, item, yb) - reason(w, a, item, ya))
     a_takes = w.rng.random(len(a)) < 1 / (1 + np.exp(-pull))
     na = np.where(ya != yb, np.where(a_takes, yb, ya), ya)
@@ -4422,6 +4525,9 @@ def discuss_pairs(w: World, a, b, item, y, c):
     L = w.limit()
     both_wrong = ~ya & ~yb
     share = 0.5 * (w.theta[a, k] / L[a, k] + w.theta[b, k] / L[b, k])
+    if KNOWN_REF:
+        Lkn = known_ref(w, L)
+        share = 0.5 * (w.theta[a, k] / Lkn[a, k] + w.theta[b, k] / Lkn[b, k])
     together = both_wrong & (w.rng.random(len(a)) < CO_CONSTRUCT * share)
     na, nb = na | together, nb | together
     _discussion_learning(w, a, k, item, ya, na)
@@ -4432,8 +4538,11 @@ def discuss_pairs(w: World, a, b, item, y, c):
 def _discussion_learning(w: World, idx, k, item, before, after):
     L = w.limit()
     up, down = idx[~before & after], idx[before & ~after]
+    known_frac = w.theta[up, k] / known_ref(w, L)[up, k]  # KNOWN_REF: before the gain, as frac is
     frac = w.theta[up, k] / L[up, k]
     w.theta[up, k] += G_PRACTICE * ROLE_GAIN_SOCIAL * np.maximum(0, 1 - frac)
+    if KNOWN_REF:  # the gain above kept L; how far the fragment weakens reads the level of knowing
+        frac = known_frac
     c = w.item_ctx[item]
     mis_set(w, up, k, c, mis_get(w, up, k, c) * (1 - REFUTE * REFUTE_DISC * frac))
     if w.item_trap[item]:
@@ -4680,6 +4789,7 @@ def weekly_adolescence(w: World, z):
 def make_friends(w: World, rng):
     n = N_LEARNERS
     L = w.limit()
+    L = known_ref(w, L)  # KNOWN_REF: attainment is a level of knowing
     lvl = (w.theta / L).mean(1)
     sociable = rng.normal(scale=SOC_SD, size=n)
     tie = np.zeros((n, n), bool)
@@ -4712,6 +4822,7 @@ def new_cycle(w: World):
     cycle's attainment; everything about the learner other than knowledge of the old content carries."""
     n = N_LEARNERS
     L = w.limit()
+    L = known_ref(w, L)  # KNOWN_REF: attainment is a level of knowing
     att = (w.theta[:, :PER_DOMAIN * len(TAUGHT)] / L[:, :PER_DOMAIN * len(TAUGHT)]).mean(1)
     zt = (att - att.mean()) / att.std()
     w.theta = w.theta_start * np.exp(CARRY * zt)[:, None]
@@ -4723,6 +4834,8 @@ def new_cycle(w: World):
         w.taught[:] = False
     w.prac_n[:] = 0
     w.fam = np.clip(w.theta / w.limit(), 0, 1)
+    if KNOWN_REF:
+        w.fam = np.clip(w.theta / known_ref(w, w.limit()), 0, 1)
     w.fam_peak = w.fam.copy()
     w.span[:] = SPAN0
     w.discrim[:] = 0
@@ -4758,6 +4871,7 @@ def to_middle_school(w: World, seed: int):
     r = np.random.default_rng(seed + 7102)
     n = N_LEARNERS
     L = w.limit()
+    L = known_ref(w, L)  # KNOWN_REF: attainment is a level of knowing
     lvl = (w.theta / L).mean(1)
     noise = r.normal(scale=lvl.std(), size=n)
     order = np.argsort(noise if os.environ.get("MS_CLASSES") == "random" else lvl + noise)
@@ -5127,6 +5241,8 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
     if V8E4:  # expectancy's direct term (as the pre-check: added last)
         eta = eta + V8E4_ES * (w.beta[:, d] / w.beta[:, d].std())[:, None]
     Lk = np.take_along_axis(w.limit(), k, 1)
+    if KNOWN_REF:
+        Lk = np.take_along_axis(known_ref(w, w.limit()), k, 1)
     q = respond(logistic_resp(eta), known(th / Lk)) / (1 + np.exp(-(NOTICE_K * (span - dist) + NOTICE_0)))
     lure = (np.random.default_rng(form) if form is not None else w.rng).random(n_items)
     p = RSP.observed(q, fmt == "mc", FAM_REC, np.take_along_axis(w.fam, k, 1), (1 - lure), options=options)
@@ -5300,6 +5416,7 @@ def rich_contract(w: World, idx, task_comps, th, L):
     """CHUNK_1104 change 2: per learner, each formed chunk inside the task is one automated element (level
     mean(theta) * prof); overlapping chunks are resolved by pK, then size. Returns level, n_auto, n_un."""
     edges = [(e, [task_comps.index(c) for c in comps]) for e, (_, comps) in enumerate(w.hyper) if set(comps) <= set(task_comps)]
+    L = known_ref(w, L)  # KNOWN_REF: read here as a level of knowing only
     Lt = L[np.ix_(idx, task_comps)]
     n = len(idx)
     level, n_auto, n_un = np.empty(n), np.zeros(n), np.zeros(n)
@@ -5342,6 +5459,8 @@ def rich_score(w: World, idx, task_comps, context, support=False, task_class=Non
                 th[np.ix_(ch, pos)] = th[np.ix_(ch, pos)].mean(1, keepdims=True)
         level = 0.5 * th.min(1) + 0.5 * th.mean(1)
         frac = th / L[np.ix_(idx, task_comps)]
+        if KNOWN_REF:
+            frac = th / known_ref(w, L)[np.ix_(idx, task_comps)]
         automated = frac > auto_at(ROLE_AUTO_LOAD)
         n_auto = automated.sum(1)
         n_un = np.where(automated, 0, 1 + E_INNER * np.maximum(0, 1 - frac)).sum(1)

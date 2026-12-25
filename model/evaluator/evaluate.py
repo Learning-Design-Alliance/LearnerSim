@@ -121,6 +121,8 @@ def group_masks(W, w, subset: str) -> dict:
     self-concept and by mastery-approach goal for the population fields that read them."""
     m0 = W.comp(W.MATHS, 0)
     lvl = (w.theta / w.limit())[:, m0:m0 + W.PER_DOMAIN].mean(1)
+    if getattr(W, "KNOWN_REF", 0):  # attainment is a level of knowing (world.py make_friends, to_middle_school)
+        lvl = (w.theta / W.known_ref(w, w.limit()))[:, m0:m0 + W.PER_DOMAIN].mean(1)
     q1, q2 = np.quantile(lvl, [1 / 3, 2 / 3])
     t = {"t1": lvl <= q1, "t2": (lvl > q1) & (lvl <= q2), "t3": lvl > q2}
     lo, hi = np.quantile(lvl, [0.25, 0.75])

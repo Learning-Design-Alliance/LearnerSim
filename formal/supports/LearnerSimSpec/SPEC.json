@@ -898,7 +898,8 @@
    "G9_M1_FB": 0.0,
    "RECALL_SPLIT": 0,
    "EXPLAIN_EACH": 0,
-   "ELIM_OWN_ONLY": 0
+   "ELIM_OWN_ONLY": 0,
+   "KNOWN_REF": 0
   },
   "model/e3_core.py": {
    "GRADE_EPS0": 0.0,
@@ -1151,6 +1152,20 @@
    "from": "dd57ad2b42d697d7cf98997befd41021ddd3f60db13a52293f453e58df68334b",
    "to": "fa7728461cd173da2cb8e42a22f2eeb067aa250ef98c1b0c71b03d486d767c8e",
    "reason": "A branch behind ABL_CONFUSE, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_off_states.py ALSO, against the code before the switch). On, nobody is confused, with the same draws; the spec assumes ABL_CONFUSE 0"
+  },
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "fa7728461cd173da2cb8e42a22f2eeb067aa250ef98c1b0c71b03d486d767c8e",
+   "to": "bffc5edda4ed309879263952c39e33b73f6c05c11ed61845fa6577376c65c32b",
+   "reason": "Lines added behind KNOWN_REF, 0 by default: no line the spec covers is changed, known_ref returns limit() itself when off, and the outputs are byte-identical (checks/test_known_reference.py OFF, against the code before the switch). On, a level of knowing is theta over a reference that the learner's other skills cannot move, in place of theta / L; a gain's room to grow keeps L. The spec assumes KNOWN_REF 0"
+  },
+  {
+   "file": "model/world.py",
+   "function": "correct_error",
+   "from": "91e20dddf2b7d12c946ff72230859e64a51d0f6819e6a3f2e721a1cc607709b9",
+   "to": "f587642daf8fe4eda12db489bd5c88451e147a3aa7830935099ef7dfa073cc1f",
+   "reason": "Lines added behind KNOWN_REF, 0 by default: no line the spec covers is changed, known_ref returns limit() itself when off, and the outputs are byte-identical (checks/test_known_reference.py OFF, against the code before the switch). On, a level of knowing is theta over a reference that the learner's other skills cannot move, in place of theta / L; a gain's room to grow keeps L. The spec assumes KNOWN_REF 0"
   }
  ]
 }

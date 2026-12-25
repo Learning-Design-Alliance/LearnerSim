@@ -133,6 +133,8 @@ def _score(W, w, d, k, delta, a_it, form, fmt, dist, select, raw, options, pool,
     if W.V8E4:
         eta = eta + W.V8E4_ES * (w.beta[:, d] / w.beta[:, d].std())[:, None]
     Lk = np.take_along_axis(w.limit(), k, 1)
+    if getattr(W, "KNOWN_REF", 0):  # world.py test_score's KNOWN_REF line: the known state reads the reference
+        Lk = np.take_along_axis(W.known_ref(w, w.limit()), k, 1)
     q = W.respond(W.logistic_resp(eta), W.known(th / Lk)) / (1 + np.exp(-(W.NOTICE_K * (span - dist) + W.NOTICE_0)))
     lure = (np.random.default_rng(form) if form is not None else w.rng).random(n_items)
     p = W.RSP.observed(q, fmt == "mc", W.FAM_REC, np.take_along_axis(w.fam, k, 1), (1 - lure), options=options)

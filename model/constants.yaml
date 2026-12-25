@@ -21624,6 +21624,30 @@ entries:
   audit: []
   notes: 'Registered 23 Dec 2026 from world.py''s comment on WHO_KNOWS and pull request #596. No range is on record. Not fitted;
     no band.'
+- name: KNOWN_REF
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a switch'
+  quantity_used: 'what a skill''s level is divided by wherever the question is how well the learner knows it; 0: the limit
+    L = k_tilde + M theta, which moves with the learner''s other skills; 1: k_tilde, the learner''s own limit; 2: k_tilde
+    times, per skill, the other learners'' summed L over their summed k_tilde. Gains keep L under every value'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band; no constant was added. Off, outputs are byte-identical
+    (checks/test_known_reference.py). On, more skills count as known than in the release (world.py''s comment); what that does
+    to the targets has not been run (experiments/known-reference/preregistration.md).'
 - name: HELP_DAY
   value: 0
   role: structural

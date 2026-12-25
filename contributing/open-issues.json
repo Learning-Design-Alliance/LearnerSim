@@ -9143,6 +9143,24 @@
    "prediction": "a learner-specific slip"
   },
   {
+   "id": "rival-unscored/known-state/own-reference",
+   "kind": "rival-unscored",
+   "title": "known-state: score the rival 'own-reference'",
+   "labels": [
+    "kind:rival",
+    "rung:C3"
+   ],
+   "template": "propose-rival.yml",
+   "entry": {
+    "file": "model/mechanisms.yaml",
+    "id": "known-state/own-reference"
+   },
+   "built": true,
+   "switch": "KNOWN_REF (0 off; 1 or 2). world.py known_ref; checks/test_known_reference.py. Not fitted, not registered",
+   "mechanism": "knowing a skill does not depend on the neighbouring skills: the known state, and every other read of a level of knowing, takes theta over a reference the learner's other skills cannot move (1: k_tilde; 2: k_tilde times the other learners' summed L over their summed k_tilde), where the form takes th…",
+   "prediction": "practice on a linked skill, with this skill untouched, lowers the chance of a right answer on this skill in the form (up to -.044 for L up 10%; experiments/coupling-membership-trial) and leaves it unchanged under the rival; near transfer in the registry's K55 sources is zero or positive"
+  },
+  {
    "id": "rival-unscored/familiarity-recognition/single-process",
    "kind": "rival-unscored",
    "title": "familiarity-recognition: build and score the rival 'single-process'",

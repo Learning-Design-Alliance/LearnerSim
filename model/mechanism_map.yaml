@@ -58,6 +58,8 @@ functions:
   item_eta_v: observation-measurement
   judged: helper
   known: known-state
+  known_ref: known-state
+  _others_sum: known-state
   lab_retained: memory-forgetting
   _lesson_targeted: hub
   lessons: hub
@@ -2982,6 +2984,30 @@ constants:
     owner: known-state
     read_in:
     - known
+  KNOWN_REF:
+    owner: known-state
+    reason: 'a rival reference for the known state (off): what theta is divided by where knowing is read, k_tilde (1) or
+      k_tilde scaled to the other learners'' mean limit (2) in place of L; gains keep L; byte-identical off (checks/test_known_reference.py)'
+    read_in:
+    - _discussion_learning
+    - attempt
+    - build
+    - discuss_pairs
+    - intuitive_fires
+    - known_ref
+    - new_cycle
+    - reason
+    - revise
+    - rich_score
+    - test_score
+    channels:
+      _discussion_learning: how far a discussion weakens the fragment reads a level of knowing; the gain keeps L
+      discuss_pairs: whose answer a pair settles on, and whether two wrong answers are put right together, read levels of
+        knowing
+      intuitive_fires: called with no reference, the trap readout reads the level of knowing against known_ref
+      reason: the reason a learner can give for a right answer is a level of knowing
+      revise: how firmly a learner holds an answer reads a level of knowing
+      rich_score: which elements of a rich task are automated reads levels of knowing
   USE_ELIM:
     owner: option-elimination
     read_in:

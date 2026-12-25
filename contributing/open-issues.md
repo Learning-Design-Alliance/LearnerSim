@@ -11,11 +11,11 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | [Fill a target's estimand (T1)](#target-estimand) | 31 | `add-source.yml` |
 | [Give a target a fingerprint](#target-fingerprint) | 75 | `rung-c4-data-test.yml` |
 | [Confirm a target's age match](#target-age) | 0 | `add-source.yml` |
-| [Build or score a rival](#rival-unscored) | 59 | `propose-rival.yml` |
+| [Build or score a rival](#rival-unscored) | 60 | `propose-rival.yml` |
 | [Run an experiment that separates a rival](#experiment) | 21 | `experiment.yml` |
 | [New targets waiting for data](#maintenance) | 2 | none |
 
-489 rows in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
+490 rows in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
 
 ## Help a mechanism climb a rung
 
@@ -504,6 +504,7 @@ None open.
 | known-state/logistic-only | not built | a logistic response with no known state | masters' errors are spread, not slips (K49) |  |
 | known-state/bkt-slip | not built | a BKT slip fitted per skill | slip rates vary by skill | [#323](https://github.com/Learning-Design-Alliance/LearnerSim/issues/323) |
 | known-state/per-person-slip | not built | a known state whose slip differs by learner (Corbett & Anderson 1995 as recorded in SL1_err: slip varies persistently across students); specified with logit slip ~ N(logit SLIP, omega^2) independent of level, slip SD >= .02 (omega >= .43) (C1 revision, rounds 11-14) | a learner-specific slip |  |
+| known-state/own-reference | switch built | knowing a skill does not depend on the neighbouring skills: the known state, and every other read of a level of knowing, takes theta over a reference the learner's other skills cannot move (1: k_tilde; 2: k_tilde times the other learners' summed L over their summed k_tilde), where the form takes th… | practice on a linked skill, with this skill untouched, lowers the chance of a right answer on this skill in the form (up to -.044 for L up 10%; experiments/coupling-membership-trial) and leaves it unchanged under the rival; near transfer in the registry's K55 sources is zero or positive |  |
 | familiarity-recognition/single-process | not built | one strength signal for recall and recognition (K3), read through format-specific logistic response functions with their own slopes and thresholds (one-dimensional IRT), so logit P_MC = alpha + beta logit P_CR for every learner and time (C1 draft, out/audit/c1-drafts-2026-11-06/familiarity-recognit… | no recognition advantage beyond strength | [#325](https://github.com/Learning-Design-Alliance/LearnerSim/issues/325) |
 | option-elimination/ordered-partial-knowledge | not built | options ordered by level (naive -> partial -> correct; Sadler 1998, Herrmann-Abell & DeBoer 2011-16, K45 DC5, K51 verdict iii): on an item whose keyed misconception is partial-level, the bottom third's errors go mainly to an earlier, naive option (proposed in the C1 draft) | on most partial-key items the bottom third's modal wrong option is non-target; the form gives the lure the lead in every band |  |
 | goals-behaviour/value-common-cause | not built | value drives both goals and behaviours (g2-gaming item) | goal-behaviour r vanishes given value |  |
