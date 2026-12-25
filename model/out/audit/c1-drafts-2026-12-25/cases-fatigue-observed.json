@@ -1,298 +1,290 @@
 {
- "form (one slope for all) seed 5": {
-  "1 sittings a subject": {
-   "partial_r_of_falls": 0.0149,
-   "raw_r_of_falls": 0.0147,
-   "mean_fall": 0.0232,
-   "sd_of_fall": 0.149
-  },
-  "4 sittings a subject": {
-   "partial_r_of_falls": 0.0616,
-   "raw_r_of_falls": 0.0693,
-   "mean_fall": 0.0226,
-   "sd_of_fall": 0.0745
-  },
-  "16 sittings a subject": {
-   "partial_r_of_falls": 0.0611,
-   "raw_r_of_falls": 0.0732,
-   "mean_fall": 0.0213,
-   "sd_of_fall": 0.0388
-  }
+ "form, V8F_BI 0.15 seed 10": {
+  "partial_r_of_falls": 0.0343,
+  "with_importance_belief_partialled_out": 0.033,
+  "with_a_belief_measure_of_reliability_.75": 0.0339,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.0376,
+  "upper_half_of_belief_only_belief_partialled_out": 0.0321,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0469
  },
- "trait (FAT_SD .6, FAT_RHO .9) seed 5": {
-  "1 sittings a subject": {
-   "partial_r_of_falls": 0.0435,
-   "raw_r_of_falls": 0.0434,
-   "mean_fall": 0.0238,
-   "sd_of_fall": 0.1505
-  },
-  "4 sittings a subject": {
-   "partial_r_of_falls": 0.1013,
-   "raw_r_of_falls": 0.1096,
-   "mean_fall": 0.0237,
-   "sd_of_fall": 0.0765
-  },
-  "16 sittings a subject": {
-   "partial_r_of_falls": 0.2095,
-   "raw_r_of_falls": 0.2197,
-   "mean_fall": 0.0226,
-   "sd_of_fall": 0.043
-  }
+ "trait (FAT_SD .6, FAT_RHO .9), V8F_BI 0.15 seed 10": {
+  "partial_r_of_falls": 0.1982,
+  "with_importance_belief_partialled_out": 0.1965,
+  "with_a_belief_measure_of_reliability_.75": 0.198,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.147,
+  "upper_half_of_belief_only_belief_partialled_out": 0.139,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.1129
  },
- "unshared (FAT_SD .6, FAT_RHO 0) seed 5": {
-  "1 sittings a subject": {
-   "partial_r_of_falls": 0.0167,
-   "raw_r_of_falls": 0.017,
-   "mean_fall": 0.0232,
-   "sd_of_fall": 0.1499
-  },
-  "4 sittings a subject": {
-   "partial_r_of_falls": 0.04,
-   "raw_r_of_falls": 0.0491,
-   "mean_fall": 0.0235,
-   "sd_of_fall": 0.0767
-  },
-  "16 sittings a subject": {
-   "partial_r_of_falls": 0.0537,
-   "raw_r_of_falls": 0.0632,
-   "mean_fall": 0.0224,
-   "sd_of_fall": 0.0428
-  }
+ "form, V8F_BI 0.4 seed 10": {
+  "partial_r_of_falls": 0.0654,
+  "with_importance_belief_partialled_out": 0.0371,
+  "with_a_belief_measure_of_reliability_.75": 0.0477,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.0497,
+  "upper_half_of_belief_only_belief_partialled_out": 0.0412,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0567
  },
- "trait, FAT_SD 1.0, FAT_RHO 1 seed 5": {
-  "1 sittings a subject": {
-   "partial_r_of_falls": 0.097,
-   "raw_r_of_falls": 0.0984,
-   "mean_fall": 0.0265,
-   "sd_of_fall": 0.1555
-  },
-  "4 sittings a subject": {
-   "partial_r_of_falls": 0.2614,
-   "raw_r_of_falls": 0.2716,
-   "mean_fall": 0.0264,
-   "sd_of_fall": 0.0842
-  },
-  "16 sittings a subject": {
-   "partial_r_of_falls": 0.5459,
-   "raw_r_of_falls": 0.5544,
-   "mean_fall": 0.025,
-   "sd_of_fall": 0.0559
-  }
+ "trait (FAT_SD .6, FAT_RHO .9), V8F_BI 0.4 seed 10": {
+  "partial_r_of_falls": 0.2466,
+  "with_importance_belief_partialled_out": 0.2332,
+  "with_a_belief_measure_of_reliability_.75": 0.2375,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.1697,
+  "upper_half_of_belief_only_belief_partialled_out": 0.1356,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.1121
  },
- "no stamina seed 5": {
-  "1 sittings a subject": {
-   "partial_r_of_falls": 0.0093,
-   "raw_r_of_falls": 0.0078,
-   "mean_fall": 0.0028,
-   "sd_of_fall": 0.1478
-  },
-  "4 sittings a subject": {
-   "partial_r_of_falls": 0.0648,
-   "raw_r_of_falls": 0.0652,
-   "mean_fall": 0.0027,
-   "sd_of_fall": 0.0742
-  },
-  "16 sittings a subject": {
-   "partial_r_of_falls": 0.026,
-   "raw_r_of_falls": 0.0258,
-   "mean_fall": 0.0011,
-   "sd_of_fall": 0.0378
-  }
+ "form, V8F_BI 0.6 seed 10": {
+  "partial_r_of_falls": 0.1624,
+  "with_importance_belief_partialled_out": 0.0461,
+  "with_a_belief_measure_of_reliability_.75": 0.098,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.0605,
+  "upper_half_of_belief_only_belief_partialled_out": 0.0277,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.055
  },
- "blocks: form (one slope for all) seed 5": {
-  "A_r_of_block_falls_odd_and_even_blocks": 0.024,
-  "B_r_of_boundary_jump_with_other_blocks_fall": -0.0162
+ "trait (FAT_SD .6, FAT_RHO .9), V8F_BI 0.6 seed 10": {
+  "partial_r_of_falls": 0.3307,
+  "with_importance_belief_partialled_out": 0.2832,
+  "with_a_belief_measure_of_reliability_.75": 0.3,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.2073,
+  "upper_half_of_belief_only_belief_partialled_out": 0.128,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.116
  },
- "blocks: block slope SD .5 logits a block seed 5": {
-  "A_r_of_block_falls_odd_and_even_blocks": 0.0687,
-  "B_r_of_boundary_jump_with_other_blocks_fall": -0.0361
+ "form, V8F_BI 1.0 seed 10": {
+  "partial_r_of_falls": 0.3635,
+  "with_importance_belief_partialled_out": 0.1597,
+  "with_a_belief_measure_of_reliability_.75": 0.2684,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.1318,
+  "upper_half_of_belief_only_belief_partialled_out": 0.0381,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0709
  },
- "blocks: block slope SD 1.0 seed 5": {
-  "A_r_of_block_falls_odd_and_even_blocks": 0.1621,
-  "B_r_of_boundary_jump_with_other_blocks_fall": -0.1073
+ "trait (FAT_SD .6, FAT_RHO .9), V8F_BI 1.0 seed 10": {
+  "partial_r_of_falls": 0.5048,
+  "with_importance_belief_partialled_out": 0.415,
+  "with_a_belief_measure_of_reliability_.75": 0.4575,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.3259,
+  "upper_half_of_belief_only_belief_partialled_out": 0.1291,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.1232
  },
- "blocks: per-learner fatigue (FAT_SD .6, FAT_RHO .9) seed 5": {
-  "A_r_of_block_falls_odd_and_even_blocks": 0.0302,
-  "B_r_of_boundary_jump_with_other_blocks_fall": -0.0151
+ "unshared (FAT_SD .6, FAT_RHO 0), V8F_BI 0.4 seed 10": {
+  "partial_r_of_falls": 0.0547,
+  "with_importance_belief_partialled_out": 0.0335,
+  "with_a_belief_measure_of_reliability_.75": 0.0402,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.0509,
+  "upper_half_of_belief_only_belief_partialled_out": 0.0222,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0505
  },
- "blocks: per-learner fatigue (FAT_SD 1.0, FAT_RHO 1) seed 5": {
-  "A_r_of_block_falls_odd_and_even_blocks": 0.0345,
-  "B_r_of_boundary_jump_with_other_blocks_fall": -0.0137
+ "no stamina, V8F_BI 0.4 seed 10": {
+  "partial_r_of_falls": 0.0237,
+  "with_importance_belief_partialled_out": 0.024,
+  "with_a_belief_measure_of_reliability_.75": 0.0236,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.0314,
+  "upper_half_of_belief_only_belief_partialled_out": 0.025,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0402
  },
- "stakes: form (stakes do nothing) seed 5": {
-  "share_at_2_of_40_or_fewer_counts": 0.0173,
-  "share_at_2_of_40_or_fewer_does_not_count": 0.016,
-  "difference": -0.0013,
-  "se_of_difference_at_1500": 0.0038,
-  "fall_in_logit_of_mean_score": 0.006
+ "artefact: shared drift with place SD .1 (POS_DRIFT), one slope for all seed 10": {
+  "partial_r_of_falls": 0.2753,
+  "with_importance_belief_partialled_out": 0.2612,
+  "with_a_belief_measure_of_reliability_.75": 0.265,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.2224,
+  "upper_half_of_belief_only_belief_partialled_out": 0.2834,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.2227
  },
- "stakes: low stakes, LOW_STOP .10 seed 5": {
-  "share_at_2_of_40_or_fewer_counts": 0.0173,
-  "share_at_2_of_40_or_fewer_does_not_count": 0.1073,
-  "difference": 0.09,
-  "se_of_difference_at_1500": 0.0083,
-  "fall_in_logit_of_mean_score": 0.191
+ "artefact: 5% of learners do not reach the last 3 places, one slope for all seed 10": {
+  "partial_r_of_falls": 0.1966,
+  "with_importance_belief_partialled_out": 0.1757,
+  "with_a_belief_measure_of_reliability_.75": 0.1841,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.0497,
+  "upper_half_of_belief_only_belief_partialled_out": 0.2114,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0567
  },
- "stakes: low stakes, LOW_STOP .05 seed 5": {
-  "share_at_2_of_40_or_fewer_counts": 0.0173,
-  "share_at_2_of_40_or_fewer_does_not_count": 0.0607,
-  "difference": 0.0433,
-  "se_of_difference_at_1500": 0.0065,
-  "fall_in_logit_of_mean_score": 0.099
+ "blocks: form (one slope for all) seed 10": {
+  "A_r_of_block_falls_odd_and_even_blocks": 0.0018,
+  "B_r_of_boundary_jump_with_other_blocks_fall": -0.0066
  },
- "stakes: artefact: the second form is 1 logit harder, stakes do nothing seed 5": {
-  "share_at_2_of_40_or_fewer_counts": 0.0387,
-  "share_at_2_of_40_or_fewer_does_not_count": 0.0353,
-  "difference": -0.0033,
-  "se_of_difference_at_1500": 0.0057,
-  "fall_in_logit_of_mean_score": 0.005
+ "blocks: block slope SD .5 logits a block seed 10": {
+  "A_r_of_block_falls_odd_and_even_blocks": 0.036,
+  "B_r_of_boundary_jump_with_other_blocks_fall": -0.022
  },
- "form (one slope for all) seed 6": {
-  "1 sittings a subject": {
-   "partial_r_of_falls": -0.0129,
-   "raw_r_of_falls": -0.0118,
-   "mean_fall": 0.0191,
-   "sd_of_fall": 0.1491
-  },
-  "4 sittings a subject": {
-   "partial_r_of_falls": 0.0202,
-   "raw_r_of_falls": 0.0235,
-   "mean_fall": 0.0212,
-   "sd_of_fall": 0.0753
-  },
-  "16 sittings a subject": {
-   "partial_r_of_falls": 0.0453,
-   "raw_r_of_falls": 0.0629,
-   "mean_fall": 0.021,
-   "sd_of_fall": 0.0398
-  }
+ "blocks: block slope SD 1.0 seed 10": {
+  "A_r_of_block_falls_odd_and_even_blocks": 0.1146,
+  "B_r_of_boundary_jump_with_other_blocks_fall": -0.088
  },
- "trait (FAT_SD .6, FAT_RHO .9) seed 6": {
-  "1 sittings a subject": {
-   "partial_r_of_falls": -0.0155,
-   "raw_r_of_falls": -0.0144,
-   "mean_fall": 0.0193,
-   "sd_of_fall": 0.15
-  },
-  "4 sittings a subject": {
-   "partial_r_of_falls": 0.0592,
-   "raw_r_of_falls": 0.0628,
-   "mean_fall": 0.0213,
-   "sd_of_fall": 0.0774
-  },
-  "16 sittings a subject": {
-   "partial_r_of_falls": 0.2075,
-   "raw_r_of_falls": 0.2228,
-   "mean_fall": 0.0213,
-   "sd_of_fall": 0.044
-  }
+ "blocks: per-learner fatigue (FAT_SD .6, FAT_RHO .9) seed 10": {
+  "A_r_of_block_falls_odd_and_even_blocks": 0.0034,
+  "B_r_of_boundary_jump_with_other_blocks_fall": -0.0005
  },
- "unshared (FAT_SD .6, FAT_RHO 0) seed 6": {
-  "1 sittings a subject": {
-   "partial_r_of_falls": -0.0136,
-   "raw_r_of_falls": -0.0125,
-   "mean_fall": 0.0197,
-   "sd_of_fall": 0.1507
-  },
-  "4 sittings a subject": {
-   "partial_r_of_falls": 0.0091,
-   "raw_r_of_falls": 0.0122,
-   "mean_fall": 0.0222,
-   "sd_of_fall": 0.0779
-  },
-  "16 sittings a subject": {
-   "partial_r_of_falls": 0.0629,
-   "raw_r_of_falls": 0.0772,
-   "mean_fall": 0.0221,
-   "sd_of_fall": 0.0439
-  }
+ "blocks: per-learner fatigue (FAT_SD 1.0, FAT_RHO 1) seed 10": {
+  "A_r_of_block_falls_odd_and_even_blocks": -0.0013,
+  "B_r_of_boundary_jump_with_other_blocks_fall": -0.0024
  },
- "trait, FAT_SD 1.0, FAT_RHO 1 seed 6": {
-  "1 sittings a subject": {
-   "partial_r_of_falls": 0.0331,
-   "raw_r_of_falls": 0.0359,
-   "mean_fall": 0.0209,
-   "sd_of_fall": 0.1535
-  },
-  "4 sittings a subject": {
-   "partial_r_of_falls": 0.2138,
-   "raw_r_of_falls": 0.22,
-   "mean_fall": 0.0227,
-   "sd_of_fall": 0.0843
-  },
-  "16 sittings a subject": {
-   "partial_r_of_falls": 0.5149,
-   "raw_r_of_falls": 0.527,
-   "mean_fall": 0.0226,
-   "sd_of_fall": 0.0558
-  }
+ "stakes: form (stakes do nothing) seed 10": {
+  "share_at_2_of_40_or_fewer_counts": 0.038,
+  "share_at_2_of_40_or_fewer_does_not_count": 0.0433,
+  "difference": 0.0053,
+  "se_of_difference_at_1500": 0.0052,
+  "fall_in_logit_of_mean_score": -0.013
  },
- "no stamina seed 6": {
-  "1 sittings a subject": {
-   "partial_r_of_falls": -0.0106,
-   "raw_r_of_falls": -0.0112,
-   "mean_fall": -0.0013,
-   "sd_of_fall": 0.1485
-  },
-  "4 sittings a subject": {
-   "partial_r_of_falls": 0.0055,
-   "raw_r_of_falls": 0.005,
-   "mean_fall": 0.0004,
-   "sd_of_fall": 0.0748
-  },
-  "16 sittings a subject": {
-   "partial_r_of_falls": -0.0049,
-   "raw_r_of_falls": -0.0036,
-   "mean_fall": 0.0006,
-   "sd_of_fall": 0.0382
-  }
+ "stakes: low stakes, LOW_STOP .10 seed 10": {
+  "share_at_2_of_40_or_fewer_counts": 0.038,
+  "share_at_2_of_40_or_fewer_does_not_count": 0.146,
+  "difference": 0.108,
+  "se_of_difference_at_1500": 0.0093,
+  "fall_in_logit_of_mean_score": 0.17
  },
- "blocks: form (one slope for all) seed 6": {
-  "A_r_of_block_falls_odd_and_even_blocks": -0.0119,
-  "B_r_of_boundary_jump_with_other_blocks_fall": -0.014
+ "stakes: low stakes, LOW_STOP .05 seed 10": {
+  "share_at_2_of_40_or_fewer_counts": 0.038,
+  "share_at_2_of_40_or_fewer_does_not_count": 0.1007,
+  "difference": 0.0627,
+  "se_of_difference_at_1500": 0.0079,
+  "fall_in_logit_of_mean_score": 0.085
  },
- "blocks: block slope SD .5 logits a block seed 6": {
-  "A_r_of_block_falls_odd_and_even_blocks": 0.0393,
-  "B_r_of_boundary_jump_with_other_blocks_fall": -0.0415
+ "stakes: artefact: the second form is 1 logit harder, stakes do nothing seed 10": {
+  "share_at_2_of_40_or_fewer_counts": 0.0607,
+  "share_at_2_of_40_or_fewer_does_not_count": 0.068,
+  "difference": 0.0073,
+  "se_of_difference_at_1500": 0.0067,
+  "fall_in_logit_of_mean_score": -0.002
  },
- "blocks: block slope SD 1.0 seed 6": {
-  "A_r_of_block_falls_odd_and_even_blocks": 0.1247,
-  "B_r_of_boundary_jump_with_other_blocks_fall": -0.1061
+ "form, V8F_BI 0.15 seed 11": {
+  "partial_r_of_falls": -0.0464,
+  "with_importance_belief_partialled_out": -0.0482,
+  "with_a_belief_measure_of_reliability_.75": -0.0464,
+  "last_four_places_dropped_for_all_belief_partialled_out": -0.0204,
+  "upper_half_of_belief_only_belief_partialled_out": -0.0402,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0198
  },
- "blocks: per-learner fatigue (FAT_SD .6, FAT_RHO .9) seed 6": {
-  "A_r_of_block_falls_odd_and_even_blocks": -0.0073,
-  "B_r_of_boundary_jump_with_other_blocks_fall": -0.0109
+ "trait (FAT_SD .6, FAT_RHO .9), V8F_BI 0.15 seed 11": {
+  "partial_r_of_falls": 0.0821,
+  "with_importance_belief_partialled_out": 0.0804,
+  "with_a_belief_measure_of_reliability_.75": 0.082,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.0585,
+  "upper_half_of_belief_only_belief_partialled_out": 0.0244,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0691
  },
- "blocks: per-learner fatigue (FAT_SD 1.0, FAT_RHO 1) seed 6": {
-  "A_r_of_block_falls_odd_and_even_blocks": 0.0027,
-  "B_r_of_boundary_jump_with_other_blocks_fall": -0.0101
+ "form, V8F_BI 0.4 seed 11": {
+  "partial_r_of_falls": -0.0094,
+  "with_importance_belief_partialled_out": -0.0439,
+  "with_a_belief_measure_of_reliability_.75": -0.0276,
+  "last_four_places_dropped_for_all_belief_partialled_out": -0.0221,
+  "upper_half_of_belief_only_belief_partialled_out": -0.0338,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0264
  },
- "stakes: form (stakes do nothing) seed 6": {
-  "share_at_2_of_40_or_fewer_counts": 0.0173,
-  "share_at_2_of_40_or_fewer_does_not_count": 0.0153,
-  "difference": -0.002,
+ "trait (FAT_SD .6, FAT_RHO .9), V8F_BI 0.4 seed 11": {
+  "partial_r_of_falls": 0.145,
+  "with_importance_belief_partialled_out": 0.1206,
+  "with_a_belief_measure_of_reliability_.75": 0.1325,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.0755,
+  "upper_half_of_belief_only_belief_partialled_out": 0.0181,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0621
+ },
+ "form, V8F_BI 0.6 seed 11": {
+  "partial_r_of_falls": 0.0993,
+  "with_importance_belief_partialled_out": -0.0373,
+  "with_a_belief_measure_of_reliability_.75": 0.0324,
+  "last_four_places_dropped_for_all_belief_partialled_out": -0.0245,
+  "upper_half_of_belief_only_belief_partialled_out": -0.0364,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0223
+ },
+ "trait (FAT_SD .6, FAT_RHO .9), V8F_BI 0.6 seed 11": {
+  "partial_r_of_falls": 0.2531,
+  "with_importance_belief_partialled_out": 0.1646,
+  "with_a_belief_measure_of_reliability_.75": 0.2105,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.105,
+  "upper_half_of_belief_only_belief_partialled_out": 0.0142,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0643
+ },
+ "form, V8F_BI 1.0 seed 11": {
+  "partial_r_of_falls": 0.2846,
+  "with_importance_belief_partialled_out": 0.0345,
+  "with_a_belief_measure_of_reliability_.75": 0.164,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.0308,
+  "upper_half_of_belief_only_belief_partialled_out": -0.038,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0239
+ },
+ "trait (FAT_SD .6, FAT_RHO .9), V8F_BI 1.0 seed 11": {
+  "partial_r_of_falls": 0.4309,
+  "with_importance_belief_partialled_out": 0.3006,
+  "with_a_belief_measure_of_reliability_.75": 0.3652,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.2209,
+  "upper_half_of_belief_only_belief_partialled_out": 0.0,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0626
+ },
+ "unshared (FAT_SD .6, FAT_RHO 0), V8F_BI 0.4 seed 11": {
+  "partial_r_of_falls": 0.0049,
+  "with_importance_belief_partialled_out": -0.0246,
+  "with_a_belief_measure_of_reliability_.75": -0.0104,
+  "last_four_places_dropped_for_all_belief_partialled_out": -0.0106,
+  "upper_half_of_belief_only_belief_partialled_out": -0.027,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0341
+ },
+ "no stamina, V8F_BI 0.4 seed 11": {
+  "partial_r_of_falls": -0.0505,
+  "with_importance_belief_partialled_out": -0.0507,
+  "with_a_belief_measure_of_reliability_.75": -0.0495,
+  "last_four_places_dropped_for_all_belief_partialled_out": -0.0255,
+  "upper_half_of_belief_only_belief_partialled_out": -0.0372,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0181
+ },
+ "artefact: shared drift with place SD .1 (POS_DRIFT), one slope for all seed 11": {
+  "partial_r_of_falls": 0.1676,
+  "with_importance_belief_partialled_out": 0.1484,
+  "with_a_belief_measure_of_reliability_.75": 0.1563,
+  "last_four_places_dropped_for_all_belief_partialled_out": 0.1378,
+  "upper_half_of_belief_only_belief_partialled_out": 0.1562,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.1812
+ },
+ "artefact: 5% of learners do not reach the last 3 places, one slope for all seed 11": {
+  "partial_r_of_falls": 0.1101,
+  "with_importance_belief_partialled_out": 0.0889,
+  "with_a_belief_measure_of_reliability_.75": 0.0998,
+  "last_four_places_dropped_for_all_belief_partialled_out": -0.0221,
+  "upper_half_of_belief_only_belief_partialled_out": 0.1184,
+  "upper_half_of_the_.75_measure_last_four_places_dropped": 0.0264
+ },
+ "blocks: form (one slope for all) seed 11": {
+  "A_r_of_block_falls_odd_and_even_blocks": 0.0209,
+  "B_r_of_boundary_jump_with_other_blocks_fall": -0.0178
+ },
+ "blocks: block slope SD .5 logits a block seed 11": {
+  "A_r_of_block_falls_odd_and_even_blocks": 0.0239,
+  "B_r_of_boundary_jump_with_other_blocks_fall": -0.0209
+ },
+ "blocks: block slope SD 1.0 seed 11": {
+  "A_r_of_block_falls_odd_and_even_blocks": 0.0774,
+  "B_r_of_boundary_jump_with_other_blocks_fall": -0.0568
+ },
+ "blocks: per-learner fatigue (FAT_SD .6, FAT_RHO .9) seed 11": {
+  "A_r_of_block_falls_odd_and_even_blocks": 0.0246,
+  "B_r_of_boundary_jump_with_other_blocks_fall": -0.016
+ },
+ "blocks: per-learner fatigue (FAT_SD 1.0, FAT_RHO 1) seed 11": {
+  "A_r_of_block_falls_odd_and_even_blocks": 0.0344,
+  "B_r_of_boundary_jump_with_other_blocks_fall": -0.0232
+ },
+ "stakes: form (stakes do nothing) seed 11": {
+  "share_at_2_of_40_or_fewer_counts": 0.0247,
+  "share_at_2_of_40_or_fewer_does_not_count": 0.0293,
+  "difference": 0.0047,
   "se_of_difference_at_1500": 0.0042,
-  "fall_in_logit_of_mean_score": 0.012
+  "fall_in_logit_of_mean_score": -0.012
  },
- "stakes: low stakes, LOW_STOP .10 seed 6": {
-  "share_at_2_of_40_or_fewer_counts": 0.0173,
-  "share_at_2_of_40_or_fewer_does_not_count": 0.104,
-  "difference": 0.0867,
-  "se_of_difference_at_1500": 0.0083,
-  "fall_in_logit_of_mean_score": 0.187
+ "stakes: low stakes, LOW_STOP .10 seed 11": {
+  "share_at_2_of_40_or_fewer_counts": 0.0247,
+  "share_at_2_of_40_or_fewer_does_not_count": 0.122,
+  "difference": 0.0973,
+  "se_of_difference_at_1500": 0.0085,
+  "fall_in_logit_of_mean_score": 0.166
  },
- "stakes: low stakes, LOW_STOP .05 seed 6": {
-  "share_at_2_of_40_or_fewer_counts": 0.0173,
-  "share_at_2_of_40_or_fewer_does_not_count": 0.064,
-  "difference": 0.0467,
-  "se_of_difference_at_1500": 0.007,
-  "fall_in_logit_of_mean_score": 0.109
+ "stakes: low stakes, LOW_STOP .05 seed 11": {
+  "share_at_2_of_40_or_fewer_counts": 0.0247,
+  "share_at_2_of_40_or_fewer_does_not_count": 0.0753,
+  "difference": 0.0507,
+  "se_of_difference_at_1500": 0.0068,
+  "fall_in_logit_of_mean_score": 0.075
  },
- "stakes: artefact: the second form is 1 logit harder, stakes do nothing seed 6": {
-  "share_at_2_of_40_or_fewer_counts": 0.0333,
-  "share_at_2_of_40_or_fewer_does_not_count": 0.0393,
-  "difference": 0.006,
-  "se_of_difference_at_1500": 0.0057,
-  "fall_in_logit_of_mean_score": 0.005
+ "stakes: artefact: the second form is 1 logit harder, stakes do nothing seed 11": {
+  "share_at_2_of_40_or_fewer_counts": 0.0493,
+  "share_at_2_of_40_or_fewer_does_not_count": 0.0513,
+  "difference": 0.002,
+  "se_of_difference_at_1500": 0.0061,
+  "fall_in_logit_of_mean_score": -0.019
  }
 }

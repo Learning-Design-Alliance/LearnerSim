@@ -260,8 +260,10 @@ No data are claimed.
 ## 8. Second wave (25 Dec, later): summer use
 
 Written by a second writer who had not seen the first draft being made. Nothing above is changed except pointers to
-this section. Sizes: `closed` (names beginning `U.`) and the world part `use_obs` (`cases-use-observed.json`: seeds 5
-and 6, named before any run; seed 0 was the trial on which the line was set). The line is not blind to the model. No
+this section. Sizes: `closed` (names beginning `U.`). The first version (world part `use_obs`,
+`cases-use-observed.json`, seeds 5 and 6) is withdrawn after two reviews of commit 3fdd798; the revised S3 is the
+world part `prompt_obs` (`cases-prompt-observed.json`: seeds 10 and 11, run once; the line was set on seeds 0 and
+5). The line is not blind to the model. No
 data set was opened.
 
 ### On scores alone: not separated, as section 4 found
@@ -270,7 +272,7 @@ Section 4's reason holds and is not repeated. In short: the form says no learner
 rise cannot be told from a small loss plus error, and unequal forgetting fills the same range of statistics. Nothing
 new was found on scores alone. The coded rival moves 1.5% to 1.9% of learners above zero change, by small amounts.
 
-### S3. With a record of who used what: logged use predicts which topics are kept
+### S3 (revised after the reviews). Randomly prompted topics, logged use, and which topics are kept
 
 **What is added to the observables.** A record of use over the break by learner and topic: an app's log, or a diary
 by topic. This is a response log, not a latent quantity. A study without one cannot run S3.
@@ -282,59 +284,106 @@ by topic. This is a response log, not a latent quantity. A study without one can
   topic's decay from d. So `change_iq` rises with `u_iq`.
 - Unequal forgetting (section 2): `change_iq = -f_i x loss_q`, `f_i` a learner's own factor. It has no `u_iq` in it.
 
-**Statistic.** Two sittings a side on different days, ten constructed-response items a topic a sitting (section 3's
-design). `c_iq` = autumn minus spring share correct on topic q. Centre `c_iq` and `u_iq` within learner and within
-topic, and take the slope of c on u: **share correct per logged use**. Centring within learner removes a learner's
-own rate of loss and anything a sitting adds to all of a learner's topics (occasion error, low effort on return).
-Centring within topic removes each topic's own loss.
+**Why the first version is withdrawn.** It took the slope of topic change on logged use within learner, with use
+left to the learner's choice. Both reviews planted the ordinary case in which learners use what they did worst on
+at a spring sitting, and use does nothing: the first statistic read .015 to .019, five times its line of .003, from
+regression to the mean alone (a topic that scored low by chance in spring scores higher in autumn). A separate
+baseline sitting cut it to .004, still over the line. Reproduced here: .014 to .015 with all uses on the lowest
+topics of spring sitting A, .009 to .010 with half of them, .003 with a quarter (table, last column).
 
-**Predictions** (`use_obs`; 4 uses a learner on average, .84 of learners with at least one; the standard error at
-1,500 learners is .0018).
+**Design.**
+- Two spring sittings on different days. **Sitting A** is the one anybody may see (teacher, learner, app).
+  **Sitting B is the baseline** and plays no part in any choice.
+- Over the break an app **prompts each learner on two of the four topics, drawn at random for that learner**, and
+  logs every use by topic. Learners may also use any topic unprompted.
+- Two autumn sittings. Ten constructed-response items a topic a sitting.
 
-| | slope, seed 0 (trial) | seeds 5 / 6 | on latent ability, logits a use |
+**Statistic.** For each learner: the mean change (autumn mean minus sitting B) on the two prompted topics minus that
+on the two unprompted ones, each topic's own mean change first taken out. Divide the mean of that over learners by
+the mean difference in logged uses between a prompted and an unprompted topic. Unit: **share correct per logged
+use**. The only contrast used is the random prompt, so nothing a learner or teacher chooses can enter it; the log is
+used only to scale.
+
+**Predictions** (`prompt_obs`: 1,500 learners, 4 logged uses a learner on average; each value is the mean of eight
+draws of the prompts, the days of use and the answers; one draw has a standard error of .0028, .004 where only half
+the uses follow the prompt). The line was set on seeds 0 and 5; seeds 10 and 11 were run once.
+
+| case | seeds 0 / 5 | **seeds 10 / 11** | first version's statistic on the same worlds |
 |---|---|---|---|
-| **form: use is logged and does nothing** | .0013 | **.0019 / -.0004** | .00 |
-| summer use as coded (US_G .05) | .0060 | .0065 / .0049 | .026 |
-| summer use, US_G .2 | .0314 | .0285 / .0284 | .12 |
-| summer use at a quarter of the rate (1 use a learner) | .0041 | .0056 / .0069 (se .004) | .02 |
-| artefact: forgetting differs by learner, log SD .8, use does nothing | .0015 | .0015 / -.0010 | |
-| artefact: a third of learners guess on 15% of autumn items, use does nothing | .0014 | .0019 / -.0007 | |
-| artefact: uses fall on the topics a learner knows best, and do nothing | .0002 | -.0032 / -.0012 | |
+| **form: use is logged and does nothing** | -.0005 / .0001 | **-.0031 / .0008** | -.0004 / -.0003 / -.0011 / -.0002 |
+| summer use as coded (US_G .05), three uses in four follow the prompt | .0045 / .0051 | **.0025 / .0064** | .005 to .006 |
+| the same, half the uses follow the prompt | .0044 / .0053 | **.0010 / .0070** | .005 to .006 |
+| summer use, US_G .2 | .0308 / .0289 | **.0303 / .0331** | .021 to .027 |
+| artefact: a quarter of the uses go to the lowest topics of sitting A, and do nothing | -.0005 / .0001 | **-.0032 / .0008** | **.0035 / .0034 / .0034 / .0033** |
+| artefact: half the uses go to the lowest topics of sitting A, and do nothing | -.0008 / .0001 | **-.0048 / .0012** | **.0094 / .0093 / .0099 / .0092** |
+| artefact: forgetting differs by learner (log SD .8), use does nothing | -.0007 / .0002 | **-.0024 / .0003** | about 0 |
+| not this design: no prompt, every use on the lowest topics of sitting A, doing nothing | not defined (no contrast in use) | | **.0150 / .0150 / .0151 / .0136** |
 
-**Sink rule.** Decision point **.003 share correct per logged use**, half the coded rival's trial value, set before
-seeds 5 and 6.
-- The form is sunk in favour of summer use if the slope's 95% lower bound is above .003.
-- Summer use of the coded size or more is sunk if the upper bound is below .003.
-- On seeds 5 and 6 the form and all three artefacts are below the line and every use case above it. At 1,500 learners
-  the form's and the coded rival's intervals both still cross the line: the world run shows the sides, not the reach.
+On latent ability the coded rival is worth .022 to .028 logits a logged use and the form 0.
 
-**Reach.** About **5,000 learners** put the form 3 standard errors under the line, and about **7,800** put the coded
-rival 3 over it (`closed`), with 4 logged uses a learner. With a quarter as many uses logged the error is twice as
-large and the same takes about 23,000. With US_G .2 a few hundred learners are enough.
+**Sink rule.** Decision point **.0025 share correct per logged use**, midway between the form (0) and the coded
+rival (.005) on seeds 0 and 5.
+- The form is sunk in favour of summer use if the slope's 95% lower bound is above .0025.
+- Summer use of the coded size or more is sunk if the upper bound is below .0025.
+- **Read only if** prompted topics get at least one more logged use a learner than unprompted ones (1.0 to 1.5 here,
+  at four logged uses a learner). Below that the divisor is small and the error large; the reviews' rival at a
+  quarter of the rate read about 0 for that reason.
+
+**What seeds 10 and 11 showed, plainly.** The regression-to-the-mean artefact now reads exactly what the form reads
+on every seed: it is on the form's side by design, where the first statistic put it at up to .015. The rival is
+above the form by .005 to .006 on every seed. But the **level** moved between seeds: on seed 10 the form read -.003
+and the coded rival .0025, which is on the line and not above it (with half the uses following the prompt, .001,
+below it). The form and the rival share the same draws within a seed, so they move together. A further run on seed
+10 with forty draws instead of eight (after the confirming run, so a diagnosis and not a confirmation) read form
+-.0013 and rival .0043: most of that seed's shift was noise of the eight draws. So at the coded size the sides hold
+in expectation and the world run at 1,500 learners times eight draws is too small to show it on every seed. At
+US_G .2 every seed is far above the line.
+
+**Reach.** One draw at 1,500 learners has a standard error of .0028. Three standard errors either side of the line
+need about **17,000 learners** (`closed`) at the coded size. At US_G .2 a few hundred put the rival clear of the line. Under the rule worked to, a large
+sample is a later rung's matter; it is stated so that nobody plans the coded size as a small study.
 
 **What passes as what.**
-- *Choice of topic.* If learners practise what they know best, the slope moves down a little (-.003 to +.000): the
-  form's side. By the same construction, practising what they know least would move it up by as much, to about the
-  line. That case was not run. A study must show the slope does not change when the spring topic score's rank within
-  the learner is balanced across used and unused topics.
-- *Do not partial out the spring topic score.* With that covariate added the best-known-topics artefact read .008 to
-  .0095, above the coded rival, with no effect of use at all (the covariate is noisy and the correction overshoots).
-- *Use that is not logged* lowers the slope's precision but not its sign, as long as logged and unlogged use are not
-  opposed across topics.
+- *Choice of topic, by anyone, on any information*: cannot enter, because the contrast is the random prompt. This
+  covers use on the worst spring topics (run), on the best-known topics, and teacher advice.
+- *Unequal forgetting, low effort on return, shared occasion error*: a learner's own factor is the same on prompted
+  and unprompted topics and cancels (run for unequal forgetting; the others by the same argument, not run).
+- *A prompt that works other than through use* (a reminder that makes the learner think about the topic): it would
+  read as use. S3 then tests "prompted topics are kept better", which the form also denies.
+- *Use that is not logged, if it follows the prompt*: the divisor is too small and the slope too large. The sign is
+  not affected.
+- *Learners who see the autumn test coming and revise prompted topics the night before*: reads as use; the autumn
+  sittings should not be announced by topic.
 - The world's four topics were all practised to within a day of the break. Where early topics were dropped months
   before, use on them is a first retrieval after a long gap and may be worth more than the coded gain.
 
 **What S3 is a test of.** That out-of-school use over the break is too small or too rare to move topic scores. It
 does not test the SD-over-mean or riser claims of section 4, which stay withdrawn. US_RATE and US_G are calibration
-constants with no source; the coded size is the smallest tried, and S3 separates it.
+constants with no source. `apply_uses()` in the script repeats `summer_use()`'s update for a chosen list of uses and
+is checked against that function on its own draws at every run.
 
 ### What this changes in the verdict
 
-- With a log of use by topic, summer use now has a signature that put a true form and a true rival on their own
-  sides on two fresh seeds, and three plain artefacts on the form's side.
-- Without such a log the pair is not separated, and nothing here suggests it can be. Whether the rival is then
-  recorded as not distinguishable on scores, or C1 read as met through S3, is the maintainers' call. The rung is not
-  moved.
+- With randomly prompted topics and a log of use, summer use has a signature in which the reviews' artefact lands
+  on the form's side by design. At the coded size it needs about 17,000 learners, and on one of the two confirming
+  seeds the world run did not put the rival clear of the line.
+- Without prompts set at random the pair is not separated: on scores alone (section 4), or with a log of chosen use
+  (first version, withdrawn). Whether the rival is then recorded as not distinguishable on scores, or C1 read as
+  met through S3, is the maintainers' call. The rung is not moved.
+
+### Record of the two reviews of commit 3fdd798 (25 Dec 2026) and what changed
+
+Both said REVISE.
+
+| point | review | what was done |
+|---|---|---|
+| use on the lowest observed spring topics, doing nothing, reads .015 to .019 (line .003) | A, B | reproduced (.014 to .015); statistic replaced by one that uses only a random prompt; the artefact now reads as the form on four seeds |
+| a separate baseline sitting still leaves .004 | A | baseline is a sitting used in no choice, and the contrast no longer depends on it being so |
+| the rival at a quarter of the rate reads about 0 | A, B | reading condition: at least one more logged use on a prompted topic; four logged uses a learner in the runs |
+| "sides" at 1,500 learners were point estimates inside each other's intervals | B | said in the text; seed 10 is reported as on the line; reach restated (17,000) |
+
+**Where this revision does not follow a review.** Neither review asked for the level shift on seed 10 to be
+explained; the forty-draw run is this writer's, and it is not a third confirming seed.
 
 ### Independent check of the signature that stands (seed 5, not used before)
 

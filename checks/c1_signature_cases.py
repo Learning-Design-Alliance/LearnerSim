@@ -14,7 +14,8 @@ learning, effort-state and summer-break. Every size those files state is printed
     python3 checks/c1_signature_cases.py process_obs   # second wave: failing arm against an arm at one success in two
     python3 checks/c1_signature_cases.py blend_obs     # second wave: which composite tasks gain from training which component
     python3 checks/c1_signature_cases.py fatigue_obs   # second wave: falls across two subjects; blocks; a test that does not count
-    python3 checks/c1_signature_cases.py use_obs       # second wave: topic score change on logged summer use
+    python3 checks/c1_signature_cases.py use_obs       # second wave: topic score change on logged summer use (withdrawn)
+    python3 checks/c1_signature_cases.py prompt_obs    # after the reviews: randomly prompted topics over the break
     python3 checks/c1_signature_cases.py <part> --seeds 0 1 --out FILE.json
 
 The decision lines in the three files come from the `_obs` parts (added after the two reviews of 25 Dec), which read
@@ -23,8 +24,11 @@ base), 1500 learners, one process: response_obs about 80 s a seed, summer_obs ab
 (twelve cases) on an idle core. They also read latent quantities (tau, theta), so they are derivations of what the
 code predicts, not tests against data. No held-out statistic is computed or printed.
 
-The second-wave parts (about 20 s, 25 s, 45 s and 40 s a seed) were tried on seed 0, their lines written down, and
-then run once on seeds 5 and 6; the case files beside the drafts hold seeds 5 and 6.
+The second-wave parts (about 40 s, 25 s, 50 s and 40 s a seed) were tried on seed 0, their lines written down, and
+then run once on seeds 5 and 6 (commit 3fdd798). After two reviews of that commit process_obs and fatigue_obs were
+redesigned and prompt_obs added (50 s a seed); those three were tried on seeds 0 and 5 (fatigue_obs also on 6) and
+run once on seeds 10 and 11, which is what their case files hold. blend_obs and use_obs files hold seeds 5 and 6;
+use_obs's statistic is withdrawn (summer-break.md, section 8).
 
 Not a test_ file: nothing here gates a change. `closed` is the part that can fail and the only part sized for CI.
 """
@@ -265,6 +269,40 @@ def closed():
     need("U.learners_for_3_se_between_form_and_line", 1500 * (0.0018 / (0.003 / 3)) ** 2, 4860, 10)
     need("U.learners_for_3_se_between_line_and_coded_rival", 1500 * (0.0019 / ((0.0055 - 0.003) / 3)) ** 2, 7800, 100)
     need("U.learners_if_a_quarter_as_many_uses_are_logged", 1500 * (0.0039 / (0.003 / 3)) ** 2, 22800, 100)
+
+    # ------------------------------------------------------------ after the reviews of 3fdd798 (second revision)
+    # S4 with engaged attempts equalised by design: half-arm gain .23, line .89
+    need("P.se_of_Q_at_30000_learners_an_arm_revised_design", se_q(30000, 0.89, 0.23), 0.028, 0.001)
+    # the step-level signature: if a failure with a repair teaches what a success at p = .5 does (1) and one without
+    # teaches the form's .5, ten failing attempts (gain .19 at .5 in the world) differ by .19 logits between the arms
+    need("P.repair_arm_minus_no_repair_arm_if_a_repaired_failure_teaches_as_a_success", 0.19 * (1.0 / 0.5 - 1), 0.19, 1e-9)
+    # effort, the day state lowers the ceiling: P = (1 - c) logistic(eta) on a low day, c set so that an item of pass
+    # rate .7 falls by ZETA x STATE_SD = .12 logits, as under the form. Fall on easy (.9) and hard (.4) items; ratio G.
+    fall_c = lambda p_, c_: lgt_(p_) - lgt_((1 - c_) * p_)
+    lo_, hi_ = 0.0, 0.2
+    for _ in range(60):
+        mid_ = (lo_ + hi_) / 2
+        lo_, hi_ = (mid_, hi_) if fall_c(0.7, mid_) < W.ZETA * W.STATE_SD else (lo_, mid_)
+    c_low = (lo_ + hi_) / 2
+    need("E.ceiling_rival_c_for_a_low_day_one_sd", c_low, 0.0368, 0.001)
+    need("E.ceiling_rival_logit_fall_easy_items_.9", fall_c(0.9, c_low), 0.324, 0.005)
+    need("E.ceiling_rival_logit_fall_hard_items_.4", fall_c(0.4, c_low), 0.062, 0.003)
+    need("E.ceiling_rival_G_easy_fall_over_hard_fall", fall_c(0.9, c_low) / fall_c(0.4, c_low), 5.25, 0.15)
+    need("E.form_G_easy_fall_over_hard_fall", 1.0, 1.0, 1e-12)
+    # leftover unflagged guesses on a low day lower every pass rate by the same factor, which is the ceiling rival's
+    # form: with a share g of the form's fall coming that way, G = 1 + g (5.25 - 1) to first order
+    need("E.G_under_the_form_if_a_fifth_of_the_low_day_fall_is_unflagged_guesses", 1 + 0.2 * (fall_c(0.9, c_low) / fall_c(0.4, c_low) - 1), 1.85, 0.05)
+    # effort and attention as two states: under the form a session's effort moves response time and guessing
+    # together in one direction. d ln(rt) / d tau at tau 0, and the share of answers in the slow tenth after a fall
+    # of one within-learner SD of tau (.62), response-time log SD RT_SD
+    dln = 0.4 * sig(1.5) * (1 - sig(1.5)) / (0.6 + 0.4 * sig(1.5))
+    need("E.form_d_log_response_time_per_unit_tau", dln, 0.064, 0.002)
+    need("E.form_slow_tenth_share_after_tau_falls_.62", 1 - phi(1.2816 + dln * 0.62 / W.RT_SD), 0.079, 0.003)
+    # S3 as revised (random prompts): se of one draw .0028 at 1,500 learners, line .0025, form 0, coded rival .005
+    need("U.learners_for_3_se_either_side_random_prompt_design", 1500 * (0.0028 / (0.0025 / 3)) ** 2, 16934, 50)
+    # task-level value: the record's source gives a within-child slope of .078 to .100; line .04; child-task pairs
+    # for 3 standard errors either side (standardised slope, se = 1 / sqrt(pairs))
+    need("E.task_value_pairs_for_3_se_either_side", (3 / 0.038) ** 2, 6230, 50)
     return out, bad
 
 
@@ -914,15 +952,24 @@ def q_closed(fail, c, s_f=0.0, v=0.0):
     return (s_f * bonus(s_f, c) + (1 - s_f) * fail) / half_arm_factor(fail, c, v)
 
 
-def part_process_obs(seeds, day=60, k=1, reps=20, half=-3.5, hard=-12.0, warm=2, step=1.0, attempts=10):
-    """Against 'a failure teaches as much as a success or more'. Three random arms on constructed-response items with
-    no hint button: no practice; ten attempts at a success chance near .5 (items `half` logits from their own
-    difficulty); ten attempts that almost all fail (`hard`). The answer is shown after each. Check: fresh items,
-    unaided. Q = (failing arm's gain / its share of engaged attempts) / (the same for the half arm), the share of
-    engaged attempts being one minus the log's share of disengaged and gamed attempts."""
+PROCESS_CASES = ([(f"failure weight {f}, RE_C {c}", {"FAIL_LEARN": f, "RE_C": c}) for f in (0.5, 0.9) for c in (0.5, 1.0, 2.0)]
+                 + [(f"failure weight {f}, RE_C 1.0", {"FAIL_LEARN": f}) for f in (0.0, 1.3)]
+                 + [(f"failure weight {f}, RE_C {c}, RG0 {a}, RG_K {b}", {"FAIL_LEARN": f, "RE_C": c, "RG0": a, "RG_K": b})
+                    for a, b in ((-4.5, 4.0), (-2.5, 4.0), (-2.0, 4.0), (-2.5, 6.0), (-2.0, 8.0)) for f, c in ((0.5, 2.0), (0.9, 0.5))])
+
+
+def part_process_obs(seeds, day=60, k=1, reps=20, half=-3.5, hard=-12.0, warm=2, step=1.0, engaged=10, cap=40, filler=0):
+    """S4 as revised after the reviews of 3fdd798: a test of the failure weight. Three random arms on constructed-
+    response items with no hint button. Every practice item is preceded by an item of an earlier component (`filler`,
+    announced), in every arm: a run of one component's items raises the check by itself (the commonality state,
+    IL_D2), whatever the attempts' outcomes. Every arm starts with `warm` attempts. Then: fillers only; attempts kept
+    near one success in two (one-up one-down staircase); attempts that almost all fail (`hard` logits harder). The
+    two practice arms go on until each learner has `engaged` attempts the log does not flag as disengaged or gamed
+    (at most `cap`), so the arms are equal in engaged attempts by design and nothing is divided afterwards. The
+    answer is shown after each attempt. Check: fresh items, unaided. Q = failing arm's gain / half arm's gain, each
+    against the fillers-only arm."""
     res = {}
     n, idx = W.N_LEARNERS, np.arange(W.N_LEARNERS)
-    ks, ec = np.full(n, k), np.full(n, -1)
     for s in seeds:
         w, _ = run_days(s, day)
         W.decay_to(w, W.calendar(w.day))
@@ -939,86 +986,127 @@ def part_process_obs(seeds, day=60, k=1, reps=20, half=-3.5, hard=-12.0, warm=2,
                 v.append(W.test_score(c, W.MATHS, n_items=40, comps=[k], form=500 + r, occ_cal=9000 + r)[sub])
             return np.mean(v, 0)
 
+        def one(a, act, shift):
+            m = len(act)
+            off["v"] = 0.0
+            W.attempt(a, act, W.MATHS, np.full(m, filler), np.full(m, -1), fmt="cr", hints=False, log=False, cued=np.ones(m, bool))
+            if shift is None:
+                return None, None
+            off["v"] = shift
+            y = W.attempt(a, act, W.MATHS, np.full(m, k), np.full(m, -1), fmt="cr", hints=False)
+            off["v"] = 0.0
+            return y, a.log["guess"][-1]
+
         def arm(shift, consts):
             old = set_const(consts)
             try:
                 a = copy.deepcopy(w)
                 a.log = {key: [] for key in a.log}
-                for _ in range(warm):                              # the same warm-up attempts in every arm
-                    W.attempt(a, idx, W.MATHS, ks, ec, fmt="cr", hints=False, log=False)
+                for _ in range(warm):
+                    one(a, idx, 0.0)
+                eng, tot, suc = np.zeros(n, int), np.zeros(n, int), np.zeros(n, int)
                 sh = np.full(n, 0.0 if shift is None else shift)
-                for _ in range(attempts if shift is not None else 0):
-                    off["v"] = sh
-                    y_ = W.attempt(a, idx, W.MATHS, ks, ec, fmt="cr", hints=False)
-                    if shift == half:                              # one-up one-down staircase: harder after a success
-                        sh = sh + np.where(y_, -step, step)
+                for _ in range(cap if shift is not None else engaged):
+                    act = idx if shift is None else np.flatnonzero(eng < engaged)
+                    if len(act) == 0:
+                        break
+                    y, g = one(a, act, None if shift is None else sh[act])
+                    if shift is None:
+                        continue
+                    eng[act] += ~g
+                    tot[act] += 1
+                    suc[act] += y & ~g
+                    if shift == half:
+                        sh[act] += np.where(y, -step, step)
             finally:
                 off["v"] = 0.0
                 set_const(old)
-            if shift is None:
-                return {"latent": float((W.ability(a.theta[:, k]) - A0)[sub].mean()), "fresh": fresh(a)}
-            g = np.concatenate(a.log["guess"]).reshape(attempts, -1)[:, sub]
-            y = np.concatenate(a.log["correct"]).reshape(attempts, -1)[:, sub]
-            return {"engaged": float((~g).mean()), "success_engaged": float(y[~g].mean()), "sd_of_learner_success_rate": float(y.mean(0).std()),
-                    "latent": float((W.ability(a.theta[:, k]) - A0)[sub].mean()), "fresh": fresh(a)}
+            r = {"latent": float((W.ability(a.theta[:, k]) - A0)[sub].mean()), "fresh": fresh(a)}
+            if shift is not None:
+                r.update(engaged=float(eng[sub].sum() / tot[sub].sum()), success=float(suc[sub].sum() / eng[sub].sum()),
+                         reached=float((eng[sub] >= engaged).mean()), attempts=float(tot[sub].mean()))
+            return r
 
         try:
-            cases = [(f"failure weight {f}, RE_C {c}", {"FAIL_LEARN": f, "RE_C": c}) for f in (0.5, 0.9) for c in (0.5, 1.0, 2.0)]
-            cases += [(f"failure weight {f}, RE_C 1.0", {"FAIL_LEARN": f}) for f in (0.0, 1.3)]
-            cases += [(f"failure weight {f}, RE_C {c}, RG0 -2, RG_K 8", {"FAIL_LEARN": f, "RE_C": c, "RG0": -2.0, "RG_K": 8.0}) for f, c in ((0.5, 2.0), (0.9, 0.5))]
-            for name, consts in cases:
+            for name, consts in PROCESS_CASES:
                 ref, h, f = arm(None, consts), arm(half, consts), arm(hard, consts)
                 base = lgt(ref["fresh"].mean())
                 gh, gf = lgt(h["fresh"].mean()) - base, lgt(f["fresh"].mean()) - base
                 res[f"{name} seed {s}"] = r = {
-                    "learners": int(sub.sum()), "success_of_engaged_half_arm": round(h["success_engaged"], 3), "success_of_engaged_failing_arm": round(f["success_engaged"], 3),
+                    "learners": int(sub.sum()), "success_of_engaged_half_arm": round(h["success"], 3), "success_of_engaged_failing_arm": round(f["success"], 3),
                     "engaged_share_half_arm": round(h["engaged"], 3), "engaged_share_failing_arm": round(f["engaged"], 3),
-                    "sd_of_learner_success_rate_half_arm": round(h["sd_of_learner_success_rate"], 3),
-                    "fresh_gain_half_arm": round(gh, 3), "fresh_gain_failing_arm": round(gf, 3),
-                    "Q_uncorrected": round(gf / gh, 3), "Q": round((gf / f["engaged"]) / (gh / h["engaged"]), 3),
-                    "Q_latent": round(((f["latent"] - ref["latent"]) / f["engaged"]) / ((h["latent"] - ref["latent"]) / h["engaged"]), 3)}
+                    "attempts_a_learner_half_arm": round(h["attempts"], 1), "attempts_a_learner_failing_arm": round(f["attempts"], 1),
+                    "share_reaching_the_engaged_count_failing_arm": round(f["reached"], 3),
+                    "fresh_gain_half_arm": round(gh, 3), "fresh_gain_failing_arm": round(gf, 3), "Q": round(gf / gh, 3),
+                    "Q_latent": round((f["latent"] - ref["latent"]) / (h["latent"] - ref["latent"]), 3)}
                 print(s, name, json.dumps(r), flush=True)
         finally:
             W.item_eta_v = iev
     return res
 
 
-def part_fatigue_obs(seeds, sittings=(1, 4, 16)):
-    """Against per-learner fatigue as a trait, on scores. Low-stakes 40-item tests with rotated places in two subjects.
-    For each learner and subject: the fall = mean score on places 1 to 20 minus places 21 to 40, averaged over the
-    sittings. Statistic: the correlation across learners of the two subjects' falls, with both subjects' total scores
-    (and their squares) partialled out, since a raw fall depends on where the score sits between floor and ceiling."""
+def fall_r(Y, belief=None, places=40, keep=None):
+    """Y: subject x sitting x learner x place. The correlation over learners of the two subjects' falls (first half of
+    the places minus second half, mean over sittings), with both total scores and their squares partialled out and,
+    if belief is given, the importance belief, its square and cube and its products with the two totals."""
+    y = Y.mean(1)[:, :, :places]
+    if keep is not None:
+        y, belief = y[:, keep], belief[keep]
+    h = places // 2
+    fall = y[:, :, :h].mean(2) - y[:, :, h:].mean(2)
+    tot = y.mean(2)
+    cols = [np.ones(len(tot[0])), tot[0], tot[1], tot[0] ** 2, tot[1] ** 2]
+    if belief is not None:
+        m = (belief - belief.mean()) / belief.std()
+        cols += [m, m ** 2, m ** 3, m * tot[0], m * tot[1]]
+    X = np.column_stack(cols)
+    e = [f_ - X @ np.linalg.lstsq(X, f_, rcond=None)[0] for f_ in fall]
+    return float(np.corrcoef(e[0], e[1])[0, 1])
+
+
+FATIGUE_TRAIT = {"FATIGUE": 1, "FAT_SD": 0.6, "FAT_RHO": 0.9}
+
+
+def part_fatigue_obs(seeds, T=16):
+    """Against per-learner fatigue as a trait, on scores (revised after the reviews of 3fdd798). Low-stakes 40-item
+    tests with rotated places in two subjects, sixteen sittings a subject. Statistic: fall_r(), without and with the
+    importance belief partialled out (as the world holds it, and as a questionnaire of reliability .75 would give
+    it). Run over V8F_BI, the weight of the importance belief in test effort, because the form's own value comes
+    from it. Two planted artefacts: a shared drift with place that is not fatigue (POS_DRIFT), and items not reached
+    (5% of learners leave the last three places of every sitting unanswered, scored wrong)."""
     res = {}
     doms = (W.MATHS, W.TAUGHT[1] if W.TAUGHT[0] == W.MATHS else W.TAUGHT[0])
-    arms = [("form (one slope for all)", {}), ("trait (FAT_SD .6, FAT_RHO .9)", {"FATIGUE": 1, "FAT_SD": 0.6, "FAT_RHO": 0.9}),
-            ("unshared (FAT_SD .6, FAT_RHO 0)", {"FATIGUE": 1, "FAT_SD": 0.6, "FAT_RHO": 0.0}),
-            ("trait, FAT_SD 1.0, FAT_RHO 1", {"FATIGUE": 1, "FAT_SD": 1.0, "FAT_RHO": 1.0}),
-            ("no stamina", {"STAMINA": 0.0})]
+    arms = [(f"{nm}, V8F_BI {bi}", {**c, "V8F_BI": bi}) for bi in (0.15, 0.4, 0.6, 1.0) for nm, c in (("form", {}), ("trait (FAT_SD .6, FAT_RHO .9)", FATIGUE_TRAIT))]
+    arms += [("unshared (FAT_SD .6, FAT_RHO 0), V8F_BI 0.4", {"FATIGUE": 1, "FAT_SD": 0.6, "FAT_RHO": 0.0}), ("no stamina, V8F_BI 0.4", {"STAMINA": 0.0}),
+             ("artefact: shared drift with place SD .1 (POS_DRIFT), one slope for all", {"POS_DRIFT": 1, "POS_DRIFT_SD_BY_SUBJECT": (0.1,) * W.N_DOMAINS, "POS_DRIFT_RHO": 1.0}),
+             ("artefact: 5% of learners do not reach the last 3 places, one slope for all", {"_unreached": 0.05})]
     for s in seeds:
         w, _ = run_days(s, 180)
         n = W.N_LEARNERS
+        m = w.f_m
+        noisy = (m - m.mean()) / m.std() + np.random.default_rng([s, 82]).normal(0, sqrt(0.25 / 0.75), n)
+        slow = np.random.default_rng([s, 83]).random(n)
         for name, consts in arms:
+            consts = dict(consts)
+            unreached = consts.pop("_unreached", 0.0)
             old = set_const(consts)
             try:
-                Y = np.zeros((2, max(sittings), n, 40))
+                Y = np.zeros((2, T, n, 40))
                 for j, d in enumerate(doms):
-                    for f in range(max(sittings)):
+                    for f in range(T):
                         b = copy.copy(w)
                         b.rng = np.random.default_rng([s, 78, j, f])
                         Y[j, f] = W.test_score(b, d, n_items=40, raw=True, occ_cal=9100 + f)[0]
             finally:
                 set_const(old)
-            r = {}
-            for T in sittings:
-                y = Y[:, :T].mean(1)                               # subject x learner x place
-                fall = y[:, :, :20].mean(2) - y[:, :, 20:].mean(2)
-                tot = y.mean(2)
-                X = np.column_stack([np.ones(n), tot[0], tot[1], tot[0] ** 2, tot[1] ** 2])
-                e = [f_ - X @ np.linalg.lstsq(X, f_, rcond=None)[0] for f_ in fall]
-                r[f"{T} sittings a subject"] = {"partial_r_of_falls": round(float(np.corrcoef(e[0], e[1])[0, 1]), 4),
-                                               "raw_r_of_falls": round(float(np.corrcoef(fall[0], fall[1])[0, 1]), 4),
-                                               "mean_fall": round(float(fall.mean()), 4), "sd_of_fall": round(float(fall.std()), 4)}
-            res[f"{name} seed {s}"] = r
+            if unreached:
+                Y[:, :, slow < unreached, 37:] = 0.0
+            res[f"{name} seed {s}"] = r = {
+                "partial_r_of_falls": round(fall_r(Y), 4), "with_importance_belief_partialled_out": round(fall_r(Y, m), 4),
+                "with_a_belief_measure_of_reliability_.75": round(fall_r(Y, noisy), 4),
+                "last_four_places_dropped_for_all_belief_partialled_out": round(fall_r(Y, m, places=36), 4),
+                "upper_half_of_belief_only_belief_partialled_out": round(fall_r(Y, m, keep=m > np.median(m)), 4),
+                "upper_half_of_the_.75_measure_last_four_places_dropped": round(fall_r(Y, noisy, places=36, keep=noisy > np.median(noisy)), 4)}
             print(s, name, json.dumps(r), flush=True)
         res.update(blocks_obs(w, s))
         res.update(stakes_obs(w, s))
@@ -1185,6 +1273,138 @@ def part_use_obs(seeds):
     return res
 
 
+def apply_uses(w, uses):
+    """summer_use()'s update for a given list of (day, learner, component) uses: the same lines, so that a design can
+    say which topics are used. part_prompt_obs checks it against summer_use() itself on that function's own draws."""
+    L = w.limit()
+    for d, i, k in sorted(uses):
+        lp = w.last_prac[i, k]
+        ref = max(W.calendar(W.SUMMER_AT - 1) + 1, lp)
+        hl = w.half[i, k]
+        f = (1 + (ref - lp) / hl) / (1 + (d - lp) / hl)
+        floor = max(w.theta0[i, k], W.FLOOR_FRAC * w.peak[i, k])
+        if w.theta[i, k] > floor:
+            w.theta[i, k] = floor + (w.theta[i, k] - floor) * f
+        hf = W.FAM_HALF_X * hl
+        ff = (1 + (ref - lp) / hf) / (1 + (d - lp) / hf)
+        floor_f = min(W.FLOOR_FRAC * W.ROLE_FLOOR_FAM, 1.0) * w.fam_peak[i, k]
+        if w.fam[i, k] > floor_f:
+            w.fam[i, k] = floor_f + (w.fam[i, k] - floor_f) * ff
+        w.theta[i, k] += W.US_G * max(0.0, 1 - w.theta[i, k] / L[i, k])
+        w.peak[i, k] = max(w.peak[i, k], w.theta[i, k])
+        w.last_prac[i, k] = d
+
+
+def part_prompt_obs(seeds, reps=8, only=None):
+    """S3 as revised after the reviews of 3fdd798. Over the break an app prompts each learner on two of the four
+    topics, drawn at random for each learner, and logs every use by topic. Spring sitting A is the one teachers and
+    the app may see; spring sitting B is the baseline and plays no part in any choice; two autumn sittings. Ten
+    constructed-response items a topic a sitting. Statistic: (mean change on a learner's prompted topics - mean change
+    on the unprompted ones) / (logged uses a prompted topic - logged uses an unprompted topic): share correct per
+    logged use, with the random prompt as the only source of contrast. Each case is the mean of `reps` draws of the
+    prompts, the days of use and the forms' answers on one world."""
+    res = {}
+    for s in seeds:
+        w, _ = run_days(s, W.SUMMER_AT)
+        c_last, c_back = W.calendar(W.SUMMER_AT - 1), W.calendar(W.SUMMER_AT)
+        c0 = c_last + 1
+        b = copy.deepcopy(w)
+        W.decay_to(b, c_last + 3)
+        k0 = W.comp(W.MATHS, 0)
+        ks = [k0 + q for q in range(4)]
+        n = W.N_LEARNERS
+        zh = (w.h - w.h.mean()) / w.h.std()
+
+        def sit(x, j, occ, tag):
+            out = []
+            for q, k in enumerate(ks):
+                c = copy.copy(x)
+                c.rng = np.random.default_rng([s, 9980, j, q, tag])
+                out.append(W.test_score(c, W.MATHS, n_items=10, comps=[k], form=3000 + 100 * j + q, occ_cal=occ))
+            return np.stack(out, 1)
+
+        # apply_uses() against summer_use() on that function's own draws
+        g = np.random.default_rng([int(w.seed), 9940])
+        u = W.US_RH * zh + np.sqrt(1 - W.US_RH ** 2) * g.standard_normal(n)
+        n0 = g.poisson(W.US_RATE * np.exp(W.US_SD * u - W.US_SD ** 2 / 2))
+        own = []
+        for i in np.flatnonzero(n0):
+            practised = k0 + np.flatnonzero(w.last_prac[i, k0:k0 + W.PER_DOMAIN] >= 0)
+            for k_, d_ in zip(g.choice(practised, size=n0[i]), g.integers(c0, c_back, size=n0[i])):
+                own.append((int(d_), int(i), int(k_)))
+        old = set_const({"SUMMER_USE": 1})
+        try:
+            a1 = copy.deepcopy(w)
+            W.decay_to(a1, c_back)
+        finally:
+            set_const(old)
+        a2 = copy.deepcopy(w)
+        W.decay_to(a2, c0)
+        apply_uses(a2, own)
+        W.decay_to(a2, c_back)
+        assert np.allclose(a1.theta, a2.theta), "apply_uses() is not summer_use()"
+
+        spA = sit(b, 0, c_last - 1, 0)
+        Ab = W.ability(b.theta[:, ks])
+        z8 = np.random.default_rng([s, 9981]).standard_normal(n)
+        # name, uses act, US_G, share of uses on prompted topics, where the other uses go, unequal forgetting
+        variants = [("form: prompted use is logged and does nothing", False, 0.05, 0.75, "any", 0.0),
+                    ("summer use as coded (US_G .05)", True, 0.05, 0.75, "any", 0.0), ("summer use, US_G .2", True, 0.2, 0.75, "any", 0.0),
+                    ("summer use as coded, half the uses follow the prompt", True, 0.05, 0.5, "any", 0.0),
+                    ("artefact: other uses go to the lowest spring-A topics, use does nothing", False, 0.05, 0.75, "low", 0.0),
+                    ("artefact: half the uses go to the lowest spring-A topics, use does nothing", False, 0.05, 0.5, "low", 0.0),
+                    ("artefact: forgetting differs by learner (log SD .8), use does nothing", False, 0.05, 0.75, "any", 0.8),
+                    ("not the design: no prompt, all uses on the lowest spring-A topics, do nothing, read by the first statistic", False, 0.05, 0.0, "low", 0.0)]
+        low = np.exp(-2.0 * (spA - spA.mean(1, keepdims=True)) / spA.std())
+        low /= low.sum(1, keepdims=True)
+        for name, acts, us_g, comply, other, het in variants[:only]:
+            out = []
+            for r in range(reps):
+                rg = np.random.default_rng([s, 9986, r])
+                prompted = np.zeros((n, 4), bool)
+                for i in range(n):
+                    prompted[i, rg.choice(4, 2, replace=False)] = True
+                U = np.zeros((n, 4), int)
+                uses = []
+                for i in np.flatnonzero(n0):
+                    on = rg.random(n0[i]) < comply
+                    q = np.where(on, rg.choice(np.flatnonzero(prompted[i]), n0[i]), rg.choice(4, n0[i], p=low[i] if other == "low" else None))
+                    np.add.at(U[i], q, 1)
+                    uses += [(int(d_), int(i), int(k0 + q_)) for d_, q_ in zip(rg.integers(c0, c_back, size=n0[i]), q)]
+                a = copy.deepcopy(w)
+                W.decay_to(a, c0)
+                if acts:
+                    old = set_const({"US_G": us_g})
+                    try:
+                        apply_uses(a, uses)
+                    finally:
+                        set_const(old)
+                W.decay_to(a, c_back)
+                if het:
+                    f = np.exp(het * z8 - het * het / 2)[:, None]
+                    a.theta = 0.6 * np.exp((W.ability(b.theta) - (W.ability(b.theta) - W.ability(a.theta)) * f) / 1.6)
+                au = (sit(a, 0, c_back, 1 + r) + sit(a, 1, c_back + 1, 1 + r)) / 2
+                spB_r = sit(b, 1, c_last, 100 + r)                 # this draw's baseline sitting (sitting A is fixed: it chose)
+                ch = au - spB_r
+                ch = ch - ch.mean(0)                               # each topic's own mean change taken out
+                mean_of = lambda X, m: (X * m).sum(1) / m.sum(1)
+                dc = mean_of(ch, prompted) - mean_of(ch, ~prompted)
+                du = mean_of(U, prompted) - mean_of(U, ~prompted)
+                bs = np.random.default_rng([s, 9987, r]).integers(0, n, (200, n))
+                dn = du.mean() if abs(du.mean()) > 0.2 else np.nan       # no contrast in use: the slope is not defined
+                out.append((dc.mean() / dn, np.std(dc[bs].mean(1) / dn), du.mean(), U.sum(1).mean(),
+                            use_slope(au - (spA + spB_r) / 2, U, boot=2)[0],
+                            (mean_of(W.ability(a.theta[:, ks]) - Ab, prompted) - mean_of(W.ability(a.theta[:, ks]) - Ab, ~prompted)).mean() / dn))
+            o = np.mean(out, 0)
+            res[f"{name} seed {s}"] = r_ = {
+                "slope_share_correct_per_logged_use": round(float(o[0]), 4), "se_of_one_draw_at_1500_learners": round(float(o[1]), 4),
+                "se_of_the_mean_of_the_draws": round(float(o[1] / sqrt(reps)), 4), "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": round(float(o[2]), 2),
+                "uses_a_learner": round(float(o[3]), 2), "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": round(float(o[4]), 4),
+                "slope_on_latent_ability_logit_per_use": round(float(o[5]), 4)}
+            print(s, name, json.dumps(r_), flush=True)
+    return res
+
+
 BLEND_RULES = {"form: every task .5 min + .5 mean": None,
                "rival: 2 of 10 tasks min, 8 mean (the record's 21.6% conjunctive)": np.array([1, 0, 0, 0, 1, 0, 0, 0, 0, 0.0]),
                "rival: task weights spread evenly from .17 to .83 (SD .21)": np.linspace(0.5 - 0.21 * sqrt(3), 0.5 + 0.21 * sqrt(3), 10)[[3, 8, 0, 5, 9, 2, 6, 1, 7, 4]]}
@@ -1279,7 +1499,7 @@ def part_blend_obs(seeds):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("part", choices=("closed", "response", "effort", "rapid", "summer", "response_obs", "effort_obs", "summer_obs", "process_obs", "fatigue_obs", "use_obs", "blend_obs"))
+    ap.add_argument("part", choices=("closed", "response", "effort", "rapid", "summer", "response_obs", "effort_obs", "summer_obs", "process_obs", "fatigue_obs", "use_obs", "blend_obs", "prompt_obs"))
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     ap.add_argument("--out")
     ap.add_argument("--only", nargs="+", help="effort_obs: the cases to run")
@@ -1292,7 +1512,7 @@ def main():
     else:
         res, bad = {"response": part_response, "effort": part_effort, "rapid": part_rapid, "summer": part_summer,
                     "response_obs": part_response_obs, "summer_obs": part_summer_obs, "process_obs": part_process_obs,
-                    "fatigue_obs": part_fatigue_obs, "use_obs": part_use_obs, "blend_obs": part_blend_obs}[a.part](a.seeds), []
+                    "fatigue_obs": part_fatigue_obs, "use_obs": part_use_obs, "blend_obs": part_blend_obs, "prompt_obs": part_prompt_obs}[a.part](a.seeds), []
     text = json.dumps(res, indent=1)
     if a.out:
         Path(a.out).write_text(text + "\n")

@@ -372,12 +372,13 @@ No data are claimed.
 ## 7. Second wave (25 Dec, later): per-learner fatigue and the other listed rivals
 
 Written by a second writer who had not seen the first draft being made. Nothing above is changed except pointers to
-this section. Sizes: `closed` (names beginning `F.`) and the world part `fatigue_obs`
-(`cases-fatigue-observed.json`: seeds 5 and 6, named before any run; seed 0 was the trial on which the lines were
-set). All of it is about **test** effort, which shares no term with the day state (section 1, item 3). The lines are
+this section. Sizes: `closed` (names beginning `F.` and `E.`) and the world part `fatigue_obs`. The first version's
+lines were set on seed 0 and run on seeds 5 and 6 (commit 3fdd798). After two reviews of that commit the part was
+revised, tried on seeds 0, 5 and 6 and run once on seeds 10 and 11, which is what `cases-fatigue-observed.json` now
+holds. All of it is about **test** effort, which shares no term with the day state (section 1, item 3). The lines are
 not blind to the model. No data set was opened.
 
-### S4. Against per-learner fatigue as a trait, on scores
+### S4. Against per-learner fatigue as a trait, on scores: withdrawn as a signature after the reviews
 
 **The two accounts as equations.** Effort on item j of a test in subject d:
 `tau = importance + N(0, .6) - s x (place - middle) / 10`.
@@ -391,38 +392,60 @@ subject. Statistic: the correlation over learners of the two subjects' falls, wi
 their squares partialled out (a raw fall depends on where a score sits between floor and ceiling; the record's
 warning about raw slopes).
 
-**Predictions** (`fatigue_obs`, maths and science, 1,500 learners; the standard error of one value is .026).
+**Why it is withdrawn.** The first version set a line of .125 at sixteen sittings a subject and the form read .05 to
+.06 at the default constants. Both reviews showed the form's own value is not a property of the form:
 
-| | 16 sittings a subject, seed 0 (trial) | seeds 5 / 6 | 4 sittings, seeds 0 / 5 / 6 | 1 sitting |
+- *It comes from the importance belief.* The belief enters test effort in every subject with weight V8F_BI (default
+  .4, labelled range 0 to 1), and a learner with more effort falls less along a test. On the first reviewer's seed
+  the form read .18 at V8F_BI .6 and .34 at 1.0, and the trait arm read .11 at V8F_BI .15.
+- *Items not reached* (second review): if 5% of learners leave the last three places of every sitting unanswered,
+  the form reads .18 and a world with no stamina at all .16.
+- *A drift with place that is shared across subjects but is not fatigue* (POS_DRIFT, SD .1) reads .25 with one
+  stamina slope for all.
+
+**What was tried in reply** (`fatigue_obs`, 1,500 learners, sixteen sittings a subject, places rotated; seeds 0, 5
+and 6, then 10 and 11 once; standard error of one value .026). Columns: (a) as first written; (b) with the
+importance belief, its square and cube and its products with the two totals also partialled out, the belief as the
+world holds it; (c) the same with a questionnaire measure of the belief of reliability .75; (d) as (b) with the last
+four places dropped for everyone.
+
+| case | (a) seeds 0 / 5 / 6 / 10 / 11 | (b) | (c) | (d) |
 |---|---|---|---|---|
-| **form** | .05 | **.06 / .05** | -.01 / .06 / .02 | .00 / .01 / -.01 |
-| trait (FAT_SD .6, FAT_RHO .9) | .20 | .21 / .21 | .04 / .10 / .06 | .01 / .04 / -.02 |
-| unshared (FAT_SD .6, FAT_RHO 0) | .05 | .05 / .06 | -.01 / .04 / .01 | |
-| trait, FAT_SD 1.0, FAT_RHO 1 | .53 | .55 / .51 | .20 / .26 / .21 | .07 / .10 / .03 |
-| no stamina | .01 | .03 / .00 | | |
+| form, V8F_BI .15 | .01 / .04 / .00 / .03 / -.05 | .01 / .03 / .00 / .03 / -.05 | .01 / .03 / .00 / .03 / -.05 | .04 / .01 / .00 / .04 / -.02 |
+| **form, V8F_BI .4 (default)** | .05 / .06 / .05 / .07 / -.01 | .02 / .04 / .00 / .04 / -.04 | .02 / .04 / .02 / .05 / -.03 | .05 / .00 / .00 / .05 / -.02 |
+| form, V8F_BI .6 | .14 / .16 / .16 / .16 / .10 | .03 / .05 / .02 / .05 / -.04 | .06 / .09 / .08 / .10 / .03 | .05 / .01 / .01 / .06 / -.02 |
+| form, V8F_BI 1.0 | .33 / .33 / .33 / .36 / .28 | **.14 / .14 / .12 / .16 / .03** | .20 / .22 / .21 / .27 / .16 | .14 / .08 / .08 / .13 / .03 |
+| trait, V8F_BI .15 | .15 / .16 / .12 / .20 / .08 | **.15 / .16 / .12 / .20 / .08** | .15 / .16 / .12 / .20 / .08 | .13 / .09 / .07 / .15 / .06 |
+| trait, V8F_BI .4 | .20 / .21 / .21 / .25 / .15 | .19 / .19 / .17 / .23 / .12 | .19 / .20 / .19 / .24 / .13 | .15 / .11 / .10 / .17 / .08 |
+| trait, V8F_BI 1.0 | .46 / .45 / .44 / .50 / .43 | .38 / .36 / .33 / .42 / .30 | .39 / .39 / .38 / .46 / .37 | .32 / .26 / .26 / .33 / .22 |
+| unshared (FAT_RHO 0) | .05 / .05 / .06 / .05 / .00 | .02 / .04 / .02 / .03 / -.02 | | |
+| no stamina | .01 / .03 / .00 / .02 / -.05 | .01 / .03 / -.01 / .02 / -.05 | | |
+| artefact: shared drift, SD .1 | .23 / .28 / .26 / .28 / .17 | .22 / .26 / .24 / .26 / .15 | .21 / .26 / .25 / .27 / .16 | .21 / .18 / .17 / .22 / .14 |
+| artefact: 5% do not reach the last 3 places | .18 / .18 / .17 / .20 / .11 | .16 / .16 / .15 / .18 / .09 | | **.05 / .00 / .00 / .05 / -.02** |
 
-The form's own value is not 0: the importance belief is shared by the subjects, and learners nearer the effort floor
-fall more. One fall from one 40-item test is almost all error (SD .149 against .043 for the mean of sixteen), so the
-correlation grows with the number of sittings about as `(.043 / SD of the fall)^2`.
+**Reading.**
+- Partialling out the belief removes its part only up to V8F_BI .6, and only if the belief is known exactly. At
+  V8F_BI 1.0 the form still reads .12 to .16 on four seeds of five (the cube and products do not catch a floor in
+  effort), which is where the trait arm sits at V8F_BI .15 (.08 to .20). With a belief measure of reliability .75
+  the form reads .06 to .10 already at V8F_BI .6. **No one line holds over V8F_BI's range.**
+- Not-reached items are handled by dropping the trailing places for everyone (column d returns to the form's value).
+- The shared drift is not separated by anything here, and cannot be on this observable: a slope with place that
+  differs by learner and is shared across subjects *is* a fatigue trait as scores see it, whatever causes it.
+- Seed 11 reads about .07 lower than the other seeds in every row. That is more than the .026 of one value; the
+  seeds differ by more than sampling of learners alone, and a line needs that margin too.
 
-**Sink rule.** Sixteen sittings a subject (640 items a subject at known places, however they are split into
-sittings). Decision point **.125**, midway between the form's and the trait arm's trial values, set before seeds 5
-and 6.
-- The form is sunk in favour of a trait-like fatigue if the lower bound is above .125.
-- A trait of the record's size or more is sunk if the upper bound is below .125.
-- Reach: the gap is .16, so **about 1,400 learners** put each account 3 standard errors from the line (`closed`). With
-  four sittings a subject the gap is .05 and it takes about 14,500 learners; with one sitting .013 and about 200,000.
-  The four-sitting and one-sitting figures are scaled from the sixteen-sitting run; 1,500 learners are too few to
-  confirm them in the world.
+**What stands.** At a V8F_BI known to be .4 or less, with the belief measured and trailing places dropped, form
+(-.05 to .04) and trait (.12 to .23 at .4) are apart; a line near .09 would sit between them, but it leaves the
+trait arm at V8F_BI .15 on seed 11 (.08) on the wrong side. That is a claim at the default constants, not a
+signature over the ranges, and it is not offered as one. **Per-learner fatigue as a trait has no sound signature on
+scores here.**
 
-**What passes as what.**
-- Fatigue that differs by learner but is not shared across subjects (the "unshared" arm) reads as the form. S4 tests
-  the trait, not the spread.
-- A per-learner drift with place that is not fatigue and is shared across subjects (warm-up, the POS_DRIFT switch)
-  would read as the trait. Not run.
-- The form's .05 comes from the model (the weight of the importance belief). A data test needs it restated for the
-  population, or needs the importance belief partialled out as well.
-- Expertise and training (the rival's other terms) are not read here.
+**A lead, not confirmed.** Among learners in the upper half of the belief, the form's value did not move with
+V8F_BI at all (seed 0: -.05, -.06, -.07, -.06 at .15, .4, .6 and 1.0; seed 5: .06, .05, .05, .06), while the trait
+arm read .08 higher on average (form -.05 / .05 / -.03 / .04 / -.03 at the default, trait .03 / .15 / .06 / .14 /
+.02). The gap is steady within a seed and the seeds differ by more than it, at 750 learners. No line was set before
+seeds 10 and 11 were run, so this is not a confirmed signature. In closed form a gap of .08 with a line at .04 needs
+about 10,000 learners (se `1 / sqrt(n / 2)`).
 
 ### S5. Against the low-stakes rival
 
@@ -450,6 +473,24 @@ count, a difference in difficulty alone read .041, which is LOW_STOP .05's size.
 test. The statistic needs constructed-response items or a response-time flag: on multiple choice a learner who stops
 trying scores at chance, not at 0. Order of the two sittings must be balanced too; the world has no order effect.
 
+**After the reviews: a second line, on the mean.** The second review pointed out that a rival is not sunk by the
+floor share alone if it works by everyone easing off (LOW_EASE). The rule now has two parts, on the same two
+sittings: the floor-share difference above, and the **fall in the logit of the mean score** from the sitting that
+counts to the one that does not.
+
+| | fall in logit of mean score, seeds 0 / 10 / 11 | floor-share difference, seeds 0 / 10 / 11 |
+|---|---|---|
+| **form** | .01 / -.01 / -.01 | -.003 / .005 / .005 |
+| LOW_STOP .05 | .12 / .09 / .08 | .053 / .063 / .051 |
+| LOW_STOP .10 | .19 / .17 / .17 | .089 / .108 / .097 |
+| artefact: one form a logit harder | .01 / .00 / -.02 | -.008 / .007 / .002 |
+
+Decision point for the mean: **.05**, proposed on seeds 0, 5 and 6 and run once on 10 and 11. The form is sunk if
+either statistic's lower bound is above its line. The low-stakes rival is sunk only if **both** upper bounds are
+below their lines: a rival that works only by easing (LOW_STOP 0, LOW_EASE above 0) moves the mean and not the
+floor share. In closed form an ease of e logits of effort moves the score logit by ZETA x e = .4 e, so the mean line
+catches LOW_EASE of about .13 or more; a smaller ease is not separated from the form. LOW_EASE above 0 was not run.
+
 ### S6. Against a slope that starts again at each block
 
 **Equations.** Rival: the response logit moves by `z x BLOCK_SLOPE_SD x (place in the block - the block's middle) /
@@ -474,28 +515,121 @@ at that size the pair is **not separated** at any sample near this (A's gap to t
 learners). B was meant to tell a restart (negative) from fatigue that runs through the whole test (positive). In one
 96-item test per-learner fatigue moves neither A nor B, so B's sign marks a restart but no line is set on it.
 
-### The record's remaining rivals: no signature here, and why
+### S7. Against "the day state lowers the ceiling" (from the record's prediction, closed form)
 
-- **The day state lowers the ceiling.** Rival: `P = (1 - c x low day) x logistic(eta)`; form: `P = logistic(eta +
-  ZETA x state)`. They differ in where a low day costs: on easy items under the rival, evenly in the logit under the
-  form. But the form also has a route that works like a ceiling: below the effort floor an answer is a disengaged
-  guess whatever the item. So the two differ only among answers that are not flagged guesses, and a design must first
-  find a learner's low days from the same day's other subjects, where the coupling is .05 to .09 on the guess share
-  (S1). Not sized. No signature.
-- **Effort and attention as two states**, and **task-level value.** Both need something the world does not hold and
-  no log here records (lapses with slow errors on easy items; a learner's interest in one task). Their predictions
-  are in section 2. Not computed. No signature.
-- **An activity layer**: recorded as not testable on any corpus held. Nothing added.
-- **The withheld rival**: not read.
+**The record's prediction.** A low day raises errors on easy items about as much as on hard ones.
+
+**Equations.** Form: `P = logistic(eta + ZETA x state)`: a low day costs the same in the logit at every difficulty.
+Rival: `P = (1 - c x low day) x logistic(eta)`: a low day multiplies every pass rate by the same factor, so it costs
+about the same number of errors on easy and hard items, which in the logit is far more on easy items.
+
+**Observable.** Each learner's days are split into low and other by the **same day's rapid-guess share in the other
+subjects** (so the split does not use the answers being scored). Among answers not flagged as rapid guesses, items
+are grouped by pass rate on other days: easy (.9) and hard (.4). `G = (logit fall on easy items on low days) /
+(logit fall on hard items on low days)`.
+
+**Predictions** (`closed`, names beginning `E.`). With c set so that an item of pass rate .7 falls by the form's
+ZETA x STATE_SD = .12 logits (c = .037): rival, easy items fall .32 logits and hard items .06, **G = 5.2**. Form:
+**G = 1**. A split by another subject's guess share finds low days only weakly (S1: the coupling is .05 to .09), so
+both falls shrink by the same factor and G does not move; the sample needed does.
+
+**Sink rule.** Decision point **G = 2.3** (the geometric middle of 1 and 5.2). Form sunk if G's lower bound is
+above it; the ceiling rival sunk if the upper bound is below it. No sample size is given: it depends on how well low
+days are found, which is a later rung's matter.
+
+**The artefact that matters.** Under the form itself a low day adds disengaged guesses, and a guess that is not
+flagged lowers every pass rate by the same factor, which is the rival's own shape. If one fifth of the low-day fall
+comes that way, the form reads G = 1.85 (`closed`), and at about three tenths it reaches the line. **Read only if**
+the flag catches guesses well: constructed-response items with response times, and the share of fast wrong answers
+left among unflagged answers reported for low and other days. **Not run in the world**: it has no ceiling rival.
+The size of c is the writer's (matched to the form at .7), not the record's.
+
+### S8. Against effort and attention as two states (from the record's prediction, closed form for the form only)
+
+**The record's prediction.** Within a session the share of slow answers and the share of rapid guesses rise
+together; the source it cites has the two going with attention lapses at r = .30 and -.26 between people.
+
+**Equations.** Form: one state. Response time is the route's time `x (0.6 + 0.4 logistic(1.5 + tau)) x` noise, and
+the chance of a rapid guess rises as tau falls. So when a session's effort is lower, guesses go up and times go
+**down**. Rival: a second state (lapses) that makes answers slow and wrong, and that goes with low effort.
+
+**Observable.** Per learner and session: the rapid-guess share, and the share of the other answers in the learner's
+own slowest tenth (times taken relative to the item's median). Statistic: the within-learner correlation, over
+sessions, of the two shares.
+
+**Predictions.** Form: **negative**. In closed form a fall of one within-learner SD of tau (.62) shortens log time
+by .04 and moves the slow-tenth share from .100 to .079 (`closed`), while the guess share rises. Rival: positive;
+the record gives no within-learner size.
+
+**Sink rule.** On the sign. The form is sunk in favour of two states if the within-learner correlation's 95% lower
+bound is above 0. The two-states rival, as the record states it, is sunk if the upper bound is below 0. **Not run
+in the world** (the coupling's size per session was not computed, so no sample size is given), and the world cannot
+make the rival.
+
+**What would spoil it.** Flagged guesses must be left out of the times, or they pull the slow share down by
+themselves. Harder sessions are slower and have more guessing, a positive correlation under the form: times must be
+taken relative to the item, and sessions compared within a unit. A learner who is stuck and slow, then gives up, is
+the form's own persistence route and reads positive within an item: use the session's shares, not runs within an
+item.
+
+### S9. Against task-level value (from the record's prediction)
+
+**The record's prediction.** A learner's interest in a task predicts that task's quiz score (standardised slope .078
+to .100 in its source) while domain-level value predicts about 0; 46% to 55% of interest varies between tasks.
+
+**Equations.** Form: effort has a learner-and-subject part and a day part; nothing belongs to a task. Given the
+learner, the subject and the day, a task's rated interest predicts its score with slope **0**. Rival: slope .078 to
+.100.
+
+**Observable.** Several tasks a learner in one subject and one sitting, each rated for interest **before** it is
+attempted and scored after. Statistic: the within-learner standardised slope of task score on task interest, with
+task fixed effects (so a task's difficulty and its general appeal are out).
+
+**Sink rule.** Decision point **.04**, half the low end of the source's range. Form sunk if the lower bound is
+above it; the rival, at the size its source reports, sunk if the upper bound is below it. About 6,200 learner-task
+pairs for three standard errors either side (`closed`).
+
+**What would spoil it.** Interest rated after the task follows success: ratings must come first. Prior knowledge
+of a task's topic raises both interest and score: a pretest of the topic must be partialled out, and without one a
+positive slope is not evidence against the form. **Not run**: the world has no task-level interest, so the form's 0
+is by construction.
+
+### The activity layer and the withheld rival
+
+- **An activity layer.** The record's prediction: two learners with the same state and the same counts of attempts,
+  doing differently coded activities, end in different later states. Signature, from that sentence: at a matched
+  rapid-guess share, time on task and attempt count, a random assignment of the *activity* (for example explain a
+  worked step against re-read it) leaves the later check score unchanged under the form (0) and moves it under the
+  rival. The record gives no size and says it is "not testable on any corpus held". No line can be set without a
+  size, so this is a stated direction and not a full signature. **Cannot be signed here.**
+- **The withheld rival**: withheld, not read, no signature.
 
 ### What this changes in the verdict
 
-- Per-learner fatigue as a trait now has a signature on scores (S4) that separated a true form from a true trait on
-  two fresh seeds, at sixteen sittings a subject. Low stakes has one (S5). Block slope has one only for a spread it
-  has not been given (S6).
-- Three listed rivals still have none. For those the open question is the maintainers': record them as not
-  distinguishable on the observables in hand, or read C1 as met for the named nulls and the rivals above only. It is
-  not decided here. The rung is not moved.
+- **Per-learner fatigue as a trait: no signature on scores** (S4 withdrawn over V8F_BI's range; an unconfirmed lead
+  is recorded). The form itself has a per-learner slope switch for it, and the record's own identification work is
+  the place this is decided.
+- Low stakes: S5, now with two lines.
+- Block slope: S6, for a spread of 1 logit a block or more only.
+- Ceiling, two states, task value: signatures written from the record's predictions (S7 to S9), sized in closed
+  form where the record or the form gives a size, none run in the world because the world cannot make those rivals.
+- Activity layer: direction only. Withheld rival: withheld.
+- Whether that meets C1 on the stricter reading is the lead's and the reviewers' call. For fatigue and the activity
+  layer the open question is the maintainers': record them as not distinguishable on the observables in hand, or
+  not. It is not decided here. The rung is not moved.
+
+### Record of the two reviews of commit 3fdd798 (25 Dec 2026) and what changed
+
+Both said REVISE.
+
+| point | review | what was done |
+|---|---|---|
+| S4: the form's value comes from the importance belief and moves with V8F_BI (.18 at .6, .34 at 1.0) | A | belief partialled out and run at V8F_BI .15 to 1.0 on five seeds; it does not survive the range; **S4 withdrawn** |
+| S4: items not reached read as the trait | B | planted; dropping trailing places for everyone removes it; kept as a condition of any future version |
+| S4: a shared drift with place reads as the trait | A | named as not separated on scores |
+| S5: a floor-share line alone does not sink a rival that works through the mean | B | mean-fall line .05 added; rival sunk only if both are below |
+| ceiling, two states, task value, activity layer had no signature | A, B | S7 to S9 written from the record; activity layer has a direction and no size |
+| "sides" were point estimates on two seeds | B | the tables give every seed; seed-to-seed spread is stated under S4 |
 
 ### Independent check of the signatures that stand (seed 5, not used before)
 

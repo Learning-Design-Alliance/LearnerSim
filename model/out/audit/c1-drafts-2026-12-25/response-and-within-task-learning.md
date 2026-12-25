@@ -61,7 +61,7 @@ One practice attempt, `attempt()`:
 |---|---|---|---|
 | null | a constant accuracy for each learner: nothing gained from an attempt | not a switch; G_PRACTICE 0 with no lessons is its learning half | S1 |
 | errorless | only a success teaches (added here: the simplest rival to the failure weight) | FAIL_LEARN 0 | S2 |
-| failure teaches as much or more | the record's process rival: an attempt is steps and repairs, and "a failed attempt can teach more than a fluent success" | no step model exists; on the outcome of an attempt it predicts what FAIL_LEARN at or above about .9 gives | **none** in sections 3 to 7; S4 in section 8 |
+| failure teaches as much or more | the record's process rival: an attempt is steps and repairs, and "a failed attempt can teach more than a fluent success" | no step model exists | **none** in sections 3 to 7; S6 in section 8 (S4 there tests the failure weight) |
 | task-specific combination | each task has its own rule, from min (every step essential) to mean or max (alternatives) | not built | **none** in sections 3 to 7; S5 in section 8 |
 | common rate | every learner learns at one rate | RATE_COMMON 1 | in the record, not rewritten |
 | approaches to learning | conscientiousness scales the rate itself | ATL_GROWTH, ATL_G | in the record, not rewritten |
@@ -144,6 +144,13 @@ overlap, but at those corners they are .06 apart. The closed form says
 why errorless stays low: its failing arm learns only from its successes, so R is near `s_failing x bonus / (s_easy x
 bonus) - 1` whatever the other constants are (`closed`: clean, at the world's success rates, errorless -.44 to -.24
 and the form -.12 to +.14 over RE_C).
+
+**After the reviews of 3fdd798: S2 is claimed at the default RE_C and rapid-guess constants only.** On seed 8 the
+form read -.485 at RE_C .5 with RG0 -2 and RG_K 8, past the line; on seed 9 errorless read -.42 at RE_C 2, on the
+form's side. So the sentences in this section that say the two accounts "do not overlap" over the ranges, and the
+ranges "-.41 to -.10" and "-.69 to -.47", are withdrawn. At the defaults the rule held on every seed run by anyone
+(form -.21 to -.33, errorless -.51 to -.72, seeds 0, 1, 5, 8 and 9). A failing arm 12 logits harder separates better
+(errorless -.67 to -.78, form -.29 to -.41) but has not been run over the ranges and is not the rule.
 
 **Sink rule.** Decision point **-.44**, midway between the lowest value the form gave over the ranges (-.41) and the
 highest errorless gave (-.47), both on seed 0.
@@ -255,96 +262,161 @@ to this section. Sizes: `closed` (names beginning `P.` and `B.`), and the world 
 (`cases-process-observed.json`, `cases-blend-observed.json`).
 
 **How the lines were set.** Each design was first worked in closed form, then tried on seed 0, and its line was
-written down. Seeds 5 and 6 were named before that and run once afterwards; the two case files hold those two seeds
-only. The lines are not blind to the model. No data set was opened.
+written down. Seeds 5 and 6 were named before that and run once afterwards. After two reviews of that commit
+(3fdd798; recorded at the end of this section) S4 was redesigned: its new line was set on seeds 0 and 5 and
+confirmed once on seeds 10 and 11, and `cases-process-observed.json` now holds seeds 10 and 11 (the first design's
+seeds 5 and 6 are in commit 3fdd798). S5's line did not move; `cases-blend-observed.json` holds seeds 5 and 6. The
+lines are not blind to the model. No data set was opened.
 
-### S4. Against "a failure teaches as much as a success or more"
+**The rule worked to** (`model/c1_crosscheck.py`, the stricter reading): a falsification signature for each recorded
+rival and the null. Missing data and large samples are a later rung's matter and do not block. An ordinary artefact
+that puts a true form on the rival's side does. Whether a milder reading applies is not decided here.
+
+### S4. Against a failure weight of .9 or more (a test of the constant, not of the process rival)
+
+**What it is a test of.** Both reviews, and the first most plainly: a failure weight of .9 is a value inside
+FAIL_LEARN's own range (.5 to 1.3), so S4 separates two values of a constant. It is kept as that. The process
+rival's own signature is S6 below.
 
 **The two accounts as equations.** One engaged constructed-response attempt at a single component, chance of success
-p, the answer shown afterwards. Its gain is `K x [success x a(p) + failure x F]`.
-- Form: `F = .5` and `a(p) = (1 + RE_C (1 - p)) / (1 + RE_C / 2)`.
-- Rival, read on outcomes: `F` at or above about .9 of what a success gives (the record: "a failed attempt can teach
-  more than a fluent success"; `constants.yaml` centres FAIL_LEARN at .9). It makes no claim about `a(p)`.
+p, the answer shown afterwards. Its gain is `K x [success x a(p) + failure x F]`, with
+`a(p) = (1 + RE_C (1 - p)) / (1 + RE_C / 2)`. Form: `F = .5`. The other account: `F` at .9 or above.
 
 **Why the first draft's R could not separate them, and what does.** R compared an easy arm with a failing arm, and
 the easy arm's gain moves with RE_C. But `a(.5) = 1` whatever RE_C is (`closed`: `P.bonus_at_success_chance_.5_*`).
-So an arm held at a success chance of one half gains `K (1 + F) / 2` an attempt, an arm that always fails gains
-`K F`, and
+So an arm held at a success chance of one half gains `K (1 + F) / 2` an engaged attempt, an arm that always fails
+gains `K F`, and with the same number of engaged attempts in both
 
-    Q = (gain per engaged attempt, failing arm) / (gain per engaged attempt, half arm) = 2 F / (1 + F)
+    Q = (failing arm's gain) / (half arm's gain) = 2 F / (1 + F)
 
 which has no RE_C in it: .667 for the form, .947 at F = .9, 1.130 at F = 1.3, 0 for errorless (`closed`).
 
-**Design.** Learners in the first weeks of a component, three random arms, constructed-response items, no hint button.
-Every arm starts with the same two warm-up attempts. Then: **nothing more**; **ten attempts kept near one success in
-two** (a one-up one-down staircase: the next item is a logit harder after a success and a logit easier after a
-failure); **ten attempts on items too hard to solve** (12 logits harder). The answer is shown after every attempt.
-Check: fresh items of the component, unaided, as in section 3. A gain is an arm's check logit minus the warm-up-only
-arm's. Each gain is divided by the arm's share of engaged attempts (one minus the share the log flags as disengaged
-or gamed), and Q is the ratio of the two.
+**Design (revised after the reviews).** Learners in the first weeks of a component, three random arms,
+constructed-response items, no hint button, the answer shown after every attempt.
+- Every practice item is preceded by one item of an earlier, known component, in every arm.
+- Every arm starts with the same two warm-up attempts.
+- Then: **fillers only**; **attempts kept near one success in two** (one-up one-down staircase, a logit a step);
+  **attempts on items too hard to solve** (12 logits harder).
+- **The two practice arms go on until each learner has ten engaged attempts** (attempts the log does not flag as
+  disengaged or gamed), to at most forty. The arms are then equal in engaged attempts by design. Nothing is divided
+  afterwards.
+- Check: fresh items of the component, unaided. A gain is an arm's check logit minus the fillers-only arm's.
+  `Q = failing arm's gain / half arm's gain`.
 
-Two things the first trial of this design showed, both now in it:
-- Without the warm-up, each practice arm gained about .05 logits that did not grow with its number of engaged
-  attempts (seed 0; errorless then read .27). Section 1, item 6 names a likely cause, the memory mechanism restoring
-  the part of the level that had fallen; that was not traced here. In both arms alike, such a gain pulls any ratio
-  toward 1. With the warm-up in every arm it is in the reference arm too.
-- The items must be constructed response. On the world's mix of formats the "failing" arm still passes .12 to .36 of
-  its attempts through recognition on multiple choice, and those successes carry the bonus.
+**Why the fillers: what the two reviewers' disagreement turned out to be.** At a failing-arm engaged share near .38
+the first design read Q = .85 for the form on seed 8 (first review) and 1.10, 1.15 and 1.16 on seeds 5, 6 and 9
+(this file and the second review). The cause was traced on seeds 5 and 8 (errorless world, so that almost nothing is
+learned from the failing arm). On seed 5 the failing arm's check rose by .053 logits against .011 on latent ability.
+Putting each changed state back in turn, only one removed the excess: the commonality state (`d2_r`, the IL_D2 rule
+on the base). A run of attempts on one component raises it at every attempt, engaged or not, right or wrong, and the
+check adds `D2_B x d2_r x` the component's dissimilarity to its neighbours. That dissimilarity is drawn per world: on
+seed 8 it is near 0 for component 1 (check gain .010, latent .009), on seed 5 it is not. So the first design's arms
+shared a gain that did not scale with engaged attempts, and dividing by the engaged share inflated it. The second
+review's diagnosis ("the correction is wrong in kind") is right; the first review's seed happened not to show it.
+With a filler between practice items there is no run and the state does not move. The warm-up remains for the
+memory mechanism's restoration (section 1, item 6), which was not separately traced.
 
-**Predictions** (`process_obs`; about 1,000 learners below half their limit; half arm's success among engaged
-attempts .50 to .55, failing arm's .02 to .04; engaged share .84 to .87 and .75 to .77).
+**Predictions** (`process_obs`; about 1,000 learners below half their limit. On seeds 10 and 11 at the default
+rapid-guess constants: half arm's success among engaged attempts .50 to .54, failing arm's .02 to .04; engaged share
+.60 to .66 in the half arm and .53 to .56 in the failing arm; 14 to 15 attempts a learner in the half arm and 16 to
+17 in the failing arm, up to 29 at the most rapid guessing). The first two columns set the line; the last two were run once afterwards.
 
-| | Q, seed 0 (trial) | Q, seeds 5 / 6 | not divided by the engaged share, 5 / 6 |
-|---|---|---|---|
-| form, RE_C .5 | .77 | .80 / .82 | .71 / .72 |
-| **form, RE_C 1** | .80 | **.83 / .84** | .73 / .75 |
-| form, RE_C 2 | .85 | .86 / .87 | .76 / .77 |
-| failure weight .9, RE_C .5 | 1.02 | 1.02 / 1.03 | .91 / .92 |
-| failure weight .9, RE_C 1 | 1.06 | 1.05 / 1.05 | .93 / .94 |
-| failure weight .9, RE_C 2 | 1.11 | 1.09 / 1.09 | .96 / .97 |
-| failure weight 1.3 | 1.23 | 1.20 / 1.20 | 1.07 / 1.08 |
-| errorless | .22 | .32 / .37 | .28 / .32 |
+| | Q, seed 0 | seed 5 | **seed 10** | **seed 11** |
+|---|---|---|---|---|
+| form, RE_C .5 | .71 | .72 | .72 | .72 |
+| **form, RE_C 1** | .75 | .75 | **.74** | **.75** |
+| form, RE_C 2 | .79 | .80 | .80 | .80 |
+| failure weight .9, RE_C .5 | .98 | .99 | .99 | .99 |
+| failure weight .9, RE_C 1 | 1.03 | 1.03 | 1.03 | 1.04 |
+| failure weight .9, RE_C 2 | 1.09 | 1.07 | 1.06 | 1.08 |
+| failure weight 1.3 | 1.21 | 1.20 | 1.20 | 1.20 |
+| errorless | .07 | .07 | .07 | .07 |
 
-In the world Q is higher than the closed form and still moves with RE_C (.06 across its range, where R moved by
-.25). Two reasons were found. The chance that enters the bonus is the chance before a misconception error or a
-confusion is applied, so it is spread well away from the observed one half; with a variance of .08 the closed form
-gives .73 to .79 for the form and .99 to 1.05 at .9 (`closed`: `P.Q_with_success_.03_and_variance_.08_over_RE_C`).
-And the check gains more than the level does after failures: errorless reads .32 to .37 on the check and .07 on
-latent ability. The code corrects a misconception when a wrong answer is followed by the shown answer, which the
-check would see; that this is the cause was not traced.
+Over the failing arm's engaged share, at the two cases nearest each other (form with RE_C 2 / weight .9 with RE_C
+.5), by rapid-guess constants:
 
-**Sink rule.** Decision point **Q = .93**, set after seed 0 and before seeds 5 and 6: midway between the form's
-highest value in the trial (.85, RE_C 2) and the rival's lowest (1.02, RE_C .5), rounded down.
-- The form is sunk in favour of "failure teaches as much or more" if Q's 95% lower bound is above .93.
-- That rival (at .9 or above) is sunk if Q's upper bound is below .93.
-- On seeds 5 and 6 every form case is below the line (highest .87) and every rival case above it (lowest 1.02).
+| RG0, RG_K | failing arm's engaged share | share of its learners reaching ten engaged | Q form / weight .9, seeds 0, 5 | **seeds 10, 11** |
+|---|---|---|---|---|
+| -4.5, 4 | .60 to .61 | .87 to .88 | not run | **.79, .80 / .99, 1.00** |
+| -3, 4 (default) | .53 to .60 | .85 to .90 | .79, .80 / .98, .99 | **.80, .80 / .99, .99** |
+| -2.5, 4 | .50 to .56 | .84 to .89 | .80, .80 / .98, .99 | **.79, .80 / .98, .99** |
+| -2, 4 | .45 to .49 | .82 to .87 | .80, .79 / .98, .99 | **.78, .79 / .97, .99** |
+| -2.5, 6 | .43 to .48 | .82 to .87 | .79, .79 / .97, .98 | **.78, .79 / .97, .98** |
+| -2, 8 (most in range) | .29 to .32 | .68 to .74 | .74, .75 / .93, .93 | **.73, .73 / .92, .93** |
 
-**It is read only if** the failing arm's engaged share is at least .7 and its success rate is under .1. With the
-most rapid guessing in range (RG0 -2, RG_K 8) the failing arm is engaged on .37 to .39 of its attempts, and the form
-then reads **1.10 and 1.15, the rival's side** (and the rival, not divided by the engaged share, reads .57 and .58,
-the form's side). So neither version of Q survives that corner. A study sees its own engaged share, so it can tell.
-Shares between .4 and .75 were not run.
+Q on the check now equals Q on latent ability to within .03 in every case, and errorless reads .07 on both. Q still
+moves with RE_C by .08, because the chance that enters the bonus is the chance before a misconception error or a
+confusion is applied and so is spread away from the observed one half (`closed`:
+`P.Q_with_success_.03_and_variance_.08_over_RE_C`). Engaged shares above .61 could not be made: with fillers the
+world's gaming and disengagement keep the failing arm near .6 even with rapid guessing almost off.
 
-**Reach.** `se(Q) = sqrt(.7 (1 + Q^2 + (1 - Q)^2) / n) / gain_half`, with the .7 of section 3 and a half-arm gain of
-.27: `4.2 / sqrt(n)`. At the default RE_C the form sits .09 to .10 under the line and the rival .12 over: 2.8
-standard errors need **about 16,000 learners an arm**. At the worst corner (form at RE_C 2, .06 under) about 40,000.
-A check twice as long halves both. So this is a large platform's experiment. Twenty attempts an arm would raise the
-gains and cut the sample; that was not run.
+**Sink rule.** Decision point **Q = .89**, set on seeds 0 and 5: midway between the form's highest value (.80) and
+the other account's lowest at engaged shares of .43 and more (.97), rounded up.
+- The form is sunk in favour of a failure weight of .9 or more if Q's 95% lower bound is above .89.
+- A failure weight of .9 or more is sunk if Q's upper bound is below .89.
+- On seeds 10 and 11 every form case is below the line (highest .80) and every .9 case above it (lowest .92, at the
+  engaged share of .29; .97 at .43 and above).
+- **Read only if** at least four in five of the failing arm's learners reach ten engaged attempts and its success
+  rate is under .1. Below that the sides still held in the world (.73 against .92), with a margin of .03.
+
+**Reach.** `se(Q) = sqrt(.7 (1 + Q^2 + (1 - Q)^2) / n) / gain_half`, with the .7 of section 3 and a half-arm gain
+of .23: `4.9 / sqrt(n)`. Each account sits .08 to .09 from the line: 2.8 standard errors need **about 30,000
+learners an arm** (`closed`). That is a later rung's matter under the rule above; it is stated so that nobody
+plans this as a classroom study.
 
 **Plain artefacts.**
-- *The failing arm tries less on the check.* The world cannot make this (test effort does not depend on practice). In
-  closed form, rapid guesses on 1% of the failing arm's check items lower Q by .06 and on 3% by .19 (`closed`), so a
-  true rival would read as the form at about 2%. The check's rapid-guess share must be reported by arm and must not
-  differ by more than half a point, or the flagged items dropped in every arm.
-- *A gain common to both arms* (retest, regression to the mean): taken out by the reference arm; the warm-up takes out
-  the sitting's first-attempt gain.
-- *Unequal rapid guessing in practice*: handled by the engaged share within the stated limit, and not beyond it.
+- *The failing arm tries less on the check.* The world cannot make this. In closed form, rapid guesses on 1% of the
+  failing arm's check items lower Q by .06 and on 3% by .19 (`closed`), so a true .9 would read as the form at
+  about 1.5%. The check's rapid-guess share must be reported by arm and must not differ by more than half a point,
+  or flagged items are dropped in every arm.
+- *Unequal engagement in practice*: removed by design within the stated limit.
+- *A run of one component's items*: removed by the fillers. Without them the form read as high as 1.16.
+- *A gain common to both arms* (retest, regression to the mean, the first attempt of a sitting): in the reference
+  arm too.
 
-**What S4 does not test.** The rival's own step-level claim (among failures, those with more repairs teach more)
-needs step logs, which the world cannot make. On attempt outcomes that claim and "F is high" are the same model, so
-they are not told apart here. Whether C1 for the process rival is met by a signature against its outcome-level
-reading is the maintainers' call. S4 also says nothing about where FAIL_LEARN should sit: the sources in
-`constants.yaml` centre it at .9, on the rival's side of the line.
+**Doubts a reader should hold** (second review). Ten or more unsolvable items in a row are what rapid-guess research
+is about: real learners may disengage more than the world's, and the reading condition may often not be met. An
+item "12 logits harder of the same component" is hard to show to be an item of that component. The arms are the
+same learners copied, not random thirds, so the seeds show no arm-sampling noise.
+
+### S6. Against the process rival itself: repairs inside a failed attempt (added after the reviews)
+
+**The record's prediction.** "Step-level logs: learning after failed attempts with many repairs exceeds learning
+after failed attempts without; final correctness predicts later performance less than the step trajectory does."
+
+**The two accounts as equations.** A failed attempt at a multi-step task, the answer shown afterwards.
+- Form: its gain is `K x F`, whatever happened inside it. Steps and repairs are not in the model.
+- Process rival: its gain is `K x (g_0 + g_r x repairs)`, `g_r > 0`: a failure with repairs teaches more than one
+  without, and can teach more than a fluent success.
+
+**Design.** Multi-step constructed-response tasks on a platform that logs steps. Learners who fail a task are
+assigned at random, attempt by attempt or by learner: **repair** (the first wrong step is flagged and the learner
+tries that step again before the answer is shown) or **no repair** (the answer is shown at once, and the time saved
+goes to an unrelated filler task, so the arms are equal in tasks and in time). Observable: fresh-item check score of
+the component, repair arm minus no-repair arm, in logits, among learners with the same number of failed attempts.
+
+**Predictions.** Form: **0**. The repair is not a further attempt as the form counts attempts (one first answer to
+one task), so both arms hold the same number of failures with the answer shown. Rival: positive. Its size is not in
+the record. If a repaired failure teaches what a success at one in two does and an unrepaired one what the form's
+failure does, ten failed attempts differ by **+.19 logits** between the arms (`closed`; .19 is the world's gain from
+ten failing attempts).
+
+**Sink rule.** Decision point **+.09**, half that size. The form is sunk in favour of the process rival if the
+difference's 95% lower bound is above .09. The rival, at the size just stated or more, is sunk if the interval
+contains 0 and its upper bound is below .09. About 1,700 learners an arm by section 3's formula (`sqrt(1.4 / n)`
+= .029).
+
+**Not run, and why.** The world has no steps, so it can make neither the rival nor the repair arm; the form's value
+is 0 by construction and not a simulator result. This is a signature from the record's own prediction with a
+closed-form size, as the rule allows. The line is the writer's reading of "can teach more than a fluent success";
+the record should confirm or replace it.
+
+**What would spoil it.** If a study counts the repair as a second attempt at the item, the form itself predicts a
+gain (one more failure with feedback): the no-repair arm must then get a second failed attempt at a like item.
+Repairs that happen without being assigned go with ability and effort, so the observational version in the record
+(many repairs against none) is not a test without the random assignment. The record's second clause (the step
+trajectory predicts later performance beyond final correctness) has the form's value 0 given prior level and
+outcome, and no size for the rival: no line is set on it.
 
 ### S5. Against a task-specific combination rule
 
@@ -391,7 +463,21 @@ against .0049 at the line. About **2,500 answers a task an arm** put the form an
 from the line: 2,500 learners in each of the two trained arms answering each task once. Answers were counted as
 independent; in the world each learner gave about four a task.
 
+**After the reviews: the form's own value, and what the line leaves.** On the reviewers' seeds the form read .04
+(seed 8) and .044 (seed 9), not this file's .01 to .03; with task difficulties planted from -2 to +2 logits it read
+.052 (second review). By the script's own error variance .044 is spread the form makes, not noise. The rivals read
+.09 and .29 (seed 8) and .117 and .242 (seed 9). So over five seeds the form is **.01 to .05** and the smaller rival
+**.09 to .14**: the line at .07 leaves about .02 on either side, not the .04 to .07 the table above suggests. The
+rule is for **ten tasks**; an SD over fewer is too loose. The line is not moved.
+
 **Plain artefacts.**
+- *Training that transfers unequally across tasks* (first review). If the trained material carries over to task j
+  by a factor t_j with an SD of .2 across tasks, d_j has an SD of about .07 with one rule for all (closed form:
+  `.2 x` the weak arm's effect of about .33). That is the line. **Read only if** the two arms' gains on a task,
+  each against the no-practice arm, do not rise and fall together across tasks: a task-specific rule moves them in
+  opposite directions (a min task gains more from the weak arm and less from the strong one), unequal transfer and
+  unequal discrimination move them the same way. The correlation of the two gains over tasks is reported with H; a
+  positive one makes H unreadable. This check was not run in the world.
 - *Load.* Where the stronger component is near automatic for many learners, load is over capacity on some tasks and
   not on others, and training moves it. Run on day 60 under the form (`blend_obs`, "not to be read"), H was .04, -.03
   and .01 with a mean d of .02 to .04: below the line there, but the gains are a quarter of the design's, so the rule
@@ -408,12 +494,29 @@ the record gives a share of conjunctive triples, not a distribution of weights.
 
 ### What this changes in the verdict
 
-- A design and a statistic now exist against both rivals that section 7 lists as having none: S4 and S5. Each put a
-  true form and a true rival on its own side of a line fixed beforehand, on two fresh seeds.
-- Both are experiments nobody has run. S4 needs a very large sample and fails where most failing-arm attempts are
-  rapid guesses. S5's rival exists only in the check script.
-- Whether that meets C1 is still the lead's and the reviewers' call. The rung is not moved.
+- Signed here: the task-specific rule (S5) and the process rival (S6, from the record's own prediction, closed form
+  only). S4 is kept as a test of the failure weight, which is a constant's value and not a rival in the record.
+- S2 is now claimed at the default constants only (note added in section 3).
+- Whether that meets C1 is the lead's and the reviewers' call. The rung is not moved.
 
+### Record of the two reviews of commit 3fdd798 (25 Dec 2026) and what changed
+
+Both said REVISE.
+
+| point | review | what was done |
+|---|---|---|
+| S4: dividing by the engaged share inflates Q; the form crosses the line between shares of .72 and .60 | B | engaged attempts are equalised by design (each arm runs to ten engaged attempts); nothing is divided; run over failing-arm shares from .29 to .61; new line .89 set on seeds 0 and 5, confirmed on 10 and 11 |
+| S4: Q near a share of .38 was .85 on one seed and 1.10 to 1.16 on three others | A and B disagree | traced to the commonality state built by a run of one component's items, whose weight is drawn per world; fillers added to every arm |
+| S4: a failure weight of .9 is a constant's value, not the process rival | A | said; S4 kept as a test of the constant; S6 written from the record's step-level prediction |
+| S4: a real failing arm may not stay engaged; "12 logits harder" is not a plain observable; arms are copies | B | stated as doubts under S4 |
+| S2: the form reads -.485 at RE_C .5 with the most rapid guessing (seed 8); errorless reads -.42 at RE_C 2 (seed 9) | A, B | S2 is claimed at the defaults only; the range sentences are withdrawn (section 3) |
+| S5: unequal transfer across tasks gives about .07 with one rule | A | added as a reading condition, with the check that tells it from a rule |
+| S5: the form reads .04 to .05, not .01 to .03; state the number of tasks | A, B | restated; ten tasks named in the rule; line not moved |
+
+**Where this revision does not follow a review.** The second review asked for S4 to be rerun "between shares of .4
+and .8". With fillers in place the world's failing arm cannot be made more engaged than .61, so .29 to .61 is what
+was run. The second review also proposed the 12-logit arm as S2's rule; it was not run over the ranges here, so S2
+is narrowed instead.
 ### Independent check of the signatures that stand (seed 5, not used before)
 
 `response_obs` on seed 5. S1: the easy arm's gain was +.29 (+.33 at RE_C .5, +.24 at RE_C 2), line .12. S2: the form

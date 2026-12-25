@@ -1,0 +1,146 @@
+{
+ "form: prompted use is logged and does nothing seed 10": {
+  "slope_share_correct_per_logged_use": -0.0031,
+  "se_of_one_draw_at_1500_learners": 0.0028,
+  "se_of_the_mean_of_the_draws": 0.001,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": 1.47,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": -0.0011,
+  "slope_on_latent_ability_logit_per_use": -0.0
+ },
+ "summer use as coded (US_G .05) seed 10": {
+  "slope_share_correct_per_logged_use": 0.0025,
+  "se_of_one_draw_at_1500_learners": 0.0028,
+  "se_of_the_mean_of_the_draws": 0.001,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": 1.47,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": 0.0056,
+  "slope_on_latent_ability_logit_per_use": 0.0269
+ },
+ "summer use, US_G .2 seed 10": {
+  "slope_share_correct_per_logged_use": 0.0303,
+  "se_of_one_draw_at_1500_learners": 0.003,
+  "se_of_the_mean_of_the_draws": 0.0011,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": 1.47,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": 0.0266,
+  "slope_on_latent_ability_logit_per_use": 0.1314
+ },
+ "summer use as coded, half the uses follow the prompt seed 10": {
+  "slope_share_correct_per_logged_use": 0.001,
+  "se_of_one_draw_at_1500_learners": 0.0042,
+  "se_of_the_mean_of_the_draws": 0.0015,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": 0.98,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": 0.0054,
+  "slope_on_latent_ability_logit_per_use": 0.027
+ },
+ "artefact: other uses go to the lowest spring-A topics, use does nothing seed 10": {
+  "slope_share_correct_per_logged_use": -0.0032,
+  "se_of_one_draw_at_1500_learners": 0.0028,
+  "se_of_the_mean_of_the_draws": 0.001,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": 1.46,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": 0.0034,
+  "slope_on_latent_ability_logit_per_use": -0.0
+ },
+ "artefact: half the uses go to the lowest spring-A topics, use does nothing seed 10": {
+  "slope_share_correct_per_logged_use": -0.0048,
+  "se_of_one_draw_at_1500_learners": 0.0042,
+  "se_of_the_mean_of_the_draws": 0.0015,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": 0.96,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": 0.0099,
+  "slope_on_latent_ability_logit_per_use": -0.0
+ },
+ "artefact: forgetting differs by learner (log SD .8), use does nothing seed 10": {
+  "slope_share_correct_per_logged_use": -0.0024,
+  "se_of_one_draw_at_1500_learners": 0.0028,
+  "se_of_the_mean_of_the_draws": 0.001,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": 1.47,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": -0.0012,
+  "slope_on_latent_ability_logit_per_use": 0.0001
+ },
+ "not the design: no prompt, all uses on the lowest spring-A topics, do nothing, read by the first statistic seed 10": {
+  "slope_share_correct_per_logged_use": NaN,
+  "se_of_one_draw_at_1500_learners": NaN,
+  "se_of_the_mean_of_the_draws": NaN,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": -0.02,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": 0.0151,
+  "slope_on_latent_ability_logit_per_use": NaN
+ },
+ "form: prompted use is logged and does nothing seed 11": {
+  "slope_share_correct_per_logged_use": 0.0008,
+  "se_of_one_draw_at_1500_learners": 0.0028,
+  "se_of_the_mean_of_the_draws": 0.001,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": 1.47,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": -0.0002,
+  "slope_on_latent_ability_logit_per_use": 0.0006
+ },
+ "summer use as coded (US_G .05) seed 11": {
+  "slope_share_correct_per_logged_use": 0.0064,
+  "se_of_one_draw_at_1500_learners": 0.0029,
+  "se_of_the_mean_of_the_draws": 0.001,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": 1.47,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": 0.0056,
+  "slope_on_latent_ability_logit_per_use": 0.0279
+ },
+ "summer use, US_G .2 seed 11": {
+  "slope_share_correct_per_logged_use": 0.0331,
+  "se_of_one_draw_at_1500_learners": 0.0031,
+  "se_of_the_mean_of_the_draws": 0.0011,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": 1.47,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": 0.0228,
+  "slope_on_latent_ability_logit_per_use": 0.127
+ },
+ "summer use as coded, half the uses follow the prompt seed 11": {
+  "slope_share_correct_per_logged_use": 0.007,
+  "se_of_one_draw_at_1500_learners": 0.0043,
+  "se_of_the_mean_of_the_draws": 0.0015,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": 0.98,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": 0.006,
+  "slope_on_latent_ability_logit_per_use": 0.029
+ },
+ "artefact: other uses go to the lowest spring-A topics, use does nothing seed 11": {
+  "slope_share_correct_per_logged_use": 0.0008,
+  "se_of_one_draw_at_1500_learners": 0.0029,
+  "se_of_the_mean_of_the_draws": 0.001,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": 1.46,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": 0.0033,
+  "slope_on_latent_ability_logit_per_use": 0.0006
+ },
+ "artefact: half the uses go to the lowest spring-A topics, use does nothing seed 11": {
+  "slope_share_correct_per_logged_use": 0.0012,
+  "se_of_one_draw_at_1500_learners": 0.0043,
+  "se_of_the_mean_of_the_draws": 0.0015,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": 0.96,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": 0.0092,
+  "slope_on_latent_ability_logit_per_use": 0.001
+ },
+ "artefact: forgetting differs by learner (log SD .8), use does nothing seed 11": {
+  "slope_share_correct_per_logged_use": 0.0003,
+  "se_of_one_draw_at_1500_learners": 0.0029,
+  "se_of_the_mean_of_the_draws": 0.001,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": 1.47,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": -0.0004,
+  "slope_on_latent_ability_logit_per_use": 0.0003
+ },
+ "not the design: no prompt, all uses on the lowest spring-A topics, do nothing, read by the first statistic seed 11": {
+  "slope_share_correct_per_logged_use": NaN,
+  "se_of_one_draw_at_1500_learners": NaN,
+  "se_of_the_mean_of_the_draws": NaN,
+  "more_logged_uses_on_a_prompted_topic_than_an_unprompted_one": -0.02,
+  "uses_a_learner": 3.92,
+  "first_statistic_within_learner_slope_two_spring_sittings_as_baseline": 0.0136,
+  "slope_on_latent_ability_logit_per_use": NaN
+ }
+}
