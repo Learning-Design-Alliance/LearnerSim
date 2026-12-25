@@ -391,6 +391,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_theta_settles.py
+      - name: "E3's population prior fitted until it settles, an option off by default: the same prior from every start and for any order of learners, a skill nobody answered at its default, off unchanged (checks/test_e3_settled_prior.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_settled_prior.py
       - name: "E3's unit level, flat form, an option off by default: off unchanged, one unit per module is the module model (checks/test_e3_unit_level.py)"
         env:
           OMP_NUM_THREADS: "1"
