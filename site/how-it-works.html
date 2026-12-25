@@ -407,8 +407,10 @@
 <section class="step" id="step-7" data-parts="estimate claims f-claim" aria-labelledby="s7h">
   <p class="stepno">Step 7 of 7</p>
   <h3 id="s7h" tabindex="-1">Claims are made</h3>
-  <p>In the model as designed, a claim about a learner is a probability about their level in a domain, under stated
-    conditions: with or without support, and for typical or best performance. No process model covers claims in
+  <p>In the model as designed, a claim about a learner is a statement of knowledge: the probability that the learner
+    would succeed, with probability at least c, on a fresh task from the competency's task domain, done independently
+    and scored correctly, at the stated horizon. Next-answer correctness is a check of the claim, not its definition;
+    claims are also checked on unseen items, after a delay and on transfer tasks. No process model covers claims in
     this version. The estimator gives the nearest thing for a single knowledge component: the probability that the
     learner's success level exceeds a threshold, given their answers. From version 1.2.0 that probability is read, by
     default, through a model of lapses that allows for tasks that do not announce the skill they need. On simulated
