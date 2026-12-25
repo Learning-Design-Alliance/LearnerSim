@@ -37,6 +37,6 @@ findings:
   how: mean count of successful recalls in practice, split by final-test outcome
   quote: null
 bears_on: >-
-  How much a wrong answer followed by the right one teaches, against a right answer (FAIL_LEARN). For children of 5
-  to 6 a corrected failure taught about as much as being told again, and less than a success. That points below 1,
-  against studies of adults that point to about 1. It gives no size, and the material is names, not mathematics.
+  How much a wrong answer followed by the right one teaches, against a right answer (FAIL_LEARN). When few tries succeeded, recall
+  practice with correction did no better than hearing the names again. This hints at a value below 1 but does not
+  separate failures from successes. It gives no size, and the material is names, not mathematics.

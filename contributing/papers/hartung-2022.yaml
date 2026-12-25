@@ -17,7 +17,7 @@ findings:
     Table 4, Model 2, row "highest vector complexity"; page 26 of the author copy at PsyArXiv, read 25 December 2026.
     The journal's own pages were not compared with it.
   who: >-
-    2,685 adults from three of the four studies, run from German universities: university students aged 15 to 30 and an online sample of
+    2,685 adults from three of the four studies, run from German universities: university students aged 15 to 30 and an online sample aged 18 to 81, of
     which 60% were Mensa members. No children.
   how: >-
     A logistic model of each answer with terms for the person and the test version, across 7 versions of the test.

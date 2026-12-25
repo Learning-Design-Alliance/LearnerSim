@@ -15,7 +15,7 @@ findings:
   number: 3.46% of sample 1 (18 of 520 problems)
   where: Section 3.2, paragraph "Data", page 8 of the author copy (read 25 December 2026)
   who: >-
-    Logs of 1,367 pupils using ASSISTments, a web tutor for middle-school mathematics in the United States. Ages and
+    Logs of 1,367 pupils using ASSISTments, a web tutor for middle-school mathematics. Ages and
     grades are not printed.
   how: >-
     Each unit judged is one problem: every action from a pupil's first try on it to the last before the next problem.
@@ -31,11 +31,11 @@ findings:
   how: the same coder; this sample leaves out short problems on purpose
   quote: null
 - says: >-
-    In a high-school algebra tutor the same coder judged 6.81% of clips as gaming. A clip there is at least five
+    In an algebra tutor the same coder judged 6.81% of clips as gaming. A clip there is at least five
     actions and 20 seconds, so this is a share of longer stretches of work, not of single attempts.
   number: 6.81% (708 of 10,397 clips)
   where: Section 2.1, "Data", page 3 of the author copy
-  who: 59 students using Cognitive Tutor Algebra for a school year, United States
+  who: 59 students using Cognitive Tutor Algebra for a school year
   how: clips drawn at random from 12 lessons and judged from text replays
   quote: null
 bears_on: >-

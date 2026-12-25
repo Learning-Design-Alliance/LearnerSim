@@ -40,5 +40,5 @@ findings:
   quote: null
 bears_on: >-
   How much accuracy falls when a task asks for more than a child can hold in mind (GAMMA_R). One or two extra things
-  held in mind cost 0.1 to 0.3 log-odds on easy sums. It is a lower bound: the paper does not show that the sums alone
+  held in mind cost 0.1 to 0.3 log-odds on easy sums. It may be too low or too high: the paper does not show that the sums alone
   filled the children's memory, and the model charges only for what goes over the limit.

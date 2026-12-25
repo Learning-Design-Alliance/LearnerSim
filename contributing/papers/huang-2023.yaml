@@ -10,11 +10,11 @@ added_by: anonymous
 findings:
 - says: >-
     The same written rules that mark 3.5% of steps as gamed in one tutor marked 18% of actions in another, an algebra
-    tutor. There the marked share had no link with how much pupils learned, so much of it was probably honest work.
+    tutor. There the marked share had no link with how much pupils learned, so the authors doubt the rules work there.
   number: >-
     average share of gamed actions .18 (SD .08), 129 students; correlation with learning gain rho = -0.02, p = 0.86
   where: Table 1 and the paragraph before it (Europe PMC full text, read 25 December 2026)
-  who: 129 middle- and high-school students using an algebra tutor for eight sessions, United States, autumn 2019
+  who: 129 middle- and high-school students using an algebra tutor for eight sessions, autumn 2019
   how: share of each student's logged actions matched by any of 13 gaming patterns, averaged over students
   quote: >-
     the detected gaming proportion 18% (last column in Table 1) was much higher than the previously reported
@@ -22,9 +22,9 @@ findings:
 - says: The high share was found again in two later groups using the same tutor.
   number: .16 (SD .11) with 222 students, and .16 (SD .11) with 99 students
   where: Table 4
-  who: 222 and 99 middle- and high-school students, United States, 2020 and 2021
+  who: 222 and 99 middle- and high-school students, 2020 and 2021
   how: the same rules and the same measure
   quote: null
 bears_on: >-
   A limit on any share of attempts gamed that comes from automatic rules (GAME_BASE): the share depends on the tutor's
-  task formats, and can be five times higher with no more real gaming. A count made by a person is the safer source.
+  task formats, and can be five times higher in another tutor, where the rules may not be valid. A count made by a person is the safer source.
