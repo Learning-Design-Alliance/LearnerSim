@@ -1,0 +1,1236 @@
+{
+ "form seed 0": {
+  "tau": {
+   "180_days": {
+    "C0": 0.3703,
+    "C1": 0.1892,
+    "C2": 0.1471,
+    "C0_minus_C1": 0.1811,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.232,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.3039,
+    "C1": 0.0679,
+    "C2": 0.0134,
+    "C0_minus_C1": 0.236,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.231,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0028
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.371,
+   "C1": 0.1897,
+   "C2": 0.1477,
+   "C0_minus_C1": 0.1812,
+   "carry_ratio_(C1-C2)/(C0-C1)": 0.232,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.0895,
+    "C1": 0.0576,
+    "C2": 0.0486,
+    "C0_minus_C1": 0.0319,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.282,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.054,
+    "C1": 0.0153,
+    "C2": 0.0032,
+    "C0_minus_C1": 0.0387,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.313,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0041
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 305400,
+  "after_a_disengaged_guess": {
+   "pairs": 58382,
+   "next_answer_engaged": 0.2971,
+   "the_same_with_handed_answers_left_in": 0.3248,
+   "disengaged_guess_rate": 0.0365
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 31774,
+   "share_of_sittings_with_a_guess_that_have_both": 0.477,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.0536,
+   "judged_chance_se": 0.001,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0215,
+   "item_pass_rate_se": 0.0006
+  },
+  "stamina_on_scores": {
+   "form": {
+    "logit_fall_place_1_to_40": 0.154,
+    "first_ten_minus_last_ten_logit": 0.119,
+    "lowest_third_of_importance_belief": 0.155,
+    "highest_third": 0.094,
+    "lowest_minus_highest_third": 0.061
+   },
+   "no_stamina": {
+    "logit_fall_place_1_to_40": -0.0,
+    "first_ten_minus_last_ten_logit": 0.0,
+    "lowest_third_of_importance_belief": -0.006,
+    "highest_third": 0.0,
+    "lowest_minus_highest_third": -0.006
+   },
+   "STAMINA_at_half": {
+    "logit_fall_place_1_to_40": 0.076,
+    "first_ten_minus_last_ten_logit": 0.059,
+    "lowest_third_of_importance_belief": 0.072,
+    "highest_third": 0.048,
+    "lowest_minus_highest_third": 0.024
+   }
+  }
+ },
+ "form seed 1": {
+  "tau": {
+   "180_days": {
+    "C0": 0.3703,
+    "C1": 0.1879,
+    "C2": 0.1451,
+    "C0_minus_C1": 0.1825,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.234,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.3049,
+    "C1": 0.067,
+    "C2": 0.0115,
+    "C0_minus_C1": 0.2379,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.233,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0056
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.3701,
+   "C1": 0.1875,
+   "C2": 0.1447,
+   "C0_minus_C1": 0.1826,
+   "carry_ratio_(C1-C2)/(C0-C1)": 0.234,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.0784,
+    "C1": 0.0506,
+    "C2": 0.0394,
+    "C0_minus_C1": 0.0278,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.402,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0483,
+    "C1": 0.0143,
+    "C2": 0.0018,
+    "C0_minus_C1": 0.0339,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.37,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0071
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 304872,
+  "after_a_disengaged_guess": {
+   "pairs": 50744,
+   "next_answer_engaged": 0.349,
+   "the_same_with_handed_answers_left_in": 0.3726,
+   "disengaged_guess_rate": 0.031
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 31178,
+   "share_of_sittings_with_a_guess_that_have_both": 0.524,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.0519,
+   "judged_chance_se": 0.0009,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0202,
+   "item_pass_rate_se": 0.0006
+  },
+  "stamina_on_scores": {
+   "form": {
+    "logit_fall_place_1_to_40": 0.158,
+    "first_ten_minus_last_ten_logit": 0.122,
+    "lowest_third_of_importance_belief": 0.167,
+    "highest_third": 0.09,
+    "lowest_minus_highest_third": 0.077
+   },
+   "no_stamina": {
+    "logit_fall_place_1_to_40": 0.003,
+    "first_ten_minus_last_ten_logit": 0.003,
+    "lowest_third_of_importance_belief": 0.001,
+    "highest_third": 0.001,
+    "lowest_minus_highest_third": -0.0
+   },
+   "STAMINA_at_half": {
+    "logit_fall_place_1_to_40": 0.078,
+    "first_ten_minus_last_ten_logit": 0.06,
+    "lowest_third_of_importance_belief": 0.08,
+    "highest_third": 0.044,
+    "lowest_minus_highest_third": 0.036
+   }
+  }
+ },
+ "null_no_state seed 0": {
+  "tau": {
+   "180_days": {
+    "C0": 0.0274,
+    "C1": 0.0256,
+    "C2": 0.0254,
+    "C0_minus_C1": 0.0017,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.125,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0041,
+    "C1": 0.0021,
+    "C2": 0.002,
+    "C0_minus_C1": 0.002,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.091,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0041
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.0284,
+   "C1": 0.0266,
+   "C2": 0.0263,
+   "C0_minus_C1": 0.0018,
+   "carry_ratio_(C1-C2)/(C0-C1)": 0.184,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.0146,
+    "C1": 0.0164,
+    "C2": 0.0142,
+    "C0_minus_C1": -0.0018,
+    "carry_ratio_(C1-C2)/(C0-C1)": -1.211,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": -0.0006,
+    "C1": 0.0013,
+    "C2": -0.0014,
+    "C0_minus_C1": -0.0019,
+    "carry_ratio_(C1-C2)/(C0-C1)": -1.392,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0033
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 311388,
+  "after_a_disengaged_guess": {
+   "pairs": 41386,
+   "next_answer_engaged": 0.4221,
+   "the_same_with_handed_answers_left_in": 0.4433,
+   "disengaged_guess_rate": 0.0257
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 30064,
+   "share_of_sittings_with_a_guess_that_have_both": 0.576,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.0544,
+   "judged_chance_se": 0.001,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0231,
+   "item_pass_rate_se": 0.0007
+  }
+ },
+ "null_no_state seed 1": {
+  "tau": {
+   "180_days": {
+    "C0": 0.027,
+    "C1": 0.0259,
+    "C2": 0.0264,
+    "C0_minus_C1": 0.0011,
+    "carry_ratio_(C1-C2)/(C0-C1)": -0.461,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0026,
+    "C1": 0.0014,
+    "C2": 0.0021,
+    "C0_minus_C1": 0.0011,
+    "carry_ratio_(C1-C2)/(C0-C1)": -0.565,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0019
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.0273,
+   "C1": 0.0262,
+   "C2": 0.0266,
+   "C0_minus_C1": 0.0012,
+   "carry_ratio_(C1-C2)/(C0-C1)": -0.372,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.0159,
+    "C1": 0.0132,
+    "C2": 0.0132,
+    "C0_minus_C1": 0.0027,
+    "carry_ratio_(C1-C2)/(C0-C1)": -0.017,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0023,
+    "C1": -0.001,
+    "C2": -0.0004,
+    "C0_minus_C1": 0.0034,
+    "carry_ratio_(C1-C2)/(C0-C1)": -0.193,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0038
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 313464,
+  "after_a_disengaged_guess": {
+   "pairs": 36381,
+   "next_answer_engaged": 0.4936,
+   "the_same_with_handed_answers_left_in": 0.5094,
+   "disengaged_guess_rate": 0.0221
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 30319,
+   "share_of_sittings_with_a_guess_that_have_both": 0.635,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.0513,
+   "judged_chance_se": 0.0009,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0201,
+   "item_pass_rate_se": 0.0006
+  }
+ },
+ "rival_ten_day_state seed 0": {
+  "tau": {
+   "180_days": {
+    "C0": 0.3526,
+    "C1": 0.3333,
+    "C2": 0.3146,
+    "C0_minus_C1": 0.0193,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.97,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.1581,
+    "C1": 0.1262,
+    "C2": 0.0952,
+    "C0_minus_C1": 0.0319,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.972,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0042
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.353,
+   "C1": 0.3338,
+   "C2": 0.315,
+   "C0_minus_C1": 0.0193,
+   "carry_ratio_(C1-C2)/(C0-C1)": 0.973,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.0902,
+    "C1": 0.0856,
+    "C2": 0.0813,
+    "C0_minus_C1": 0.0046,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.919,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0322,
+    "C1": 0.025,
+    "C2": 0.0187,
+    "C0_minus_C1": 0.0073,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.86,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0042
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 304104,
+  "after_a_disengaged_guess": {
+   "pairs": 56881,
+   "next_answer_engaged": 0.3013,
+   "the_same_with_handed_answers_left_in": 0.328,
+   "disengaged_guess_rate": 0.0354
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 30907,
+   "share_of_sittings_with_a_guess_that_have_both": 0.478,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.0522,
+   "judged_chance_se": 0.001,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0194,
+   "item_pass_rate_se": 0.0006
+  }
+ },
+ "rival_ten_day_state seed 1": {
+  "tau": {
+   "180_days": {
+    "C0": 0.3488,
+    "C1": 0.3294,
+    "C2": 0.3101,
+    "C0_minus_C1": 0.0194,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.99,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.158,
+    "C1": 0.126,
+    "C2": 0.094,
+    "C0_minus_C1": 0.0319,
+    "carry_ratio_(C1-C2)/(C0-C1)": 1.001,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0033
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.3487,
+   "C1": 0.3293,
+   "C2": 0.3101,
+   "C0_minus_C1": 0.0194,
+   "carry_ratio_(C1-C2)/(C0-C1)": 0.991,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.0768,
+    "C1": 0.0749,
+    "C2": 0.0706,
+    "C0_minus_C1": 0.0019,
+    "carry_ratio_(C1-C2)/(C0-C1)": 2.223,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0254,
+    "C1": 0.0225,
+    "C2": 0.0162,
+    "C0_minus_C1": 0.0029,
+    "carry_ratio_(C1-C2)/(C0-C1)": 2.157,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0043
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 307116,
+  "after_a_disengaged_guess": {
+   "pairs": 53337,
+   "next_answer_engaged": 0.3339,
+   "the_same_with_handed_answers_left_in": 0.3582,
+   "disengaged_guess_rate": 0.0325
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 31617,
+   "share_of_sittings_with_a_guess_that_have_both": 0.515,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.0514,
+   "judged_chance_se": 0.0009,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0197,
+   "item_pass_rate_se": 0.0006
+  }
+ },
+ "rival_episode_only seed 0": {
+  "tau": {
+   "180_days": {
+    "C0": 0.1893,
+    "C1": 0.1838,
+    "C2": 0.178,
+    "C0_minus_C1": 0.0055,
+    "carry_ratio_(C1-C2)/(C0-C1)": 1.058,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0443,
+    "C1": 0.0375,
+    "C2": 0.0301,
+    "C0_minus_C1": 0.0068,
+    "carry_ratio_(C1-C2)/(C0-C1)": 1.103,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0031
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.1905,
+   "C1": 0.1849,
+   "C2": 0.1789,
+   "C0_minus_C1": 0.0056,
+   "carry_ratio_(C1-C2)/(C0-C1)": 1.051,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.0524,
+    "C1": 0.0525,
+    "C2": 0.0495,
+    "C0_minus_C1": -0.0001,
+    "carry_ratio_(C1-C2)/(C0-C1)": -23.819,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0084,
+    "C1": 0.0087,
+    "C2": 0.0054,
+    "C0_minus_C1": -0.0004,
+    "carry_ratio_(C1-C2)/(C0-C1)": -9.541,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0054
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 311004,
+  "after_a_disengaged_guess": {
+   "pairs": 54459,
+   "next_answer_engaged": 0.3228,
+   "the_same_with_handed_answers_left_in": 0.3474,
+   "disengaged_guess_rate": 0.0329
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 31230,
+   "share_of_sittings_with_a_guess_that_have_both": 0.513,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.0555,
+   "judged_chance_se": 0.001,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0224,
+   "item_pass_rate_se": 0.0007
+  }
+ },
+ "rival_episode_only seed 1": {
+  "tau": {
+   "180_days": {
+    "C0": 0.1847,
+    "C1": 0.1797,
+    "C2": 0.1732,
+    "C0_minus_C1": 0.005,
+    "carry_ratio_(C1-C2)/(C0-C1)": 1.276,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0447,
+    "C1": 0.0387,
+    "C2": 0.0298,
+    "C0_minus_C1": 0.006,
+    "carry_ratio_(C1-C2)/(C0-C1)": 1.483,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0027
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.1858,
+   "C1": 0.1808,
+   "C2": 0.1743,
+   "C0_minus_C1": 0.005,
+   "carry_ratio_(C1-C2)/(C0-C1)": 1.285,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.0448,
+    "C1": 0.0442,
+    "C2": 0.0417,
+    "C0_minus_C1": 0.0006,
+    "carry_ratio_(C1-C2)/(C0-C1)": 4.336,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0086,
+    "C1": 0.0074,
+    "C2": 0.0053,
+    "C0_minus_C1": 0.0012,
+    "carry_ratio_(C1-C2)/(C0-C1)": 1.785,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0062
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 311592,
+  "after_a_disengaged_guess": {
+   "pairs": 49273,
+   "next_answer_engaged": 0.3623,
+   "the_same_with_handed_answers_left_in": 0.3842,
+   "disengaged_guess_rate": 0.0298
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 31051,
+   "share_of_sittings_with_a_guess_that_have_both": 0.537,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.0534,
+   "judged_chance_se": 0.0009,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0209,
+   "item_pass_rate_se": 0.0006
+  }
+ },
+ "null_no_rapid_rule seed 0": {
+  "tau": {
+   "180_days": {
+    "C0": 0.369,
+    "C1": 0.1859,
+    "C2": 0.1448,
+    "C0_minus_C1": 0.1832,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.224,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.3042,
+    "C1": 0.0662,
+    "C2": 0.0126,
+    "C0_minus_C1": 0.2379,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.226,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0031
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.3701,
+   "C1": 0.187,
+   "C2": 0.1457,
+   "C0_minus_C1": 0.1831,
+   "carry_ratio_(C1-C2)/(C0-C1)": 0.226,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.0959,
+    "C1": 0.0599,
+    "C2": 0.0485,
+    "C0_minus_C1": 0.036,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.315,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0619,
+    "C1": 0.0167,
+    "C2": 0.0028,
+    "C0_minus_C1": 0.0451,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.308,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0057
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 305028,
+  "after_a_disengaged_guess": {
+   "pairs": 38139,
+   "next_answer_engaged": 0.0,
+   "the_same_with_handed_answers_left_in": 0.0455,
+   "disengaged_guess_rate": 0.0256
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 5064,
+   "share_of_sittings_with_a_guess_that_have_both": 0.136,
+   "judged_chance_of_guessed_minus_engaged_answers": 0.0018,
+   "judged_chance_se": 0.0023,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0034,
+   "item_pass_rate_se": 0.0015
+  }
+ },
+ "null_no_rapid_rule seed 1": {
+  "tau": {
+   "180_days": {
+    "C0": 0.3689,
+    "C1": 0.1867,
+    "C2": 0.1444,
+    "C0_minus_C1": 0.1823,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.232,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.3029,
+    "C1": 0.066,
+    "C2": 0.0108,
+    "C0_minus_C1": 0.237,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.233,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0049
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.3694,
+   "C1": 0.1867,
+   "C2": 0.1445,
+   "C0_minus_C1": 0.1827,
+   "carry_ratio_(C1-C2)/(C0-C1)": 0.231,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.1008,
+    "C1": 0.0621,
+    "C2": 0.0543,
+    "C0_minus_C1": 0.0387,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.2,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0631,
+    "C1": 0.0148,
+    "C2": 0.006,
+    "C0_minus_C1": 0.0482,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.183,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0084
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 306240,
+  "after_a_disengaged_guess": {
+   "pairs": 31218,
+   "next_answer_engaged": 0.0,
+   "the_same_with_handed_answers_left_in": 0.0444,
+   "disengaged_guess_rate": 0.0209
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 4539,
+   "share_of_sittings_with_a_guess_that_have_both": 0.146,
+   "judged_chance_of_guessed_minus_engaged_answers": 0.001,
+   "judged_chance_se": 0.0023,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0016,
+   "item_pass_rate_se": 0.0014
+  }
+ },
+ "rival_noise_per_attempt_no_rule seed 0": {
+  "tau": {
+   "180_days": {
+    "C0": 0.4714,
+    "C1": 0.2342,
+    "C2": 0.18,
+    "C0_minus_C1": 0.2371,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.229,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.4213,
+    "C1": 0.0916,
+    "C2": 0.0164,
+    "C0_minus_C1": 0.3298,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.228,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0061
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.4724,
+   "C1": 0.2356,
+   "C2": 0.1815,
+   "C0_minus_C1": 0.2368,
+   "carry_ratio_(C1-C2)/(C0-C1)": 0.229,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.1332,
+    "C1": 0.0811,
+    "C2": 0.0687,
+    "C0_minus_C1": 0.0521,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.237,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0933,
+    "C1": 0.0234,
+    "C2": 0.0068,
+    "C0_minus_C1": 0.0699,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.238,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0069
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 304920,
+  "after_a_disengaged_guess": {
+   "pairs": 40601,
+   "next_answer_engaged": 0.3293,
+   "the_same_with_handed_answers_left_in": 0.3525,
+   "disengaged_guess_rate": 0.0269
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 24701,
+   "share_of_sittings_with_a_guess_that_have_both": 0.502,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.0122,
+   "judged_chance_se": 0.001,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0011,
+   "item_pass_rate_se": 0.0007
+  }
+ },
+ "rival_noise_per_attempt_no_rule seed 1": {
+  "tau": {
+   "180_days": {
+    "C0": 0.4773,
+    "C1": 0.2402,
+    "C2": 0.1849,
+    "C0_minus_C1": 0.2371,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.233,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.4243,
+    "C1": 0.0938,
+    "C2": 0.0164,
+    "C0_minus_C1": 0.3304,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.234,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0055
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.4782,
+   "C1": 0.241,
+   "C2": 0.1858,
+   "C0_minus_C1": 0.2372,
+   "carry_ratio_(C1-C2)/(C0-C1)": 0.233,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.1511,
+    "C1": 0.097,
+    "C2": 0.0831,
+    "C0_minus_C1": 0.0541,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.258,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0954,
+    "C1": 0.0239,
+    "C2": 0.0067,
+    "C0_minus_C1": 0.0714,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.241,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0112
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 306564,
+  "after_a_disengaged_guess": {
+   "pairs": 34541,
+   "next_answer_engaged": 0.3507,
+   "the_same_with_handed_answers_left_in": 0.3727,
+   "disengaged_guess_rate": 0.0226
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 22021,
+   "share_of_sittings_with_a_guess_that_have_both": 0.519,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.011,
+   "judged_chance_se": 0.0011,
+   "item_pass_rate_of_guessed_minus_engaged_answers": 0.0007,
+   "item_pass_rate_se": 0.0007
+  }
+ },
+ "form_RG0_-5.5 seed 0": {
+  "tau": {
+   "180_days": {
+    "C0": 0.3653,
+    "C1": 0.1809,
+    "C2": 0.1381,
+    "C0_minus_C1": 0.1844,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.232,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.3051,
+    "C1": 0.0663,
+    "C2": 0.0116,
+    "C0_minus_C1": 0.2388,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.229,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0051
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.3665,
+   "C1": 0.1821,
+   "C2": 0.1393,
+   "C0_minus_C1": 0.1845,
+   "carry_ratio_(C1-C2)/(C0-C1)": 0.232,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.0957,
+    "C1": 0.0595,
+    "C2": 0.0468,
+    "C0_minus_C1": 0.0362,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.351,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0663,
+    "C1": 0.019,
+    "C2": 0.0042,
+    "C0_minus_C1": 0.0473,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.313,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0088
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 304680,
+  "after_a_disengaged_guess": {
+   "pairs": 40292,
+   "next_answer_engaged": 0.0361,
+   "the_same_with_handed_answers_left_in": 0.0782,
+   "disengaged_guess_rate": 0.0268
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 7487,
+   "share_of_sittings_with_a_guess_that_have_both": 0.186,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.0205,
+   "judged_chance_se": 0.0019,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0096,
+   "item_pass_rate_se": 0.0012
+  }
+ },
+ "form_STATE_SD_.15 seed 0": {
+  "tau": {
+   "180_days": {
+    "C0": 0.2453,
+    "C1": 0.1867,
+    "C2": 0.1706,
+    "C0_minus_C1": 0.0585,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.275,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.1246,
+    "C1": 0.0453,
+    "C2": 0.024,
+    "C0_minus_C1": 0.0793,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.27,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0024
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.2458,
+   "C1": 0.1874,
+   "C2": 0.1712,
+   "C0_minus_C1": 0.0584,
+   "carry_ratio_(C1-C2)/(C0-C1)": 0.277,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.0646,
+    "C1": 0.0529,
+    "C2": 0.0502,
+    "C0_minus_C1": 0.0117,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.229,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0214,
+    "C1": 0.0076,
+    "C2": 0.0031,
+    "C0_minus_C1": 0.0139,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.323,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0035
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 304416,
+  "after_a_disengaged_guess": {
+   "pairs": 52120,
+   "next_answer_engaged": 0.3313,
+   "the_same_with_handed_answers_left_in": 0.3559,
+   "disengaged_guess_rate": 0.0325
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 30749,
+   "share_of_sittings_with_a_guess_that_have_both": 0.504,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.0567,
+   "judged_chance_se": 0.001,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.022,
+   "item_pass_rate_se": 0.0007
+  }
+ },
+ "form_DAILY_SD_.75 seed 0": {
+  "tau": {
+   "180_days": {
+    "C0": 0.1938,
+    "C1": 0.0972,
+    "C2": 0.0744,
+    "C0_minus_C1": 0.0966,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.235,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.1449,
+    "C1": 0.0324,
+    "C2": 0.0065,
+    "C0_minus_C1": 0.1126,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.23,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0021
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.1938,
+   "C1": 0.0973,
+   "C2": 0.0747,
+   "C0_minus_C1": 0.0966,
+   "carry_ratio_(C1-C2)/(C0-C1)": 0.233,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.0551,
+    "C1": 0.0328,
+    "C2": 0.0252,
+    "C0_minus_C1": 0.0222,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.342,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0335,
+    "C1": 0.0092,
+    "C2": 0.0004,
+    "C0_minus_C1": 0.0243,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.361,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0053
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 303360,
+  "after_a_disengaged_guess": {
+   "pairs": 94347,
+   "next_answer_engaged": 0.1793,
+   "the_same_with_handed_answers_left_in": 0.2115,
+   "disengaged_guess_rate": 0.0571
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 33619,
+   "share_of_sittings_with_a_guess_that_have_both": 0.36,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.0486,
+   "judged_chance_se": 0.0009,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0202,
+   "item_pass_rate_se": 0.0006
+  }
+ },
+ "form_ENGAGE_SD_1.0 seed 0": {
+  "tau": {
+   "180_days": {
+    "C0": 0.7271,
+    "C1": 0.6345,
+    "C2": 0.6004,
+    "C0_minus_C1": 0.0926,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.368,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.4596,
+    "C1": 0.2467,
+    "C2": 0.1675,
+    "C0_minus_C1": 0.2128,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.372,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0053
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.7268,
+   "C1": 0.6339,
+   "C2": 0.5997,
+   "C0_minus_C1": 0.0928,
+   "carry_ratio_(C1-C2)/(C0-C1)": 0.369,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.3907,
+    "C1": 0.3378,
+    "C2": 0.3138,
+    "C0_minus_C1": 0.0529,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.452,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.1884,
+    "C1": 0.1056,
+    "C2": 0.0687,
+    "C0_minus_C1": 0.0827,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.446,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0105
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 300744,
+  "after_a_disengaged_guess": {
+   "pairs": 214805,
+   "next_answer_engaged": 0.0792,
+   "the_same_with_handed_answers_left_in": 0.1207,
+   "disengaged_guess_rate": 0.1133
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 37240,
+   "share_of_sittings_with_a_guess_that_have_both": 0.251,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.0479,
+   "judged_chance_se": 0.0009,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0145,
+   "item_pass_rate_se": 0.0005
+  }
+ },
+ "form_STATE_SD_.07 seed 0": {
+  "tau": {
+   "180_days": {
+    "C0": 0.1975,
+    "C1": 0.179,
+    "C2": 0.1706,
+    "C0_minus_C1": 0.0185,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.452,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0651,
+    "C1": 0.0404,
+    "C2": 0.0295,
+    "C0_minus_C1": 0.0247,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.442,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0036
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.1987,
+   "C1": 0.1801,
+   "C2": 0.1717,
+   "C0_minus_C1": 0.0185,
+   "carry_ratio_(C1-C2)/(C0-C1)": 0.455,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.0549,
+    "C1": 0.0506,
+    "C2": 0.0496,
+    "C0_minus_C1": 0.0043,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.223,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0135,
+    "C1": 0.0083,
+    "C2": 0.0065,
+    "C0_minus_C1": 0.0052,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.342,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0055
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 304560,
+  "after_a_disengaged_guess": {
+   "pairs": 53865,
+   "next_answer_engaged": 0.3199,
+   "the_same_with_handed_answers_left_in": 0.3457,
+   "disengaged_guess_rate": 0.0333
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 30897,
+   "share_of_sittings_with_a_guess_that_have_both": 0.503,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.0534,
+   "judged_chance_se": 0.001,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0214,
+   "item_pass_rate_se": 0.0007
+  }
+ },
+ "form_RG_K_2 seed 0": {
+  "tau": {
+   "180_days": {
+    "C0": 0.3674,
+    "C1": 0.1838,
+    "C2": 0.1443,
+    "C0_minus_C1": 0.1836,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.215,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.3028,
+    "C1": 0.0644,
+    "C2": 0.0135,
+    "C0_minus_C1": 0.2384,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.213,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0032
+   }
+  },
+  "tau_180_days_class_by_day_means_left_in": {
+   "C0": 0.3672,
+   "C1": 0.1838,
+   "C2": 0.1446,
+   "C0_minus_C1": 0.1834,
+   "carry_ratio_(C1-C2)/(C0-C1)": 0.214,
+   "windows": 1,
+   "sd_of_C0_over_windows": null
+  },
+  "guess_share": {
+   "180_days": {
+    "C0": 0.0672,
+    "C1": 0.0419,
+    "C2": 0.0336,
+    "C0_minus_C1": 0.0253,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.331,
+    "windows": 1,
+    "sd_of_C0_over_windows": null
+   },
+   "20_days": {
+    "C0": 0.0425,
+    "C1": 0.0121,
+    "C2": 0.0017,
+    "C0_minus_C1": 0.0304,
+    "carry_ratio_(C1-C2)/(C0-C1)": 0.339,
+    "windows": 9,
+    "sd_of_C0_over_windows": 0.0039
+   }
+  },
+  "guess_share_pairs_per_20_day_window": 305568,
+  "after_a_disengaged_guess": {
+   "pairs": 75046,
+   "next_answer_engaged": 0.4546,
+   "the_same_with_handed_answers_left_in": 0.4737,
+   "disengaged_guess_rate": 0.0451
+  },
+  "within_sittings_that_hold_both": {
+   "sittings_with_both": 57556,
+   "share_of_sittings_with_a_guess_that_have_both": 0.62,
+   "judged_chance_of_guessed_minus_engaged_answers": -0.0213,
+   "judged_chance_se": 0.0006,
+   "item_pass_rate_of_guessed_minus_engaged_answers": -0.0093,
+   "item_pass_rate_se": 0.0004
+  }
+ }
+}

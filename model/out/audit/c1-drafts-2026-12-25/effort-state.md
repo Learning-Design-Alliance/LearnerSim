@@ -1,14 +1,20 @@
 # C1 draft: effort-state
 
-Drafted 2026-12-25 by claude/unspecified. Not reviewed: C1 needs two independent reviews, and the rung is not moved here.
+Drafted 2026-12-25 by claude/unspecified; revised the same day after two independent reviews (section 6). Both
+reviews said REVISE. The rung is not moved here.
 
 **Blocker addressed:** "C1: a falsification signature is not written."
 
 **How the sizes were got.** From `world.py` as it stands (functions are named; the record's line numbers are out of
-date). Every size below is printed by `checks/c1_signature_cases.py`: `closed` for arithmetic on the constants, `effort`
-and `rapid` for the simulator itself (release base, 1500 learners, 180 school days, seeds 0, 1 and 2; output in
-`cases-effort.json` and `cases-rapid.json` beside this file). The writer saw those runs before fixing the thresholds. No
-data set was opened. Numbers quoted from sources are the record's, not re-read here, and are marked so.
+date). Every size below is printed by `checks/c1_signature_cases.py`: `closed` for arithmetic on the constants;
+`effort` and `rapid` for the first draft's latent readings (seeds 0, 1 and 2; `cases-effort.json`, `cases-rapid.json`);
+`effort_obs` for the statistics the designs name, on a log of 180 school days and on 20-day windows of it, at the
+defaults (seeds 0 and 1) and at values inside the constants' ranges (seed 0) (`cases-effort-observed.json`). Every
+decision line is taken from `effort_obs`. No data set was opened. Numbers quoted from sources are the record's, not
+re-read here, and are marked so.
+
+**The lines were set after seeing simulator runs.** They are not blind to the model; they are blind to data. **They
+are frozen from this commit**; a data test must state them again on the estimator it will use.
 
 ## 1. The claim, as the code makes it
 
@@ -45,9 +51,12 @@ with V8F_BI .4 and STAMINA .2. Below -1.8 the item is scored at chance. Nothing 
 4. **The rapid-guess rule runs only in practice.** Its sources are about tests (the record: Wise & DeMars; Lindner et
    al.). On a test the code has only the floor at -1.8, so a test-taker's rapid guessing does not depend on how hard the
    item is for them.
-5. **A rapid guess can be right through a friend.** If a friend has handed over the answer on that attempt, the rapid
-   draw still marks it a guess but the handed answer's chance is used. 1.6% to 2.6% of disengaged guesses on
-   constructed-response items are correct for this reason; on multiple choice the rate is .255 to .259, chance.
+5. **A handed answer is never a floor guess, and a rapid guess can be right through a friend.** The floor reads
+   `(tau < -1.8) & (support != ANSWER_AI)`: a learner under the floor who is handed the answer by a classmate or a
+   parent is not flagged as a guess (traced by the first review; this draft's first guess, a second draw of effort,
+   was wrong). The rapid draw has no such exception, so a rapid guess with a handed answer is marked a guess and
+   scored at the handed answer's chance: 1.6% to 2.6% of disengaged guesses on constructed-response items are correct
+   for this reason; on multiple choice the rate is .255 to .259, chance.
 6. **Engagement acts twice.** The episode is in tau and also multiplies the learning rate (`rate()`,
    `exp(... + engagement)`).
 7. **The rate drift (DRIFT_SD, DRIFT_HALF) is not in the base** (the record says so under its tests; the constants are
@@ -61,157 +70,300 @@ state and the episode the shared part is .01.
 
 ## 2. Rivals and null
 
-| id | account | how it is run |
-|---|---|---|
-| null | effort is daily noise only: no day state, no episode | STATE_SD 0, ENGAGE_SD 0 (the record's `no_state`) |
-| ten-day state | the earlier form: the day state has a half-life of ten school days | EFF_HALF 10 |
-| no rapid rule | disengaged guesses come from low effort only, not from the judged chance of the item | RG0 -50 (the record's `no_rapid`) |
-| no stamina | effort does not fall along a test | STAMINA 0 |
-| per-learner fatigue | the fall along a test differs by learner, as a trait or with expertise or training | FATIGUE and its constants |
-| block slope; low stakes | in the record, each with a switch and a written signature | BLOCK_SLOPE; LOW_STAKES |
+| id | account | how it is run | signature here |
+|---|---|---|---|
+| null | effort is daily noise only: no day state, no episode | STATE_SD 0, ENGAGE_SD 0 (the record's `no_state`) | S1a |
+| episode only (added after review) | the weekly engagement episode is kept; there is no day state | STATE_SD 0 | S1b |
+| ten-day state | the earlier form: the day state has a half-life of ten school days | EFF_HALF 10 | S1b, S1c |
+| no rapid rule | disengaged guesses come from low effort only, not from the judged chance of the item | RG0 -50 (the record's `no_rapid`) | S2b |
+| noise per attempt, no rule (added after review) | effort noise is drawn for each attempt, as the record's text said, and there is no rapid rule | RG0 -50, DAILY_SD .335, and N(0, .3) added to each attempt's tau by the case script (the day's total noise variance kept) | S2b |
+| no stamina | effort does not fall along a test | STAMINA 0 | S3 |
+| per-learner fatigue | the fall along a test differs by learner, as a trait or with expertise or training | FATIGUE and its constants | the record's own, not recomputed |
 
-Not treated here: the record's other rivals (anxiety by item demand; effort and attention as two states; an activity
-layer; and two more whose verdicts are held out). Each has a discriminating prediction in the record; the activity layer
-is recorded there as not testable on any corpus held. A reviewer may judge that C1 needs them written to the same
-standard.
+**The record's other rivals, with the predictions the record gives them** (none has a signature in this file):
+- *Block slope* (BLOCK_SLOPE): the halves of a learner's test blocks differ the same way in every block, but the end
+  of one block and the start of the next are no more alike than questions further apart. The record holds a written
+  signature; no target.
+- *Low stakes* (LOW_STAKES): the same learners score lower and more spread out on a test that does not count, with
+  some near chance; the form gives the two the same scores. The record holds a written signature; no target.
+- *No rate drift* (DRIFT_SD 0): a removal test, already read in the record (learner-level dynamics not justified).
+- *Effort and attention as two states*: lapses widen both tails of response time and give errors on easy items at
+  normal or slow speed; low effort gives rapid guesses and giving up on hard items.
+- *Task-level value*: within a child, interest in a task predicts that task's score while the domain's value predicts
+  it at about zero; the form puts all within-domain variation in the daily noise.
+- *The day state lowers the ceiling*: a low day raises errors on easy items about as much as on hard ones; the form
+  shifts every item's logit alike.
+- *An activity layer*: recorded as not testable on any corpus held.
+- One rival whose account is withheld until its study is published, and the demand-scaled form it is compared with:
+  named here without results.
 
 ## 3. Falsification signatures
 
-### S1. Against the null and the ten-day state: a bad day is bad in every subject, and is over by tomorrow
+### S1. Against the null, "episode only" and the ten-day state: a bad day is bad in every subject, and is over by tomorrow
 
 The day state and the episode are one value per learner, shared by all subjects that day. The daily noise is separate
-for each subject. So the form says a learner's effort in two different subjects moves together on the same day, and
-much less a day apart.
+for each subject.
 
-**Observable.** An effort index for each learner, subject and day (in the world: tau itself, or the share of that
-sitting's answers that are disengaged guesses), centred within learner and subject. `C0` is the pooled correlation
-between two different subjects on the same day; `C1` the same with the second subject taken one school day later;
-`E = (C0 - C1) / C0`.
+**Observable.** An effort index for each learner, subject and day: in the world tau itself (what a self-report
+corrected for its unreliability would track) and, from the log, the share of that sitting's answers that are
+disengaged guesses. **The class's mean for that subject and day is taken out first**, then each learner's own mean
+for the subject within the window. Without the first step anything common to a class or a day (a supply teacher, the
+day before a holiday) gives a same-day correlation with no learner state at all (second review). In the world this
+step changes nothing (C0 .370 with it, .371 without), because the world has no such events.
+`C0`, `C1`, `C2` are the pooled correlations between two different subjects on the same day, one and two school days
+apart. Three statistics: `C0`; the day part `C0 - C1`; the carry ratio `(C1 - C2) / (C0 - C1)`.
 
-**Predictions** (`effort`, three seeds):
+**The window matters** (first review): centring within learner removes whatever is slow against the window, so the
+eight-week episode is nearly gone from a month's record. Lines are given for a window of **20 school days** (a
+month of experience sampling, or a month of a log) and for **180** (a year's log). `effort_obs`, seeds 0 and 1 where
+two values are given, seed 0 otherwise:
 
-| | C0, tau | C1, tau | E, tau | C0, guess share | C1, guess share | E, guess share |
-|---|---|---|---|---|---|---|
-| form | .37, .37, .37 | .19, .19, .18 | .49 to .51 | .086, .074, .076 | .054, .047, .047 | .36 to .39 |
-| null | .03, .03, .02 | .03, .03, .02 | none (C0 near 0) | .015, .014, .012 | .016, .013, .013 | none |
-| ten-day state | .35, .35, .35 | .33, .33, .33 | .05 to .06 | .085, .073, .080 | .081, .072, .075 | .02 to .06 |
+*Tau, 20-day windows (mean of nine windows)*
 
-The tau columns follow from the three variances alone. State and episode together are .09 + .09; the daily noise is
-.2025. `C0 = .18 / .3825 = .47`; a day later the state keeps .21 of its .09 and the episode nearly all of its .09, so
-`C1 = .28` and `E = .40`; with a ten-day state `E = .04` (`closed`: `E.same_day_*`). The world's C0 is lower (.37)
+| | C0 | C0 - C1 | carry ratio |
+|---|---|---|---|
+| form, defaults | .30, .30 | .24, .24 | .23, .23 |
+| null | .00, .00 | .00, .00 | - |
+| episode only | .04, .04 | .01, .01 | not defined (no day part) |
+| ten-day state | .16, .16 | .03, .03 | .97, 1.00 |
+| form, STATE_SD .15 (the range's centre) | .12 | .08 | .27 |
+| form, STATE_SD .07 (the range's low end) | .07 | .02 | .44 |
+| form, DAILY_SD .75 (the range's top) | .14 | .11 | .23 |
+| form, ENGAGE_SD 1.0 (the range's top) | .46 | .21 | .37 |
+
+*Tau, 180 days*
+
+| | C0 | C0 - C1 | carry ratio |
+|---|---|---|---|
+| form, defaults | .37, .37 | .18, .18 | .23, .23 |
+| null | .03, .03 | .00, .00 | - |
+| episode only | .19, .18 | .01, .00 | not defined |
+| ten-day state | .35, .35 | .02, .02 | .97, .99 |
+| form, STATE_SD .15 | .25 | .06 | .27 |
+| form, STATE_SD .07 | .20 | .02 | .45 |
+| form, DAILY_SD .75 | .19 | .10 | .23 |
+| form, ENGAGE_SD 1.0 | .73 | .09 | .37 |
+
+*Disengaged-guess share of a sitting (the log's own flag), C0 and C0 - C1*
+
+| | 20-day windows | 180 days |
+|---|---|---|
+| form, defaults | .054, .048 and .039, .034 | .090, .078 and .032, .028 |
+| null | -.001, .002 and -.002, .003 | .015, .016 and -.002, .003 |
+| episode only | .008, .009 and .000, .001 | .052, .045 and .000, .001 |
+| ten-day state | .032, .025 and .007, .003 | .090, .077 and .005, .002 |
+| form, STATE_SD .15 | .021 and .014 | .065 and .012 |
+| form, STATE_SD .07 | .014 and .005 | .055 and .004 |
+| form, DAILY_SD .75 | .034 and .024 | .055 and .022 |
+
+The tau columns follow from three variances (`closed`: `E.three_term_profile_over_the_ranges`): state and episode
+.09 + .09, daily noise .2025, so C0 = .47, the day part .19 and the carry ratio .23; the world's C0 is lower (.37)
 because helplessness, the identity term and value also vary within a learner and subject.
 
-**Sink rules.**
-- Against the null, on C0. For a measure of effort corrected for its own unreliability, the decision point is .20,
-  midway between .37 and .03. For the disengaged-guess share as the world logs it, .045. The form is sunk in favour of
-  the null if C0's 95% upper bound is below the decision point; the null is sunk if the lower bound is above it.
-- Against the ten-day state, on E, once C0 is above its decision point. Decision point .27 for a corrected measure, .21
-  for the guess share. The form is sunk in favour of the ten-day state if E's upper bound is below it; the ten-day
-  state is sunk if E's lower bound is above it. E is a ratio of two correlations of the same measure, so an error that
-  is independent between sittings cancels in it.
+**Sink rules.** "Corrected" means a self-report measure corrected for its unreliability at the level of one sitting;
+the guess-share lines are for a flag that marks disengaged guesses without error.
 
-**What is already known, and it leans to the null.** The record's source for the daily noise (Martin, Mansour &
-Malmberg 2020, Table 2, as quoted in the record; not re-read here) splits self-reported persistence into lesson .34,
-day .01, week .01 and student .69. On those numbers two lessons on one day share `(.01 + .01) / (.34 + .01 + .01) =
-.056` of their within-student variance: a C0 of .06, against the form's .37 and the null's .03. The lesson share there
-includes the measure's error. For the corrected C0 to reach the decision point of .20 the true lesson variance would
-have to be .08, so 76% of the reported .34 would have to be error; to reach the form's .37, 90%. The earlier review of
-this source said the same in words: "almost nothing at the day level, which agrees with a term drawn per occasion and
-no extra day term".
+- **S1a, against the null, on C0.** 180 days: line **.08** for a corrected measure, **.035** for the guess share. 20-day
+  windows: **.06** and **.010** (the form at STATE_SD .07 reads .07 and .014 there, just above). The null is sunk if C0's 95% lower bound is above the line; the form is sunk in favour
+  of the null if the upper bound is below it. At 180 days the lines are midway between the null (.03; .015) and the lowest
+  value for the form run or computed (.13 for STATE_SD .15 with DAILY_SD .75, the closed form's .167 times the
+  world's factor .79; .055 on the guess share). At 20 days they are half the form's value at STATE_SD .15, the null
+  being 0.
+- **S1b, against "episode only" and the ten-day state, on the day part C0 - C1.** 20-day windows: line **.055** for a
+  corrected measure, **.010** for the guess share. 180 days: **.04** and **.008**. Both rivals are sunk if the lower
+  bound is above the line; the form is sunk in favour of one of them if the upper bound is below it. Which one is then
+  read from C0 in a 20-day window (ten-day state .16, episode only .04; line .10).
+- **S1c, against the ten-day state, on the carry ratio**, read only where S1b's lower bound is above its line and
+  only on a corrected measure: line **.60**, midway between .23 and .97. Where S1b passes, the form's ratio stays
+  between .07 and .37 over the ranges of EFF_HALF, STATE_SD, DAILY_SD and ENGAGE_SD run or computed (`closed`); with a
+  small day state the episode leaks into it (.44 at STATE_SD .07; .84 by the closed form with ENGAGE_SD 1.0 as
+  well), which is why it is not read where S1b fails. On the guess share the
+  ratio read .28 to .40 for the form and .9 to 2.2 for the ten-day state, whose day part is too near 0 to divide by:
+  no rule is set on it there.
+
+**What these rules test: the day state at about its coded size, not its existence.** STATE_SD's default, .3, is the
+top of its range (.07 to .3, centre .15). At the centre the form's day part is a third of the default's and still
+clears the corrected lines (.08 against .055 at 20 days; .06 against .04 at 180). At the low end it does not:
+its day part is .02 on tau at either window (lines .055 and .04) and .005 and .004 on the guess share (lines .010 and .008), the
+size the ten-day rival gives. So a day state of SD .07 would be read as "episode only" or as the ten-day state. The first draft's ratio E,
+`(C0 - C1) / C0`, is withdrawn: it measured STATE_SD against ENGAGE_SD more than the carry (second review: E = .17 at
+STATE_SD .15 with the carry unchanged) and moved from .49 to .78 with the window (first review).
+
+**Reach.** Over nine 20-day windows of 1,500 learners C0 had an SD of .003 to .007 on either index, so one such window
+gives C0 and the day part to about .005 to .01. At the defaults the guess-share day part (.034 to .039) is then five
+standard errors from its line in one month's log of 1,500 learners with four subjects a day. At STATE_SD .15 (.014
+against .010) it needs about ten such windows. For self-reports the unknown is the reliability of one rating, which
+nobody reports at the level of a sitting; a corrected coupling cannot be had without it. **No public log with two
+subjects per learner and day and a validated disengagement flag is known to the writer or to either reviewer.**
+
+**What is already known: two sources that disagree, neither opened here.** Both are quoted from `constants.yaml`
+(STATE_SD; read level PARTIAL there).
+- Martin, Papworth, Ginns, Malmberg, Collie & Calvo (2015), 20 boys, 759 ratings over a month, Table 1: variance
+  within day / between days / between weeks, .24 / .03 / .07 for the mean of eight items and .28 / .02 (not
+  significant) / .06 for persistence. Two ratings on one day then share `(.03 + .07) / .34 = .29` and
+  `(.02 + .06) / .36 = .22` of the within-student variance, uncorrected (`closed`). The form over a month gives .30,
+  the null 0. So on C0 this source agrees with the form and is against the null. But only .30 and .25 of that shared
+  part is the day's and the rest the week's, where the form over a month puts .78 at the day (.24 of .30). That is
+  against the size of the day state and for a slower shared state, nearer "episode only" or the ten-day state. The
+  STATE_SD entry already says the paper "is consistent with no day state at all".
+- Martin, Mansour & Malmberg (2020), 113 students, 452 ratings, Table 2: lesson .34, day .01, week .01. The first
+  draft derived a same-day coupling of .06 from it and said it "leans to the null". That is withdrawn: the entry it
+  was quoted from says this design has "about four ratings a student, one a week, so it cannot separate days from
+  lessons". A coupling between two lessons of one day cannot be read from it.
+Twenty boys in one school; the day term was not significant. Neither source sets any line above.
 
 **The record's suggested signature does not separate anything.** "A lesson-level share of effort variance outside the
-sourced 17 to 41%" is met by the form (.29) and by the null (.37): both are inside. What differs between them, and from
-the source, is the share common to a day's lessons: .16 to .17 in the form, .01 in the null, .02 in the source as quoted.
+sourced 17 to 41%" is met by the form (.29) and by the null (.37).
 
 **The registered day-carry statistic does not separate them either.** The fitting row that reads "the effort-state
 mechanism's day state" (item-centred accuracy on successive practice days) gave .20, .17 and .21 on the form, .19, .22
-and .19 on the null and .19, .22 and .17 on the ten-day state. It reads learning trends and level shifts, as its own
-definition warns, and the state is invisible in it. In tau itself the same subject a day later correlates .28 to .29
-on the form, .18 on the null (helplessness, identity and value move slowly within a learner) and .43 to .44 on the
-ten-day state, so the day state is there to be seen; the accuracy-based statistic does not see it.
+and .19 on the null and .19, .22 and .17 on the ten-day state.
 
-**Uninformative if** the index cannot tell low effort from fast competent answers (in the world, of answers under 3
-seconds only .18 to .21 are disengaged guesses; .53 to .55 are ordinary answers, and an index built on that flag has a
-C0 of .012 to .015 against the null's .003 to .007); the subjects are taught by one teacher in one block (a shared
-lesson, not a shared day); or fewer than two subjects are logged per learner and day. No public log with two subjects
-per learner and day and response times is known to the writer; experience-sampling studies report the variance split
-directly.
+**Uninformative if** the class-by-day mean is left in; the index cannot tell low effort from fast competent answers (in
+the world, of answers under 3 seconds only .18 to .21 are disengaged guesses, and an index built on "under 3 seconds
+and wrong" has a C0 of .012 to .015 against the null's .003 to .007); the window is not stated; or fewer than two
+subjects are logged per learner and day.
 
-### S2. Against "no rapid rule": after a disengaged guess, does the learner come back?
+### S2. Where disengaged guesses fall
 
-Under the floor alone, a learner whose effort is under -1.8 stays under it for the rest of that sitting, because the
-sitting shares one draw and effort only falls with each attempt. So disengaged guesses come in runs that end the
-sitting. The rapid-guess rule is drawn afresh on every attempt, so its guesses are scattered.
+Answers handed over by a classmate or a parent are left out throughout (section 1, item 5), as are gamed, harvested
+and protest attempts. In data that means dropping answers that follow a request for the answer.
 
-**Observable.** Within a sitting (one learner, subject and day), among disengaged guesses that are not the last answer:
-the share followed by an engaged answer.
+**S2a. Do guesses stick for a sitting? One-sided.** Among disengaged guesses that are not the last answer of their
+sitting, the share followed by an engaged answer.
 
-**Predictions** (`rapid`, three seeds, 32,000 to 59,000 such guesses each).
-- Form: .33, .37 and .36 are followed by an engaged answer.
-- No rapid rule: .046, .044 and .047. One draw alone would give 0; the writer did not trace the remainder (a second
-  draw of effort for the same subject on the same day would give it).
-- The overall rate of disengaged guesses also differs (.031 to .037 against .021 to .026), but any change to the floor
-  moves that, so it is not used.
+| account | share |
+|---|---|
+| form, defaults | .30, .35 |
+| no rapid rule (one effort draw a sitting, floor only) | **0, 0** (.046, .044 with handed answers left in) |
+| noise per attempt, no rule | .33, .35 |
+| form, RG0 -5.5 (the range's low end) | .04 |
+| form, RG_K 2 (the range's low end) | .45 |
 
-**Sink rule.** Decision point .19, midway between .33 and .047. The form is sunk in favour of "no rapid rule" if the
-share's 95% upper bound is below .19; "no rapid rule" is sunk if the lower bound is above .19. Both sizes are for a
-flag that marks disengaged guesses without error. A flag that also marks fast competent answers raises the share under
-both accounts, so the test needs a flag validated against accuracy at chance.
+A share above **.15** (lower bound) sinks "floor alone with one draw of effort a sitting". It does **not** show the
+rapid rule: noise drawn per attempt gives the form's share with no rule (second review's point, here run in the
+world), and a share below .15 does not sink the form, which reads .04 at the low end of RG0. The first draft's
+two-sided rule at .19 is withdrawn.
 
-**The record's two starting points here do not separate the form from this null.**
-- "Rapid guesses above chance accuracy" is true to the code (chance on multiple choice, 0 otherwise, item 5 aside), but
-  the null keeps the same scoring, so it tests the scoring of a guess, not the effort mechanism.
-- The rate of disengaged guesses by the judged chance of success looks like the rule's own signature and is not. The
-  rate falls from .27 to .30 at judged below .2 to .014 to .016 above .8 with the rule (a ratio of 19 to 20), and from
-  .19 to .22 to .007 to .010 without it (21 to 27). Low effort lowers the chance of success through `ZETA x tau`, so the floor alone makes
-  guesses pile up where the judged chance is low.
+**S2b. Against "no rapid rule" in both its forms: inside a sitting, are the guesses on the harder items?** The rule
+sends guesses to items the learner judges hard. The floor makes a sitting on or off, and noise per attempt makes
+guesses fall on any item. Sittings that hold both a disengaged guess and an engaged answer are taken; within each,
+the mean pass rate of the guessed items minus that of the engaged items (an item's pass rate is taken over all
+engaged answers in the log), averaged over sittings. This conditions on the sitting, which removes the objection the
+first draft made to "rate by judged chance" (low effort lowers the judged chance: a difference between sittings).
 
-**Uninformative if** guesses are flagged by response time on items that competent learners also answer fast, or
-sittings are too short to have an answer after a guess.
+| account | guessed minus engaged, item pass rate | the same on the learner's judged chance (latent) | sittings with both |
+|---|---|---|---|
+| form, defaults | **-.021, -.020** | -.054, -.052 | 31,800, 31,200 |
+| form with no day state / STATE_SD .15 / DAILY_SD .75 | -.023, -.020 / -.022 / -.020 | | |
+| form, RG0 -5.5 | -.010 | -.021 | 7,500 |
+| form, RG_K 2 | -.009 | -.021 | 57,600 |
+| no rapid rule | -.003, -.002 | +.002, +.001 | 5,100, 4,500 |
+| noise per attempt, no rule | -.001, +.001 | -.012, -.011 | 24,700, 22,000 |
+
+**Sink rule.** Decision point **-.006**, midway between the lowest value the form gave in range and the most negative
+value either no-rule account gave. Both no-rule accounts are sunk if the 95% upper bound is below -.006; the form is
+sunk in favour of them if the lower bound is above -.006. The standard error was .0006 to .0007 at about 31,000
+sittings and .0012 to .0015 at 5,000 to 7,500: the line is 2.5 to 3 standard errors from either side at **about 7,500
+sittings that hold both kinds of answer**, which the world's 1,500 learners give in under a term at the defaults.
+
+**Uninformative if** guesses are flagged by response time on items that competent learners also answer fast: those
+answers are on easy items and push the statistic above 0 under every account, so the flag must be validated against
+accuracy at chance. Also if harder items come later in a sitting by design (place must then be controlled; the no-rule
+world's -.003 is of that kind).
+
+**The record's starting point.** "Rapid guesses above chance accuracy" is true to the code (chance on multiple choice,
+0 otherwise, item 5 aside), but every account here keeps the same scoring, so it tests the scoring of a guess, not
+the effort mechanism.
 
 ### S3. Against "no stamina" and per-learner fatigue: the fall along a test
 
-**Predictions** (`closed`, and one 40-item test in `effort`).
-- Form: effort falls `STAMINA / 10 = .02` per item, so the response logit falls `.4 x .02 x 39 = .31` from the first
-  item to the last. In the world the score on the first ten items was .487 and on the last ten .449 (no stamina: .472
-  and .466, the gap being chance in the items drawn). The share of items under the floor rises along the test, and far
-  more for learners who think the test unimportant: at the mean belief from .0001 to .009, one SD below from .001 to
-  .046, two SDs below from .010 to .155.
-- No stamina: no fall.
-- Per-learner fatigue: the fall differs between learners beyond what the importance belief explains, and (as a trait)
-  goes together across subjects. The record gives the sizes known in advance from the rival's construction: the partial
-  cross-subject correlation of the slopes is +0.217 for a trait against +0.011 on the base.
+**Design.** A 40-item low-stakes test with **places rotated**: every item appears in every place across learners (in
+the world each learner draws their own items). Without rotation a test that runs from easy to hard gives any fall
+with no stamina (second review). Observable: the logit of the score on the first ten places minus that on the last
+ten.
+
+**Predictions** (`effort_obs`: sixty tests on the day-180 world, seeds 0 and 1).
+
+| | first ten minus last ten, score logit | line through the forty place means, place 1 to 40 | lowest minus highest third of importance belief |
+|---|---|---|---|
+| form (STAMINA .2) | **.12, .12** | .15, .16 | .06, .08 |
+| STAMINA .1 | .06, .06 | .08, .08 | .02, .04 |
+| no stamina | .00, .00 | .00, .00 | -.01, .00 |
+
+The latent fall is `.4 x .02 x 39 = .31` logits of the response logit (`closed`). On scores it is half that, because
+the score's logit is flatter than the response logit across learners and items. The first draft's line of .16 was on
+the latent scale and a true form could never have cleared it (both reviews; the first review's own figure is .14 for
+places 1 to 40).
 
 **Sink rules.**
-- Against no stamina: the logit fall from first to last place, decision point .16 (half of .31). The form is sunk in
-  favour of no stamina if the fall's interval contains 0 and its upper bound is below .16; no stamina is sunk if the
-  lower bound is above .16.
+- Against no stamina, on the first-ten minus last-ten logit: decision point **.06**, half the form's size on scores.
+  The form is sunk in favour of no stamina if the interval contains 0 and its upper bound is below .06; no stamina is
+  sunk if the lower bound is above .06. With 1,500 learners each end's score rests on 15,000 answers and the difference
+  has a standard error near .024: 2.5 standard errors either side. **About 2,000 learners.** A stamina of half the
+  coded size sits on the line: the rule tests the coded size. `constants.yaml` records no range for STAMINA.
+- The importance-belief prediction (the fall is larger for learners who think the test unimportant, because they are
+  nearer the floor: .06 to .08 between the outer thirds, 0 without stamina) is sized but gets **no rule**: with one
+  test a learner the difference of two falls has a standard error near .06 at 1,500 learners, so a line at .03 needs
+  about 14,000 learners a third.
 - Against per-learner fatigue: the partial cross-subject correlation of position slopes, read as latent parameters as
-  the record requires, decision point .11 (midway between +0.011 and +0.217). The form is sunk in favour of the trait
-  rival if the lower bound is above .11; the rival is sunk if the upper bound is below .11.
+  the record requires, decision point .11 (midway between the record's +0.011 on the base and +0.217 for a trait).
+  These two values are the record's, known in advance from the rival's construction, and were not recomputed here or
+  on scores.
 
-**Not checked here:** STAMINA's own sources (the record's K50) were not read, and the world test was one form on one
-seed. This signature is about test effort only, which shares no term with the day state (section 1, item 3).
+**Not checked here:** STAMINA's own sources (the record's K50) were not read. This signature is about test effort only,
+which shares no term with the day state (section 1, item 3).
 
 ## 4. Conditions (proposed for `certainty.conditions`)
 
-- **assessment_support:** for practice: response times and first answers in a tutoring log, or lesson-by-lesson
-  self-reports of effort (experience sampling). For tests: low-stakes tests with item positions and response times.
+- **assessment_support:** for practice: first answers in a tutoring log with a validated disengagement flag, or
+  lesson-by-lesson self-reports of effort (experience sampling). For tests: low-stakes tests with rotated item places.
 - **performance_regime:** daily practice in several subjects; low-stakes test sittings. The two do not share a state in
   the code, so a result in one says nothing about the other.
-- **measurement_assumptions:** tau is latent. A disengaged guess is seen only through a response-time flag, which also
-  catches fast competent answers; self-reported effort carries occasion-level error. Sizes for a "corrected" measure
-  assume its reliability at the level of one sitting is known.
+- **measurement_assumptions:** tau is latent. A disengaged guess is seen only through a flag, which a response-time
+  rule contaminates with fast competent answers; self-reported effort carries occasion-level error of unknown size.
 - **temporal_scope:** within a sitting (the fall per attempt), across a day's subjects, day to day (carry .21) and
-  weeks (the episode, half-life 8 weeks).
+  weeks (the episode, half-life 8 weeks). S1's lines are for stated windows of 20 and 180 school days.
 - **population_context:** the sources are secondary-school students (experience sampling) and low-stakes test takers of
   school age in several countries; the world's learners are about 9 to 10.
 - **claim_support:** performance claims about practice answers and low-stakes test scores. No state claim.
 
-## 5. Verdict
+## 5. Record of the two reviews (25 Dec 2026) and what changed
 
-A null and five rivals are named with switches; S1 to S3 each give an observable, each account's sign and size, a
-threshold fixed here and what would make the test uninformative. No data are claimed. Three things a reviewer should
-weigh. The record's quoted source already reads against a shared day state (S1). Two of the record's three suggested
-starting points do not separate the mechanism from its null. And the rivals listed as "not treated here" have no
-signature of this kind.
+Both reviews: REVISE. Neither found a misstatement of the code; the first corrected one guess about it.
+
+| point | review | what was done |
+|---|---|---|
+| S1: a shared class or day event matches C0 | 2 | class-by-day means are removed in the observable |
+| S1: thresholds hold only for a year's log | both | lines for 20-day windows and for 180 days |
+| S1: E does not measure the carry; it fails inside the ranges | 2 | E withdrawn; the day part C0 - C1 and the carry ratio replace it; the form is run over the ranges and the rules are said to test the coded size |
+| S1: "episode only" is the nearest simpler account | 1 | added, run, and covered by S1b |
+| S1: the evidence does not "lean to the null"; Martin 2015 | both | rewritten with both sources; the 2020 figure withdrawn as a coupling; the registry sentence corrected |
+| S1: say that no data are known | 2 | said in S1 and in the verdict |
+| S2: the .045 is handed answers, not a second draw | 1 | traced as the review says; handed answers excluded; the null is exactly 0 |
+| S2: noise per attempt gives the same share without a rule | both | rival added and run in the world (.33, .35); S2a made one-sided |
+| S2: test the rule within sittings | 2 | S2b added, on item pass rates |
+| S2: a low RG0 sinks a true rule | 2 | run: S2a reads .04 there (so one-sided); S2b reads -.010 and its line is set to hold there |
+| S3: threshold on the latent scale; rotation; a rule for the importance belief | both | line on scores; rotation required; the belief prediction sized, and no rule set because it is out of reach |
+| the other rivals should be listed with their predictions | both | listed in section 2 |
+
+**Where the two reviews differ, with the computed case.** The second review's test of the rule conditions on tau
+above the floor, which is latent (guess rate .07 to .08 against .006, twelve to fourteen times). S2b uses only what a
+log holds; on it the form's effect is a difference of .02 in item pass rate, small but 30 standard errors from 0 in
+the world's log. The second review's simulated share for noise per attempt at SD .3 was .42; in the world it is .33
+to .35. The first review's two-normal figure was .65, which appears to put all of the day's noise at the attempt; here .3 of the .45 is.
+
+## 6. Verdict
+
+- **S1a stands** against the null. **S1b stands** against "episode only" and the ten-day state, and **S1c** against
+  the ten-day state on a corrected measure, for a day state of SD .15 or more; at the low end of STATE_SD's range the
+  form itself fails S1b. No data set known can deliver any of them.
+- **S2b stands** against "no rapid rule" in both its forms, on a log with a validated flag. S2a is kept as a
+  one-sided test of a narrower account.
+- **S3 stands** against no stamina, on scores with rotated places, at the coded size.
+- **Withdrawn:** S1's ratio E; S2's two-sided rule at .19; S3's line at .16; the reading of Martin et al. 2020 as
+  leaning to the null.
+- **Without a signature here:** per-learner fatigue (the record's own values only) and the rivals listed at the end
+  of section 2.
+
+No data are claimed.

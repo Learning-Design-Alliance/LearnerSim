@@ -1,0 +1,352 @@
+{
+ "form seed 0": {
+  "latent_change_by_topic_first_to_last_taught": [
+   -0.212,
+   -0.303,
+   -0.35,
+   -0.554
+  ],
+  "D_latent": -0.342,
+  "topic_score_spring": [
+   0.714,
+   0.721,
+   0.598,
+   0.598
+  ],
+  "topic_score_logit_change": [
+   -0.301,
+   -0.328,
+   -0.324,
+   -0.54
+  ],
+  "D_on_topic_scores": -0.239,
+  "D_se_at_1500_learners": 0.022,
+  "share_whose_ability_rises_latent": 0.0,
+  "sd_over_mean_of_ability_change_latent": 0.2,
+  "double_risers_sittings_on_different_days": 0.017,
+  "double_risers_both_sittings_of_a_side_on_one_day": 0.043,
+  "double_risers_lowest_third_on_spring_score": 0.021,
+  "r_two_sittings_same_side_different_days": 0.897,
+  "r_two_sittings_same_side_same_day": 0.927,
+  "r_across_the_break": 0.876,
+  "r_observed_change_with_home_measure": 0.099,
+  "r_latent_change_with_home_measure": 0.07,
+  "r_spring_score_with_home_measure": 0.036,
+  "partial_r_observed_change_with_home_given_spring_score": 0.111
+ },
+ "rival_summer_use_as_coded seed 0": {
+  "latent_change_by_topic_first_to_last_taught": [
+   -0.191,
+   -0.289,
+   -0.316,
+   -0.548
+  ],
+  "D_latent": -0.357,
+  "topic_score_spring": [
+   0.714,
+   0.721,
+   0.598,
+   0.598
+  ],
+  "topic_score_logit_change": [
+   -0.274,
+   -0.32,
+   -0.302,
+   -0.543
+  ],
+  "D_on_topic_scores": -0.27,
+  "D_se_at_1500_learners": 0.021,
+  "share_whose_ability_rises_latent": 0.013,
+  "sd_over_mean_of_ability_change_latent": 0.31,
+  "double_risers_sittings_on_different_days": 0.021,
+  "double_risers_both_sittings_of_a_side_on_one_day": 0.047,
+  "double_risers_lowest_third_on_spring_score": 0.033,
+  "r_two_sittings_same_side_different_days": 0.897,
+  "r_two_sittings_same_side_same_day": 0.927,
+  "r_across_the_break": 0.873,
+  "r_observed_change_with_home_measure": 0.112,
+  "r_latent_change_with_home_measure": 0.086,
+  "r_spring_score_with_home_measure": 0.036,
+  "partial_r_observed_change_with_home_given_spring_score": 0.128
+ },
+ "rival_summer_use_rate_4_gain_.2 seed 0": {
+  "latent_change_by_topic_first_to_last_taught": [
+   -0.11,
+   -0.186,
+   -0.166,
+   -0.376
+  ],
+  "D_latent": -0.265,
+  "topic_score_spring": [
+   0.714,
+   0.721,
+   0.598,
+   0.598
+  ],
+  "topic_score_logit_change": [
+   -0.169,
+   -0.224,
+   -0.154,
+   -0.405
+  ],
+  "D_on_topic_scores": -0.236,
+  "D_se_at_1500_learners": 0.023,
+  "share_whose_ability_rises_latent": 0.105,
+  "sd_over_mean_of_ability_change_latent": 1.18,
+  "double_risers_sittings_on_different_days": 0.07,
+  "double_risers_both_sittings_of_a_side_on_one_day": 0.104,
+  "double_risers_lowest_third_on_spring_score": 0.148,
+  "r_two_sittings_same_side_different_days": 0.897,
+  "r_two_sittings_same_side_same_day": 0.927,
+  "r_across_the_break": 0.856,
+  "r_observed_change_with_home_measure": 0.137,
+  "r_latent_change_with_home_measure": 0.095,
+  "r_spring_score_with_home_measure": 0.036,
+  "partial_r_observed_change_with_home_given_spring_score": 0.164
+ },
+ "rival_forgetting_differs_log_sd_.8_no_use seed 0": {
+  "latent_change_by_topic_first_to_last_taught": [
+   -0.215,
+   -0.307,
+   -0.357,
+   -0.559
+  ],
+  "D_latent": -0.344,
+  "topic_score_spring": [
+   0.714,
+   0.721,
+   0.598,
+   0.598
+  ],
+  "topic_score_logit_change": [
+   -0.308,
+   -0.326,
+   -0.312,
+   -0.503
+  ],
+  "D_on_topic_scores": -0.195,
+  "D_se_at_1500_learners": 0.023,
+  "share_whose_ability_rises_latent": 0.0,
+  "sd_over_mean_of_ability_change_latent": 0.96,
+  "double_risers_sittings_on_different_days": 0.047,
+  "double_risers_both_sittings_of_a_side_on_one_day": 0.074,
+  "double_risers_lowest_third_on_spring_score": 0.054,
+  "r_two_sittings_same_side_different_days": 0.897,
+  "r_two_sittings_same_side_same_day": 0.927,
+  "r_across_the_break": 0.837,
+  "r_observed_change_with_home_measure": 0.059,
+  "r_latent_change_with_home_measure": 0.022,
+  "r_spring_score_with_home_measure": 0.036,
+  "partial_r_observed_change_with_home_given_spring_score": 0.069
+ },
+ "rival_forgetting_differs_log_sd_.5_no_use seed 0": {
+  "latent_change_by_topic_first_to_last_taught": [
+   -0.214,
+   -0.305,
+   -0.355,
+   -0.559
+  ],
+  "D_latent": -0.344,
+  "topic_score_spring": [
+   0.714,
+   0.721,
+   0.598,
+   0.598
+  ],
+  "topic_score_logit_change": [
+   -0.309,
+   -0.331,
+   -0.321,
+   -0.526
+  ],
+  "D_on_topic_scores": -0.216,
+  "D_se_at_1500_learners": 0.022,
+  "share_whose_ability_rises_latent": 0.0,
+  "sd_over_mean_of_ability_change_latent": 0.57,
+  "double_risers_sittings_on_different_days": 0.031,
+  "double_risers_both_sittings_of_a_side_on_one_day": 0.054,
+  "double_risers_lowest_third_on_spring_score": 0.039,
+  "r_two_sittings_same_side_different_days": 0.897,
+  "r_two_sittings_same_side_same_day": 0.927,
+  "r_across_the_break": 0.861,
+  "r_observed_change_with_home_measure": 0.079,
+  "r_latent_change_with_home_measure": 0.028,
+  "r_spring_score_with_home_measure": 0.036,
+  "partial_r_observed_change_with_home_given_spring_score": 0.09
+ },
+ "form seed 1": {
+  "latent_change_by_topic_first_to_last_taught": [
+   -0.199,
+   -0.282,
+   -0.337,
+   -0.524
+  ],
+  "D_latent": -0.325,
+  "topic_score_spring": [
+   0.743,
+   0.722,
+   0.589,
+   0.618
+  ],
+  "topic_score_logit_change": [
+   -0.269,
+   -0.31,
+   -0.307,
+   -0.537
+  ],
+  "D_on_topic_scores": -0.268,
+  "D_se_at_1500_learners": 0.023,
+  "share_whose_ability_rises_latent": 0.0,
+  "sd_over_mean_of_ability_change_latent": 0.19,
+  "double_risers_sittings_on_different_days": 0.025,
+  "double_risers_both_sittings_of_a_side_on_one_day": 0.045,
+  "double_risers_lowest_third_on_spring_score": 0.045,
+  "r_two_sittings_same_side_different_days": 0.898,
+  "r_two_sittings_same_side_same_day": 0.933,
+  "r_across_the_break": 0.879,
+  "r_observed_change_with_home_measure": 0.082,
+  "r_latent_change_with_home_measure": 0.071,
+  "r_spring_score_with_home_measure": 0.04,
+  "partial_r_observed_change_with_home_given_spring_score": 0.097
+ },
+ "rival_summer_use_as_coded seed 1": {
+  "latent_change_by_topic_first_to_last_taught": [
+   -0.179,
+   -0.266,
+   -0.304,
+   -0.508
+  ],
+  "D_latent": -0.329,
+  "topic_score_spring": [
+   0.743,
+   0.722,
+   0.589,
+   0.618
+  ],
+  "topic_score_logit_change": [
+   -0.242,
+   -0.292,
+   -0.282,
+   -0.53
+  ],
+  "D_on_topic_scores": -0.288,
+  "D_se_at_1500_learners": 0.023,
+  "share_whose_ability_rises_latent": 0.014,
+  "sd_over_mean_of_ability_change_latent": 0.31,
+  "double_risers_sittings_on_different_days": 0.028,
+  "double_risers_both_sittings_of_a_side_on_one_day": 0.052,
+  "double_risers_lowest_third_on_spring_score": 0.057,
+  "r_two_sittings_same_side_different_days": 0.898,
+  "r_two_sittings_same_side_same_day": 0.933,
+  "r_across_the_break": 0.877,
+  "r_observed_change_with_home_measure": 0.099,
+  "r_latent_change_with_home_measure": 0.099,
+  "r_spring_score_with_home_measure": 0.04,
+  "partial_r_observed_change_with_home_given_spring_score": 0.117
+ },
+ "rival_summer_use_rate_4_gain_.2 seed 1": {
+  "latent_change_by_topic_first_to_last_taught": [
+   -0.105,
+   -0.162,
+   -0.154,
+   -0.344
+  ],
+  "D_latent": -0.239,
+  "topic_score_spring": [
+   0.743,
+   0.722,
+   0.589,
+   0.618
+  ],
+  "topic_score_logit_change": [
+   -0.152,
+   -0.198,
+   -0.15,
+   -0.394
+  ],
+  "D_on_topic_scores": -0.242,
+  "D_se_at_1500_learners": 0.024,
+  "share_whose_ability_rises_latent": 0.117,
+  "sd_over_mean_of_ability_change_latent": 1.28,
+  "double_risers_sittings_on_different_days": 0.082,
+  "double_risers_both_sittings_of_a_side_on_one_day": 0.102,
+  "double_risers_lowest_third_on_spring_score": 0.186,
+  "r_two_sittings_same_side_different_days": 0.898,
+  "r_two_sittings_same_side_same_day": 0.933,
+  "r_across_the_break": 0.859,
+  "r_observed_change_with_home_measure": 0.132,
+  "r_latent_change_with_home_measure": 0.107,
+  "r_spring_score_with_home_measure": 0.04,
+  "partial_r_observed_change_with_home_given_spring_score": 0.162
+ },
+ "rival_forgetting_differs_log_sd_.8_no_use seed 1": {
+  "latent_change_by_topic_first_to_last_taught": [
+   -0.197,
+   -0.279,
+   -0.333,
+   -0.518
+  ],
+  "D_latent": -0.321,
+  "topic_score_spring": [
+   0.743,
+   0.722,
+   0.589,
+   0.618
+  ],
+  "topic_score_logit_change": [
+   -0.273,
+   -0.305,
+   -0.291,
+   -0.492
+  ],
+  "D_on_topic_scores": -0.219,
+  "D_se_at_1500_learners": 0.022,
+  "share_whose_ability_rises_latent": 0.0,
+  "sd_over_mean_of_ability_change_latent": 0.97,
+  "double_risers_sittings_on_different_days": 0.053,
+  "double_risers_both_sittings_of_a_side_on_one_day": 0.08,
+  "double_risers_lowest_third_on_spring_score": 0.08,
+  "r_two_sittings_same_side_different_days": 0.898,
+  "r_two_sittings_same_side_same_day": 0.933,
+  "r_across_the_break": 0.841,
+  "r_observed_change_with_home_measure": 0.058,
+  "r_latent_change_with_home_measure": 0.009,
+  "r_spring_score_with_home_measure": 0.04,
+  "partial_r_observed_change_with_home_given_spring_score": 0.069
+ },
+ "rival_forgetting_differs_log_sd_.5_no_use seed 1": {
+  "latent_change_by_topic_first_to_last_taught": [
+   -0.198,
+   -0.28,
+   -0.334,
+   -0.52
+  ],
+  "D_latent": -0.323,
+  "topic_score_spring": [
+   0.743,
+   0.722,
+   0.589,
+   0.618
+  ],
+  "topic_score_logit_change": [
+   -0.271,
+   -0.313,
+   -0.299,
+   -0.516
+  ],
+  "D_on_topic_scores": -0.244,
+  "D_se_at_1500_learners": 0.021,
+  "share_whose_ability_rises_latent": 0.0,
+  "sd_over_mean_of_ability_change_latent": 0.57,
+  "double_risers_sittings_on_different_days": 0.041,
+  "double_risers_both_sittings_of_a_side_on_one_day": 0.066,
+  "double_risers_lowest_third_on_spring_score": 0.07,
+  "r_two_sittings_same_side_different_days": 0.898,
+  "r_two_sittings_same_side_same_day": 0.933,
+  "r_across_the_break": 0.861,
+  "r_observed_change_with_home_measure": 0.069,
+  "r_latent_change_with_home_measure": 0.016,
+  "r_spring_score_with_home_measure": 0.04,
+  "partial_r_observed_change_with_home_given_spring_score": 0.081
+ }
+}
