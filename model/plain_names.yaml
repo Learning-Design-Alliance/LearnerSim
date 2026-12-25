@@ -5336,8 +5336,33 @@ entries:
   name: Knowing a skill by itself
   text: >-
     When on, how well a learner knows a skill is judged from that skill and the learner's own limit for it. When
-    off, getting better at a linked skill makes the learner count as knowing this one a little less.
+    off, getting better at a linked skill makes the learner count as knowing this one a little less. One setting
+    judges it against what is usual for the grade, which nobody's practice can shift.
   code: known_ref
+- id: NORM_START
+  kind: constant
+  part: check
+  name: Usual limit at the start
+  text: >-
+    How far a usual learner's limit for each skill stands above the learner's own limit when the two school years
+    begin. It counts only when knowing is judged against what is usual for the grade.
+  code: known_norm
+- id: NORM_RISE
+  kind: constant
+  part: check
+  name: Usual daily rise of the limit
+  text: >-
+    How much a usual learner's limit for each skill rises each school day. It counts only when knowing is judged
+    against what is usual for the grade.
+  code: known_norm
+- id: NORM_SUMMER
+  kind: constant
+  part: check
+  name: Usual summer drop of the limit
+  text: >-
+    How much a usual learner's limit for each skill falls over the summer break. It counts only when knowing is
+    judged against what is usual for the grade.
+  code: known_norm
 - id: USE_KNOWN
   kind: switch
   part: check

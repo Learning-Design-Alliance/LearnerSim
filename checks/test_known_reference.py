@@ -1,9 +1,10 @@
 """KNOWN_REF, what a level of knowing is read against (world.known_ref): 0 (the default) is byte-identical to the code before the
-switch, and with 1 or 2 the values are worked by hand.
+switch, with 1, 2 or 3 the values are worked by hand, and 1 and 2 are byte-identical to the code before 3 was added.
 
 THE RULE  The release reads how well a skill is known as theta / L, L = k_tilde + M theta. L moves with the learner's other skills.
           1 reads theta / k_tilde. 2 reads theta / (k_tilde x S), S the other learners' summed L over their summed k_tilde for that
-          skill. A gain's room to grow, 1 - theta / L, keeps L under every value.
+          skill. 3 reads theta / (k_tilde x c), c a stored norm for the skill: NORM_START + NORM_RISE x school day - NORM_SUMMER
+          once the world's state has been through the summer. A gain's room to grow, 1 - theta / L, keeps L under every value.
 
 off        worlds of 120 learners, ten school days from day 0 and ten from day 45 (the first trap questions), then a test, both probes
            and a new cycle with new classes, equal the earlier world.py's (read from git): every array, the log, the random streams.
@@ -33,17 +34,29 @@ real       the same on an unplanted world after 46 school days, with its own log
 gains      a learner at the own limit but below L still gains from practice under 1 (the room to grow keeps L), and a learner
            at L gains nothing under any value.
 copies     the evaluator's copy of the scoring and its terciles by level follow the same reference (model/evaluator).
+norm       (3) the norm by hand on planted constants: before and after the summer, at day 180 on either side of the break, after a
+           new cycle; on a real world the school day that applies the break flips the step and the day before does not; the
+           stored vectors are those of the registered fit (experiments/fixed-reference/out/norm-fit.json); 3 is refused
+           without growth coupling. Nobody's skills move anybody's reference: every other learner's other skills raised by
+           40% leaves every chance under 3 exactly where it was, and under 2 moves them (others).
+before 3   with 1 and with 2 the worlds of `off` equal the worlds of the code before 3 was added (read from git), byte for byte;
+           with 3 they differ from 0, 1 and 2.
 faults     each planted fault fails at least one of these, and an unchanged copy passes them all.
 
 Not covered: the option a wrong idea lands on under MISVAR, and FRAG (both off by default): no fault planted there is caught.
-`divisors` checks the divisor under 1 only; 2 goes through the same lines, and its value is checked by hand in reference and
-sites. What the switch does to any target or to the membership contrast is not read here
+`divisors` checks the readers' divisor under 1, and under 3 with a norm of 1, which must be the same; practice and composite
+questions under 1 only. 2 goes through the same lines, and its values are checked by hand in reference and sites. Lessons and
+the day's growth are checked under 3 as well. Under 3: no world is grown through a summer or a second cycle with it on here (the step and the restart are checked on
+the clock, one school day and one new_cycle), and how well the stored norm follows a cohort is not a test (fit_norm.py gap). What the switch does to any target or to the membership contrast is not read here
 (experiments/known-reference/preregistration.md). Whether learners know skills this way is not tested here.
 
     python3 checks/test_known_reference.py
 """
 import copy
+import json
+import math
 import os
+import subprocess
 import sys
 import types
 from pathlib import Path
@@ -78,6 +91,13 @@ KINDS = {"A": (1., .75, 1.25),
 WANT = {0: dict(A=.6496478727151707, B=.8259797071790285, C=.6165990556121483, D=.6008654181048222),
         1: dict(A=.775, B=.9334009443878517, C=.6810163257753438, D=.6165990556121483),
         2: dict(A=.6102689162493257, B=.6546367141059101, C=.6050170634960479, D=.6017776463297507)}
+# 3: the norm planted at NORM_START 1.25, NORM_RISE .01, NORM_SUMMER .5 for every skill; plant() is at school day 5, before
+#    the summer: c = 1.25 + .01 x 5 = 1.3.
+#    share = level / (own x 1.3)              A .75 / 1.3            B 2 / 2.6            C .65 / 1.3 = .5      D 2 / 5.2
+SHARE_3 = dict(A=.75 / 1.3, B=2 / 2.6, C=.5, D=2 / 5.2)
+WANT[3] = {c: .6 + .35 / (1 + math.exp(-12 * (v - .75))) for c, v in SHARE_3.items()}  # A .6389.., B .8442.., C .6165.., D .6043..
+NORM_1 = dict(NORM_START=(1.,) * 48, NORM_RISE=(0.,) * 48, NORM_SUMMER=(0.,) * 48)  # a norm of 1: 3 must then be 1, byte for byte
+NORM3 = dict(NORM_START=(1.25,) * 48, NORM_RISE=(.01,) * 48, NORM_SUMMER=(.5,) * 48)
 # One learner's other skills raised by 40%: that learner's limit goes from own + (limit - own) to own + 1.4 (limit - own).
 #    0: share = level / the new limit         A .75 / 1.35           B 2 / 2.7            C .65 / 1.42          D 2 / 9.6
 RAISED_0 = dict(A=.6309398870224704, B=.7652877677309203, C=.610189382052626, D=.6005254137898579)
@@ -86,7 +106,9 @@ OTHER_A_2 = .6102266108894246
 
 
 def put(M, **const):
-    for k, v in (SETTINGS | dict(N_LEARNERS=N) | const).items():
+    """The settings, and the module's own norm vectors unless a call plants others (NORM3)."""
+    real = M.__dict__.setdefault("_norm_as_stored", {k: getattr(M, k) for k in NORM3 if hasattr(M, k)})
+    for k, v in (SETTINGS | dict(N_LEARNERS=N) | real | const).items():
         assert hasattr(M, k), k
         setattr(M, k, v)
 
@@ -169,7 +191,7 @@ def reference(M):
     # skill 0: 1 x (3 + 5) / (2 + 3),  2 x (2 + 5) / (1 + 3),  3 x (2 + 3) / (1 + 2)
     # skill 1: 2 x (5 + 6) / (2 + 4),  2 x (3 + 6) / (2 + 4),  4 x (3 + 5) / (2 + 2)
     np.testing.assert_allclose(M.known_ref(w, L), [[1.6, 11 / 3], [3.5, 3.], [5., 8.]], rtol=0, atol=1e-14)
-    for bad, v, arg in ((ValueError, 2, L[:1]), (ValueError, 3, L), (ValueError, -1, L)):
+    for bad, v, arg in ((ValueError, 2, L[:1]), (ValueError, 4, L), (ValueError, -1, L)):
         put(M, KNOWN_REF=v)
         try:
             M.known_ref(w, arg)
@@ -181,8 +203,8 @@ def reference(M):
 
 def sites(M):
     for name, q, order in PLACES:
-        for v in (0, 1, 2):
-            put(M, KNOWN_REF=v)
+        for v in (0, 1, 2, 3):
+            put(M, KNOWN_REF=v, **(NORM3 if v == 3 else {}))
             d, k = place(M, name, q)
             w = plant(M, k, order)
             want = [WANT[v][c] for c in kinds(order)]
@@ -190,7 +212,7 @@ def sites(M):
                 same(got, np.full(N, .6) if site == "composite" else want, f"{name} KNOWN_REF {v} {site}")
             # the elements the skill poses: none once the share is past .75 (kind B under 1: share 1), else 1 + 3 (1 - share)
             share = {0: dict(A=.6, B=.8, C=.5, D=.25), 1: dict(A=.75, B=1., C=.65, D=.5),
-                     2: dict(A=.4584139264990328, B=.609375, C=.3974458204334366, D=.3102040816326531)}[v]
+                     2: dict(A=.4584139264990328, B=.609375, C=.3974458204334366, D=.3102040816326531), 3: SHARE_3}[v]
             un = np.array([0. if share[c] > .75 else 1 + 3 * (1 - share[c]) for c in kinds(order)])
             _, n_un, n_auto, _ = M.elements(w, IDX, np.full(N, k), np.full(N, -1), w.limit())
             np.testing.assert_allclose(n_un, un, rtol=0, atol=1e-13, err_msg=f"{name} KNOWN_REF {v} elements")
@@ -216,7 +238,7 @@ def sites(M):
     put(M)
 
 
-def neighbour(M, values=(1, 2)):
+def neighbour(M, values=(1, 2, 3)):
     """One learner's other skills raised: on, nothing about this skill moves for that learner."""
     for name, q, order in PLACES:
         d, k = place(M, name, q)
@@ -302,7 +324,7 @@ def reads(M, w, d, k, item):
     return out
 
 
-def real_world(M, values=(1, 2), w=None):
+def real_world(M, values=(1, 2, 3), w=None):
     """An unplanted world: with one learner's other skills raised, that learner's reads on this skill are the same."""
     put(M)
     w = grown(M) if w is None else w
@@ -335,7 +357,7 @@ def gains(M):
     """The room to grow keeps L. Kind B is at its own limit (share 1 under 1) and at .8 of L: practice still raises it. A learner
     put at L gains nothing, on or off. (The day's growth, lessons, discussion and composite questions: `divisors`.)"""
     d, k = place(M, "MATHS", 0)
-    for v in (0, 1, 2):
+    for v in (0, 1, 2, 3):
         put(M, KNOWN_REF=v)
         w = plant(M, k, "ABCD")
         b = IDX[1::4]
@@ -349,6 +371,115 @@ def gains(M):
         M.attempt(x, IDX, d, np.full(N, k), np.full(N, -1), log=False, help_ok=False)
         assert (x.theta[:, k] == at).all(), f"KNOWN_REF {v}: a learner at L gained from practice"
     put(M)
+
+
+def refused(call, what):
+    try:
+        call()
+    except ValueError:
+        return
+    raise AssertionError(f"{what} is not refused")
+
+
+def norm(M):
+    """KNOWN_REF 3's norm on planted constants, two skills a hand can follow (the other 46 are 1):
+         skill 0: start 1.1, rise .001 a day, summer .05      skill 1: start 1.2, rise .002, summer .1
+       day 100, before the summer (the clock at calendar day 137):   1.1 + .1 = 1.2            1.2 + .2 = 1.4
+       day 180, the clock at 249 (a sitting before the break):       1.1 + .18 = 1.28          1.2 + .36 = 1.56
+       day 180, the clock at 336 (the break applied):                1.28 - .05 = 1.23         1.56 - .1 = 1.46
+       day 200, the clock at 364:                                    1.1 + .2 - .05 = 1.25     1.2 + .4 - .1 = 1.5
+       day 300, the clock at 504, also in a second cycle:            1.1 + .3 - .05 = 1.35     1.2 + .6 - .1 = 1.7
+     reference = own limit x norm: own 2 and 3 at day 200 give 2.5 and 4.5."""
+    planted = dict(NORM_START=(1.1, 1.2) + (1.,) * 46, NORM_RISE=(.001, .002) + (0.,) * 46, NORM_SUMMER=(.05, .1) + (0.,) * 46)
+    put(M, KNOWN_REF=3, **planted)
+    assert M.calendar(M.SUMMER_AT) == 336 and M.calendar(179) == 249 and M.calendar(99) == 137 and M.calendar(200) == 364
+    own = np.ones((3, 48))
+    own[:, 0], own[:, 1] = 2., 3.
+    for day, clock, want in ((0, 0, (1.1, 1.2)), (100, 137, (1.2, 1.4)), (180, 249, (1.28, 1.56)), (180, 335, (1.28, 1.56)),
+                             (180, 336, (1.23, 1.46)), (200, 364, (1.25, 1.5)), (300, 504, (1.35, 1.7))):
+        w = types.SimpleNamespace(k_tilde=own, day=day, decay_cal=clock, cycle=int(day == 300))
+        c = M.known_norm(w)
+        np.testing.assert_allclose(c[:2], want, rtol=0, atol=1e-14, err_msg=f"the norm at day {day}, clock {clock}")
+        assert (c[2:] == 1).all()
+        L = own * 7.  # the limit is not read
+        got = M.known_ref(w, L)
+        np.testing.assert_allclose(got[:, :2], np.outer(np.ones(3), (2 * want[0], 3 * want[1])), rtol=0, atol=1e-14)
+        assert np.array_equal(got, M.known_ref(w, L * 3)), "3 reads the limit it is handed"
+    np.testing.assert_allclose(M.known_ref(types.SimpleNamespace(k_tilde=own, day=200, decay_cal=364), own)[0, :2], (2.5, 4.5), rtol=0, atol=1e-14)
+    M.ABL_GROWTH_COUP = 1
+    try:
+        refused(lambda: M.known_ref(w, L), "KNOWN_REF 3 without growth coupling")
+    finally:
+        M.ABL_GROWTH_COUP = 0
+    # a real world, the stored vectors: the day that applies the break flips the step, the day before it does not; a new cycle restarts
+    put(M, KNOWN_REF=3)
+    fit = json.loads((ROOT / "experiments" / "fixed-reference" / "out" / "norm-fit.json").read_text())
+    for name in NORM3:
+        assert isinstance(getattr(M, name), tuple) and list(getattr(M, name)) == fit[name] and len(fit[name]) == 48, f"{name} is not the registered fit's"
+    a, r, u = (np.array(getattr(M, name)) for name in NORM3)
+    assert (a > 1).all() and (r > 0).all() and (u > 0).all()
+    w = M.build(0)
+    assert np.array_equal(M.known_norm(w), a) and np.array_equal(M.known_ref(w, w.limit()), w.k_tilde * a)
+    w.day, w.decay_cal = 179, M.calendar(178)
+    M.school_day(w)
+    assert w.day == 180 and np.array_equal(M.known_norm(w), a + r * 180), "the step is taken before the break"
+    M.school_day(w)
+    assert w.day == 181 and np.array_equal(M.known_norm(w), a + r * 181 - u), "the day that applies the break does not take the step"
+    M.start_adolescence(w, 0)
+    M.new_cycle(w)
+    assert w.day == 0 and np.array_equal(M.known_norm(w), a), "a new cycle does not restart the norm"
+    fresh = np.clip(w.theta / (w.k_tilde * a), 0, 1)
+    assert np.allclose(w.fam, fresh, rtol=1e-12, atol=0), "a new cycle's familiarity does not read the first day's norm"
+    put(M)
+
+
+def others(M):
+    """Nobody else's skills move a learner's reference under 3; under 2 they do. Every learner but the first four has the other
+    skills raised by 40% (their limits rise): under 3 no chance of anyone on this skill moves, exactly; the raised learners' own
+    chances do not move either (neighbour). Under 2 the first four learners' chances fall, and off they do not move."""
+    name, q, order = PLACES[0]
+    d, k = place(M, name, q)
+    moved = {}
+    for v in (0, 2, 3):
+        put(M, KNOWN_REF=v)
+        w = plant(M, k, order)
+        x = copy.deepcopy(w)
+        other = np.arange(x.theta.shape[1]) != k
+        x.theta[np.ix_(np.arange(4, N), other)] *= 1.4
+        assert (x.limit()[4:, k] > w.limit()[4:, k] * 1.03).all() and np.array_equal(x.limit()[:4], w.limit()[:4])
+        base, got = chances(M, w, d, k), chances(M, x, d, k)
+        moved[v] = {site: got[site] - base[site] for site in base if site != "composite"}
+        if v == 3:
+            assert np.array_equal(M.known_ref(x, x.limit()), M.known_ref(w, w.limit())), "3: the reference moved with the limits"
+            for site in base:
+                assert np.array_equal(got[site], base[site]), f"KNOWN_REF 3, {site}: the others' skills moved a chance"
+    for site in moved[2]:
+        assert (moved[2][site][:4] < -1e-4).all(), f"2, {site}: the cohort's limits did not lower the untouched learners' chances"
+        assert (moved[0][site][:4] == 0).all(), f"off, {site}: an untouched learner's chance moved"
+        assert (moved[0][site][4:] < 0).any(), "off, the raise moved nobody: the comparison is empty"
+    put(M)
+
+
+def before_3(M):
+    """1 and 2 are the code before 3 was added, byte for byte, on the worlds of `off`; 3 is none of 0, 1 and 2."""
+    old = BEFORE.get("3") or BEFORE.setdefault("3", {(v, start): run(before3(), start, KNOWN_REF=v) for v in (1, 2) for start in (0, 45)})
+    put(M)
+    for (v, start), was in old.items():
+        now = run(M, start, KNOWN_REF=v)
+        diff = [a for a in was if was[a] != now[a]]
+        assert was.keys() == now.keys() and not diff, f"KNOWN_REF {v}, from day {start}, differs from the code before 3 in: {diff[:8]}"
+    three = run(M, 45, KNOWN_REF=3)
+    assert three != before(45) and all(three != old[v, 45] for v in (1, 2)), "KNOWN_REF 3 is one of the other values: the comparison is empty"
+
+
+def before3():
+    """world.py as it was before the commit that added KNOWN_REF 3's norm (HEAD while that is not committed)."""
+    def git(*a):
+        return subprocess.check_output(["git", *a], cwd=ROOT, text=True)
+    add = git("log", "-S", "\nNORM_START = (", "--format=%H", "--", "model/world.py").split()
+    src = git("show", f"{add[-1] + '~1' if add else 'HEAD'}:model/world.py")
+    assert "NORM_START" not in src and "KNOWN_REF == 2" in src, "the code compared with is not the code just before 3"
+    return T.module("world_before_known_ref_3", src)
 
 
 def snap(w, ret=None):
@@ -377,7 +508,8 @@ def divisors(M):
 
     readers   calls that only read a level of knowing: under 1 everything they leave behind equals the release's without
               coupling, and differs from the release's with it (so the line was reached and L mattered there).
-    lessons   read the limit only: under 1 they equal the release with coupling, and differ from it without.
+    lessons   read the limit only: under 1 they equal the release with coupling, and differ from it without; under 3 they
+              equal the release with coupling too.
     talk      revise and discuss_pairs: who changes an answer and how far the fragment weakens follow k_tilde; the gain of a
               learner who took the right answer is G_PRACTICE x ROLE_GAIN_SOCIAL x (1 - theta / L), by hand.
     practice  attempts that teach: under 1, a skill's gain times (1 - theta / k_tilde) is the gain without coupling times
@@ -453,12 +585,14 @@ def divisors(M):
         on, bare, rel = go(call, 1, True, **more), go(call, 0, False, **more), go(call, 0, True, **more)
         assert not all_unlike(on, bare), f"{name}: under 1 it is not the release without coupling in {all_unlike(on, bare)[:6]}"
         assert all_unlike(on, rel), f"{name}: under 1 it is the release: the line was not reached, or L is k_tilde there"
+        assert not all_unlike(go(call, 3, True, **more, **NORM_1), on), f"{name}: under 3 with a norm of 1 it is not 1"
 
     for name, call in (("the day's lesson", lambda x, L: (setattr(x, "day", M.DAYS_PER_COMP), M.lessons(x))[1]),
                        ("a lesson on two skills", lambda x, L: M.lessons(x, IDX, [k, km]))):
         on, bare, rel = go(call, 1, True), go(call, 0, False), go(call, 0, True)
         assert not all_unlike(on, rel), f"{name}: under 1 it is not the release in {all_unlike(on, rel)[:6]}"
         assert "theta" in all_unlike(on, bare), f"{name}: the limit did not matter: the comparison is empty"
+        assert not all_unlike(go(call, 3, True), rel), f"{name}: under 3 it is not the release"
 
     gain = M.G_PRACTICE * M.ROLE_GAIN_SOCIAL * np.maximum(0, 1 - w.theta[:, km] / L0[:, km])
     for name, call in (("revise", lambda x, L: M.revise(x, T20(IDX), item_m, T20(y), T20(c), T20(~y), T20(oc))),
@@ -466,6 +600,7 @@ def divisors(M):
         (on,), (bare,), (rel,) = go(call, 1, True), go(call, 0, False), go(call, 0, True)
         assert unlike(on, bare) == ["theta"], f"{name}: under 1, {unlike(on, bare)} are not the release's without coupling"
         assert unlike(on, rel), f"{name}: under 1 it is the release"
+        assert not unlike(go(call, 3, True, **NORM_1)[0], on), f"{name}: under 3 with a norm of 1 it is not 1"
         up = on["theta"][:, km] != w.theta[:, km]
         assert up.sum() >= 3 and (on["theta"][:, np.arange(w.theta.shape[1]) != km] == w.theta[:, np.arange(w.theta.shape[1]) != km]).all()
         np.testing.assert_allclose(on["theta"][up, km], (w.theta[:, km] + gain)[up], rtol=0, atol=1e-15, err_msg=name)
@@ -508,7 +643,7 @@ def divisors(M):
         assert some >= 10, f"{name}: too few gains to compare"
 
     # the day's growth, through school_day
-    for v in (1, 2):
+    for v in (1, 2, 3):
         put(M, KNOWN_REF=v)
         x, x0 = copy.deepcopy(w), copy.deepcopy(w)
         r_int = M.R_INTRINSIC
@@ -523,7 +658,7 @@ def divisors(M):
         want = x0.theta + r_int * x0.theta * np.maximum(0, 1 - x0.theta / Lx)
         np.testing.assert_allclose(x.theta, want, rtol=0, atol=1e-15, err_msg=f"KNOWN_REF {v}: the day's growth is not toward L")
         past = (x0.theta >= known_ref_of(M, x0)) & (x0.theta < Lx)
-        assert past.sum() >= (20, 1)[v - 1] and (x.theta[past] > x0.theta[past]).all(), f"KNOWN_REF {v}: no learner past the reference grew ({past.sum()})"
+        assert past.sum() >= (20, 1, 1)[v - 1] and (x.theta[past] > x0.theta[past]).all(), f"KNOWN_REF {v}: no learner past the reference grew ({past.sum()})"
     put(M)
 
 
@@ -539,7 +674,7 @@ def copies(M):
     w = grown(M, days=12)
     ks = [int(M.comp(M.MATHS, q)) for q in range(2)]
     seen = []
-    for v in (0, 1, 2):
+    for v in (0, 1, 2, 3):
         put(M, KNOWN_REF=v)
         a = M.test_score(copy.deepcopy(w), M.MATHS, n_items=40, form=9101, comps=ks)
         b = workarounds.test_score_form_reference(M, copy.deepcopy(w), M.MATHS, ks)
@@ -549,7 +684,7 @@ def copies(M):
         lvl = (w.theta / M.known_ref(w, w.limit()))[:, m0:m0 + M.PER_DOMAIN].mean(1)
         got = evaluate.group_masks(M, w, "all")
         assert np.array_equal(got["t1"], lvl <= np.quantile(lvl, 1 / 3)) and np.array_equal(got["t3"], lvl > np.quantile(lvl, 2 / 3))
-    assert not np.array_equal(seen[0], seen[1]) and not np.array_equal(seen[0], seen[2]), "the reference did not matter"
+    assert not any(np.array_equal(seen[0], seen[v]) for v in (1, 2, 3)), "the reference did not matter"
     x = copy.deepcopy(w)  # thirteen learners' other subjects tripled: their maths limits rise, their maths levels do not
     x.theta[:13, m0 + M.PER_DOMAIN:] *= 3
     put(M)
@@ -622,7 +757,7 @@ def after(anchor, line):
     return [(src[i:j], src[i:j - len(line)], 1)]
 
 
-TESTS = [reference, sites, neighbour, neighbour_off, gains, divisors, copies, real_world_off, off, neutral]
+TESTS = [reference, norm, sites, neighbour, neighbour_off, others, gains, divisors, copies, real_world_off, off, before_3, neutral]
 KN = "    if KNOWN_REF:\n        kn = known(kn_at(idx, k_c)) * is_short\n"
 SCORE = "    if KNOWN_REF:\n        Lk = np.take_along_axis(known_ref(w, w.limit()), k, 1)\n"
 PROBE = "    L = known_ref(w, L)  # KNOWN_REF: a probe reads L as a level of knowing only\n"
@@ -637,6 +772,21 @@ FAULTS = {
     "2 adds the learner's own limit": [(OTHERS, "((L.sum(0) + L) / (w.k_tilde.sum(0) - w.k_tilde))", 1)],
     "2 scales the limit, not the own limit": [("        return w.k_tilde * " + OTHERS, "        return L * " + OTHERS, 1)],
     "2 swaps the two sums": [(OTHERS, "(_others_sum(w.k_tilde) / _others_sum(L))", 1)],
+    # 3
+    "3 scales the limit, not the own limit": [("        return w.k_tilde * known_norm(w)\n", "        return L * known_norm(w)\n", 1)],
+    "3 divides the own limit by the norm": [("        return w.k_tilde * known_norm(w)\n", "        return w.k_tilde / known_norm(w)\n", 1)],
+    "3 reads the live cohort": [("        return w.k_tilde * known_norm(w)\n", "        return w.k_tilde * (L.sum(0) / w.k_tilde.sum(0))\n", 1)],
+    "3 reads the other learners, as 2": [("        return w.k_tilde * known_norm(w)\n", "        return w.k_tilde * " + OTHERS + "\n", 1)],
+    "3 is the own limit, as 1": [("        return w.k_tilde * known_norm(w)\n", "        return w.k_tilde\n", 1)],
+    "3's norm does not rise with the day": [("np.array(NORM_RISE) * w.day", "np.array(NORM_RISE) * 0", 1)],
+    "3's norm rises with the calendar day": [("np.array(NORM_RISE) * w.day", "np.array(NORM_RISE) * calendar(w.day)", 1)],
+    "3's summer step is added": [("- np.array(NORM_SUMMER) * after", "+ np.array(NORM_SUMMER) * after", 1)],
+    "3's summer step reads the day, not the clock": [("    after = w.decay_cal >= calendar(SUMMER_AT)\n", "    after = w.day >= SUMMER_AT\n", 1)],
+    "3's summer step waits a day": [("    after = w.decay_cal >= calendar(SUMMER_AT)\n", "    after = w.decay_cal > calendar(SUMMER_AT)\n", 1)],
+    "3's summer step is never taken": [("    after = w.decay_cal >= calendar(SUMMER_AT)\n", "    after = False\n", 1)],
+    "3 runs without growth coupling": [("        if ABL_GROWTH_COUP:\n            raise ValueError(\"KNOWN_REF 3", "        if False:\n            raise ValueError(\"KNOWN_REF 3", 1)],
+    "a norm constant is not the fitted one": [("NORM_START = (1.09556,", "NORM_START = (1.09557,", 1)],
+    "a summer constant is not the fitted one": [("NORM_SUMMER = (0.0414584,", "NORM_SUMMER = (0.0414585,", 1)],
     "the default is not the limit": [("    if not KNOWN_REF:\n        return L\n", "    if not KNOWN_REF:\n        return L * 1.0000001\n", 1)],
     "any value but 2 reads the own limit": [("    if KNOWN_REF == 1:\n        return w.k_tilde\n", "    if KNOWN_REF != 2:\n        return w.k_tilde\n", 1)],
     "attempt's known state keeps the limit": [(KN, "", 1)],
@@ -671,6 +821,9 @@ FAULTS = {
         "def _discussion_learning(", "    if KNOWN_REF:  # the gain above kept L; how far the fragment weakens reads the level of knowing\n        frac = known_frac\n"),
     "make_friends keeps the limit": after("def make_friends(", ATTAIN),
     "the next cycle's start keeps the limit": after("def new_cycle(", ATTAIN),
+    "the next cycle's familiarity reads the last day's norm": [
+        ("    w.day, w.decay_cal = 0, 0  # before the familiarity: KNOWN_REF 3 reads the norm of the new cycle's first day\n", "", 1),
+        ("    w.cycle += 1\n", "    w.day, w.decay_cal = 0, 0\n    w.cycle += 1\n", 1)],
     "the next cycle's familiarity keeps the limit": after(
         "def new_cycle(", "    if KNOWN_REF:\n        w.fam = np.clip(w.theta / known_ref(w, w.limit()), 0, 1)\n"),
     "middle-school classes keep the limit": after("def to_middle_school(", ATTAIN),
@@ -695,6 +848,19 @@ FAULTS = {
          "        gain = G_LESSON * rate(w)[:, None] * prep * np.maximum(0, 1 - w.theta[:, ks] / known_ref(w, L)[:, ks])\n", 1)],
     "a lesson on named skills grows toward the reference": [
         ("prep * np.maximum(0, 1 - th / Li)\n", "prep * np.maximum(0, 1 - th / known_ref(w, L)[np.ix_(idx, ks)])\n", 1)],
+    "3's step is taken in the first cycle only": [("    after = w.decay_cal >= calendar(SUMMER_AT)\n",
+                                                    "    after = w.decay_cal >= calendar(SUMMER_AT) and w.cycle == 0\n", 1)],
+    "3's norm stops rising at day 270": [("np.array(NORM_RISE) * w.day", "np.array(NORM_RISE) * min(w.day, 270)", 1)],
+    "starting familiarity keeps the limit, under 3 only": [
+        ("    if KNOWN_REF:\n        w.fam = np.clip(theta / known_ref", "    if KNOWN_REF in (1, 2):\n        w.fam = np.clip(theta / known_ref", 1)],
+    "revise keeps the limit, under 3 only": [
+        ("    if KNOWN_REF:\n        own = ", "    if KNOWN_REF in (1, 2):\n        own = ", 1)],
+    "a lesson grows toward the reference, under 3 only": [
+        ("        gain = G_LESSON * rate(w)[:, None] * prep * np.maximum(0, 1 - w.theta[:, ks] / L[:, ks])\n",
+         "        gain = G_LESSON * rate(w)[:, None] * prep * np.maximum(0, 1 - w.theta[:, ks] / (known_ref(w, L) if KNOWN_REF == 3 else L)[:, ks])\n", 1)],
+    "the day's growth is toward the reference, under 3 only": [
+        ("    w.theta += R_INTRINSIC * w.theta * np.maximum(0, 1 - w.theta / L)\n",
+         "    w.theta += R_INTRINSIC * w.theta * np.maximum(0, 1 - w.theta / (known_ref(w, L) if KNOWN_REF == 3 else L))\n", 1)],
     "the day's growth is toward the reference": [
         ("    w.theta += R_INTRINSIC * w.theta * np.maximum(0, 1 - w.theta / L)\n",
          "    w.theta += R_INTRINSIC * w.theta * np.maximum(0, 1 - w.theta / known_ref(w, L))\n", 1)],
@@ -724,10 +890,10 @@ def test_all():
 def test_faults():
     """Each fault fails a test (the first that does is named; the quick ones are tried first), and an unchanged copy fails none."""
     assert not T.catches(TESTS, T.planted("unchanged")), "the unchanged copy fails"
-    quick = [t for t in TESTS if t not in (real_world_off, off, neutral)]
+    quick = [t for t in TESTS if t not in (real_world_off, off, before_3, neutral)]
     for name, swaps in FAULTS.items():
         M = T.planted(name, *swaps)
-        by = next((t.__name__ for t in quick + [real_world_off, off] if T.catches([t], M)), None)  # not neutral: see the top
+        by = next((t.__name__ for t in quick + [real_world_off, off, before_3] if T.catches([t], M)), None)  # not neutral: see the top
         assert by, f"no test catches: {name}"
         print(f"  {name}: {by}")
 
@@ -736,5 +902,5 @@ if __name__ == "__main__":
     test_settings()
     test_all()
     test_faults()
-    print(f"KNOWN REFERENCE: PASS (off = the code before; no change without growth coupling; hand values at the sites; the divisor at every line; "
+    print(f"KNOWN REFERENCE: PASS (off = the code before; 1 and 2 = the code before 3; the norm by hand; nobody else moves a reference under 3; no change without growth coupling; hand values at the sites; the divisor at every line; "
           f"a neighbour moves nothing with it on and does with it off; gains keep the limit; {len(FAULTS)} faults, each caught)")

@@ -1,0 +1,6 @@
+{
+ "trial selfcheck": true,
+ "trial test_stats": true,
+ "leave rule floor": true,
+ "runner reproduces COUPLED seed 0": true
+}

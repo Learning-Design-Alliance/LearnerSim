@@ -59,6 +59,7 @@ functions:
   judged: helper
   known: known-state
   known_ref: known-state
+  known_norm: known-state
   _others_sum: known-state
   lab_retained: memory-forgetting
   _lesson_targeted: hub
@@ -893,10 +894,12 @@ constants:
     - calendar
     - decay_to (dead)
     - init_absence (dead)
+    - known_norm (dead)
     - school_day
     - v8f_value_update
     channels:
       _ic_extend: the interference clock's term/summer ratio (MEM_INTF, off)
+      known_norm: KNOWN_REF 3's norm (off) takes its summer step once the state's clock has passed the break
       decay_to: decay_to locates the break to apply summer uses (SUMMER_USE, off)
       v8f_value_update: v8f's 12-week summer step for the value state (off)
       init_absence: absences are drawn per half of the school year, split at the summer break (D0037)
@@ -3045,7 +3048,8 @@ constants:
   KNOWN_REF:
     owner: known-state
     reason: 'a rival reference for the known state (off): what theta is divided by where knowing is read, k_tilde (1) or
-      k_tilde scaled to the other learners'' mean limit (2) in place of L; gains keep L; byte-identical off (checks/test_known_reference.py)'
+      k_tilde scaled to the other learners'' mean limit (2) or k_tilde times a stored norm for the grade (3, known_norm) in place
+      of L; gains keep L; byte-identical off (checks/test_known_reference.py)'
     read_in:
     - _discussion_learning
     - attempt
@@ -3066,6 +3070,22 @@ constants:
       reason: the reason a learner can give for a right answer is a level of knowing
       revise: how firmly a learner holds an answer reads a level of knowing
       rich_score: which elements of a rich task are automated reads levels of knowing
+  NORM_START:
+    owner: known-state
+    reason: 'KNOWN_REF 3''s norm (off): the usual limit over the own limit at the start of a cycle, one value a skill; fitted
+      (experiments/fixed-reference)'
+    read_in:
+    - known_norm (dead)
+  NORM_RISE:
+    owner: known-state
+    reason: 'KNOWN_REF 3''s norm (off): its rise per school day, one value a skill; fitted (experiments/fixed-reference)'
+    read_in:
+    - known_norm (dead)
+  NORM_SUMMER:
+    owner: known-state
+    reason: 'KNOWN_REF 3''s norm (off): what the summer takes off, one value a skill; fitted (experiments/fixed-reference)'
+    read_in:
+    - known_norm (dead)
   USE_ELIM:
     owner: option-elimination
     read_in:
@@ -3290,6 +3310,9 @@ constants:
     read_in:
     - World.below_limit
     - World.limit
+    - known_ref (dead)
+    channels:
+      known_ref: KNOWN_REF 3 (off) is refused without growth coupling, where its norm would be wrong
   ABL_ANCHOR:
     owner: lesson-attachment
     path: anchor dependence

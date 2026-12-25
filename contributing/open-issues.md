@@ -7,7 +7,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | kind | rows | issue template |
 |---|---:|---|
 | [Help a mechanism climb a rung](#mechanism-rung) | 31 | per rung (`rung-c*.yml`) |
-| [Source a constant](#unsourced-constant) | 271 | `add-source.yml` |
+| [Source a constant](#unsourced-constant) | 274 | `add-source.yml` |
 | [Fill a target's estimand (T1)](#target-estimand) | 25 | `add-source.yml` |
 | [Give a target a fingerprint](#target-fingerprint) | 75 | `rung-c4-data-test.yml` |
 | [Confirm a target's age match](#target-age) | 0 | `add-source.yml` |
@@ -15,7 +15,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | [Run an experiment that separates a rival](#experiment) | 21 | `experiment.yml` |
 | [New targets waiting for data](#maintenance) | 2 | none |
 
-485 rows in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
+488 rows in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
 
 ## Help a mechanism climb a rung
 
@@ -328,6 +328,9 @@ The constants the model's results lean on most come first.
 | `MEM_INTF` | int(os.environ.get("MEM_INTF", "0")) | 984 | judgement | memory rival switch R3 (interference clock): decay time per calendar day (1 + INTF_WG g/gbar_d)/m instead of 1 | Any published measure of it (its range is a judgement) |  |
 | `MEM_SAV` | int(os.environ.get("MEM_SAV", "0")) | 982 | judgement | memory rival switch R2 (storage/retrieval savings): gains below the old peak multiplied by 1 + SAV_K S/L, S the realised gains (never decays) | Any published measure of it (its range is a judgement) |  |
 | `MN_A` | 1.0 |  | judgement | how much anchor a mnemonic adds in the chance that a lesson item is rescued | Any published measure of it (its range is a judgement) |  |
+| `NORM_RISE` | [0.00159569, 0.0014941, 0.00153157, 0.00159272, 0.00166804, 0.00157959, 0.00153… |  | fitted | KNOWN_REF 3's norm: the rise of the usual limit over the own limit per school day of the cycle, for each skill | Any published measure of it (its range is a judgement) |  |
+| `NORM_START` | [1.09556, 1.11952, 1.13229, 1.13682, 1.13751, 1.14549, 1.14918, 1.14256, 1.1003… |  | fitted | KNOWN_REF 3's norm at the start of a two-grade cycle: how far a usual learner's limit L stands above the own limit k_tilde, as a ratio, for each skill | Any published measure of it (its range is a judgement) |  |
+| `NORM_SUMMER` | [0.0414584, 0.0314484, 0.0398064, 0.0637468, 0.0849881, 0.056323, 0.0412274, 0.… |  | fitted | KNOWN_REF 3's norm: what the summer break takes off the usual limit over the own limit, for each skill; applied once the world's state has been through the break (w.decay_cal) | Any published measure of it (its range is a judgement) |  |
 | `PRAC_M` | 4 |  | judgement | PRAC_SEL: the number of items nearest the target among which one is drawn (keeps item variety) | Any published measure of it (its range is a judgement) |  |
 | `PRAC_NOISE` | 0.5 |  | judgement | PRAC_SEL: SD (logit) of the teacher's error in estimating a learner's ability, own random stream | Any published measure of it (its range is a judgement) |  |
 | `PREREQ_P2_MIN` | 0.5 |  | judgement | the share of a component's largest prerequisite weight that a link needs to count as a direct prerequisite (form 2) | Any published measure of it (its range is a judgement) |  |
@@ -499,7 +502,7 @@ None open.
 | known-state/logistic-only | not built | a logistic response with no known state | masters' errors are spread, not slips (K49) |  |
 | known-state/bkt-slip | not built | a BKT slip fitted per skill | slip rates vary by skill | [#323](https://github.com/Learning-Design-Alliance/LearnerSim/issues/323) |
 | known-state/per-person-slip | not built | a known state whose slip differs by learner (Corbett & Anderson 1995 as recorded in SL1_err: slip varies persistently across students); specified with logit slip ~ N(logit SLIP, omega^2) independent of level, slip SD >= .02 (omega >= .43) (C1 revision, rounds 11-14) | a learner-specific slip |  |
-| known-state/own-reference | switch built | knowing a skill does not depend on the neighbouring skills: the known state, and every other read of a level of knowing, takes theta over a reference the learner's other skills cannot move (1: k_tilde; 2: k_tilde times the other learners' summed L over their summed k_tilde), where the form takes th… | practice on a linked skill, with this skill untouched, lowers the chance of a right answer on this skill in the form (up to -.044 for L up 10%; experiments/coupling-membership-trial) and leaves it unchanged under the rival; near transfer in the registry's K55 sources is zero or positive |  |
+| known-state/own-reference | switch built | knowing a skill does not depend on the neighbouring skills: the known state, and every other read of a level of knowing, takes theta over a reference the learner's other skills cannot move (1: k_tilde; 2: k_tilde times the other learners' summed L over their summed k_tilde; 3: k_tilde times a store… | practice on a linked skill, with this skill untouched, lowers the chance of a right answer on this skill in the form (up to -.044 for L up 10%; experiments/coupling-membership-trial) and leaves it unchanged under the rival; near transfer in the registry's K55 sources is zero or positive |  |
 | familiarity-recognition/single-process | not built | one strength signal for recall and recognition (K3), read through format-specific logistic response functions with their own slopes and thresholds (one-dimensional IRT), so logit P_MC = alpha + beta logit P_CR for every learner and time (C1 draft, out/audit/c1-drafts-2026-11-06/familiarity-recognit… | no recognition advantage beyond strength | [#325](https://github.com/Learning-Design-Alliance/LearnerSim/issues/325) |
 | option-elimination/ordered-partial-knowledge | not built | options ordered by level (naive -> partial -> correct; Sadler 1998, Herrmann-Abell & DeBoer 2011-16, K45 DC5, K51 verdict iii): on an item whose keyed misconception is partial-level, the bottom third's errors go mainly to an earlier, naive option (proposed in the C1 draft) | on most partial-key items the bottom third's modal wrong option is non-target; the form gives the lure the lead in every band |  |
 | goals-behaviour/value-common-cause | not built | value drives both goals and behaviours (g2-gaming item) | goal-behaviour r vanishes given value |  |

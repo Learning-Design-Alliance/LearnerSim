@@ -6166,6 +6166,69 @@
    "would_source": "Any published measure of it (its range is a judgement)"
   },
   {
+   "id": "unsourced-constant/NORM_RISE",
+   "kind": "unsourced-constant",
+   "title": "Source NORM_RISE (fitted)",
+   "labels": [
+    "kind:source",
+    "kind:unsourced-constant"
+   ],
+   "template": "add-source.yml",
+   "entry": {
+    "file": "model/constants.yaml",
+    "id": "NORM_RISE"
+   },
+   "role": "fitted",
+   "value": "[0.00159569, 0.0014941, 0.00153157, 0.00159272, 0.00166804, 0.00157959, 0.00153…",
+   "drives": 0,
+   "load_bearing": false,
+   "used_as": "KNOWN_REF 3's norm: the rise of the usual limit over the own limit per school day of the cycle, for each skill",
+   "line": null,
+   "would_source": "Any published measure of it (its range is a judgement)"
+  },
+  {
+   "id": "unsourced-constant/NORM_START",
+   "kind": "unsourced-constant",
+   "title": "Source NORM_START (fitted)",
+   "labels": [
+    "kind:source",
+    "kind:unsourced-constant"
+   ],
+   "template": "add-source.yml",
+   "entry": {
+    "file": "model/constants.yaml",
+    "id": "NORM_START"
+   },
+   "role": "fitted",
+   "value": "[1.09556, 1.11952, 1.13229, 1.13682, 1.13751, 1.14549, 1.14918, 1.14256, 1.1003…",
+   "drives": 0,
+   "load_bearing": false,
+   "used_as": "KNOWN_REF 3's norm at the start of a two-grade cycle: how far a usual learner's limit L stands above the own limit k_tilde, as a ratio, for each skill",
+   "line": null,
+   "would_source": "Any published measure of it (its range is a judgement)"
+  },
+  {
+   "id": "unsourced-constant/NORM_SUMMER",
+   "kind": "unsourced-constant",
+   "title": "Source NORM_SUMMER (fitted)",
+   "labels": [
+    "kind:source",
+    "kind:unsourced-constant"
+   ],
+   "template": "add-source.yml",
+   "entry": {
+    "file": "model/constants.yaml",
+    "id": "NORM_SUMMER"
+   },
+   "role": "fitted",
+   "value": "[0.0414584, 0.0314484, 0.0398064, 0.0637468, 0.0849881, 0.056323, 0.0412274, 0.…",
+   "drives": 0,
+   "load_bearing": false,
+   "used_as": "KNOWN_REF 3's norm: what the summer break takes off the usual limit over the own limit, for each skill; applied once the world's state has been through the break (w.decay_cal)",
+   "line": null,
+   "would_source": "Any published measure of it (its range is a judgement)"
+  },
+  {
    "id": "unsourced-constant/PRAC_M",
    "kind": "unsourced-constant",
    "title": "Source PRAC_M (judgement)",
@@ -9018,8 +9081,8 @@
     "id": "known-state/own-reference"
    },
    "built": true,
-   "switch": "KNOWN_REF (0 off; 1 or 2). world.py known_ref; checks/test_known_reference.py. Not fitted, not registered",
-   "mechanism": "knowing a skill does not depend on the neighbouring skills: the known state, and every other read of a level of knowing, takes theta over a reference the learner's other skills cannot move (1: k_tilde; 2: k_tilde times the other learners' summed L over their summed k_tilde), where the form takes th…",
+   "switch": "KNOWN_REF (0 off; 1, 2 or 3). world.py known_ref, known_norm; checks/test_known_reference.py. 1 and 2 not fitted; 3 rea…",
+   "mechanism": "knowing a skill does not depend on the neighbouring skills: the known state, and every other read of a level of knowing, takes theta over a reference the learner's other skills cannot move (1: k_tilde; 2: k_tilde times the other learners' summed L over their summed k_tilde; 3: k_tilde times a store…",
    "prediction": "practice on a linked skill, with this skill untouched, lowers the chance of a right answer on this skill in the form (up to -.044 for L up 10%; experiments/coupling-membership-trial) and leaves it unchanged under the rival; near transfer in the registry's K55 sources is zero or positive"
   },
   {
