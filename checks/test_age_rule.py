@@ -23,6 +23,7 @@ AGE       day 90 is 9.0; day 270 of cycle 2 is 14.0. NO_AGE_INPUT 1 drops the cy
 CAPACITY  three learners on two days and in two cycles; NO_AGE_INPUT leaves it alone. The growth is CAP_GROWTH a school year of
           180 days: at 0 capacity is 3 + .8 b at every age, at .5 it grows twice as fast; the same under the learning-conditions
           branch (CARRY_KAPPA), which adds .8 x the conditions level.
+RICH      the rich task, the other reader of capacity, scores the same with growth as with ability raised to give the same capacity.
 PUBERTY   at 12: onsets 12, 12 -/+ .5 ln 3 and 13 give .5, .75, .25 and sigmoid(-2). Peer weight 1.5, 1.75, 1.25; at 15 it is
           x .85, at 22 it is 0. Before adolescence starts: 0 and 1.
 WEEK      four learners in two classes with friends, every number worked out beside it; a learner without friends; the untaught
@@ -35,7 +36,7 @@ CYCLE     attainment .1, .3, .5, .7 by quarters of the cohort: z -/+ 3 / sqrt 5 
           Practice history is cleared; ability, value, self-concept and friends carry.
 SCHOOL    eight learners, classes of three: one learner's noise lifts them a class. Warmth, autonomy and climate by hand.
 CARRIED   sequential attention across a new cycle. A learner with commonality .4 and discrimination .7 on a component: after the
-          cycle discrimination is 0 and commonality still .4, worth D2_B x .4 x 1 = .2 logits on that component's place in the
+          cycle discrimination is 0 and commonality still .4 (and so again after a second), worth D2_B x .4 x 1 = .2 logits on that component's place in the
           new curriculum (no neighbour similar). With D2_CYCLE_RESET 1 commonality is 0 for everyone and the term is 0. In
           the off run: D2_CYCLE_RESET 0 equals the code before the switch, 1 the code that always clears it.
 CALLED    the weekly rule runs once in a week's update, after value's and before belonging's, on class standing (0 where a subject was
@@ -52,17 +53,23 @@ OFF RUN   (40 learners; 6 school days, a new cycle, 6 more; V8_ADOL 1 where adol
           table reads the new year's age), and even then a new cycle starts each learner by last cycle's attainment (CARRY) on
           the next curriculum: nothing switches that off.
 SCRIPT    adolescence.py starts its cohort with V8_ADOL 1, so its first weekly update runs at the release settings; the same
-          cohort with V8_ADOL 0 is still refused.
+          cohort with V8_ADOL 0 is still refused. The whole command on cycles of 12 days: it passes the move to middle school and
+          prints its verdict, on the seed it is given; value is the stack's value plus the adolescence offset at every update.
 FAULTS    each fault planted in world.py's source fails at least one of the above; an unchanged copy passes them all.
 
-Not covered: the size of any constant (all 19 are judgement); the rest of adolescence.py (three cycles of 360 days: not run here);
-a run of one cycle read through the harness; other seeds and cohort sizes; age_precycles and the AGE_CYCLES path of build; the sleep table and
+Not covered: the size of any constant (all 19 are judgement); adolescence.py on its full
+cycles of 360 days, and whether its five checks hold; a run of one cycle read through the harness; other seeds and cohort sizes; age_precycles and the AGE_CYCLES path of build; the sleep table and
 the V8F_AF age terms that also read age(); COND_LEVEL; make_friends (test_peer_help_rule.py); whether learners develop this way.
 
     python3 checks/test_age_rule.py
 """
+import contextlib
+import io
+import json
 import os
 import sys
+import tempfile
+import warnings
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -332,6 +339,23 @@ def carried(M):
         assert not w.discrim.any()
         assert near(w.d2_r[3, 5], left) and near(w.d2_r[[0, 9], [1, 7]], [.1 * (1 - reset)] * 2) and w.d2_r.any() == (not reset)
         assert near(M.d2_eta(w, np.array([3, 0]), np.array([5, 1])), [.5 * left, .05 * (1 - reset)])
+        w.d2_r[3, 5] = .6
+        M.new_cycle(w)  # a second new cycle does the same
+        assert w.cycle == 2 and near(w.d2_r[3, 5], .6 * (1 - reset))
+
+
+def rich(M):
+    """The rich task reads the same capacity: growth of .5 for half a cycle (+ .5) equals no growth with b higher by .5 / .8."""
+    w = real(M)
+    w.day, w.theta = 180, .1 * w.limit()  # little is automatic: six components are more than anyone can hold
+    comps, start = [M.comp(d, q) for d in M.TAUGHT[:2] for q in range(3)], w.rng.bit_generator.state
+    out = []
+    for grow, more in ((.5, 0), (0, .5 / .8), (0, 0)):
+        M.CAP_GROWTH, w.b = grow, w.b + more
+        w.rng.bit_generator.state = start
+        out.append(np.array(M.rich_score(w, np.arange(N), comps, 0)))
+        w.b = w.b - more
+    assert near(out[0], out[1], 1e-9) and (out[0] > out[2]).all()
 
 
 class Stream:
@@ -385,7 +409,7 @@ def school(M):
     assert near(stream.asked[0][2], .0067820420) and w.cls.tolist() == [1, 0, 2, 2, 1, 0, 1, 0]
 
 
-CHECKS = (age, capacity, puberty, week, stacked, called, optimism, start, cycle, cleared, carried, school)
+CHECKS = (age, capacity, rich, puberty, week, stacked, called, optimism, start, cycle, cleared, carried, school)
 STUBBED = ("make_friends", "value_update", "weekly_adolescence", "weekly_belonging")
 
 
@@ -433,6 +457,7 @@ FAULTS = {
     "capacity, CAP_GROWTH not read": ("capacity", [(CAP, CAP.replace("CAP_GROWTH", "0.25"))]),
     "capacity, CAP_GROWTH not read under the conditions branch": ("capacity", [(CAP_COND, CAP_COND.replace("CAP_GROWTH", "0.25"))]),
     "capacity, CAP_GROWTH added, not a rate": ("capacity", [(CAP, CAP.replace("CAP_GROWTH * (self.day", "CAP_GROWTH + 0.25 * (self.day"))]),
+    "capacity, the rich task keeps its own .25": ("rich_score", [("w.capacity()[idx]", "(3.0 + 0.8 * w.b + 0.25 * (w.day + 360 * w.cycle) / 180)[idx]")]),
     "capacity, reads NO_AGE_INPUT": ("capacity", [(CAP, CAP.replace("360 * self.cycle", "(0 if NO_AGE_INPUT else 360 * self.cycle)"))]),
     "puberty, late onset is early": ("puberty", [(PUB, "1 / (1 + np.exp((age(w) - w.onset) / P_WIDTH))")]),
     "puberty, the width multiplies": ("puberty", [(PUB, "1 / (1 + np.exp(-(age(w) - w.onset) * P_WIDTH))")]),
@@ -691,6 +716,49 @@ def test_carried_run():
           f"{len(gap)} of {len(base)} entries differ ({', '.join(gap[:6])}); within one cycle nothing differs")
 
 
+def whole_script(A):
+    """The documented command on short cycles (12 days, summer at 6; 50 learners): it runs to its verdict through the move to
+    middle school at the start of the third cycle, on the seed it is given; at every weekly update value is the stack's value
+    plus the adolescence offset."""
+    names = ("N_LEARNERS", "V8_ADOL", "SCHOOL_DAYS", "SUMMER_AT", "build", "start_adolescence", "to_middle_school", "weekly_adolescence")
+    saved, seen = {k: getattr(W, k) for k in names}, []
+
+    def spy(name):
+        def call(w, *a):
+            r = saved[name](w, *a)
+            seen.append((name, a[0] if name in ("start_adolescence", "to_middle_school") else None, w.cycle, w.day, id(w)))
+            if name == "weekly_adolescence":
+                assert near(w.value, w.f_vbase + w.f_adol, 1e-9)
+            return r
+        return call
+
+    argv, file = sys.argv, A.__file__
+    try:
+        W.N_LEARNERS, W.SCHOOL_DAYS, W.SUMMER_AT = 50, 12, 6
+        for name in ("start_adolescence", "to_middle_school", "weekly_adolescence"):
+            setattr(W, name, spy(name))
+        W.build = lambda seed: (seen.append(("build", seed)), saved["build"](seed))[1]
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "out").mkdir()
+            A.__file__, sys.argv = str(Path(tmp) / "adolescence.py"), ["adolescence.py", "--seed", "3"]
+            with contextlib.redirect_stdout(io.StringIO()) as said, np.errstate(all="ignore"), warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                A.main()
+            out = json.loads((Path(tmp) / "out" / f"adolescence-{A.VERSION}-seed3.json").read_text())
+    finally:
+        sys.argv, A.__file__ = argv, file
+        for k, v in saved.items():
+            setattr(W, k, v)
+    assert said.getvalue().startswith("V7B: ") and out["V8_ADOL"] == 1 and out["seed"] == 3
+    assert seen[0] == ("build", 3) and seen[1][:4] == ("start_adolescence", 3, 0, 0)
+    move = [s for s in seen if s[0] == "to_middle_school"]
+    assert len(move) == 1 and move[0][1:4] == (3, 2, 0)
+    weeks = [s for s in seen if s[0] == "weekly_adolescence"]
+    third = {s[4] for s in weeks if s[2] == 2}
+    assert {s[2] for s in weeks} == {0, 1, 2} and len(third) == 2 and move[0][4] in third  # both tracks run on
+    assert out["stats"]["tsup_g8_k8_ms"][1] < out["stats"]["tsup_g8_k8_ms"][0]  # the new teachers are less warm
+
+
 def test_script():
     """adolescence.py's cohort runs its first weekly update at the release settings; the same cohort with V8_ADOL 0 is refused."""
     import adolescence as A
@@ -715,7 +783,8 @@ def test_script():
             raise AssertionError("the refusal is gone")
     finally:
         W.N_LEARNERS, W.V8_ADOL = saved
-    print("  adolescence.py: its cohort passes the first weekly update with V8_ADOL 1; with 0 the same cohort is refused")
+    whole_script(A)
+    print("  adolescence.py: its cohort passes the first weekly update with V8_ADOL 1; with 0 the same cohort is refused; on cycles of 12 days the whole command runs, through the move to middle school")
 
 
 if __name__ == "__main__":

@@ -6148,7 +6148,7 @@ mechanisms:
 
   - id: discussion-persuasion
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: knowledge growth and retention
       boundary_inputs:
@@ -6251,7 +6251,7 @@ mechanisms:
         tier: inferred
         basis: rests on literature at the strand level and 4 of 4 judgement or structural constants; no data test or held-out
           mapped target supports it
-      rung: C1
+      rung: C2
       rung_evidence:
       - rung: C0
         evidence:
@@ -6260,18 +6260,22 @@ mechanisms:
         evidence:
         - out/audit/c1-drafts-2026-11-06/discussion-persuasion.md
         - 'an earlier decision'
-      rung_blockers: 'C2: for a reviewer to decide. What was missing is now there: the switch ABL_DISCUSS, off by
-          default. With it a pair and a learner who meets a bare answer make their draws and keep their first answers,
-          and nothing is learned, also where a script calls the learning step by itself. A run with it equals, byte
-          for byte, the code without discussion (the three draws kept, the first answers returned, the learning step
-          empty), and differs from that code without the draws; with it off the run is that of the code before the
-          switch (checks/test_discussion_rule.py, one seed, 40 learners; 84 planted faults caught). No constant
+      - rung: C2
+        evidence:
+        - checks/test_discussion_rule.py
+      rung_blockers: 'C3: 4 of 4 constants are judgement, and what a right answer taken adds has no constant of its
+          own (it shares G_PRACTICE and ROLE_GAIN_SOCIAL with practice). C4: signatures 3.2 and 3.3 wait on an
+          item-stratified M1 and the re-specified M2 (Tudge 1986) being registered. C2 residual: C2 is claimed for
+          discussion as the harnesses run it; no school day and no evaluator design calls it. The off state is
+          no_discussion (ABL_DISCUSS 1): the draws are made, everyone keeps their first answer and nothing is learned.
+          A run with it equals, byte for byte, the code without discussion only when the three draws are left in; the
+          same holds inside the M1, M2, M3 and keep-right harnesses (40 and 100 learners, one seed each). No constant
           setting gives the null: with SWITCH_K, ARG and CO_CONSTRUCT at 0 a pair that disagrees still ends on one
-          answer at even odds. ARG 0, the confidence-only rival, equals the code without the reason terms;
-          CO_CONSTRUCT 0 does so only with its draw left in. No school day calls discussion, only the harnesses do
-          (patterns.py, pair_keep.py): they call these functions and keep no copy of the rule, and none was run with
-          the switch on. Signatures 3.2 and 3.3 wait on an item-stratified M1 and the re-specified M2 (Tudge 1986)
-          being registered'
+          answer. Under the off state no mixed pair settles, so M3_qw, M1_prevail_ratio, M1_asymmetry and M2_ratio
+          read 0 because nothing is counted: do not read those zeros as the right answer winning. M1_neither_gain
+          compares different classes, so it is not exactly 0 there. ARG 0, the confidence-only rival, equals the code
+          without the reason terms; CO_CONSTRUCT 0 does so only with its draw left in. KNOWN_REF is covered in
+          checks/test_known_reference.py, not in this mechanism''s off run'
       performance:
         held_out_targets: []
         passing: 0
@@ -6287,16 +6291,16 @@ mechanisms:
         level: target
         rival: mis-specified against Tudge (STATUS)
       next_step:
-        action: 'a reviewer reads the off-state evidence (checks/test_discussion_rule.py OFF, OFF RUN) and decides C2;
-            run the M1, M2 and M3 harness reads with ABL_DISCUSS 1 beside the default. Then register the stratified
-            M1 and the Tudge 1986 M2; read Trouche et al. 2014 Exp. 4''s rates (sizes 3.1 at school age)'
-        rung_it_reaches: C2
-        horizon: now
+        action: 'register the stratified M1 and the Tudge 1986 M2; read Trouche et al. 2014 Exp. 4''s rates (sizes 3.1
+            at school age); then a source or a pre-stated fitting rule for SWITCH_K, ARG, MIS_ARG and CO_CONSTRUCT
+            (C3)'
+        rung_it_reaches: C3
+        horizon: weeks
         needs_people: none
       focus_score: 0
       focus_inputs:
         influence: 4
-        distance_to_C5: 4
+        distance_to_C5: 3
         open_misses: 0
       inputs:
         ablations: []
@@ -6744,7 +6748,7 @@ mechanisms:
 
   - id: age-development
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: motivation, beliefs and behaviour
       boundary_inputs:
@@ -6860,7 +6864,7 @@ mechanisms:
         tier: insufficient
         basis: 'C0 on literature only (Cowan 2014, Demetriou 2011, K5); 19 of 19 constants judgement; no data test or held-out
           mapped target, and no target reads it (influence 0)'
-      rung: C1
+      rung: C2
       rung_evidence:
       - rung: C0
         evidence:
@@ -6870,23 +6874,27 @@ mechanisms:
       - rung: C1
         evidence:
         - 'out/audit/c1-drafts-2026-11-24/age-development.md'
-      rung_blockers: 'C2: for a reviewer to decide. What was missing is now there: capacity''s growth is the constant
-          CAP_GROWTH (.25, byte-identical to the literal it replaces), and a run at 0 equals, byte for byte, the code
-          with the growth term cut from World.capacity. In a run of one cycle, CAP_GROWTH 0 without adolescence
-          equals the code with the growth term and every adolescence line cut and everyone 8.5 years old throughout:
-          the registry''s null. Across cycles the null is not reached: NO_AGE_INPUT 1 is needed as well (the bedtime
-          table reads the new year''s age), and a new cycle still starts each learner by last cycle''s attainment
-          (CARRY), with no off state. The hand-worked cases cover every line of the equation; a run with
-          NO_AGE_INPUT 1 equals the code with the cycle cut out of age(), and a run that never starts adolescence
-          equals the code without the adolescence lines (all in checks/test_age_rule.py, 120 planted faults caught).
-          The comparisons are one seed, 40 learners, 12 school days. adolescence.py now sets V8_ADOL 1, so it runs at
-          the release settings (support counted once); its first weekly update is tested, its three cycles are not
-          run. C3: 19 of 19 constants judgement, no target reads the mechanism (influence 0). C4: S1 needs surveys
-          with a pubertal rating by school type, S2 self-concept at fixed standing across ages, S3 accuracy on
-          overloaded items at matched knowledge across ages (out/audit/c1-drafts-2026-11-24/age-development.md);
-          none registered. Their sizes need working out again on the shipped base: S2''s slope is -.032 a year under
-          V8E2, not -.08; S3''s is .175 at GAMMA_R .7, not .125; S1''s -.144 is the sum of the weekly pushes, of
-          which about -.067 is left after 36 weeks because value relaxes by RHO_VALUE a week'
+      - rung: C2
+        evidence:
+        - checks/test_age_rule.py
+        - checks/test_no_age_input.py
+      rung_blockers: 'C3: 19 of 19 constants are judgement, and no target reads the mechanism (influence 0). C4: S1
+          needs surveys with a pubertal rating by school type, S2 self-concept at fixed standing across ages, S3
+          accuracy on overloaded items at matched knowledge across ages
+          (out/audit/c1-drafts-2026-11-24/age-development.md); none registered. Their sizes need working out again on
+          the shipped base: S2''s slope is -.032 a year under V8E2, not -.08; S3''s is .175 at GAMMA_R .7, not .125;
+          S1''s -.144 is the sum of the weekly pushes, of which about -.067 is left after 36 weeks because value
+          relaxes by RHO_VALUE a week. C2 residual: C2 is claimed for a run of one cycle, which every release run is,
+          and for the adolescence terms once a run starts them. The off state is no_capacity_growth (CAP_GROWTH 0)
+          with adolescence not started: a run of one cycle with it equals, byte for byte, the code without the growth
+          term and the adolescence lines and with everyone 8.5 years old throughout. Across cycles there is no off
+          state for the whole equation: NO_AGE_INPUT 1 is needed as well (the bedtime table reads the new year''s
+          age), and a new cycle still starts each learner by last cycle''s attainment (CARRY). The move to middle
+          school acts only when a script calls it. The run comparisons are 40 learners, 12 school days, one seed.
+          adolescence.py sets V8_ADOL 1 and runs at the release settings; whether its five registered checks hold
+          there is not settled (one run of 100 learners met two of five). There value''s cohort mean moves with age
+          only through the weekly pushes, because the value stack is standardised each week: the optimism that fades
+          with age, which was set to give the decline, no longer reaches it'
       performance:
         held_out_targets: []
         passing: 0
@@ -6899,15 +6907,15 @@ mechanisms:
         from: harness reads (no ablation)
       suspected_causes: []
       next_step:
-        action: 'a reviewer reads the off-state evidence (checks/test_age_rule.py OFF RUN) and decides C2; then restate
-            the sizes of S1, S2 and S3 on the shipped base'
-        rung_it_reaches: C2
-        horizon: now
+        action: 'restate the sizes of S1, S2 and S3 on the shipped base; then a source or a pre-stated fitting rule
+            for CAP_GROWTH, the only constant of the mechanism that a release run reads (C3)'
+        rung_it_reaches: C3
+        horizon: weeks
         needs_people: none
       focus_score: 0
       focus_inputs:
         influence: 0
-        distance_to_C5: 4
+        distance_to_C5: 3
         open_misses: 0
       inputs:
         ablations: []

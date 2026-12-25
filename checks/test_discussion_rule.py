@@ -37,9 +37,12 @@ OFF RUN   a short whole run (40 learners, half of them fluent; 6 school days; tw
           the code without the joint answer only if its draw is still made. REFUTE_DISC 0 with MIS_PASS_DISC 0 equals the code with
           the misconception lines cut. What a right answer taken adds to the component has no constant of its own.
 FAULTS    each fault planted in world.py's source fails at least one of the above; an unchanged copy passes them all.
+HARNESS   the harnesses that hold discussions (patterns.py m1_m2_discussion and m3_central, pair_keep.py) with ABL_DISCUSS 1 equal
+          those on the code without discussion, in every statistic and every branch's state. No answer changes. Pairs that
+          disagree then do not settle, so M3_qw, M1_prevail_ratio, M1_asymmetry and M2_ratio read 0 because nothing is counted, not
+          because the right answer won; M1_prevail_share, M3_qw_settled and the keep-right rows are empty (NaN).
 
-Not covered: KNOWN_REF; the switch inside the harnesses (patterns.py m1_m2_discussion and m3_central, pair_keep.py: they call
-discuss_pairs and revise and keep no copy of the rule, but no harness was run with the switch on); other seeds and cohort sizes; the size of any constant (all four are judgement); how first answers and confidence arise (answer_short,
+Not covered: KNOWN_REF; other seeds and cohort sizes; the size of any constant (all four are judgement); how first answers and confidence arise (answer_short,
 judged); the harnesses' pairings (patterns.py, pair_keep.py); the isolation rig; whether children argue like this.
 
     python3 checks/test_discussion_rule.py
@@ -287,7 +290,7 @@ def off(M):
         got = M.revise(w, who, plain if item == "plain" else trap_q, first, c[who], ~first, np.full(4, .85))
         assert got.tolist() == first.tolist() and got.dtype == bool and got is not first and not w.rng.left
         assert changed(w, k, j, {}, {})
-        M._discussion_learning(w, who, k, trap_q, first, ~first)  # called by itself, as two diagnostic scripts do
+        M._discussion_learning(w, who, k, plain if item == "plain" else trap_q, first, ~first)  # called by itself, as two diagnostic scripts do
         assert changed(w, k, j, {}, {})
     M.ABL_DISCUSS = 0
     M._discussion_learning(w, who, k, trap_q, first, ~first)
@@ -564,8 +567,54 @@ def test_off_run():
     assert differ(run(((RPULL, RPULL.replace("ARG * own", "4.0 * own")),), ARG=0.0), run(NO_ARG)), "a place round ARG is not caught"
 
 
+def harness(edits=(), **const):
+    """The pattern harness's discussion readings (patterns.py m1_m2_discussion and m3_central, pair_keep.py keep_stats) on 100
+    learners after 20 school days: every statistic, and every array and stream position of every branch the harness made."""
+    M = source_variant("world", tuple(edits), "discharness")
+    for k, v in const.items():
+        setattr(M, k, v)
+    M.N_LEARNERS = 100
+    before = {k: sys.modules.get(k) for k in ("world", "patterns", "pair_keep")}
+    try:
+        sys.modules["world"] = M  # the harnesses import world by name
+        P = sys.modules["patterns"] = source_variant("patterns", (), "discharness")
+        K = source_variant("pair_keep", (), "discharness")
+    finally:
+        for k, v in before.items():
+            if v is None:
+                sys.modules.pop(k, None)
+            else:
+                sys.modules[k] = v
+    w = M.build(5)
+    for _ in range(20):
+        M.school_day(w)
+    branch, made = M.branch, []
+    M.branch = lambda x: (made.append(branch(x)), made[-1])[1]
+    out = {f"stat {k}": v for k, v in (P.m1_m2_discussion(w) | P.m3_central(w) | K.keep_stats(w)).items()}
+    assert len(made) == 6
+    for i, b in enumerate(made):
+        out |= {f"branch {i} {k}": v for k, v in state(b).items()}
+    return {k: repr(v) if k.startswith("stat ") else v for k, v in out.items()}
+
+
+def test_harness():
+    off, base = harness(ABL_DISCUSS=1), harness()
+    gap = differ(off, harness(NO_DISC))
+    assert not gap, f"in the harnesses ABL_DISCUSS 1 is not the code without discussion; they differ in {gap}"
+    assert not differ(base, harness(BEFORE)), "in the harnesses ABL_DISCUSS 0 is not the code before the switch"
+    still = ("M1_switch_rw", "M1_switch_wr", "M3_pairs", "M3_wrong_hub", "M3_right_hub", "M3_coconstruct", "M3_qw", "M1_prevail_ratio", "M2_ratio")
+    for k in still:  # nobody changes an answer
+        assert float(off[f"stat {k}"].removeprefix("np.float64(").rstrip(")")) == 0, k
+    assert sum(off[f"stat {k}"] != base[f"stat {k}"] for k in still) >= 7, "discussion did nothing in the harnesses: the comparison is empty"
+    for k in ("M1_prevail_share", "M3_qw_settled", "M3_keep_right"):  # no mixed pair settles: these are empty
+        assert "nan" in off[f"stat {k}"] and "nan" not in base[f"stat {k}"], k
+    print(f"  the harnesses (M1, M2, M3, pair_keep) with ABL_DISCUSS 1: equal to the code without discussion; no answer changes; "
+          f"against the default {len(differ(off, base))} of {len(base)} entries differ")
+
+
 if __name__ == "__main__":
     test_rules()
     test_faults()
     test_off_run()
+    test_harness()
     print(f"DISCUSSION RULE: PASS ({', '.join(c.__name__.upper() for c in CHECKS)}; {len(FAULTS)} faults, each caught; the off state runs)")
