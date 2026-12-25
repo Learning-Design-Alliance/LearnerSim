@@ -5,7 +5,7 @@ preregistration.md section 2.
     cd model && OMP_NUM_THREADS=1 python3 ../experiments/fixed-reference/fit_norm.py path SEED [N]   # one release world, 360 school days
     ... fit_norm.py fit        # NORM_START, NORM_RISE, NORM_SUMMER from seeds 14, 15, 17, 18 at 1,500 learners; out/norm-fit.json
     ... fit_norm.py gap [N] [SEED]   # under the current OVERRIDE: a cohort's live ratio against world.py's stored norm,
-                                     # over 360 school days and, after one new_cycle, 45 more
+                                     # over the 360 school days of the world build() returns
 
 The path is r[d, k] = summed L over summed k_tilde at the start of school day d (0..360), with the switch off. Paths
 are kept under cache/ (git ignores it). The first four paths were made by this code as a scratch file before the plan
@@ -78,26 +78,21 @@ def fit():
 
 
 def gap(n, seed):
-    """Under the OVERRIDE in the environment (switch off or on): the live cohort ratio against the stored norm."""
+    """Under the OVERRIDE in the environment (switch off or on): the live cohort ratio against the stored norm over the 360
+    school days of the world build() returns. A second cycle needs the age switches (the release base has no route to
+    new_cycle without them): OVERRIDE=AGE_CYCLES=1,V8_ADOL=1 returns the cohort at the start of its second cycle."""
     np, W = world()
     W.N_LEARNERS = n
     w = W.build(seed)
-    g = []
+    cycle, g = w.cycle, []
     for day in range(W.SCHOOL_DAYS):
         g.append(w.limit().sum(0) / w.k_tilde.sum(0) / W.known_norm(w) - 1)
         W.school_day(w)
     g = np.array(g)
-    W.start_adolescence(w, seed)
-    W.new_cycle(w)
-    g2 = []
-    for day in range(45):
-        g2.append(w.limit().sum(0) / w.k_tilde.sum(0) / W.known_norm(w) - 1)
-        W.school_day(w)
-    g2 = np.array(g2)
-    res = {"override": os.environ.get("OVERRIDE", ""), "n": n, "seed": seed,
-           "cycle0": {"mean_abs": float(np.abs(g).mean()), "max_abs": float(np.abs(g).max()), "mean": float(g.mean())},
-           "cycle1_first_45_days": {"mean_abs": float(np.abs(g2).mean()), "max_abs": float(np.abs(g2).max()), "mean": float(g2.mean()),
-                                    "day0_mean": float(g2[0].mean())}}
+    res = {"override": os.environ.get("OVERRIDE", ""), "n": n, "seed": seed, "cycle": int(cycle),
+           "mean_abs": float(np.abs(g).mean()), "max_abs": float(np.abs(g).max()), "mean": float(g.mean()),
+           "mean_by_quarter": [float(g[a:a + 90].mean()) for a in range(0, 360, 90)],
+           "mean_abs_by_subject": [float(np.abs(g[:, 8 * j:8 * j + 8]).mean()) for j in range(6)]}
     print(json.dumps(res, indent=1))
     return res
 

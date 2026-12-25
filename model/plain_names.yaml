@@ -5329,8 +5329,8 @@ entries:
   part: check
   name: Usual daily rise of the limit
   text: >-
-    How much a usual learner's limit for each skill rises each school day. Higher means the same level counts as
-    less known later in the year. It counts only when knowing is judged against what is usual for the grade.
+    How much a usual learner's limit for each skill rises each school day. It counts only when knowing is judged
+    against what is usual for the grade.
   code: known_norm
 - id: NORM_SUMMER
   kind: constant
