@@ -180,6 +180,21 @@ right. More than four leave (.25): three did.
 
 This is the fast world only. No setting was refitted and no full-size stage was run.
 
+## Part B at full size (added after the review)
+
+`amendment-1.md` and `full_size.py`, committed before any of these runs: 1,500 learners, seeds 20 to 27, the same rules.
+Results: `out/full-size.json`. Run check passed: the base run on seed 20, made again here, equals the stored one on every
+target. **Verdict:** `FULL SIZE KR3 TAKES TARGETS OUT OF BAND: refit the settings they depend on`
+
+| target | band | BASE | KR3 | shift (SE), 8 seeds |
+|---|---|---|---|---|
+| `P6_support` | [.45, 1.5] | .510 | .372 | -.137 (.007) |
+| `C4S_bottom` | [.23, .44] | .433 | .472 | +.039 (.003) |
+
+None enters and none is lost. `M1_switch_rw`, which left on the fast world, stays in at full size (0.057 to
+0.051, band from .05); by D0023 full size stands. These are the two targets that leave under `KNOWN_REF 2`
+at full size, by about as much. Statements above and below that no full-size stage was run predate this section.
+
 ## What a maintainer has to decide
 
 1. **Whether the negative transfer is a defect to be fixed.** The repository has not decided that the release's

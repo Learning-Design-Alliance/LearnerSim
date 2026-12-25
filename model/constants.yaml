@@ -21915,7 +21915,7 @@ entries:
     three fitted vectors (experiments/fixed-reference; its README has what was run under 3). Off, outputs are byte-identical
     (checks/test_known_reference.py). On, more skills count as known than in the release (world.py''s comment); what that does
     to the targets is in experiments/known-reference/README.md and experiments/fixed-reference/README.md: ten leave their
-    bands at 1 and two at 2 (full size), three at 3 (fast world).'
+    bands at 1, two at 2 and two at 3 (full size).'
 - name: NORM_START
   value:
   - 1.09556
