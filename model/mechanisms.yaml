@@ -937,7 +937,7 @@ mechanisms:
           DISAGREEMENT, not resolved: the model''s +.1 on PAP against a unique effect of about 0 in Putwain et al. (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
         read_level: 'PART (Putwain et al. accepted manuscript, Results and Table 3; Mendoza & King, PubMed Central copy,
           Method and Results); FULL (Senko et al. 2011)'
-      - term: daily noise N(0, DAILY_SD), drawn fresh each call of effort(), once per attempt
+      - term: daily noise N(0, DAILY_SD), drawn fresh each call of effort(), once per learner, subject and day (school_day)
         source: 'ANALOGUE. Martin, Mansour & Malmberg 2020, Educ. Psychol. 40(9), 1113-1135, doi 10.1080/01443410.2018.1545997:
           experience sampling, persistence variance lesson (within day) .34 (32%), day .01 (1%), week .01 (1%), student .69
           (66%); disengagement lesson .40 (37%) (Table 2); the lesson level holds 17-41% across measures (Results). It
@@ -1008,7 +1008,10 @@ mechanisms:
         evidence:
         - reviews/2026-12-04-c0-sources-four-mechanisms.md
         - reviews/2026-12-04-c0-sources-three-mechanisms.md
-      rung_blockers: 'C1: a falsification signature is not written. Carried to C3: four terms rest on analogues (class
+      rung_blockers: 'C1: a draft specification is written (out/audit/c1-drafts-2026-12-25/effort-state.md, 25 Dec) and awaits
+        its two independent reviews; it reports that the record''s quoted source for the daily noise leaves about .02 of
+        effort variance to the day and week against the form''s .16-.17, and that test effort shares no term with the day
+        state. Carried to C3: four terms rest on analogues (class
         incentive, daily noise, rapid-guess rule; the goal weights'' sizes are judgement); the model''s +.1 on
         performance-approach against a unique effect of about 0 (Putwain et al. 2018); five terms (value motive,
         conscientiousness, identity x difficulty, helplessness, stamina) name sources whose read level is unspecified'
@@ -1033,8 +1036,9 @@ mechanisms:
         level: harness
         rival: level-only staleness harness (FLAGS.yaml)
       next_step:
-        action: 'write the falsification signature (a lesson-level share of effort variance outside the sourced 17-41%, or
-          rapid guesses above chance accuracy, counts against the form); read the five unspecified sources; a test of the
+        action: 'two independent reviews of the draft specification (out/audit/c1-drafts-2026-12-25/effort-state.md; the two
+          starting points named here before, the lesson-level share of effort variance and rapid guesses above chance
+          accuracy, are shown there not to separate the form from its null); read the five unspecified sources; a test of the
           engagement half-life against the sourced 3.5-9.5 weeks (the model''s 8 is outside the 2016 value)'
         rung_it_reaches: C1
         horizon: now
@@ -1952,7 +1956,10 @@ mechanisms:
         evidence:
         - reviews/2026-12-04-c0-sources-four-mechanisms.md
         - reviews/2026-12-04-c0-sources-three-mechanisms.md
-      rung_blockers: 'C1: a falsification signature is not written. Carried to C3: FAIL_LEARN .5 sits at the lower edge
+      rung_blockers: 'C1: a draft specification is written
+        (out/audit/c1-drafts-2026-12-25/response-and-within-task-learning.md, 25 Dec) and awaits its two independent reviews; its
+        second signature turns on FAIL_LEARN, whose own sourced range already reads against the adopted value. Carried
+        to C3: FAIL_LEARN .5 sits at the lower edge
         of its sourced range (centre .9); the relative-rate form and the effort factor rest on analogues; the blend weight
         .5 and the log unit 1.6 are judgement'
       performance:
@@ -1988,8 +1995,10 @@ mechanisms:
         level: harness
         rival: format confound in the registered key (FLAGS.yaml)
       next_step:
-        action: 'write the falsification signature (a gain per opportunity outside the sourced .02-.12 log odds, or
-          failed recalls learning more than successes, counts against the form); the blend weight per task type, the
+        action: 'two independent reviews of the draft specification
+          (out/audit/c1-drafts-2026-12-25/response-and-within-task-learning.md; of the two starting points named here before, a
+          gain per opportunity outside .02-.12 log odds separates the form from its null only, and failed recalls
+          learning more than successes is what FAIL_LEARN''s own range centre predicts); the blend weight per task type, the
           log curve''s scale and FAIL_LEARN against its range are C3 matters'
         rung_it_reaches: C1
         horizon: weeks
@@ -6572,7 +6581,8 @@ mechanisms:
     status: adopted
     claim: A break of SUMMER_DAYS calendar days with no school input; components decay; optional out-of-school use (SUMMER_USE,
       off).
-    current_form: calendar world.py 642-643; SUMMER_DAYS 377; summer_use 1254-1288 (off); v8f summer step 1056-1059
+    current_form: calendar() in world.py; SUMMER_DAYS 84 (87 calendar days from the last lesson to the next); summer_use() (off);
+      v8f summer step in v8f_value_update() (the line numbers once given here were out of date, and 377 was one of them)
     rivals:
     - id: summer-use
       mechanism: out-of-school maths use by home (out/audit/summer-use.md)
@@ -6622,7 +6632,9 @@ mechanisms:
       - rung: C0
         evidence:
         - 'a literature note'
-      rung_blockers: 'C1 (stated reason it stays at C0, 24 Nov): its only target, P13_summer_loss, is the one its constants
+      rung_blockers: 'C1: a draft specification is written (out/audit/c1-drafts-2026-12-25/summer-break.md, 25 Dec) and awaits
+                       its two independent reviews; its source for the spread of summer change already reads against
+                       the form without summer use. The reason stated on 24 Nov, kept: its only target, P13_summer_loss, is the one its constants
                        were tuned to, and no untuned registered target tests it (targets registry and the data atlas
                        searched; SU5_true_r and SU1_sd_change_ratio are checks, not targets, and row 243 dials to them);
                        disclosed, out/release/disclosures-draft.md section 34'
@@ -6638,7 +6650,8 @@ mechanisms:
         from: harness reads (no ablation)
       suspected_causes: []
       next_step:
-        action: a held-out second-summer instrument (SU rows)
+        action: two independent reviews of the draft specification (out/audit/c1-drafts-2026-12-25/summer-break.md); a held-out
+          second-summer instrument (SU rows) is a matter for a later rung
         rung_it_reaches: C1
         horizon: weeks
         needs_people: none

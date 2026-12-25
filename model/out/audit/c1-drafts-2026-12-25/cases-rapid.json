@@ -1,0 +1,200 @@
+{
+ "form seed 0": {
+  "judged 0-0.2": {
+   "attempts": 12228,
+   "disengaged_guess_rate": 0.303,
+   "of_which_tau_under_floor": 0.2346
+  },
+  "judged 0.2-0.4": {
+   "attempts": 67330,
+   "disengaged_guess_rate": 0.1892,
+   "of_which_tau_under_floor": 0.1381
+  },
+  "judged 0.4-0.6": {
+   "attempts": 192587,
+   "disengaged_guess_rate": 0.1189,
+   "of_which_tau_under_floor": 0.0946
+  },
+  "judged 0.6-0.8": {
+   "attempts": 606910,
+   "disengaged_guess_rate": 0.0598,
+   "of_which_tau_under_floor": 0.0474
+  },
+  "judged 0.8-1.0": {
+   "attempts": 2082044,
+   "disengaged_guess_rate": 0.0155,
+   "of_which_tau_under_floor": 0.0099
+  },
+  "within_a_sitting": {
+   "pairs_after_a_disengaged_guess": 58968,
+   "next_answer_engaged_after_a_disengaged_guess": 0.3254,
+   "disengaged_guess_after_an_engaged_answer": 0.0145,
+   "disengaged_guess_rate": 0.0365
+  }
+ },
+ "form seed 1": {
+  "judged 0-0.2": {
+   "attempts": 10367,
+   "disengaged_guess_rate": 0.2653,
+   "of_which_tau_under_floor": 0.1848
+  },
+  "judged 0.2-0.4": {
+   "attempts": 66254,
+   "disengaged_guess_rate": 0.155,
+   "of_which_tau_under_floor": 0.1032
+  },
+  "judged 0.4-0.6": {
+   "attempts": 194895,
+   "disengaged_guess_rate": 0.0936,
+   "of_which_tau_under_floor": 0.069
+  },
+  "judged 0.6-0.8": {
+   "attempts": 644165,
+   "disengaged_guess_rate": 0.0496,
+   "of_which_tau_under_floor": 0.0374
+  },
+  "judged 0.8-1.0": {
+   "attempts": 2074187,
+   "disengaged_guess_rate": 0.0143,
+   "of_which_tau_under_floor": 0.0087
+  },
+  "within_a_sitting": {
+   "pairs_after_a_disengaged_guess": 51296,
+   "next_answer_engaged_after_a_disengaged_guess": 0.3724,
+   "disengaged_guess_after_an_engaged_answer": 0.0136,
+   "disengaged_guess_rate": 0.031
+  }
+ },
+ "form seed 2": {
+  "judged 0-0.2": {
+   "attempts": 11656,
+   "disengaged_guess_rate": 0.2735,
+   "of_which_tau_under_floor": 0.1984
+  },
+  "judged 0.2-0.4": {
+   "attempts": 74499,
+   "disengaged_guess_rate": 0.1587,
+   "of_which_tau_under_floor": 0.1088
+  },
+  "judged 0.4-0.6": {
+   "attempts": 205329,
+   "disengaged_guess_rate": 0.1004,
+   "of_which_tau_under_floor": 0.0759
+  },
+  "judged 0.6-0.8": {
+   "attempts": 657952,
+   "disengaged_guess_rate": 0.051,
+   "of_which_tau_under_floor": 0.0386
+  },
+  "judged 0.8-1.0": {
+   "attempts": 2051663,
+   "disengaged_guess_rate": 0.0136,
+   "of_which_tau_under_floor": 0.008
+  },
+  "within_a_sitting": {
+   "pairs_after_a_disengaged_guess": 53890,
+   "next_answer_engaged_after_a_disengaged_guess": 0.3639,
+   "disengaged_guess_after_an_engaged_answer": 0.0138,
+   "disengaged_guess_rate": 0.0323
+  }
+ },
+ "null_no_rapid_rule seed 0": {
+  "judged 0-0.2": {
+   "attempts": 11309,
+   "disengaged_guess_rate": 0.2207,
+   "of_which_tau_under_floor": 0.2207
+  },
+  "judged 0.2-0.4": {
+   "attempts": 64415,
+   "disengaged_guess_rate": 0.1232,
+   "of_which_tau_under_floor": 0.1232
+  },
+  "judged 0.4-0.6": {
+   "attempts": 188792,
+   "disengaged_guess_rate": 0.0873,
+   "of_which_tau_under_floor": 0.0873
+  },
+  "judged 0.6-0.8": {
+   "attempts": 602634,
+   "disengaged_guess_rate": 0.0449,
+   "of_which_tau_under_floor": 0.0449
+  },
+  "judged 0.8-1.0": {
+   "attempts": 2079271,
+   "disengaged_guess_rate": 0.0102,
+   "of_which_tau_under_floor": 0.0102
+  },
+  "within_a_sitting": {
+   "pairs_after_a_disengaged_guess": 38743,
+   "next_answer_engaged_after_a_disengaged_guess": 0.0455,
+   "disengaged_guess_after_an_engaged_answer": 0.004,
+   "disengaged_guess_rate": 0.0256
+  }
+ },
+ "null_no_rapid_rule seed 1": {
+  "judged 0-0.2": {
+   "attempts": 10268,
+   "disengaged_guess_rate": 0.1852,
+   "of_which_tau_under_floor": 0.1852
+  },
+  "judged 0.2-0.4": {
+   "attempts": 66376,
+   "disengaged_guess_rate": 0.101,
+   "of_which_tau_under_floor": 0.101
+  },
+  "judged 0.4-0.6": {
+   "attempts": 194802,
+   "disengaged_guess_rate": 0.0672,
+   "of_which_tau_under_floor": 0.0672
+  },
+  "judged 0.6-0.8": {
+   "attempts": 639165,
+   "disengaged_guess_rate": 0.0349,
+   "of_which_tau_under_floor": 0.0349
+  },
+  "judged 0.8-1.0": {
+   "attempts": 2066150,
+   "disengaged_guess_rate": 0.0088,
+   "of_which_tau_under_floor": 0.0088
+  },
+  "within_a_sitting": {
+   "pairs_after_a_disengaged_guess": 31827,
+   "next_answer_engaged_after_a_disengaged_guess": 0.0442,
+   "disengaged_guess_after_an_engaged_answer": 0.0034,
+   "disengaged_guess_rate": 0.0209
+  }
+ },
+ "null_no_rapid_rule seed 2": {
+  "judged 0-0.2": {
+   "attempts": 10767,
+   "disengaged_guess_rate": 0.1993,
+   "of_which_tau_under_floor": 0.1993
+  },
+  "judged 0.2-0.4": {
+   "attempts": 72539,
+   "disengaged_guess_rate": 0.1053,
+   "of_which_tau_under_floor": 0.1053
+  },
+  "judged 0.4-0.6": {
+   "attempts": 202503,
+   "disengaged_guess_rate": 0.0739,
+   "of_which_tau_under_floor": 0.0739
+  },
+  "judged 0.6-0.8": {
+   "attempts": 658395,
+   "disengaged_guess_rate": 0.0391,
+   "of_which_tau_under_floor": 0.0391
+  },
+  "judged 0.8-1.0": {
+   "attempts": 2041704,
+   "disengaged_guess_rate": 0.0074,
+   "of_which_tau_under_floor": 0.0074
+  },
+  "within_a_sitting": {
+   "pairs_after_a_disengaged_guess": 33806,
+   "next_answer_engaged_after_a_disengaged_guess": 0.0472,
+   "disengaged_guess_after_an_engaged_answer": 0.0036,
+   "disengaged_guess_rate": 0.022
+  }
+ }
+}

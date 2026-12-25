@@ -1,0 +1,428 @@
+{
+ "gain_line_over_base seed 0": {
+  "p 0.3-0.5": {
+   "after_success": 0.426,
+   "after_failure": 0.294,
+   "ratio": 1.45
+  },
+  "p 0.5-0.7": {
+   "after_success": 0.606,
+   "after_failure": 0.408,
+   "ratio": 1.49
+  },
+  "p 0.7-0.9": {
+   "after_success": 0.685,
+   "after_failure": 0.5,
+   "ratio": 1.37
+  }
+ },
+ "check_accuracy_before_practice seed 0": 0.789,
+ "clean, failure weight 0.5 seed 0": {
+  "learners": 994,
+  "practice_accuracy_easy": 0.896,
+  "practice_accuracy_failing": 0.271,
+  "gain_logit_easy": 0.373,
+  "gain_logit_failing": 0.339,
+  "failing_minus_easy_logit": -0.033,
+  "se": 0.0014,
+  "R_failing_over_easy_minus_1": -0.089,
+  "check_accuracy_easy": 0.878,
+  "check_accuracy_failing": 0.86
+ },
+ "clean, failure weight 0.0 seed 0": {
+  "learners": 994,
+  "practice_accuracy_easy": 0.895,
+  "practice_accuracy_failing": 0.264,
+  "gain_logit_easy": 0.345,
+  "gain_logit_failing": 0.125,
+  "failing_minus_easy_logit": -0.22,
+  "se": 0.0041,
+  "R_failing_over_easy_minus_1": -0.638,
+  "check_accuracy_easy": 0.874,
+  "check_accuracy_failing": 0.841
+ },
+ "clean, failure weight 0.9 seed 0": {
+  "learners": 994,
+  "practice_accuracy_easy": 0.897,
+  "practice_accuracy_failing": 0.284,
+  "gain_logit_easy": 0.393,
+  "gain_logit_failing": 0.481,
+  "failing_minus_easy_logit": 0.088,
+  "se": 0.0011,
+  "R_failing_over_easy_minus_1": 0.224,
+  "check_accuracy_easy": 0.882,
+  "check_accuracy_failing": 0.873
+ },
+ "clean, failure weight 1.3 seed 0": {
+  "learners": 994,
+  "practice_accuracy_easy": 0.898,
+  "practice_accuracy_failing": 0.295,
+  "gain_logit_easy": 0.412,
+  "gain_logit_failing": 0.602,
+  "failing_minus_easy_logit": 0.189,
+  "se": 0.0021,
+  "R_failing_over_easy_minus_1": 0.459,
+  "check_accuracy_easy": 0.885,
+  "check_accuracy_failing": 0.888
+ },
+ "clean, failure weight 1.5 seed 0": {
+  "learners": 994,
+  "practice_accuracy_easy": 0.899,
+  "practice_accuracy_failing": 0.3,
+  "gain_logit_easy": 0.421,
+  "gain_logit_failing": 0.656,
+  "failing_minus_easy_logit": 0.235,
+  "se": 0.0026,
+  "R_failing_over_easy_minus_1": 0.558,
+  "check_accuracy_easy": 0.888,
+  "check_accuracy_failing": 0.895
+ },
+ "full world, failure weight 0.5 seed 0": {
+  "learners": 994,
+  "practice_accuracy_easy": 0.802,
+  "practice_accuracy_failing": 0.335,
+  "gain_logit_easy": 0.3,
+  "gain_logit_failing": 0.214,
+  "failing_minus_easy_logit": -0.086,
+  "se": 0.0026,
+  "R_failing_over_easy_minus_1": -0.286,
+  "check_accuracy_easy": 0.866,
+  "check_accuracy_failing": 0.846
+ },
+ "full world, failure weight 0.0 seed 0": {
+  "learners": 994,
+  "practice_accuracy_easy": 0.8,
+  "practice_accuracy_failing": 0.332,
+  "gain_logit_easy": 0.281,
+  "gain_logit_failing": 0.102,
+  "failing_minus_easy_logit": -0.179,
+  "se": 0.0033,
+  "R_failing_over_easy_minus_1": -0.638,
+  "check_accuracy_easy": 0.86,
+  "check_accuracy_failing": 0.834
+ },
+ "full world, failure weight 0.9 seed 0": {
+  "learners": 994,
+  "practice_accuracy_easy": 0.802,
+  "practice_accuracy_failing": 0.329,
+  "gain_logit_easy": 0.315,
+  "gain_logit_failing": 0.292,
+  "failing_minus_easy_logit": -0.023,
+  "se": 0.0029,
+  "R_failing_over_easy_minus_1": -0.074,
+  "check_accuracy_easy": 0.87,
+  "check_accuracy_failing": 0.848
+ },
+ "full world, failure weight 1.3 seed 0": {
+  "learners": 994,
+  "practice_accuracy_easy": 0.805,
+  "practice_accuracy_failing": 0.337,
+  "gain_logit_easy": 0.332,
+  "gain_logit_failing": 0.369,
+  "failing_minus_easy_logit": 0.037,
+  "se": 0.004,
+  "R_failing_over_easy_minus_1": 0.11,
+  "check_accuracy_easy": 0.872,
+  "check_accuracy_failing": 0.857
+ },
+ "full world, failure weight 1.5 seed 0": {
+  "learners": 994,
+  "practice_accuracy_easy": 0.804,
+  "practice_accuracy_failing": 0.341,
+  "gain_logit_easy": 0.337,
+  "gain_logit_failing": 0.4,
+  "failing_minus_easy_logit": 0.064,
+  "se": 0.0041,
+  "R_failing_over_easy_minus_1": 0.189,
+  "check_accuracy_easy": 0.871,
+  "check_accuracy_failing": 0.861
+ },
+ "hyperedge_sizes seed 0": [
+  2,
+  3
+ ],
+ "gain_line_over_base seed 1": {
+  "p 0.3-0.5": {
+   "after_success": 0.606,
+   "after_failure": 0.337,
+   "ratio": 1.8
+  },
+  "p 0.5-0.7": {
+   "after_success": 0.71,
+   "after_failure": 0.5,
+   "ratio": 1.42
+  },
+  "p 0.7-0.9": {
+   "after_success": 0.692,
+   "after_failure": 0.5,
+   "ratio": 1.38
+  }
+ },
+ "check_accuracy_before_practice seed 1": 0.675,
+ "clean, failure weight 0.5 seed 1": {
+  "learners": 1022,
+  "practice_accuracy_easy": 0.876,
+  "practice_accuracy_failing": 0.349,
+  "gain_logit_easy": 0.362,
+  "gain_logit_failing": 0.314,
+  "failing_minus_easy_logit": -0.048,
+  "se": 0.0013,
+  "R_failing_over_easy_minus_1": -0.133,
+  "check_accuracy_easy": 0.804,
+  "check_accuracy_failing": 0.796
+ },
+ "clean, failure weight 0.0 seed 1": {
+  "learners": 1022,
+  "practice_accuracy_easy": 0.874,
+  "practice_accuracy_failing": 0.338,
+  "gain_logit_easy": 0.329,
+  "gain_logit_failing": 0.077,
+  "failing_minus_easy_logit": -0.252,
+  "se": 0.004,
+  "R_failing_over_easy_minus_1": -0.766,
+  "check_accuracy_easy": 0.795,
+  "check_accuracy_failing": 0.76
+ },
+ "clean, failure weight 0.9 seed 1": {
+  "learners": 1022,
+  "practice_accuracy_easy": 0.878,
+  "practice_accuracy_failing": 0.357,
+  "gain_logit_easy": 0.386,
+  "gain_logit_failing": 0.466,
+  "failing_minus_easy_logit": 0.08,
+  "se": 0.0014,
+  "R_failing_over_easy_minus_1": 0.207,
+  "check_accuracy_easy": 0.809,
+  "check_accuracy_failing": 0.81
+ },
+ "clean, failure weight 1.3 seed 1": {
+  "learners": 1022,
+  "practice_accuracy_easy": 0.88,
+  "practice_accuracy_failing": 0.37,
+  "gain_logit_easy": 0.409,
+  "gain_logit_failing": 0.598,
+  "failing_minus_easy_logit": 0.19,
+  "se": 0.0025,
+  "R_failing_over_easy_minus_1": 0.464,
+  "check_accuracy_easy": 0.814,
+  "check_accuracy_failing": 0.83
+ },
+ "clean, failure weight 1.5 seed 1": {
+  "learners": 1022,
+  "practice_accuracy_easy": 0.881,
+  "practice_accuracy_failing": 0.371,
+  "gain_logit_easy": 0.419,
+  "gain_logit_failing": 0.656,
+  "failing_minus_easy_logit": 0.237,
+  "se": 0.0029,
+  "R_failing_over_easy_minus_1": 0.566,
+  "check_accuracy_easy": 0.817,
+  "check_accuracy_failing": 0.846
+ },
+ "full world, failure weight 0.5 seed 1": {
+  "learners": 1022,
+  "practice_accuracy_easy": 0.797,
+  "practice_accuracy_failing": 0.402,
+  "gain_logit_easy": 0.297,
+  "gain_logit_failing": 0.206,
+  "failing_minus_easy_logit": -0.091,
+  "se": 0.0026,
+  "R_failing_over_easy_minus_1": -0.306,
+  "check_accuracy_easy": 0.795,
+  "check_accuracy_failing": 0.777
+ },
+ "full world, failure weight 0.0 seed 1": {
+  "learners": 1022,
+  "practice_accuracy_easy": 0.798,
+  "practice_accuracy_failing": 0.397,
+  "gain_logit_easy": 0.275,
+  "gain_logit_failing": 0.074,
+  "failing_minus_easy_logit": -0.201,
+  "se": 0.0036,
+  "R_failing_over_easy_minus_1": -0.732,
+  "check_accuracy_easy": 0.793,
+  "check_accuracy_failing": 0.75
+ },
+ "full world, failure weight 0.9 seed 1": {
+  "learners": 1022,
+  "practice_accuracy_easy": 0.798,
+  "practice_accuracy_failing": 0.397,
+  "gain_logit_easy": 0.314,
+  "gain_logit_failing": 0.301,
+  "failing_minus_easy_logit": -0.013,
+  "se": 0.0032,
+  "R_failing_over_easy_minus_1": -0.041,
+  "check_accuracy_easy": 0.8,
+  "check_accuracy_failing": 0.797
+ },
+ "full world, failure weight 1.3 seed 1": {
+  "learners": 1022,
+  "practice_accuracy_easy": 0.8,
+  "practice_accuracy_failing": 0.405,
+  "gain_logit_easy": 0.33,
+  "gain_logit_failing": 0.391,
+  "failing_minus_easy_logit": 0.061,
+  "se": 0.004,
+  "R_failing_over_easy_minus_1": 0.184,
+  "check_accuracy_easy": 0.799,
+  "check_accuracy_failing": 0.799
+ },
+ "full world, failure weight 1.5 seed 1": {
+  "learners": 1022,
+  "practice_accuracy_easy": 0.801,
+  "practice_accuracy_failing": 0.405,
+  "gain_logit_easy": 0.337,
+  "gain_logit_failing": 0.431,
+  "failing_minus_easy_logit": 0.094,
+  "se": 0.0043,
+  "R_failing_over_easy_minus_1": 0.279,
+  "check_accuracy_easy": 0.801,
+  "check_accuracy_failing": 0.809
+ },
+ "hyperedge_sizes seed 1": [
+  2,
+  3
+ ],
+ "gain_line_over_base seed 2": {
+  "p 0.3-0.5": {
+   "after_success": 0.355,
+   "after_failure": 0.235,
+   "ratio": 1.51
+  },
+  "p 0.5-0.7": {
+   "after_success": 0.522,
+   "after_failure": 0.257,
+   "ratio": 2.03
+  },
+  "p 0.7-0.9": {
+   "after_success": 0.683,
+   "after_failure": 0.439,
+   "ratio": 1.55
+  }
+ },
+ "check_accuracy_before_practice seed 2": 0.79,
+ "clean, failure weight 0.5 seed 2": {
+  "learners": 1082,
+  "practice_accuracy_easy": 0.943,
+  "practice_accuracy_failing": 0.395,
+  "gain_logit_easy": 0.346,
+  "gain_logit_failing": 0.308,
+  "failing_minus_easy_logit": -0.039,
+  "se": 0.0016,
+  "R_failing_over_easy_minus_1": -0.111,
+  "check_accuracy_easy": 0.877,
+  "check_accuracy_failing": 0.866
+ },
+ "clean, failure weight 0.0 seed 2": {
+  "learners": 1082,
+  "practice_accuracy_easy": 0.943,
+  "practice_accuracy_failing": 0.383,
+  "gain_logit_easy": 0.336,
+  "gain_logit_failing": 0.106,
+  "failing_minus_easy_logit": -0.23,
+  "se": 0.0037,
+  "R_failing_over_easy_minus_1": -0.684,
+  "check_accuracy_easy": 0.876,
+  "check_accuracy_failing": 0.849
+ },
+ "clean, failure weight 0.9 seed 2": {
+  "learners": 1082,
+  "practice_accuracy_easy": 0.943,
+  "practice_accuracy_failing": 0.402,
+  "gain_logit_easy": 0.354,
+  "gain_logit_failing": 0.44,
+  "failing_minus_easy_logit": 0.086,
+  "se": 0.0016,
+  "R_failing_over_easy_minus_1": 0.242,
+  "check_accuracy_easy": 0.878,
+  "check_accuracy_failing": 0.876
+ },
+ "clean, failure weight 1.3 seed 2": {
+  "learners": 1082,
+  "practice_accuracy_easy": 0.943,
+  "practice_accuracy_failing": 0.408,
+  "gain_logit_easy": 0.362,
+  "gain_logit_failing": 0.556,
+  "failing_minus_easy_logit": 0.194,
+  "se": 0.0024,
+  "R_failing_over_easy_minus_1": 0.535,
+  "check_accuracy_easy": 0.878,
+  "check_accuracy_failing": 0.887
+ },
+ "clean, failure weight 1.5 seed 2": {
+  "learners": 1082,
+  "practice_accuracy_easy": 0.943,
+  "practice_accuracy_failing": 0.41,
+  "gain_logit_easy": 0.366,
+  "gain_logit_failing": 0.61,
+  "failing_minus_easy_logit": 0.243,
+  "se": 0.0029,
+  "R_failing_over_easy_minus_1": 0.664,
+  "check_accuracy_easy": 0.879,
+  "check_accuracy_failing": 0.892
+ },
+ "full world, failure weight 0.5 seed 2": {
+  "learners": 1082,
+  "practice_accuracy_easy": 0.853,
+  "practice_accuracy_failing": 0.433,
+  "gain_logit_easy": 0.292,
+  "gain_logit_failing": 0.215,
+  "failing_minus_easy_logit": -0.077,
+  "se": 0.003,
+  "R_failing_over_easy_minus_1": -0.265,
+  "check_accuracy_easy": 0.862,
+  "check_accuracy_failing": 0.852
+ },
+ "full world, failure weight 0.0 seed 2": {
+  "learners": 1082,
+  "practice_accuracy_easy": 0.853,
+  "practice_accuracy_failing": 0.43,
+  "gain_logit_easy": 0.285,
+  "gain_logit_failing": 0.102,
+  "failing_minus_easy_logit": -0.183,
+  "se": 0.0033,
+  "R_failing_over_easy_minus_1": -0.643,
+  "check_accuracy_easy": 0.861,
+  "check_accuracy_failing": 0.844
+ },
+ "full world, failure weight 0.9 seed 2": {
+  "learners": 1082,
+  "practice_accuracy_easy": 0.853,
+  "practice_accuracy_failing": 0.436,
+  "gain_logit_easy": 0.298,
+  "gain_logit_failing": 0.299,
+  "failing_minus_easy_logit": 0.001,
+  "se": 0.0033,
+  "R_failing_over_easy_minus_1": 0.004,
+  "check_accuracy_easy": 0.863,
+  "check_accuracy_failing": 0.858
+ },
+ "full world, failure weight 1.3 seed 2": {
+  "learners": 1082,
+  "practice_accuracy_easy": 0.854,
+  "practice_accuracy_failing": 0.444,
+  "gain_logit_easy": 0.305,
+  "gain_logit_failing": 0.38,
+  "failing_minus_easy_logit": 0.076,
+  "se": 0.0035,
+  "R_failing_over_easy_minus_1": 0.249,
+  "check_accuracy_easy": 0.861,
+  "check_accuracy_failing": 0.865
+ },
+ "full world, failure weight 1.5 seed 2": {
+  "learners": 1082,
+  "practice_accuracy_easy": 0.852,
+  "practice_accuracy_failing": 0.44,
+  "gain_logit_easy": 0.307,
+  "gain_logit_failing": 0.415,
+  "failing_minus_easy_logit": 0.108,
+  "se": 0.0039,
+  "R_failing_over_easy_minus_1": 0.352,
+  "check_accuracy_easy": 0.866,
+  "check_accuracy_failing": 0.872
+ },
+ "hyperedge_sizes seed 2": [
+  2,
+  3
+ ]
+}

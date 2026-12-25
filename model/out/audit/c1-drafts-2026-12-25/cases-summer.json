@@ -1,0 +1,311 @@
+{
+ "form seed 0": {
+  "change_in_ability_logit_by_component_first_to_last_taught": [
+   -0.212,
+   -0.303,
+   -0.35,
+   -0.554
+  ],
+  "share_of_gain_above_start_lost_by_component": [
+   0.143,
+   0.203,
+   0.229,
+   0.333
+  ],
+  "last_minus_first_taught_logit": -0.342,
+  "share_of_learners_whose_last_taught_loses_more": 0.991,
+  "expected_score_mean_change_in_spring_sd": -0.348,
+  "expected_score_sd_of_change_over_abs_mean": 0.41,
+  "share_whose_expected_score_rises": 0.0,
+  "share_whose_level_rises_mean_of_four_components": 0.0,
+  "loss_over_year_gain_expected_score": 0.129,
+  "one_sitting_each_side_share_rising": 0.236,
+  "two_sittings_each_side_double_risers": 0.027,
+  "two_sittings_each_side_double_fallers": 0.325
+ },
+ "rival_summer_use_as_coded seed 0": {
+  "change_in_ability_logit_by_component_first_to_last_taught": [
+   -0.191,
+   -0.289,
+   -0.316,
+   -0.548
+  ],
+  "share_of_gain_above_start_lost_by_component": [
+   0.134,
+   0.2,
+   0.217,
+   0.338
+  ],
+  "last_minus_first_taught_logit": -0.357,
+  "share_of_learners_whose_last_taught_loses_more": 0.981,
+  "expected_score_mean_change_in_spring_sd": -0.33,
+  "expected_score_sd_of_change_over_abs_mean": 0.46,
+  "share_whose_expected_score_rises": 0.015,
+  "share_whose_level_rises_mean_of_four_components": 0.013,
+  "loss_over_year_gain_expected_score": 0.122,
+  "one_sitting_each_side_share_rising": 0.247,
+  "two_sittings_each_side_double_risers": 0.031,
+  "two_sittings_each_side_double_fallers": 0.316
+ },
+ "rival_summer_use_rate_4_gain_.2 seed 0": {
+  "change_in_ability_logit_by_component_first_to_last_taught": [
+   -0.11,
+   -0.186,
+   -0.166,
+   -0.376
+  ],
+  "share_of_gain_above_start_lost_by_component": [
+   0.095,
+   0.156,
+   0.141,
+   0.268
+  ],
+  "last_minus_first_taught_logit": -0.265,
+  "share_of_learners_whose_last_taught_loses_more": 0.888,
+  "expected_score_mean_change_in_spring_sd": -0.211,
+  "expected_score_sd_of_change_over_abs_mean": 1.1,
+  "share_whose_expected_score_rises": 0.117,
+  "share_whose_level_rises_mean_of_four_components": 0.105,
+  "loss_over_year_gain_expected_score": 0.078,
+  "one_sitting_each_side_share_rising": 0.314,
+  "two_sittings_each_side_double_risers": 0.067,
+  "two_sittings_each_side_double_fallers": 0.246
+ },
+ "rival_summer_use_rate_16_gain_.1 seed 0": {
+  "change_in_ability_logit_by_component_first_to_last_taught": [
+   -0.05,
+   -0.133,
+   -0.052,
+   -0.286
+  ],
+  "share_of_gain_above_start_lost_by_component": [
+   0.06,
+   0.127,
+   0.079,
+   0.232
+  ],
+  "last_minus_first_taught_logit": -0.237,
+  "share_of_learners_whose_last_taught_loses_more": 0.858,
+  "expected_score_mean_change_in_spring_sd": -0.13,
+  "expected_score_sd_of_change_over_abs_mean": 2.19,
+  "share_whose_expected_score_rises": 0.221,
+  "share_whose_level_rises_mean_of_four_components": 0.197,
+  "loss_over_year_gain_expected_score": 0.048,
+  "one_sitting_each_side_share_rising": 0.355,
+  "two_sittings_each_side_double_risers": 0.091,
+  "two_sittings_each_side_double_fallers": 0.205
+ },
+ "correlation_of_the_two_spring_sittings seed 0": 0.864,
+ "days_since_last_practice_at_the_break_median_by_component seed 0": [
+  1.0,
+  0.0,
+  1.0,
+  0.0
+ ],
+ "form seed 1": {
+  "change_in_ability_logit_by_component_first_to_last_taught": [
+   -0.199,
+   -0.282,
+   -0.337,
+   -0.524
+  ],
+  "share_of_gain_above_start_lost_by_component": [
+   0.134,
+   0.191,
+   0.232,
+   0.313
+  ],
+  "last_minus_first_taught_logit": -0.325,
+  "share_of_learners_whose_last_taught_loses_more": 0.997,
+  "expected_score_mean_change_in_spring_sd": -0.305,
+  "expected_score_sd_of_change_over_abs_mean": 0.42,
+  "share_whose_expected_score_rises": 0.0,
+  "share_whose_level_rises_mean_of_four_components": 0.0,
+  "loss_over_year_gain_expected_score": 0.111,
+  "one_sitting_each_side_share_rising": 0.246,
+  "two_sittings_each_side_double_risers": 0.034,
+  "two_sittings_each_side_double_fallers": 0.332
+ },
+ "rival_summer_use_as_coded seed 1": {
+  "change_in_ability_logit_by_component_first_to_last_taught": [
+   -0.179,
+   -0.266,
+   -0.304,
+   -0.508
+  ],
+  "share_of_gain_above_start_lost_by_component": [
+   0.126,
+   0.187,
+   0.222,
+   0.313
+  ],
+  "last_minus_first_taught_logit": -0.329,
+  "share_of_learners_whose_last_taught_loses_more": 0.982,
+  "expected_score_mean_change_in_spring_sd": -0.287,
+  "expected_score_sd_of_change_over_abs_mean": 0.47,
+  "share_whose_expected_score_rises": 0.019,
+  "share_whose_level_rises_mean_of_four_components": 0.014,
+  "loss_over_year_gain_expected_score": 0.104,
+  "one_sitting_each_side_share_rising": 0.262,
+  "two_sittings_each_side_double_risers": 0.038,
+  "two_sittings_each_side_double_fallers": 0.326
+ },
+ "rival_summer_use_rate_4_gain_.2 seed 1": {
+  "change_in_ability_logit_by_component_first_to_last_taught": [
+   -0.105,
+   -0.162,
+   -0.154,
+   -0.344
+  ],
+  "share_of_gain_above_start_lost_by_component": [
+   0.091,
+   0.147,
+   0.148,
+   0.245
+  ],
+  "last_minus_first_taught_logit": -0.239,
+  "share_of_learners_whose_last_taught_loses_more": 0.886,
+  "expected_score_mean_change_in_spring_sd": -0.182,
+  "expected_score_sd_of_change_over_abs_mean": 1.19,
+  "share_whose_expected_score_rises": 0.119,
+  "share_whose_level_rises_mean_of_four_components": 0.117,
+  "loss_over_year_gain_expected_score": 0.066,
+  "one_sitting_each_side_share_rising": 0.333,
+  "two_sittings_each_side_double_risers": 0.081,
+  "two_sittings_each_side_double_fallers": 0.263
+ },
+ "rival_summer_use_rate_16_gain_.1 seed 1": {
+  "change_in_ability_logit_by_component_first_to_last_taught": [
+   -0.041,
+   -0.113,
+   -0.044,
+   -0.241
+  ],
+  "share_of_gain_above_start_lost_by_component": [
+   0.06,
+   0.117,
+   0.086,
+   0.201
+  ],
+  "last_minus_first_taught_logit": -0.199,
+  "share_of_learners_whose_last_taught_loses_more": 0.839,
+  "expected_score_mean_change_in_spring_sd": -0.1,
+  "expected_score_sd_of_change_over_abs_mean": 2.78,
+  "share_whose_expected_score_rises": 0.235,
+  "share_whose_level_rises_mean_of_four_components": 0.219,
+  "loss_over_year_gain_expected_score": 0.036,
+  "one_sitting_each_side_share_rising": 0.383,
+  "two_sittings_each_side_double_risers": 0.109,
+  "two_sittings_each_side_double_fallers": 0.226
+ },
+ "correlation_of_the_two_spring_sittings seed 1": 0.884,
+ "days_since_last_practice_at_the_break_median_by_component seed 1": [
+  1.0,
+  0.0,
+  1.0,
+  0.0
+ ],
+ "form seed 2": {
+  "change_in_ability_logit_by_component_first_to_last_taught": [
+   -0.214,
+   -0.276,
+   -0.346,
+   -0.568
+  ],
+  "share_of_gain_above_start_lost_by_component": [
+   0.149,
+   0.187,
+   0.226,
+   0.335
+  ],
+  "last_minus_first_taught_logit": -0.354,
+  "share_of_learners_whose_last_taught_loses_more": 0.997,
+  "expected_score_mean_change_in_spring_sd": -0.309,
+  "expected_score_sd_of_change_over_abs_mean": 0.44,
+  "share_whose_expected_score_rises": 0.0,
+  "share_whose_level_rises_mean_of_four_components": 0.0,
+  "loss_over_year_gain_expected_score": 0.129,
+  "one_sitting_each_side_share_rising": 0.266,
+  "two_sittings_each_side_double_risers": 0.039,
+  "two_sittings_each_side_double_fallers": 0.33
+ },
+ "rival_summer_use_as_coded seed 2": {
+  "change_in_ability_logit_by_component_first_to_last_taught": [
+   -0.19,
+   -0.257,
+   -0.317,
+   -0.562
+  ],
+  "share_of_gain_above_start_lost_by_component": [
+   0.139,
+   0.182,
+   0.216,
+   0.34
+  ],
+  "last_minus_first_taught_logit": -0.372,
+  "share_of_learners_whose_last_taught_loses_more": 0.987,
+  "expected_score_mean_change_in_spring_sd": -0.291,
+  "expected_score_sd_of_change_over_abs_mean": 0.5,
+  "share_whose_expected_score_rises": 0.019,
+  "share_whose_level_rises_mean_of_four_components": 0.017,
+  "loss_over_year_gain_expected_score": 0.121,
+  "one_sitting_each_side_share_rising": 0.275,
+  "two_sittings_each_side_double_risers": 0.041,
+  "two_sittings_each_side_double_fallers": 0.316
+ },
+ "rival_summer_use_rate_4_gain_.2 seed 2": {
+  "change_in_ability_logit_by_component_first_to_last_taught": [
+   -0.106,
+   -0.151,
+   -0.181,
+   -0.382
+  ],
+  "share_of_gain_above_start_lost_by_component": [
+   0.098,
+   0.138,
+   0.15,
+   0.268
+  ],
+  "last_minus_first_taught_logit": -0.276,
+  "share_of_learners_whose_last_taught_loses_more": 0.891,
+  "expected_score_mean_change_in_spring_sd": -0.183,
+  "expected_score_sd_of_change_over_abs_mean": 1.23,
+  "share_whose_expected_score_rises": 0.141,
+  "share_whose_level_rises_mean_of_four_components": 0.127,
+  "loss_over_year_gain_expected_score": 0.076,
+  "one_sitting_each_side_share_rising": 0.337,
+  "two_sittings_each_side_double_risers": 0.085,
+  "two_sittings_each_side_double_fallers": 0.255
+ },
+ "rival_summer_use_rate_16_gain_.1 seed 2": {
+  "change_in_ability_logit_by_component_first_to_last_taught": [
+   -0.036,
+   -0.092,
+   -0.087,
+   -0.299
+  ],
+  "share_of_gain_above_start_lost_by_component": [
+   0.061,
+   0.109,
+   0.098,
+   0.235
+  ],
+  "last_minus_first_taught_logit": -0.263,
+  "share_of_learners_whose_last_taught_loses_more": 0.867,
+  "expected_score_mean_change_in_spring_sd": -0.105,
+  "expected_score_sd_of_change_over_abs_mean": 2.67,
+  "share_whose_expected_score_rises": 0.243,
+  "share_whose_level_rises_mean_of_four_components": 0.215,
+  "loss_over_year_gain_expected_score": 0.044,
+  "one_sitting_each_side_share_rising": 0.389,
+  "two_sittings_each_side_double_risers": 0.115,
+  "two_sittings_each_side_double_fallers": 0.217
+ },
+ "correlation_of_the_two_spring_sittings seed 2": 0.874,
+ "days_since_last_practice_at_the_break_median_by_component seed 2": [
+  1.0,
+  0.0,
+  1.0,
+  0.0
+ ]
+}

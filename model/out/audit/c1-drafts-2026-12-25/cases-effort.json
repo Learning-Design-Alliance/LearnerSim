@@ -1,0 +1,385 @@
+{
+ "form seed 0": {
+  "tau_variance_shares": {
+   "student": 0.469,
+   "student_x_subject": 0.077,
+   "shared_by_the_day's_subjects": 0.169,
+   "subject_within_day": 0.286
+  },
+  "tau_shared_share_of_within_learner_variance": 0.371,
+  "tau_cross_subject_coupling": {
+   "0": 0.371,
+   "1": 0.1897,
+   "2": 0.1477,
+   "5": 0.1248
+  },
+  "tau_same_subject_carry": {
+   "1": 0.2909,
+   "2": 0.2373,
+   "5": 0.1957
+  },
+  "disengaged_guess_share_cross_subject_coupling": {
+   "0": 0.0855,
+   "1": 0.0541,
+   "2": 0.0461
+  },
+  "share_under_3s_and_wrong_cross_subject_coupling": {
+   "0": 0.0148,
+   "1": 0.011,
+   "2": 0.0102
+  },
+  "disengaged_guess_rate": 0.0365,
+  "of_answers_under_3s": {
+   "disengaged_guesses": 0.212,
+   "gaming_harvest_protest": 0.256,
+   "ordinary_answers": 0.532
+  },
+  "accuracy_of_disengaged_guesses": {
+   "multiple_choice": 0.2547,
+   "constructed_response_single_component": 0.0162
+  },
+  "registered_day_carry_estimator": 0.2043
+ },
+ "test_position seed 0": {
+  "form": {
+   "first_ten": 0.487,
+   "last_ten": 0.4485
+  },
+  "no_stamina": {
+   "first_ten": 0.4718,
+   "last_ten": 0.4655
+  },
+  "importance_belief_f_m": {
+   "mean": -0.005,
+   "sd": 0.978
+  }
+ },
+ "form seed 1": {
+  "tau_variance_shares": {
+   "student": 0.467,
+   "student_x_subject": 0.077,
+   "shared_by_the_day's_subjects": 0.169,
+   "subject_within_day": 0.287
+  },
+  "tau_shared_share_of_within_learner_variance": 0.37,
+  "tau_cross_subject_coupling": {
+   "0": 0.3701,
+   "1": 0.1875,
+   "2": 0.1447,
+   "5": 0.1203
+  },
+  "tau_same_subject_carry": {
+   "1": 0.288,
+   "2": 0.2359,
+   "5": 0.1927
+  },
+  "disengaged_guess_share_cross_subject_coupling": {
+   "0": 0.0739,
+   "1": 0.0473,
+   "2": 0.0368
+  },
+  "share_under_3s_and_wrong_cross_subject_coupling": {
+   "0": 0.0123,
+   "1": 0.0084,
+   "2": 0.0078
+  },
+  "disengaged_guess_rate": 0.031,
+  "of_answers_under_3s": {
+   "disengaged_guesses": 0.183,
+   "gaming_harvest_protest": 0.266,
+   "ordinary_answers": 0.551
+  },
+  "accuracy_of_disengaged_guesses": {
+   "multiple_choice": 0.2571,
+   "constructed_response_single_component": 0.0176
+  },
+  "registered_day_carry_estimator": 0.1704
+ },
+ "form seed 2": {
+  "tau_variance_shares": {
+   "student": 0.474,
+   "student_x_subject": 0.077,
+   "shared_by_the_day's_subjects": 0.164,
+   "subject_within_day": 0.285
+  },
+  "tau_shared_share_of_within_learner_variance": 0.365,
+  "tau_cross_subject_coupling": {
+   "0": 0.3655,
+   "1": 0.1808,
+   "2": 0.139,
+   "5": 0.116
+  },
+  "tau_same_subject_carry": {
+   "1": 0.2811,
+   "2": 0.2295,
+   "5": 0.1847
+  },
+  "disengaged_guess_share_cross_subject_coupling": {
+   "0": 0.0763,
+   "1": 0.0468,
+   "2": 0.0372
+  },
+  "share_under_3s_and_wrong_cross_subject_coupling": {
+   "0": 0.0141,
+   "1": 0.0091,
+   "2": 0.0072
+  },
+  "disengaged_guess_rate": 0.0323,
+  "of_answers_under_3s": {
+   "disengaged_guesses": 0.188,
+   "gaming_harvest_protest": 0.286,
+   "ordinary_answers": 0.527
+  },
+  "accuracy_of_disengaged_guesses": {
+   "multiple_choice": 0.2552,
+   "constructed_response_single_component": 0.02
+  },
+  "registered_day_carry_estimator": 0.2066
+ },
+ "null_no_state seed 0": {
+  "tau_variance_shares": {
+   "student": 0.515,
+   "student_x_subject": 0.101,
+   "shared_by_the_day's_subjects": 0.011,
+   "subject_within_day": 0.372
+  },
+  "tau_shared_share_of_within_learner_variance": 0.028,
+  "tau_cross_subject_coupling": {
+   "0": 0.0284,
+   "1": 0.0266,
+   "2": 0.0263,
+   "5": 0.0236
+  },
+  "tau_same_subject_carry": {
+   "1": 0.1842,
+   "2": 0.1668,
+   "5": 0.1347
+  },
+  "disengaged_guess_share_cross_subject_coupling": {
+   "0": 0.0151,
+   "1": 0.0163,
+   "2": 0.0147
+  },
+  "share_under_3s_and_wrong_cross_subject_coupling": {
+   "0": 0.0071,
+   "1": 0.0038,
+   "2": 0.0047
+  },
+  "disengaged_guess_rate": 0.0257,
+  "of_answers_under_3s": {
+   "disengaged_guesses": 0.163,
+   "gaming_harvest_protest": 0.282,
+   "ordinary_answers": 0.556
+  },
+  "accuracy_of_disengaged_guesses": {
+   "multiple_choice": 0.2579,
+   "constructed_response_single_component": 0.0207
+  },
+  "registered_day_carry_estimator": 0.1889
+ },
+ "null_no_state seed 1": {
+  "tau_variance_shares": {
+   "student": 0.52,
+   "student_x_subject": 0.097,
+   "shared_by_the_day's_subjects": 0.01,
+   "subject_within_day": 0.372
+  },
+  "tau_shared_share_of_within_learner_variance": 0.027,
+  "tau_cross_subject_coupling": {
+   "0": 0.0273,
+   "1": 0.0262,
+   "2": 0.0266,
+   "5": 0.0243
+  },
+  "tau_same_subject_carry": {
+   "1": 0.1794,
+   "2": 0.1647,
+   "5": 0.1346
+  },
+  "disengaged_guess_share_cross_subject_coupling": {
+   "0": 0.0144,
+   "1": 0.0125,
+   "2": 0.0131
+  },
+  "share_under_3s_and_wrong_cross_subject_coupling": {
+   "0": 0.0045,
+   "1": 0.0023,
+   "2": 0.0027
+  },
+  "disengaged_guess_rate": 0.0221,
+  "of_answers_under_3s": {
+   "disengaged_guesses": 0.138,
+   "gaming_harvest_protest": 0.285,
+   "ordinary_answers": 0.577
+  },
+  "accuracy_of_disengaged_guesses": {
+   "multiple_choice": 0.2582,
+   "constructed_response_single_component": 0.0254
+  },
+  "registered_day_carry_estimator": 0.2201
+ },
+ "null_no_state seed 2": {
+  "tau_variance_shares": {
+   "student": 0.522,
+   "student_x_subject": 0.098,
+   "shared_by_the_day's_subjects": 0.009,
+   "subject_within_day": 0.37
+  },
+  "tau_shared_share_of_within_learner_variance": 0.023,
+  "tau_cross_subject_coupling": {
+   "0": 0.0233,
+   "1": 0.0233,
+   "2": 0.0226,
+   "5": 0.0208
+  },
+  "tau_same_subject_carry": {
+   "1": 0.177,
+   "2": 0.1615,
+   "5": 0.1287
+  },
+  "disengaged_guess_share_cross_subject_coupling": {
+   "0": 0.0119,
+   "1": 0.0133,
+   "2": 0.0153
+  },
+  "share_under_3s_and_wrong_cross_subject_coupling": {
+   "0": 0.0029,
+   "1": 0.0035,
+   "2": 0.0042
+  },
+  "disengaged_guess_rate": 0.0237,
+  "of_answers_under_3s": {
+   "disengaged_guesses": 0.151,
+   "gaming_harvest_protest": 0.307,
+   "ordinary_answers": 0.542
+  },
+  "accuracy_of_disengaged_guesses": {
+   "multiple_choice": 0.2587,
+   "constructed_response_single_component": 0.0263
+  },
+  "registered_day_carry_estimator": 0.1888
+ },
+ "rival_ten_day_state seed 0": {
+  "tau_variance_shares": {
+   "student": 0.478,
+   "student_x_subject": 0.077,
+   "shared_by_the_day's_subjects": 0.157,
+   "subject_within_day": 0.287
+  },
+  "tau_shared_share_of_within_learner_variance": 0.353,
+  "tau_cross_subject_coupling": {
+   "0": 0.353,
+   "1": 0.3338,
+   "2": 0.315,
+   "5": 0.2643
+  },
+  "tau_same_subject_carry": {
+   "1": 0.4406,
+   "2": 0.4101,
+   "5": 0.338
+  },
+  "disengaged_guess_share_cross_subject_coupling": {
+   "0": 0.0848,
+   "1": 0.0812,
+   "2": 0.0761
+  },
+  "share_under_3s_and_wrong_cross_subject_coupling": {
+   "0": 0.015,
+   "1": 0.0149,
+   "2": 0.0142
+  },
+  "disengaged_guess_rate": 0.0354,
+  "of_answers_under_3s": {
+   "disengaged_guesses": 0.208,
+   "gaming_harvest_protest": 0.258,
+   "ordinary_answers": 0.533
+  },
+  "accuracy_of_disengaged_guesses": {
+   "multiple_choice": 0.2573,
+   "constructed_response_single_component": 0.0159
+  },
+  "registered_day_carry_estimator": 0.1872
+ },
+ "rival_ten_day_state seed 1": {
+  "tau_variance_shares": {
+   "student": 0.49,
+   "student_x_subject": 0.075,
+   "shared_by_the_day's_subjects": 0.152,
+   "subject_within_day": 0.283
+  },
+  "tau_shared_share_of_within_learner_variance": 0.349,
+  "tau_cross_subject_coupling": {
+   "0": 0.3487,
+   "1": 0.3293,
+   "2": 0.3101,
+   "5": 0.2589
+  },
+  "tau_same_subject_carry": {
+   "1": 0.4331,
+   "2": 0.404,
+   "5": 0.331
+  },
+  "disengaged_guess_share_cross_subject_coupling": {
+   "0": 0.0731,
+   "1": 0.0716,
+   "2": 0.0678
+  },
+  "share_under_3s_and_wrong_cross_subject_coupling": {
+   "0": 0.0125,
+   "1": 0.0126,
+   "2": 0.0125
+  },
+  "disengaged_guess_rate": 0.0325,
+  "of_answers_under_3s": {
+   "disengaged_guesses": 0.191,
+   "gaming_harvest_protest": 0.263,
+   "ordinary_answers": 0.545
+  },
+  "accuracy_of_disengaged_guesses": {
+   "multiple_choice": 0.2558,
+   "constructed_response_single_component": 0.0177
+  },
+  "registered_day_carry_estimator": 0.2199
+ },
+ "rival_ten_day_state seed 2": {
+  "tau_variance_shares": {
+   "student": 0.479,
+   "student_x_subject": 0.079,
+   "shared_by_the_day's_subjects": 0.154,
+   "subject_within_day": 0.288
+  },
+  "tau_shared_share_of_within_learner_variance": 0.349,
+  "tau_cross_subject_coupling": {
+   "0": 0.3485,
+   "1": 0.3283,
+   "2": 0.3097,
+   "5": 0.2581
+  },
+  "tau_same_subject_carry": {
+   "1": 0.4306,
+   "2": 0.402,
+   "5": 0.3297
+  },
+  "disengaged_guess_share_cross_subject_coupling": {
+   "0": 0.08,
+   "1": 0.0753,
+   "2": 0.0696
+  },
+  "share_under_3s_and_wrong_cross_subject_coupling": {
+   "0": 0.0157,
+   "1": 0.0132,
+   "2": 0.0125
+  },
+  "disengaged_guess_rate": 0.0326,
+  "of_answers_under_3s": {
+   "disengaged_guesses": 0.193,
+   "gaming_harvest_protest": 0.286,
+   "ordinary_answers": 0.521
+  },
+  "accuracy_of_disengaged_guesses": {
+   "multiple_choice": 0.2573,
+   "constructed_response_single_component": 0.0197
+  },
+  "registered_day_carry_estimator": 0.1677
+ }
+}
