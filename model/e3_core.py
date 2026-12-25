@@ -453,11 +453,23 @@ def quad(Wc, P, l):
 
 
 def fit_dense(cl, r, iters=EM_ITERS, seed=0, log=None):
-    """MAP-EM for mu, W (K x r), D from the cells; heteroscedastic noise 1 / J per cell."""
+    """MAP-EM for mu, W (K x r), D from the cells; heteroscedastic noise 1 / J per cell. It takes `iters` steps whether or
+    not they have settled; e3_prior.settled_prior is the fit that runs until they have."""
+    thin = np.bincount(cl["k"], None, cl["K"]) < MIN_CELLS
+    mu, W, D = prior_start(cl, r, thin, seed)
+    trace = []
+    for itn in range(iters):
+        mu, W, D, ll = prior_step(cl, mu, W, D, thin)
+        trace.append(ll)
+        if log and (itn % 10 == 9 or itn == iters - 1):
+            log(f"      EM r={r} iter {itn + 1}: marginal loglik {ll:,.1f}")
+    return Prior("dense", mu, D, W=W, name=f"dense r={r}"), trace
+
+
+def prior_start(cl, r, thin, seed=0):
+    """Where the prior's fit starts: mu and one variance for all from the cells' weighted moments, first loadings .7."""
     K, k = cl["K"], cl["k"]
     rng = np.random.default_rng(seed)
-    n_k = np.bincount(k, None, K)
-    thin = n_k < MIN_CELLS
     wv = cl["J"] / (1 + cl["J"])
     mu = np.bincount(k, wv * cl["y"], K) / np.maximum(np.bincount(k, wv, K), 1e-9)
     var_tot = np.bincount(k, wv * (cl["y"] - mu[k]) ** 2, K) / np.maximum(np.bincount(k, wv, K), 1e-9)
@@ -466,48 +478,50 @@ def fit_dense(cl, r, iters=EM_ITERS, seed=0, log=None):
     if r:
         W[:, 0] = 0.7
         W[:, 1:] = rng.normal(0, 0.1, (K, r - 1))
-    trace = []
-    for itn in range(iters):
-        m, P, ll = _estep_dense(cl, W, D, mu)
-        trace.append(ll)
-        mc = m[cl["l"]]
-        # (mu_k, w_k): weighted least squares with E[x x^T], x = [1, z]
-        v = 1.0 / cl["J"]
-        om = 1.0 / (D[k] + v)
-        q = r + 1
-        Gm = np.zeros((K, q, q))
-        h = np.zeros((K, q))
-        Gm[:, 0, 0] = np.bincount(k, om, K)
-        h[:, 0] = np.bincount(k, om * cl["y"], K)
-        for a_ in range(r):
-            s = np.bincount(k, om * mc[:, a_], K)
-            Gm[:, 0, 1 + a_] = s
-            Gm[:, 1 + a_, 0] = s
-            h[:, 1 + a_] = np.bincount(k, om * cl["y"] * mc[:, a_], K)
-            for b_ in range(a_, r):
-                s = np.bincount(k, om * (mc[:, a_] * mc[:, b_] + P[cl["l"], a_, b_]), K)
-                Gm[:, 1 + a_, 1 + b_] = s
-                Gm[:, 1 + b_, 1 + a_] = s
-        wbar = W[~thin].mean(0) if r and (~thin).any() else np.zeros(r)
-        for a_ in range(r):
-            Gm[:, 1 + a_, 1 + a_] += 1 / TAU_W ** 2
-            h[:, 1 + a_] += wbar[a_] / TAU_W ** 2
-        Gm[:, 0, 0] += 1e-6
-        sol = np.linalg.solve(Gm, h[..., None])[..., 0]
-        mu, W = sol[:, 0], sol[:, 1:]
-        # D_k: Newton steps on log D with pseudo-cells at the median
-        e2 = (cl["y"] - mu[k] - (W[k] * mc).sum(1)) ** 2 + quad(W[k], P, cl["l"])
-        D = _update_D(D, k, v, e2, K, thin)
-        if r:
-            W[thin] = W[~thin].mean(0) if (~thin).any() else 0.0
-        mu[thin] = np.median(mu[~thin]) if (~thin).any() else 0.0
-        if log and (itn % 10 == 9 or itn == iters - 1):
-            log(f"      EM r={r} iter {itn + 1}: marginal loglik {ll:,.1f}")
-    return Prior("dense", mu, D, W=W, name=f"dense r={r}"), trace
+    return mu, W, D
 
 
-def _update_D(D, k, v, e2, K, thin, steps=4):
-    Dm = float(np.median(D[~thin])) if (~thin).any() else float(np.median(D))
+def prior_step(cl, mu, W, D, thin, centre=np.median):
+    """One step of the prior's EM: (mu, W, D, the marginal log likelihood where it started). centre: the value each D_k
+    is pulled toward, from the D of the skills with cells enough."""
+    K, k, r = cl["K"], cl["k"], W.shape[1]
+    m, P, ll = _estep_dense(cl, W, D, mu)
+    mc = m[cl["l"]]
+    # (mu_k, w_k): weighted least squares with E[x x^T], x = [1, z]
+    v = 1.0 / cl["J"]
+    om = 1.0 / (D[k] + v)
+    q = r + 1
+    Gm = np.zeros((K, q, q))
+    h = np.zeros((K, q))
+    Gm[:, 0, 0] = np.bincount(k, om, K)
+    h[:, 0] = np.bincount(k, om * cl["y"], K)
+    for a_ in range(r):
+        s = np.bincount(k, om * mc[:, a_], K)
+        Gm[:, 0, 1 + a_] = s
+        Gm[:, 1 + a_, 0] = s
+        h[:, 1 + a_] = np.bincount(k, om * cl["y"] * mc[:, a_], K)
+        for b_ in range(a_, r):
+            s = np.bincount(k, om * (mc[:, a_] * mc[:, b_] + P[cl["l"], a_, b_]), K)
+            Gm[:, 1 + a_, 1 + b_] = s
+            Gm[:, 1 + b_, 1 + a_] = s
+    wbar = W[~thin].mean(0) if r and (~thin).any() else np.zeros(r)
+    for a_ in range(r):
+        Gm[:, 1 + a_, 1 + a_] += 1 / TAU_W ** 2
+        h[:, 1 + a_] += wbar[a_] / TAU_W ** 2
+    Gm[:, 0, 0] += 1e-6
+    sol = np.linalg.solve(Gm, h[..., None])[..., 0]
+    mu, W = sol[:, 0], sol[:, 1:]
+    # D_k: Newton steps on log D with pseudo-cells at the centre
+    e2 = (cl["y"] - mu[k] - (W[k] * mc).sum(1)) ** 2 + quad(W[k], P, cl["l"])
+    D = _update_D(D, k, v, e2, K, thin, centre=centre)
+    if r:
+        W[thin] = W[~thin].mean(0) if (~thin).any() else 0.0
+    mu[thin] = np.median(mu[~thin]) if (~thin).any() else 0.0
+    return mu, W, D, ll
+
+
+def _update_D(D, k, v, e2, K, thin, steps=4, centre=np.median):
+    Dm = float(centre(D[~thin])) if (~thin).any() else float(centre(D))
     for _ in range(steps):
         s = D[k] + v
         g = np.bincount(k, -1 / s + e2 / s ** 2, K) + D_PSEUDO * (-1 / D + Dm / D ** 2)
