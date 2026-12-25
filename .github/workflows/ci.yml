@@ -411,6 +411,8 @@ jobs:
           python3 checks/test_self_concept_rule.py
           python3 checks/test_discussion_rule.py
           python3 checks/test_rich_task_rule.py
+      - name: "The closed-form sizes of three draft specifications: what would count against response, effort and the summer break (checks/c1_signature_cases.py closed)"
+        run: python3 checks/c1_signature_cases.py closed
       - name: "Which correct answers count as recalled (RECALL_SPLIT), off byte-identical to the code before it, and against hand-worked cases and a direct simulation (checks/test_recall_split.py)"
         env:
           OMP_NUM_THREADS: "1"
