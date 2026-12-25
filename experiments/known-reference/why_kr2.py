@@ -67,6 +67,11 @@ Rules for calling a cause found, fixed before the run (six seeds, paired by seed
       contrast is within a factor 1.5 of T_180 / the members' contrast; "the reference" if
       |T_non(K, KR2) - T_non(K, NORM)| or |T_non(K, KR2) - T_non(N, NORM)| is at least .005 and over 2 SE.
 Anything a rule does not reach is reported as a number and named as not explained.
+
+Added after the run (the text above is as committed before it). Reading: exploratory-why-kr2.md. Two things were wrong
+here: q3_L_via_practised counts q3's limit through one practised subject only (q3 is tied to both alike, so the two
+cancel; do not read it), and rules U2 and U4 could not see what the twins show, that under KR2 the untreated group
+carries most of T. The run took 50 processor-minutes on a shared machine, not the 40 planned.
 """
 from __future__ import annotations
 
