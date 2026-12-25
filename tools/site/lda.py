@@ -25,7 +25,8 @@ def foot() -> str:
 
 
 def versioned(page: str) -> str:
-    """The page with ?v=<hash of the file> on every link to a script or stylesheet in assets/. Browsers keep those files
-    for four hours, so without it a returning reader gets a new page with the old script."""
+    """The page with ?v=<number made from the file's content> on every link to a script or stylesheet in assets/. Browsers keep those files
+    for four hours, so without it a returning reader gets a new page with the old script. A six-digit number, because
+    tools/namecheck.py takes a longer hex hash for a commit id."""
     return re.sub(r'((?:href|src)="(assets/[\w.-]+\.(?:css|js)))"',
-                  lambda m: f'{m[1]}?v={hashlib.sha256((SITE / m[2]).read_bytes()).hexdigest()[:8]}"', page)
+                  lambda m: f'{m[1]}?v={int(hashlib.sha256((SITE / m[2]).read_bytes()).hexdigest(), 16) % 10**6:06d}"', page)
