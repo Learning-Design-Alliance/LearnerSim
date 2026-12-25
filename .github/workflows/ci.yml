@@ -84,6 +84,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_claim_reader.py
+      - name: The flights' feature encoder against the same features counted one answer at a time (checks/test_kt_encoder.py)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_kt_encoder.py
       - name: The mechanism registry's provisional-rung rule (D0019; model/test_mechanisms_registry.py)
         working-directory: model
         run: python3 test_mechanisms_registry.py
@@ -610,6 +614,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_claim_layer.py
+      - name: "What a group of claims promises for a later day, off (checks/test_claim_return.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_claim_return.py
       - name: "The gain passed to an untaught neighbour, the read-out of K55a_near_ratio_dm (checks/test_near_transfer.py, #375)"
         env:
           OMP_NUM_THREADS: "1"

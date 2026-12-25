@@ -27,7 +27,8 @@ unaided, both potential outcomes. The joint law has four cells `p a u`. The shar
 scaffold and not without is `zpdShare = p 1 0`.
 
 * **Sharp bounds from the two marginals** (`zpd_bounds`, `zpd_lower_attained`, `zpd_upper_attained`):
-  `max 0 (s - u) ≤ zpdShare ≤ min s (1 - u)`, both attained. At `s = 9/10`, `u = 3/5`: `[3/10, 2/5]`.
+  `max 0 (s - u) ≤ zpdShare ≤ min s (1 - u)`, the lower end attained when `u ≤ s` and the upper when
+  also `s + u ≥ 1`. At `s = 9/10`, `u = 3/5`: `[3/10, 2/5]`.
 * **Monotone scaffold** (`zpd_monotone`): if no learner succeeds unaided and fails with the scaffold
   (`p 0 1 = 0`), the share is `s - u` exactly.
 
