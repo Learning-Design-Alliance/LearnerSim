@@ -21700,7 +21700,9 @@ entries:
   quantity_measured: 'none: a switch'
   quantity_used: 'what a skill''s level is divided by wherever the question is how well the learner knows it; 0: the limit
     L = k_tilde + M theta, which moves with the learner''s other skills; 1: k_tilde, the learner''s own limit; 2: k_tilde
-    times, per skill, the other learners'' summed L over their summed k_tilde. Gains keep L under every value'
+    times, per skill, the other learners'' summed L over their summed k_tilde; 3: k_tilde times a stored norm for the skill
+    at that point of the cycle (NORM_START, NORM_RISE, NORM_SUMMER), which nothing in the world moves. Gains keep L under
+    every value'
   match:
     verdict: n/a
     reason: a switch
@@ -21709,9 +21711,247 @@ entries:
   - unregistered-switch
   verified_by: unverified
   audit: []
-  notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band; no constant was added. Off, outputs are byte-identical
+  notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band; no constant was added for 1 and 2; 3 (25 Dec 2026) reads
+    three fitted vectors (experiments/fixed-reference). Off, outputs are byte-identical
     (checks/test_known_reference.py). On, more skills count as known than in the release (world.py''s comment); what that does
     to the targets has not been run (experiments/known-reference/preregistration.md).'
+- name: NORM_START
+  value:
+  - 1.09556
+  - 1.11952
+  - 1.13229
+  - 1.13682
+  - 1.13751
+  - 1.14549
+  - 1.14918
+  - 1.14256
+  - 1.10039
+  - 1.13064
+  - 1.14557
+  - 1.09764
+  - 1.09906
+  - 1.10586
+  - 1.13284
+  - 1.1261
+  - 1.1018
+  - 1.12618
+  - 1.13833
+  - 1.14312
+  - 1.14363
+  - 1.15226
+  - 1.15515
+  - 1.14873
+  - 1.111
+  - 1.14333
+  - 1.15994
+  - 1.09829
+  - 1.09941
+  - 1.10751
+  - 1.13183
+  - 1.12613
+  - 1.086
+  - 1.08581
+  - 1.08561
+  - 1.08572
+  - 1.08582
+  - 1.08539
+  - 1.08579
+  - 1.08573
+  - 1.0859
+  - 1.08545
+  - 1.08583
+  - 1.08596
+  - 1.08609
+  - 1.08539
+  - 1.08519
+  - 1.08582
+  role: fitted
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (no source for the numbers; fitted to the simulator's own release cohort)
+  quantity_used: 'KNOWN_REF 3''s norm at the start of a two-grade cycle: how far a usual learner''s limit L stands above the own limit k_tilde, as a ratio, for each skill'
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  fit:
+    target_rows: ['none: fitted to the release cohort''s path (summed L over summed k_tilde), not to a registry target']
+    grid: 'none: a closed-form fit, ordinary least squares for each skill on (1, school day, minus a step after day 180) of the release cohort''s summed L over summed k_tilde; 1,500 learners, seeds 14, 15, 17 and 18 averaged'
+    selection_rule: 'least squares; no target is read and nothing is selected; the form (a line with a summer step) was fixed before the fit'
+    record: experiments/fixed-reference/preregistration.md
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'Entered 25 Dec 2026 with KNOWN_REF 3; read only under it (off by default). One value a skill (48: subject by
+    subject, q0 to q7). Fitted by the rule registered in experiments/fixed-reference/preregistration.md section 2
+    (experiments/fixed-reference/fit_norm.py fit): the release base, 1,500 learners, seeds 14, 15, 17 and 18, the cohort''s
+    summed L over summed k_tilde at the start of each school day 0 to 360, the four seeds averaged, ordinary least squares
+    for each skill on (1, school day, minus a step after day 180), 6 significant digits. With NORM_RISE and NORM_SUMMER the fitted line leaves a mean absolute gap of 0.5% to each fit seed''s path and a largest gap of 4.9%. No band, no range. The norm is
+    the release base''s: under a setting that changes growth it must be refitted by the same rule (fit_norm.py gap; a mean
+    absolute gap above 2% means stale). checks/test_known_reference.py holds the values to the fit''s file.'
+- name: NORM_RISE
+  value:
+  - 0.00159569
+  - 0.0014941
+  - 0.00153157
+  - 0.00159272
+  - 0.00166804
+  - 0.00157959
+  - 0.00153692
+  - 0.0016001
+  - 0.00207376
+  - 0.00195538
+  - 0.00199297
+  - 0.00144079
+  - 0.00150915
+  - 0.00142078
+  - 0.00172602
+  - 0.00179613
+  - 0.0016721
+  - 0.00157101
+  - 0.00159929
+  - 0.00166185
+  - 0.00173238
+  - 0.00164344
+  - 0.00161011
+  - 0.00167295
+  - 0.00224186
+  - 0.00210473
+  - 0.00215432
+  - 0.00143944
+  - 0.00150629
+  - 0.00142844
+  - 0.00171228
+  - 0.00178578
+  - 0.000504382
+  - 0.000503201
+  - 0.000502195
+  - 0.000502797
+  - 0.000503334
+  - 0.000500955
+  - 0.000503179
+  - 0.000502884
+  - 0.000503715
+  - 0.00050123
+  - 0.000503368
+  - 0.000504104
+  - 0.000504777
+  - 0.000500866
+  - 0.000499827
+  - 0.000503233
+  role: fitted
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (no source for the numbers; fitted to the simulator's own release cohort)
+  quantity_used: 'KNOWN_REF 3''s norm: the rise of the usual limit over the own limit per school day of the cycle, for each skill'
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  fit:
+    target_rows: ['none: fitted to the release cohort''s path (summed L over summed k_tilde), not to a registry target']
+    grid: 'none: a closed-form fit, ordinary least squares for each skill on (1, school day, minus a step after day 180) of the release cohort''s summed L over summed k_tilde; 1,500 learners, seeds 14, 15, 17 and 18 averaged'
+    selection_rule: 'least squares; no target is read and nothing is selected; the form (a line with a summer step) was fixed before the fit'
+    record: experiments/fixed-reference/preregistration.md
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'Entered 25 Dec 2026 with KNOWN_REF 3; read only under it (off by default). One value a skill (48: subject by
+    subject, q0 to q7). Fitted by the rule registered in experiments/fixed-reference/preregistration.md section 2
+    (experiments/fixed-reference/fit_norm.py fit): the release base, 1,500 learners, seeds 14, 15, 17 and 18, the cohort''s
+    summed L over summed k_tilde at the start of each school day 0 to 360, the four seeds averaged, ordinary least squares
+    for each skill on (1, school day, minus a step after day 180), 6 significant digits. Fitted jointly with NORM_START and NORM_SUMMER. No band, no range. The norm is
+    the release base''s: under a setting that changes growth it must be refitted by the same rule (fit_norm.py gap; a mean
+    absolute gap above 2% means stale). checks/test_known_reference.py holds the values to the fit''s file.'
+- name: NORM_SUMMER
+  value:
+  - 0.0414584
+  - 0.0314484
+  - 0.0398064
+  - 0.0637468
+  - 0.0849881
+  - 0.056323
+  - 0.0412274
+  - 0.0429201
+  - 0.049648
+  - 0.0377887
+  - 0.047831
+  - 0.0510434
+  - 0.0718425
+  - 0.0445038
+  - 0.0393022
+  - 0.0410606
+  - 0.0475331
+  - 0.0375527
+  - 0.0462461
+  - 0.0695113
+  - 0.0900234
+  - 0.0619301
+  - 0.0473261
+  - 0.0489262
+  - 0.0568313
+  - 0.0432441
+  - 0.0547094
+  - 0.0514532
+  - 0.0721744
+  - 0.0451352
+  - 0.0393372
+  - 0.0409443
+  - 0.00829824
+  - 0.00827732
+  - 0.00826213
+  - 0.00827249
+  - 0.00828019
+  - 0.00824266
+  - 0.00827745
+  - 0.00827368
+  - 0.00828446
+  - 0.00824613
+  - 0.00828037
+  - 0.00829219
+  - 0.00830239
+  - 0.00823946
+  - 0.00822442
+  - 0.00827669
+  role: fitted
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (no source for the numbers; fitted to the simulator's own release cohort)
+  quantity_used: 'KNOWN_REF 3''s norm: what the summer break takes off the usual limit over the own limit, for each skill; applied once the world''s state has been through the break (w.decay_cal)'
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  fit:
+    target_rows: ['none: fitted to the release cohort''s path (summed L over summed k_tilde), not to a registry target']
+    grid: 'none: a closed-form fit, ordinary least squares for each skill on (1, school day, minus a step after day 180) of the release cohort''s summed L over summed k_tilde; 1,500 learners, seeds 14, 15, 17 and 18 averaged'
+    selection_rule: 'least squares; no target is read and nothing is selected; the form (a line with a summer step) was fixed before the fit'
+    record: experiments/fixed-reference/preregistration.md
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'Entered 25 Dec 2026 with KNOWN_REF 3; read only under it (off by default). One value a skill (48: subject by
+    subject, q0 to q7). Fitted by the rule registered in experiments/fixed-reference/preregistration.md section 2
+    (experiments/fixed-reference/fit_norm.py fit): the release base, 1,500 learners, seeds 14, 15, 17 and 18, the cohort''s
+    summed L over summed k_tilde at the start of each school day 0 to 360, the four seeds averaged, ordinary least squares
+    for each skill on (1, school day, minus a step after day 180), 6 significant digits. Fitted jointly with NORM_START and NORM_RISE. No band, no range. The norm is
+    the release base''s: under a setting that changes growth it must be refitted by the same rule (fit_norm.py gap; a mean
+    absolute gap above 2% means stale). checks/test_known_reference.py holds the values to the fit''s file.'
 - name: HELP_DAY
   value: 0
   role: structural

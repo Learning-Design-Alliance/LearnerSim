@@ -4436,15 +4436,18 @@ mechanisms:
     - id: own-reference
       mechanism: 'knowing a skill does not depend on the neighbouring skills: the known state, and every other read of a
         level of knowing, takes theta over a reference the learner''s other skills cannot move (1: k_tilde; 2: k_tilde
-        times the other learners'' summed L over their summed k_tilde), where the form takes theta over L = k_tilde +
+        times the other learners'' summed L over their summed k_tilde; 3: k_tilde times a stored norm for the skill at
+        that point of the grade, which nobody''s practice moves either), where the form takes theta over L = k_tilde +
         M theta. Every gain''s room to grow keeps L'
-      switch: KNOWN_REF (0 off; 1 or 2). world.py known_ref; checks/test_known_reference.py. Not fitted, not registered
+      switch: KNOWN_REF (0 off; 1, 2 or 3). world.py known_ref, known_norm; checks/test_known_reference.py. 1 and 2 not
+        fitted; 3 reads three fitted vectors (NORM_START, NORM_RISE, NORM_SUMMER; experiments/fixed-reference). Not registered
       discriminating_prediction: 'practice on a linked skill, with this skill untouched, lowers the chance of a right
         answer on this skill in the form (up to -.044 for L up 10%; experiments/coupling-membership-trial) and leaves it
         unchanged under the rival; near transfer in the registry''s K55 sources is zero or positive'
       falsification_signature: 'experiments/known-reference/preregistration.md (committed, not run): the membership
         contrast T under each value against the stored coupled runs, and whether registry targets leave their bands
-        (the known share roughly doubles under 1 with no constant refitted). Not decided'
+        (the known share roughly doubles under 1 with no constant refitted). For 3: experiments/fixed-reference
+        (the same contrast with a twin and a control, and the targets on the fast world). Not decided'
     certainty:
       equation: P = kappa (1 - SLIP) + (1 - kappa) q, kappa = sigmoid(KN_K (frac - AUTOMATED)) (world.py 1174-1180)
       sources:
