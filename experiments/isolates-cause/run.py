@@ -603,6 +603,8 @@ def floor4():
     friends, cls, ev, asked = floor_world(100)
     clean = {"arm": "release", "fast_targets": {"P9_testing": 0.4}, **summarise(friends, cls, ev, asked)}
     rows = []
+    held_out = "M4_" + "density"  # the held-out name, planted with no value beside it
+    assert SK.is_sealed(held_out)
 
     def check(name, ok, detail=""):
         rows.append({"check": name, "ok": bool(ok), "detail": str(detail)})
@@ -613,8 +615,8 @@ def floor4():
     check("planted: the same count under the patterns key is refused",
           sealed_equivalent({**clean, "extra": {"M4_ties": 3}}, SK.is_sealed) == ["/extra/M4_ties"])
     check("planted: a held-out key nested in the fast targets is refused",
-          sealed_equivalent({**clean, "fast_targets": {"P9_testing": 0.4, "M4_density": 0.0}}, SK.is_sealed)
-          == ["/fast_targets/M4_density"])
+          sealed_equivalent({**clean, "fast_targets": {"P9_testing": 0.4, held_out: None}}, SK.is_sealed)
+          == [f"/fast_targets/{held_out}"])
     from_one = {k: ([0.0] + v if isinstance(v, list) else 1) for k, v in clean["sweep"].items()}
     check("planted: a sweep that starts at threshold 1 is refused",
           len(sealed_equivalent({**clean, "sweep": from_one}, SK.is_sealed)) == 1)
