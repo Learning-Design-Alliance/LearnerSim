@@ -16,8 +16,10 @@ findings:
   who: 243 fifth-grade pupils in Jordan
   how: >-
     Twelve number tasks scored by three judges, given twice; every pupil did every task both times. The article is
-    in Arabic with an English abstract; I read the abstract and the numbers in the table. No intervals are printed.
+    in Arabic with an English abstract; I read the abstract and the numbers in the table. The table's error column gives
+    0.052 for the pupil part and 0.008 for the pupil-by-sitting part; no intervals are printed.
   quote: null
 bears_on: >-
   How much a good or bad day moves answers in mathematics (ZETA in practice, OCC_SD in tests), at the model's ages.
-  The tasks are longer written tasks, not short practice items, and two weeks is not the next day.
+  The tasks are complex tasks marked by judges, not short practice items. The pupil-by-sitting part also holds any real
+  change over the two weeks that differed between pupils.

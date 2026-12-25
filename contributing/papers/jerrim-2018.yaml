@@ -11,10 +11,10 @@ findings:
 - says: A year of weekly chess lessons did not change mathematics scores a year after the lessons ended.
   number: effect size 0.01 (standard error 0.08) with the earlier mathematics score held constant; 0.00 with all controls
   where: Table 4, Models 2 and 3 (accepted manuscript on the university repository)
-  who: 4,009 pupils aged 9 to 10 in 100 primary schools in England
+  who: 4,009 pupils aged 9 to 10 in 100 primary schools in England, chosen from schools with many low-income pupils
   how: >-
-    Schools assigned at random, 50 to chess and 50 to teaching as usual. About 30 hours of chess in Year 5; national
-    tests at age 11.
+    Schools assigned at random, 50 to chess and 50 to teaching as usual. Up to 30 hours of chess in Year 5 (most
+    schools gave 25 to 29), in place of another lesson, most often a humanities lesson; national tests at age 11.
   quote: null
 - says: Reading scores did not change either. The estimate is slightly below zero and its interval includes zero.
   number: -0.06, 95% interval -0.21 to +0.09
@@ -38,5 +38,6 @@ findings:
   quote: null
 bears_on: >-
   What practice in an unrelated skill does to school scores (the far-transfer pattern that uses chess, and the size of
-  any carry-over between unlinked skills). The answer here is nothing, to within about 0.15 of a standard deviation
-  either way.
+  any carry-over between unlinked skills). No effect was found a year later. The interval for mathematics is about 0.15 of
+  a standard deviation either way; for reading it runs from -0.21 to +0.09. Chess took the place of another lesson, so
+  this is not the effect of adding practice.

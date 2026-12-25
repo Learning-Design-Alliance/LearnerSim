@@ -9,15 +9,17 @@ read: the parts I cite
 added_by: maintainers
 findings:
 - says: >-
-    Children whose schools taught science and social studies topics through reading and writing lessons for up to
-    three years scored higher in mathematics at the end of Grade 3 than children in schools that taught as usual.
-    Mathematics was not taught by the programme.
+    Schools were assigned to a science and social studies reading programme in Grades 1 to 3, or to teaching as usual
+    in Grades 1 and 2 and the same programme in Grade 3. Children in the first group scored higher in mathematics at
+    the end of Grade 3. The programme's lessons were in reading and content, not mathematics.
   number: effect size .12 (standard error .04), 1,987 children
   where: Table 7, intent-to-treat row, in the free working-paper copy (EdWorkingPaper 23-769)
-  who: 30 elementary schools in one United States district, 2,870 children followed from Grade 1 to Grade 4
+  who: 30 elementary schools in one urban district in the southeastern United States; 2,870 children assigned, about 30% of
+    them without a Grade 3 score
   how: >-
     Schools assigned at random, 15 to each arm. The state end-of-grade mathematics test, adjusted for earlier
-    reading and mathematics scores. The authors note that this test leans on word problems.
+    reading and mathematics scores. The authors say the test was mostly word problems that need strong reading, so the
+    gain may be a reading gain. The Grade 3 lessons were given to both arms, in the pandemic year.
   quote: null
 - says: The mathematics difference was still there 14 months later, at the end of Grade 4.
   number: effect size .16 (standard error .04), 2,020 children
@@ -34,13 +36,14 @@ findings:
 - says: >-
     On science reading passages written for the study, the gain was no smaller on the passage furthest from the
     taught topics than on the nearest one.
-  number: effect sizes .11 (near), .11 (middle) and .14 (far)
+  number: effect sizes .11 (near), .11 (middle) and .14 (far), standard errors .06, .05 and .06; the near one is not significant
   where: Table 7 and the text under Research Question 2
-  who: about 1,200 to 1,300 of the Grade 3 children
+  who: 1,210 to 1,292 Grade 3 children; 55% of the children assigned had no score on this test
   how: three passages at set distances from the taught topics; the authors report no reliable difference between them
   quote: null
 bears_on: >-
-  Whether more work in one school subject raises or lowers scores in another (C_COUPLING and the sign found in
-  experiments/coupling-membership-trial). Here it raises them. It also bears on how far a taught idea carries
-  (transfer span): reading gains did not shrink with distance. I read the free working-paper copy, not the journal's
-  typeset pages. The comparison is with teaching as usual, not with equal extra work in another subject.
+  Whether a programme in one area can raise scores in another (C_COUPLING). Here two more years of a reading and content
+  programme raised scores on a word-problem mathematics test. It does not test the sign found in
+  experiments/coupling-membership-trial, which compares equal extra practice in two subjects. It also bears on how far a
+  taught idea carries (transfer span): no fall with distance was found, but the standard errors are too wide to rule one
+  out. I read the free working-paper copy, not the journal's typeset pages.
