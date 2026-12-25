@@ -606,6 +606,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_claim_layer.py
+      - name: "What a group of claims promises for a later day, off (checks/test_claim_return.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_claim_return.py
       - name: "The gain passed to an untaught neighbour, the read-out of K55a_near_ratio_dm (checks/test_near_transfer.py, #375)"
         env:
           OMP_NUM_THREADS: "1"
