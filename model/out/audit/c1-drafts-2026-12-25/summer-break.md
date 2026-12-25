@@ -51,7 +51,7 @@ same for every learner.** Its size is the memory mechanisms'.
 | null | no break: the first day back follows the last day like any Monday | SUMMER_DAYS 0 | S1 |
 | measurement artefact, the same for every topic | the loss is made by test dates and scaling, not by a fall in what learners know | no switch; a claim about the instrument | S1 |
 | measurement artefact, not the same for every topic | learners try less in the first week back, and guess most on what they find hardest | no switch; the world freezes effort across the break and cannot make it | S1 only with a response-time filter |
-| summer use | some learners use maths out of school over the break, which refreshes and adds to what they practised | SUMMER_USE 1, US_RATE, US_G, US_SD, US_RH | **none** (section 4) |
+| summer use | some learners use maths out of school over the break, which refreshes and adds to what they practised | SUMMER_USE 1, US_RATE, US_G, US_SD, US_RH | **none** on scores alone (section 4); with a log of use, S3 in section 8 |
 | forgetting differs, no use (added after review) | nobody practises and nobody gains; learners lose at different rates | no switch: each learner's loss in ability logits is multiplied by a lognormal factor of mean 1 (log SD .5 or .8) | not needed: S1 does not separate it, and it is why S2 fell |
 
 For summer use a second setting is run, because the coded one is too weak to tell from the form: **summer use,
@@ -256,3 +256,145 @@ rising is latent and no observable recovers it here.
 - The evidence in hand neither supports nor counts against the form without use.
 
 No data are claimed.
+
+## 8. Second wave (25 Dec, later): summer use
+
+Written by a second writer who had not seen the first draft being made. Nothing above is changed except pointers to
+this section. Sizes: `closed` (names beginning `U.`). The first version (world part `use_obs`,
+`cases-use-observed.json`, seeds 5 and 6) is withdrawn after two reviews of commit 3fdd798; the revised S3 is the
+world part `prompt_obs` (`cases-prompt-observed.json`: seeds 10 and 11, run once; the line was set on seeds 0 and
+5). The line is not blind to the model. No
+data set was opened.
+
+### On scores alone: not separated, as section 4 found
+
+Section 4's reason holds and is not repeated. In short: the form says no learner's true score rises; on scores a
+rise cannot be told from a small loss plus error, and unequal forgetting fills the same range of statistics. Nothing
+new was found on scores alone. The coded rival moves 1.5% to 1.9% of learners above zero change, by small amounts.
+
+### S3 (revised after the reviews). Randomly prompted topics, logged use, and which topics are kept
+
+**What is added to the observables.** A record of use over the break by learner and topic: an app's log, or a diary
+by topic. This is a response log, not a latent quantity. A study without one cannot run S3.
+
+**The two accounts as equations.** For learner i and topic q, with `u_iq` logged uses over the break:
+- Form: the change is the forgetting clock's, `change_iq = -loss_q(state of i at the break) + error`. Whatever is
+  logged adds nothing: the slope on `u_iq` is 0.
+- Summer use: each use on day d first decays the topic to d, adds `US_G x (1 - level / limit)`, and restarts the
+  topic's decay from d. So `change_iq` rises with `u_iq`.
+- Unequal forgetting (section 2): `change_iq = -f_i x loss_q`, `f_i` a learner's own factor. It has no `u_iq` in it.
+
+**Why the first version is withdrawn.** It took the slope of topic change on logged use within learner, with use
+left to the learner's choice. Both reviews planted the ordinary case in which learners use what they did worst on
+at a spring sitting, and use does nothing: the first statistic read .015 to .019, five times its line of .003, from
+regression to the mean alone (a topic that scored low by chance in spring scores higher in autumn). A separate
+baseline sitting cut it to .004, still over the line. Reproduced here: .014 to .015 with all uses on the lowest
+topics of spring sitting A, .009 to .010 with half of them, .003 with a quarter (table, last column).
+
+**Design.**
+- Two spring sittings on different days. **Sitting A** is the one anybody may see (teacher, learner, app).
+  **Sitting B is the baseline** and plays no part in any choice.
+- Over the break an app **prompts each learner on two of the four topics, drawn at random for that learner**, and
+  logs every use by topic. Learners may also use any topic unprompted.
+- Two autumn sittings. Ten constructed-response items a topic a sitting.
+
+**Statistic.** For each learner: the mean change (autumn mean minus sitting B) on the two prompted topics minus that
+on the two unprompted ones, each topic's own mean change first taken out. Divide the mean of that over learners by
+the mean difference in logged uses between a prompted and an unprompted topic. Unit: **share correct per logged
+use**. The only contrast used is the random prompt, so nothing a learner or teacher chooses can enter it; the log is
+used only to scale.
+
+**Predictions** (`prompt_obs`: 1,500 learners, 4 logged uses a learner on average; each value is the mean of eight
+draws of the prompts, the days of use and the answers; one draw has a standard error of .0028, .004 where only half
+the uses follow the prompt). The line was set on seeds 0 and 5; seeds 10 and 11 were run once.
+
+| case | seeds 0 / 5 | **seeds 10 / 11** | first version's statistic on the same worlds |
+|---|---|---|---|
+| **form: use is logged and does nothing** | -.0005 / .0001 | **-.0031 / .0008** | -.0004 / -.0003 / -.0011 / -.0002 |
+| summer use as coded (US_G .05), three uses in four follow the prompt | .0045 / .0051 | **.0025 / .0064** | .005 to .006 |
+| the same, half the uses follow the prompt | .0044 / .0053 | **.0010 / .0070** | .005 to .006 |
+| summer use, US_G .2 | .0308 / .0289 | **.0303 / .0331** | .021 to .027 |
+| artefact: a quarter of the uses go to the lowest topics of sitting A, and do nothing | -.0005 / .0001 | **-.0032 / .0008** | **.0035 / .0034 / .0034 / .0033** |
+| artefact: half the uses go to the lowest topics of sitting A, and do nothing | -.0008 / .0001 | **-.0048 / .0012** | **.0094 / .0093 / .0099 / .0092** |
+| artefact: forgetting differs by learner (log SD .8), use does nothing | -.0007 / .0002 | **-.0024 / .0003** | about 0 |
+| not this design: no prompt, every use on the lowest topics of sitting A, doing nothing | not defined (no contrast in use) | | **.0150 / .0150 / .0151 / .0136** |
+
+On latent ability the coded rival is worth .022 to .028 logits a logged use and the form 0.
+
+**Sink rule.** Decision point **.0025 share correct per logged use**, midway between the form (0) and the coded
+rival (.005) on seeds 0 and 5.
+- The form is sunk in favour of summer use if the slope's 95% lower bound is above .0025.
+- Summer use of the coded size or more is sunk if the upper bound is below .0025.
+- **Read only if** prompted topics get at least one more logged use a learner than unprompted ones (1.0 to 1.5 here,
+  at four logged uses a learner). Below that the divisor is small and the error large; the reviews' rival at a
+  quarter of the rate read about 0 for that reason.
+
+**What seeds 10 and 11 showed, plainly.** The regression-to-the-mean artefact now reads exactly what the form reads
+on every seed: it is on the form's side by design, where the first statistic put it at up to .015. The rival is
+above the form by .005 to .006 on every seed. But the **level** moved between seeds: on seed 10 the form read -.003
+and the coded rival .0025, which is on the line and not above it (with half the uses following the prompt, .001,
+below it). The form and the rival share the same draws within a seed, so they move together. A further run on seed
+10 with forty draws instead of eight (after the confirming run, so a diagnosis and not a confirmation) read form
+-.0013 and rival .0043: most of that seed's shift was noise of the eight draws. So at the coded size the sides hold
+in expectation and the world run at 1,500 learners times eight draws is too small to show it on every seed. At
+US_G .2 every seed is far above the line.
+
+**Reach.** One draw at 1,500 learners has a standard error of .0028. Three standard errors either side of the line
+need about **17,000 learners** (`closed`) at the coded size. At US_G .2 a few hundred put the rival clear of the line. Under the rule worked to, a large
+sample is a later rung's matter; it is stated so that nobody plans the coded size as a small study.
+
+**What passes as what.**
+- *Choice of topic, by anyone, on any information*: cannot enter, because the contrast is the random prompt. This
+  covers use on the worst spring topics (run), on the best-known topics, and teacher advice.
+- *Unequal forgetting, low effort on return, shared occasion error*: a learner's own factor is the same on prompted
+  and unprompted topics and cancels (run for unequal forgetting; the others by the same argument, not run).
+- *A prompt that works other than through use* (a reminder that makes the learner think about the topic): it would
+  read as use. S3 then tests "prompted topics are kept better", which the form also denies.
+- *Use that is not logged, if it follows the prompt*: the divisor is too small and the slope too large. The sign is
+  not affected.
+- *Learners who see the autumn test coming and revise prompted topics the night before*: reads as use; the autumn
+  sittings should not be announced by topic.
+- The world's four topics were all practised to within a day of the break. Where early topics were dropped months
+  before, use on them is a first retrieval after a long gap and may be worth more than the coded gain.
+
+**What S3 is a test of.** That out-of-school use over the break is too small or too rare to move topic scores. It
+does not test the SD-over-mean or riser claims of section 4, which stay withdrawn. US_RATE and US_G are calibration
+constants with no source. `apply_uses()` in the script repeats `summer_use()`'s update for a chosen list of uses and
+is checked against that function on its own draws at every run.
+
+### What this changes in the verdict
+
+- With randomly prompted topics and a log of use, summer use has a signature in which the reviews' artefact lands
+  on the form's side by design. At the coded size it needs about 17,000 learners, and on one of the two confirming
+  seeds the world run did not put the rival clear of the line.
+- Without prompts set at random the pair is not separated: on scores alone (section 4), or with a log of chosen use
+  (first version, withdrawn). Whether the rival is then recorded as not distinguishable on scores, or C1 read as
+  met through S3, is the maintainers' call. The rung is not moved.
+
+### Record of the two reviews of commit 3fdd798 (25 Dec 2026) and what changed
+
+Both said REVISE.
+
+| point | review | what was done |
+|---|---|---|
+| use on the lowest observed spring topics, doing nothing, reads .015 to .019 (line .003) | A, B | reproduced (.014 to .015); statistic replaced by one that uses only a random prompt; the artefact now reads as the form on four seeds |
+| a separate baseline sitting still leaves .004 | A | baseline is a sitting used in no choice, and the contrast no longer depends on it being so |
+| the rival at a quarter of the rate reads about 0 | A, B | reading condition: at least one more logged use on a prompted topic; four logged uses a learner in the runs |
+| "sides" at 1,500 learners were point estimates inside each other's intervals | B | said in the text; seed 10 is reported as on the line; reach restated (17,000) |
+
+**Where this revision does not follow a review.** Neither review asked for the level shift on seed 10 to be
+explained; the forty-draw run is this writer's, and it is not a third confirming seed.
+
+### Independent check of the signature that stands (seed 5, not used before)
+
+`summer_obs` on seed 5: D on topic scores was -.30 for the form (standard error .023), -.33 and -.31 under summer
+use, -.26 and -.28 under unequal forgetting; line -.12. S1 holds, and as section 3 says it does not separate use.
+
+### Final reviews of commit f1d4021 (25 Dec 2026): met
+
+Both reviewers read the revised S3 as meeting the rule. Their own runs: seed 8, forty draws, form .0001 and coded
+rival .0047 (line .0025); seed 9, form -.0007, rival .0052 (.0049 with half the uses following the prompt), the
+three do-nothing artefacts -.0007 to -.0010. Both read seed 10's value on the line as noise of eight draws. One
+condition from the second reviewer: "forgetting differs by learner, no use" is an **artefact control**, not a
+rival: it has no signature against the form and is not claimed to have one. The need for about 17,000 learners is
+a later rung's matter.

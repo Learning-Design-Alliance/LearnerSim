@@ -91,6 +91,7 @@ NEXT_NOW = {   # id -> plain "to move up" text, for a process model whose level 
  "task-class-rich-tasks": "Settings fitted by a stated rule: how much setting, task type and a wrong turn matter is still judgment.",
  "age-development": "Settings fitted by a stated rule: most of its settings are judgment, and no result it is compared with depends on it.",
  "discussion-persuasion": "Settings fitted by a stated rule: all of its settings are judgment.",
+ "summer-break": "A check against cases worked out by hand, and an off switch shown to leave nothing of the break behind.",
  "option-elimination": "Settings fitted by a stated rule: it has no setting of its own, and the one finding it is judged on is not met.",
 }
 NOTE_NOW = {   # id -> a step taken since 1.2.0 that has not yet moved the level

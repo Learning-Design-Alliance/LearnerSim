@@ -226,8 +226,8 @@
    "rung": "C0",
    "next_rung": "C1",
    "focus_score": 50,
-   "blockers": "C1: a draft specification (out/audit/c1-drafts-2026-12-25/response-and-within-task-learning.md, 25 Dec) had two independent reviews, both REVISE, and was revised; the revision is not yet reviewed. It holds signatures against the null and against an errorless rival it adds, and none against the process rival or the task-specific rule: the practice-arm ratio moves with RE_C as much as with FAIL_LEA…",
-   "next_step": "a second review of the revised draft specification, and a signature against the process rival and the task-specific rule, which it lacks (out/audit/c1-drafts-2026-12-25/response-and-within-task-learning.md; of the two starting points named here before, a gain per opportunity outside .02-.12 log odds separates the form from its null only, and failed recalls learning more than successes is what FAI…"
+   "blockers": "C1: two recorded rivals lack a reviewed falsification signature (final reviews of 25 Dec 2026 of the draft out/audit/c1-drafts-2026-12-25/response-and-within-task-learning.md, three rounds, not met). (1) The process rival: signature S6 (after each failed multi-step task, a random retry of the flagged step against a try at a like step, so practice counts are equal) was reworked after the final rev…",
+   "next_step": "a reviewer's yes or no on the reworked S6 (process rival), and a signature against the task-specific rule that separates it from independent transfer across tasks, or a maintainers' decision to record that rival as not distinguishable in this design (out/audit/c1-drafts-2026-12-25/response-and-within-task-learning.md section 8); the blend weight per task type, the log curve's scale and FAIL_LEARN…"
   },
   {
    "id": "mechanism-rung/cognitive-load",
@@ -340,8 +340,8 @@
    "rung": "C0",
    "next_rung": "C1",
    "focus_score": 15,
-   "blockers": "C1: a draft specification (out/audit/c1-drafts-2026-12-25/effort-state.md, 25 Dec) had two independent reviews, both REVISE, and was revised; the revision is not yet reviewed. It holds signatures against the null, an episode-only and the ten-day state, no rapid rule and no stamina, at about the coded sizes; none against per-learner fatigue or the other recorded rivals; no data set known can deliv…",
-   "next_step": "a second review of the revised draft specification (out/audit/c1-drafts-2026-12-25/effort-state.md; the two starting points named here before, the lesson-level share of effort variance and rapid guesses above chance accuracy, are shown there not to separate the form from its null); read the five unspecified sources; a test of the engagement half-life against the sourced 3.5-9.5 weeks (the model's…"
+   "blockers": "C1: per-learner fatigue as a trait (a recorded rival) has no falsification signature. The one tried on scores (the two subjects' falls along a test, correlated over learners) was withdrawn: the form's own value moves with V8F_BI (with the importance belief partialled out it still reads .12 to .16 at V8F_BI 1.0, where the trait reads .08 to .20 at .15), and a drift with place shared across subject…",
+   "next_step": "a falsification signature against per-learner fatigue as a trait that holds over V8F_BI's range (the lead in out/audit/c1-drafts-2026-12-25/effort-state.md section 7, S4, with a line set before fresh seeds), or a maintainers' decision to record that rival as not distinguishable on scores; then a review. Also read the five unspecified sources; a test of the engagement half-life against the sourced…"
   },
   {
    "id": "mechanism-rung/parental-help",
@@ -517,21 +517,21 @@
   {
    "id": "mechanism-rung/summer-break",
    "kind": "mechanism-rung",
-   "title": "summer-break: from C0 to C1",
+   "title": "summer-break: from C1 to C2",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C1"
+    "rung:C2"
    ],
-   "template": "rung-c1-review.yml",
+   "template": "rung-c2-switch-closed-form.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "summer-break"
    },
-   "rung": "C0",
-   "next_rung": "C1",
+   "rung": "C1",
+   "next_rung": "C2",
    "focus_score": 0,
-   "blockers": "C1: a draft specification (out/audit/c1-drafts-2026-12-25/summer-break.md, 25 Dec) had two independent reviews, both REVISE, and was revised; the revision is not yet reviewed. It holds a signature against no break and a uniform artefact, and none against summer use; the one source read for the spread of summer change does not tell the form from summer use. The reason stated on 24 Nov, kept: its o…",
-   "next_step": "a second review of the revised draft specification, and a signature against summer use, which it lacks (out/audit/c1-drafts-2026-12-25/summer-break.md); a held-out second-summer instrument (SU rows) is a matter for a later rung"
+   "blockers": "C2: no hand-worked cases of calendar() and of the decay over the break exist as a test, and no clean off state is shown: SUMMER_DAYS 0 (the null) has not been compared, byte for byte, with the code without the break, and summer_use() off has not been shown to leave a run unchanged. C1 was reached on 25 Dec 2026 on the draft out/audit/c1-drafts-2026-12-25/summer-break.md after three rounds with tw…",
+   "next_step": "hand-worked cases for calendar() and the decay over the break as a test, and a clean off state (SUMMER_DAYS 0 against the code without the break; SUMMER_USE 0 against the code without summer_use()), then a reviewer decides C2; a held-out second-summer instrument (SU rows) is a matter for a later rung"
   },
   {
    "id": "mechanism-rung/task-class-rich-tasks",

@@ -1025,13 +1025,20 @@ mechanisms:
         evidence:
         - reviews/2026-12-04-c0-sources-four-mechanisms.md
         - reviews/2026-12-04-c0-sources-three-mechanisms.md
-      rung_blockers: 'C1: a draft specification (out/audit/c1-drafts-2026-12-25/effort-state.md, 25 Dec) had two independent
-        reviews, both REVISE, and was revised; the revision is not yet reviewed. It holds signatures against the null,
-        an episode-only and the ten-day state, no rapid rule and no stamina, at about the coded sizes; none against
-        per-learner fatigue or the other recorded rivals; no data set known can deliver the practice ones. The two
-        experience-sampling sources disagree on what two lessons of one day share (Martin et al. 2015: .22-.29 of
-        within-student variance, most of it at the week; Martin et al. 2020, one rating a week, cannot say), and test
-        effort shares no term with the day state. Carried to C3: four terms rest on analogues (class
+      rung_blockers: 'C1: per-learner fatigue as a trait (a recorded rival) has no falsification signature. The one tried
+        on scores (the two subjects'' falls along a test, correlated over learners) was withdrawn: the form''s own value
+        moves with V8F_BI (with the importance belief partialled out it still reads .12 to .16 at V8F_BI 1.0, where
+        the trait reads .08 to .20 at .15), and a drift with place shared across subjects is the trait as scores see
+        it. That is all that is missing on the stricter reading of C1, by both final reviews (25 Dec 2026) of the
+        draft out/audit/c1-drafts-2026-12-25/effort-state.md, which had three rounds. Written there and accepted:
+        signatures against the null, an episode-only and the ten-day state, no rapid rule, no stamina, low stakes
+        (two lines), block slope (for a spread of 1 logit a block or more), the ceiling rival, two states (helped and
+        gamed attempts left out, a positive line) and task value (the last three from the record''s predictions, closed
+        form, not run); the activity layer has a direction and a sinking outcome, no size. An unconfirmed lead for
+        fatigue is recorded (learners in the upper half of the importance belief; no line was set before its seeds
+        were run). The two experience-sampling sources disagree on what two lessons of one day share (Martin et al.
+        2015: .22-.29 of within-student variance, most of it at the week; Martin et al. 2020, one rating a week, cannot
+        say), and test effort shares no term with the day state. Carried to C3: four terms rest on analogues (class
         incentive, daily noise, rapid-guess rule; the goal weights'' sizes are judgement); the model''s +.1 on
         performance-approach against a unique effect of about 0 (Putwain et al. 2018); five terms (value motive,
         conscientiousness, identity x difficulty, helplessness, stamina) name sources whose read level is unspecified'
@@ -1056,10 +1063,11 @@ mechanisms:
         level: harness
         rival: level-only staleness harness (FLAGS.yaml)
       next_step:
-        action: 'a second review of the revised draft specification (out/audit/c1-drafts-2026-12-25/effort-state.md; the two
-          starting points named here before, the lesson-level share of effort variance and rapid guesses above chance
-          accuracy, are shown there not to separate the form from its null); read the five unspecified sources; a test of the
-          engagement half-life against the sourced 3.5-9.5 weeks (the model''s 8 is outside the 2016 value)'
+        action: 'a falsification signature against per-learner fatigue as a trait that holds over V8F_BI''s range (the
+          lead in out/audit/c1-drafts-2026-12-25/effort-state.md section 7, S4, with a line set before fresh seeds), or
+          a maintainers'' decision to record that rival as not distinguishable on scores; then a review. Also read the
+          five unspecified sources; a test of the engagement half-life against the sourced 3.5-9.5 weeks (the model''s 8
+          is outside the 2016 value)'
         rung_it_reaches: C1
         horizon: now
         needs_people: none
@@ -1977,14 +1985,20 @@ mechanisms:
         evidence:
         - reviews/2026-12-04-c0-sources-four-mechanisms.md
         - reviews/2026-12-04-c0-sources-three-mechanisms.md
-      rung_blockers: 'C1: a draft specification
-        (out/audit/c1-drafts-2026-12-25/response-and-within-task-learning.md, 25 Dec) had two independent reviews, both
-        REVISE, and was revised; the revision is not yet reviewed. It holds signatures against the null and against
-        an errorless rival it adds, and none against the process rival or the task-specific rule: the practice-arm
-        ratio moves with RE_C as much as with FAIL_LEARN, and the blend-weight spread failed its floor. Carried
-        to C3: FAIL_LEARN .5 sits at the lower edge
-        of its sourced range (centre .9); the relative-rate form and the effort factor rest on analogues; the blend weight
-        .5 and the log unit 1.6 are judgement'
+      rung_blockers: 'C1: two recorded rivals lack a reviewed falsification signature (final reviews of 25 Dec 2026 of the
+        draft out/audit/c1-drafts-2026-12-25/response-and-within-task-learning.md, three rounds, not met). (1) The
+        process rival: signature S6 (after each failed multi-step task, a random retry of the flagged step against a
+        try at a like step, so practice counts are equal) was reworked after the final reviews so that the form''s
+        value follows from its gain line (0 within .02 logits when step success rates are within .05); no reviewer
+        has seen the rework, and the rival''s size (+.19) is the writer''s assumption. (2) The task-specific
+        combination rule: no sound signature. The spread of the weak-arm minus strong-arm effect over tasks (S5) is
+        reached by training that transfers independently to tasks (SD .2) in two draws of three; requiring a
+        clearly negative correlation of the two arms'' task gains stops that (1 draw in 1,000) but a true
+        task-specific rule does not meet it either (-.49 to +.04). Held: signatures against the null and an errorless
+        rival at the default constants only; S4 separates a failure weight of .5 from .9 or more (a constant''s value,
+        not a rival; about 30,000 learners an arm). Carried to C3: FAIL_LEARN .5 sits at the lower edge of its
+        sourced range (centre .9); the relative-rate form and the effort factor rest on analogues; the blend weight .5
+        and the log unit 1.6 are judgement'
       performance:
         held_out_targets:
         - LC_rho
@@ -2018,12 +2032,11 @@ mechanisms:
         level: harness
         rival: format confound in the registered key (FLAGS.yaml)
       next_step:
-        action: 'a second review of the revised draft specification, and a signature against the process rival and the
-          task-specific rule, which it lacks
-          (out/audit/c1-drafts-2026-12-25/response-and-within-task-learning.md; of the two starting points named here before, a
-          gain per opportunity outside .02-.12 log odds separates the form from its null only, and failed recalls
-          learning more than successes is what FAIL_LEARN''s own range centre predicts); the blend weight per task type, the
-          log curve''s scale and FAIL_LEARN against its range are C3 matters'
+        action: 'a reviewer''s yes or no on the reworked S6 (process rival), and a signature against the task-specific
+          rule that separates it from independent transfer across tasks, or a maintainers'' decision to record that
+          rival as not distinguishable in this design
+          (out/audit/c1-drafts-2026-12-25/response-and-within-task-learning.md section 8); the blend weight per task
+          type, the log curve''s scale and FAIL_LEARN against its range are C3 matters'
         rung_it_reaches: C1
         horizon: weeks
         needs_people: none
@@ -6673,7 +6686,7 @@ mechanisms:
 
   - id: summer-break
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C0"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
     isolation:
       block: knowledge growth and retention
       boundary_inputs:
@@ -6695,13 +6708,26 @@ mechanisms:
     - id: summer-use
       mechanism: out-of-school maths use by home (out/audit/summer-use.md)
       discriminating_prediction: spread of summer change and its SES link (K15)
+      falsification_signature: 'out/audit/c1-drafts-2026-12-25/summer-break.md section 8, S3: an app prompts each learner
+        on two of four topics drawn at random and logs use; baseline from a spring sitting used in no choice. The
+        change on prompted topics minus unprompted ones, per extra logged use, has a decision point of .0025 share
+        correct a use (form 0, coded rival .005). A 95% lower bound above it sinks the form in favour of summer use; an
+        upper bound below it sinks summer use of the coded size or more. Read only with at least one more logged use
+        on a prompted topic. About 17,000 learners at the coded size (a C4 matter). On scores alone, or with a log of
+        chosen use, the two are not separated. No target yet'
     - id: measurement-artefact
       mechanism: test-date and scaling artefacts (K15)
       discriminating_prediction: loss shrinks under same-form immediately-before-and-after tests
+      falsification_signature: 'out/audit/c1-drafts-2026-12-25/summer-break.md section 3: the signature against no break
+        and against a uniform artefact (the same form given just before and just after the break)'
       repo_evidence: 'H-MOVE (a separate study, Eedi): the carry of a learner''s general level is lower across 1 September
                        for every learner (the registered deficit +0.201 across against +0.085 within the year; with a
                        slope per window it falls to +0.057), read on the platform''s own items, so a loss in the latent
                        level and not only a test-form artefact; it does not separate summer use from no use'
+    artefact_controls:
+    - name: forgetting differs by learner, no use
+      note: 'an artefact control in the draft''s designs (S3 reads it as the form), not a rival: it has no signature against
+        the form and none is claimed (final review, 25 Dec 2026)'
     certainty:
       equation: calendar(day) = day + 2 (day // 5) + SUMMER_DAYS if day >= SUMMER_AT (world.py 642-643)
       sources:
@@ -6735,18 +6761,26 @@ mechanisms:
         tier: inferred
         basis: rests on literature at the strand level and 5 of 7 judgement or structural constants; no data test or held-out
           mapped target supports it
-      rung: C0
+      rung: C1
       rung_evidence:
       - rung: C0
         evidence:
         - 'a literature note'
-      rung_blockers: 'C1: a draft specification (out/audit/c1-drafts-2026-12-25/summer-break.md, 25 Dec) had two independent
-                       reviews, both REVISE, and was revised; the revision is not yet reviewed. It holds a signature
-                       against no break and a uniform artefact, and none against summer use; the one source read for
-                       the spread of summer change does not tell the form from summer use. The reason stated on 24 Nov, kept: its only target, P13_summer_loss, is the one its constants
-                       were tuned to, and no untuned registered target tests it (targets registry and the data atlas
-                       searched; SU5_true_r and SU1_sd_change_ratio are checks, not targets, and row 243 dials to them);
-                       disclosed, out/release/disclosures-draft.md section 34'
+      - rung: C1
+        evidence:
+        - out/audit/c1-drafts-2026-12-25/summer-break.md
+      rung_blockers: 'C2: no hand-worked cases of calendar() and of the decay over the break exist as a test, and no clean
+        off state is shown: SUMMER_DAYS 0 (the null) has not been compared, byte for byte, with the code without the
+        break, and summer_use() off has not been shown to leave a run unchanged. C1 was reached on 25 Dec 2026 on the
+        draft out/audit/c1-drafts-2026-12-25/summer-break.md after three rounds with two independent reviewers (first
+        two rounds REVISE, final round met by both; summarised in the draft, sections 6 and 8): signatures against no
+        break and a uniform artefact (section 3) and against summer use (section 8, S3, random prompts). Limits kept:
+        on scores alone summer use is not separated from the form; S3 needs about 17,000 learners at the coded size
+        and one of two confirming seeds read the rival on the line (noise of eight draws, by a forty-draw rerun and
+        two reviewer seeds); "forgetting differs by learner" is an artefact control, not a rival. The reason stated on
+        24 Nov, kept for C4: its only target, P13_summer_loss, is the one its constants were tuned to, and no untuned
+        registered target tests it (targets registry and the data atlas searched; SU5_true_r and SU1_sd_change_ratio
+        are checks, not targets, and row 243 dials to them); disclosed, out/release/disclosures-draft.md section 34'
       performance:
         held_out_targets: []
         passing: 0
@@ -6759,16 +6793,16 @@ mechanisms:
         from: harness reads (no ablation)
       suspected_causes: []
       next_step:
-        action: a second review of the revised draft specification, and a signature against summer use, which it lacks
-          (out/audit/c1-drafts-2026-12-25/summer-break.md); a held-out
-          second-summer instrument (SU rows) is a matter for a later rung
-        rung_it_reaches: C1
+        action: 'hand-worked cases for calendar() and the decay over the break as a test, and a clean off state
+          (SUMMER_DAYS 0 against the code without the break; SUMMER_USE 0 against the code without summer_use()), then a
+          reviewer decides C2; a held-out second-summer instrument (SU rows) is a matter for a later rung'
+        rung_it_reaches: C2
         horizon: weeks
         needs_people: none
       focus_score: 0
       focus_inputs:
         influence: 2
-        distance_to_C5: 5
+        distance_to_C5: 4
         open_misses: 0
       inputs:
         ablations: []
