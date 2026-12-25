@@ -30,7 +30,8 @@ findings:
   quote: null
 - says: >-
     Pupils' confidence that they could do the work fell sharply in the first middle-school year and partly came back
-    in the second.
+    in the second. The same pupils' scores hardly correlate from year to year (-.15 to .07, Table 2), so the size of
+    the dip is doubtful.
   number: "academic efficacy: maths 3.76 (0.89), 3.17 (0.60), 3.49 (0.97); English 3.86 (0.83), 3.14 (0.60), 3.59 (0.98)"
   where: Table 3
   who: the same pupils
@@ -40,6 +41,7 @@ bears_on: >-
   How far class climate moves from learning toward doing better than others at a middle school (CLIM_SHIFT), and
   whether confidence drops at the move. The direction agrees with the model. The sizes are in units of the spread
   between pupils; the model's shift is in units of the spread between classes, which this paper does not report, so
-  it does not size CLIM_SHIFT. The fall in mastery climate is larger than the rise in performance climate, where the
-  model makes them equal. The first digit of one Grade 5 mean (pupils' own task goals in mathematics) cannot be read
+  it does not size CLIM_SHIFT. In mathematics the fall in mastery climate is larger than the rise in
+  performance climate, and in English smaller, where the model makes them equal. The first digit of one Grade 5 mean
+  (pupils' own task goals in mathematics) cannot be read
   in the scan and is not used.

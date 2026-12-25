@@ -20,8 +20,10 @@ findings:
     37% of scores are missing at these waves
   how: >-
     Numbers Reversed from the Woodcock-Johnson tests, scored on its W scale (built to have equal intervals); raw
-    means, the same children each year, no comparison group. The table does not print grades, and its wave labels
-    do not all agree with the nine waves the text describes, so which row is which grade is not certain.
+    means, the same children each year, no comparison group. The paper labels these rows spring 2014 to 2017. The
+    study's own page (nces.ed.gov/ecls/kindergarten2011.asp) gives the nine rounds as autumn and spring of 2010-11,
+    2011-12 and 2012-13, then spring 2014, 2015 and 2016 (Grade 5). So the fifth row (74% missing, as in the other
+    autumn subsample) is autumn 2012, and these four are springs of Grades 2 to 5, ages about 8 to 11 (my reading).
   quote: null
 - says: >-
     In a second national sample the yearly gain on backward digit span shrinks with age: it is about .57 points
@@ -36,6 +38,7 @@ findings:
 bears_on: >-
   How fast the number of things a learner can hold in mind grows with age (CAP_GROWTH). The model adds .25 elements
   a year against a spread of .8 between learners, which is .31 of that spread a year; these children gained .28 to
-  .40 a year at about the same ages, on one test. The paper also shows the gain slowing after about 11, which the
-  model's straight line does not. It does not give capacity in items, so it cannot say whether .25 elements is right
-  as a count.
+  .40 a year at about ages 8 to 11, on one test. The spread of test scores includes measurement error, so the gain
+  against the true spread is larger. The paper also shows the gain slowing with age, which the model's straight line
+  does not; the authors say part of the slowing may come from the scale. It does not give capacity in items, so it
+  cannot say whether .25 elements is right as a count.

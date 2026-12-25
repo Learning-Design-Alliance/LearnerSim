@@ -10,7 +10,7 @@ findings:
 - says: >-
     A review by the author of his own studies. It reports that in lists of eight unrelated short sentences, children
     aged 7 to 8 recalled about 2.5 sentences and adults about 3.5, with sentences held equally whole at each age.
-    This is the review's summary of Gilchrist, Cowan and Naveh-Benjamin (2009), which was not opened.
+    This is the review's summary of Gilchrist, Cowan and Naveh-Benjamin (2009); see gilchrist-2009.yaml.
   number: "about 2.5 chunks in first grade, about 3.5 in adults"
   where: the section "Working memory development in childhood with knowledge controlled", first paragraph
   who: children in Grades 1 and 6 (7 to 8 and 12 to 13 years) and adults; group sizes are not given in the review
@@ -26,5 +26,5 @@ findings:
   quote: null
 bears_on: >-
   The size of capacity growth counted in items (CAP_GROWTH). Second-hand for the original studies: a gain of about
-  one item between age 7 or 8 and adulthood. Spread over the years to about 13 that is under .2 a year, below the
-  model's .25, and the model has no adult level at which growth stops.
+  one item between age 7 or 8 and adulthood for sentences, and of one to two items for arrays. The model adds 1.5
+  from age 8.5 to 14.5 and has no adult level at which growth stops.

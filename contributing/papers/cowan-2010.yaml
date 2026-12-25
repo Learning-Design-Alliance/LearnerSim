@@ -14,14 +14,17 @@ findings:
   where: General Discussion, the paragraph that compares capacity in children and adults across the three experiments
   who: >-
     children with mean ages 8 years 2 months, 10 years 1 month and 8 years 3 months in the three experiments (United
-    States and England); adults mostly students; only those who recalled 80% or more of each accessed set
+    States and England); adults were students in two experiments and averaged 39
+    years in the first; only those who recalled 80% or more of each accessed set
   how: >-
     Spoken lists recalled in any order; capacity is the share of taught sets from which at least one word was
-    recalled, times the number of sets. Two age groups compared at one time; no child was followed.
+    recalled, times the number of sets. The lists held three sets, or four in one
+    condition of the first experiment, so scores near 3 are close to the most possible. Two age groups compared at
+    one time; no child was followed.
   quote: "The capacity for 69 adults was 2.93 (SEM = 0.05), and the capacity for 50 children was lower at 2.66"
 bears_on: >-
-  The size of capacity growth counted in chunks (CAP_GROWTH, and the base of 3 with a spread of .8). If the model's
-  elements are chunks of this kind, the whole gain from about 9 to adulthood is near .27, which the model's .25 a
-  year passes in about a year. The SEMs imply a spread between children near .35 chunks (my arithmetic, .05 times the
-  square root of 50), under half the model's .8. The estimate is for the better performers only and for one kind of
-  material.
+  The size of capacity growth counted in chunks (CAP_GROWTH, and the base of 3 with a spread of .8). Children of 8
+  to 10 were about .27 chunks below adults. That is likely too small a figure for the whole gain: most lists held
+  only three chunks, and only the better performers were counted; the authors say that rougher estimates for
+  everyone show a larger age difference. The same limits squeeze the spread between children, near .35 chunks from
+  the SEM (my arithmetic), so it is no test of the model's .8.

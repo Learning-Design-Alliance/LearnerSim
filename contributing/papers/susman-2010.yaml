@@ -25,15 +25,18 @@ findings:
   who: 427 boys from the same study
   how: the same
   quote: null
-- says: Going from the first signs of puberty to full maturity took girls four to four and a half years.
-  number: 4 to 4.5 years from stage 2 to stage 5
-  where: Results, the paragraph on girls' time between stages (and Table 3)
-  who: the same girls
+- says: Going from the first signs of puberty to full maturity took girls four to four and a half years, and boys
+    about four and a half by genital stage or three and a half by pubic hair.
+  number: "stage 2 to 5, mean (SD): girls 4.4 (1.0) breast, 4.0 (0.8) pubic hair; boys 4.5 (0.8) genital, 3.6 (0.9) pubic hair"
+  where: Tables 3 and 5, all participants
+  who: the same girls and boys
   how: the same
   quote: null
 bears_on: >-
   The age and pace of puberty in the adolescence terms (ONSET_MEAN, ONSET_SD, P_WIDTH). The model's "onset" is the
   age at which its 0-to-1 pubertal status is one half. Halfway between stages 3 and 4 is 12.0 for girls and about
   12.9 for boys, near the model's 12, and the spread of about .7 to 1.0 within each sex is near its 1. The pace
-  differs: stage 2 to stage 5 takes over four years, and the model's status goes from .12 to .88 in two. How stages
-  map to a 0-to-1 status is my choice, not the paper's.
+  cannot be settled: the model's status goes from .1 to .9 in 2.2 years and from .01 to .99 in 4.6, and stage 2 to
+  stage 5 takes about four and a half. The model is as fast as these children only if stage 2 is a status near 0 and
+  stage 5 near 1, and up to three times too fast on other readings. How stages map to a 0-to-1 status is my choice,
+  not the paper's.

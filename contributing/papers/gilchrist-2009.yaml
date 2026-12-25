@@ -1,0 +1,27 @@
+reference: >-
+  Gilchrist, A. L., Cowan, N., & Naveh-Benjamin, M. (2009). Investigating the childhood development of working memory
+  using sentences: New evidence for the growth of chunk capacity. Journal of Experimental Child Psychology, 104(2),
+  252-265.
+doi: 10.1016/j.jecp.2009.05.006
+no_doi_reason: null
+free_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC2752294/
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    Children in Grade 1 recalled something from about one sentence fewer than children in Grade 6 or adults, who did
+    not differ from each other. How much of each recalled sentence came back was about the same at every age.
+  number: "clauses accessed, mean (SD): Grade 1 2.34 (.79), Grade 6 3.37 (.79), adults 3.28 (.79); F(2, 72) = 13.08"
+  where: Results, the section "Clauses Accessed per Trial"
+  who: >-
+    25 children of mean age 7.7 years, 26 of mean age 12.4 and 24 adults of mean age 18.4, United States
+  how: >-
+    Lists of four or eight spoken sentences, or four strings of unrelated words, recalled aloud in any order; averaged
+    over the four kinds of list. A clause counts if at least one content word is recalled. Three age groups compared
+    at one time; no child was followed.
+  quote: null
+bears_on: >-
+  The size of capacity growth counted in chunks, and the spread between learners (CAP_GROWTH, and the .8 on general
+  ability). The gain is 1.03 in 4.7 years, .22 a year (my arithmetic), near the model's .25, and the spread of .79 is
+  near its .8. Growth had stopped by about 12, where the model's goes on. Small groups and one kind of material. The
+  same SD is printed for all three groups, so it may be a pooled value.

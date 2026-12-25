@@ -21,7 +21,10 @@ findings:
     pupils moved. No group without a move.
   quote: "The drop in warmth at the transition was more than 3 times the annual rate of pre-transition decline."
 bears_on: >-
-  How much less warm teachers are after the move to a middle school (WARM_DROP). The sign agrees. The model's drop is
-  .6 where classes differ by .5, that is 1.2 of the spread between classes; the paper's is .2 of the spread between
-  pupils' ratings and it does not report how much of that spread lies between teachers, so the two cannot be put on
-  one scale from this paper. The sample was chosen for low early literacy.
+  How much less warm teachers are after the move to a middle school (WARM_DROP). The sign agrees. The model's drop
+  is .6 where classes differ by .5, that is 1.2 of the spread between classes; the paper's is .2 of the spread
+  between pupils' ratings. To compare them one needs the share of that spread that lies between teachers. The paper
+  prints an intraclass correlation of .01 to .07 for warmth and conflict but does not say for which grouping (its
+  analysis clusters by first-grade school). If about a fifth lies between classes, the drop is near .45 of the
+  spread between classes. Teachers rated one pupil at a time, where the model's warmth is one value for a class. The
+  sample was chosen for low early literacy.
