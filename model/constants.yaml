@@ -21711,7 +21711,7 @@ entries:
   audit: []
   notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band; no constant was added. Off, outputs are byte-identical
     (checks/test_known_reference.py). On, more skills count as known than in the release (world.py''s comment); what that does
-    to the targets has not been run (experiments/known-reference/preregistration.md).'
+    to the targets is in experiments/known-reference/README.md: at 1 ten leave their bands, at 2 two do.'
 - name: HELP_DAY
   value: 0
   role: structural

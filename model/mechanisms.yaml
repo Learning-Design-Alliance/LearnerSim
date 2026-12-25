@@ -4442,7 +4442,7 @@ mechanisms:
       discriminating_prediction: 'practice on a linked skill, with this skill untouched, lowers the chance of a right
         answer on this skill in the form (up to -.044 for L up 10%; experiments/coupling-membership-trial) and leaves it
         unchanged under the rival; near transfer in the registry''s K55 sources is zero or positive'
-      falsification_signature: 'experiments/known-reference/preregistration.md (committed, not run): the membership
+      falsification_signature: 'experiments/known-reference/preregistration.md (run; README.md there): the membership
         contrast T under each value against the stored coupled runs, and whether registry targets leave their bands
         (the known share roughly doubles under 1 with no constant refitted). Not decided'
     certainty:
