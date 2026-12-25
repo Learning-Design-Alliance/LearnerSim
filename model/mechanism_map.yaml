@@ -4602,6 +4602,12 @@ constants:
       constant of help seeking'
     read_in:
     - attempt
+  ASK_NO_ETA0:
+    owner: help-seeking-gaming
+    reason: 'experiments/ask-rule, off by default: the help-ask rule judges the chance of answering without ATT_ETA0;
+      byte-identical off (checks/test_ask_no_eta0.py)'
+    read_in:
+    - attempt
   START_RHO:
     owner: coupling
     reason: 'row 422 (off at 1): the correlation of the starting level with the limit''s draw; the starting level''s other

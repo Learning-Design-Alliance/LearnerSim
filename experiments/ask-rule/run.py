@@ -23,7 +23,9 @@ refused before it is saved and again when it is read.
 
 Not covered: see preregistration.md section 8.
 
-What went wrong: (filled in after the run)
+What went wrong: the first launch of stage 1 stopped after one run (release, seed 2, kept): the two launching threads loaded
+isolates-cause/run.py at the same moment and one saw a half-made module. It is now loaded once before the threads start. No
+result had been read.
 """
 from __future__ import annotations
 
@@ -434,6 +436,7 @@ def stage_arms(stage):
 
 
 def run(stage, jobs):
+    IC()  # loaded here, once: two threads loading it at the same moment see a half-made module
     todo = [(a, s) for s in STAGE[stage]["seeds"] for a in stage_arms(stage)]  # a seed's arms before the next seed
     print(f"stage {stage}: {len(todo)} runs, {sum(path(stage, a, s).exists() for a, s in todo)} already saved", flush=True)
     with ThreadPoolExecutor(max_workers=jobs) as ex:

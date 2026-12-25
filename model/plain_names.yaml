@@ -3875,6 +3875,14 @@ entries:
     How sure of a question a learner must be before they stop asking for help. Higher means they ask even when
     fairly sure.
   code: attempt
+- id: ASK_NO_ETA0
+  kind: switch
+  part: help
+  name: Asking ignores easy practice
+  text: >-
+    When on, a learner deciding whether to ask for help judges the question as if practice questions were not
+    made easier. When off, they judge it as it is asked.
+  code: attempt
 - id: EXPLAIN_GOAL_SCALE
   kind: constant
   part: help

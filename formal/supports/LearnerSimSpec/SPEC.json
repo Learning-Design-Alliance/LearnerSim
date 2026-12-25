@@ -899,7 +899,8 @@
    "RECALL_SPLIT": 0,
    "EXPLAIN_EACH": 0,
    "ELIM_OWN_ONLY": 0,
-   "KNOWN_REF": 0
+   "KNOWN_REF": 0,
+   "ASK_NO_ETA0": 0
   },
   "model/e3_core.py": {
    "GRADE_EPS0": 0.0,
@@ -1166,6 +1167,13 @@
    "from": "bffc5edda4ed309879263952c39e33b73f6c05c11ed61845fa6577376c65c32b",
    "to": "09af611d2feef4266a08eb699bb83c138e55e58d61c3baea6c3519986561edf7",
    "reason": "A branch behind ABL_GOALS_CUT, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_off_states.py test_nothing_left, against the code before the switch). On, no goal decides which friend explains, with the same draws; the spec assumes ABL_GOALS_CUT 0"
+  },
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "09af611d2feef4266a08eb699bb83c138e55e58d61c3baea6c3519986561edf7",
+   "to": "2550ec092fe0f70dd93713f5cb3f30387a9e4bdec68160121b3e3c10b15e4aab",
+   "reason": "A branch behind ASK_NO_ETA0, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_ask_no_eta0.py off, against the code before the switch). On, the help-ask rule alone judges the chance of answering without ATT_ETA0, with no draw; the answer's own chance (correctChance, eta, q) keeps it; the spec assumes ASK_NO_ETA0 0"
   },
   {
    "file": "model/world.py",

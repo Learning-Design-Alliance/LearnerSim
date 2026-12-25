@@ -441,6 +441,13 @@ jobs:
           # the code before the switch is read from git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 checks/test_elim_own_only.py
+      - name: "The help-ask rule judging the question without the practice intercept (ASK_NO_ETA0), off byte-identical to the code before it, and against hand-worked chances (checks/test_ask_no_eta0.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the code before the switch is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_ask_no_eta0.py
       - name: "What knowing a skill is read against (KNOWN_REF), off byte-identical to the code before it, against hand-worked cases, and a neighbouring skill moves no answer with it on (checks/test_known_reference.py)"
         env:
           OMP_NUM_THREADS: "1"
