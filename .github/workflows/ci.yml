@@ -343,6 +343,27 @@ jobs:
           # the code before the fix is read from git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 checks/test_cue_cap.py
+      - name: "The coupling membership trial's arithmetic (experiments/coupling-membership-trial/test_stats.py, trial.py selfcheck)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          python3 experiments/coupling-membership-trial/test_stats.py
+          python3 experiments/coupling-membership-trial/trial.py selfcheck
+      - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
+        run: python3 checks/test_disc_v2_sealing.py
+  # Each mechanism's rule against cases worked by hand, its off state, and the switches that ship off; apart from `spec`
+  # so that the two run at once.
+  hand-worked:
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned versions
+        run: python3 -m pip install -r model/requirements.txt
       - name: "Lessons and working-memory load against hand-worked cases (checks/test_lesson_rule.py, checks/test_overload_rule.py)"
         env:
           OMP_NUM_THREADS: "1"
@@ -362,10 +383,14 @@ jobs:
           python3 checks/test_item_memory_rule.py
           python3 checks/test_fact_memory_rule.py
           python3 checks/test_known_state_off.py
-      - name: "Eight mechanisms switched off, each run compared byte for byte with the code without the mechanism's term (checks/test_off_states.py)"
+      - name: "Eight mechanisms switched off, goals and belonging in two ways, each run compared byte for byte with the code without the mechanism's term (checks/test_off_states.py)"
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_off_states.py
+      - name: "Goals and identity in the weekly change, engagement, who explains, skipping's second form and effort, and the two off states that leave nothing of goals or belonging, against hand-worked cases (checks/test_goal_identity_rest.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_goal_identity_rest.py
       - name: "Friends and help, telling similar problems apart, belonging, and which wrong option is picked, against hand-worked cases (checks/test_peer_help_rule.py, checks/test_discrimination_rule.py, checks/test_belonging_rule.py, checks/test_option_elimination_rule.py)"
         env:
           OMP_NUM_THREADS: "1"
@@ -417,14 +442,6 @@ jobs:
           # the code before the switch is read from git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 checks/test_known_reference.py
-      - name: "The coupling membership trial's arithmetic (experiments/coupling-membership-trial/test_stats.py, trial.py selfcheck)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: |
-          python3 experiments/coupling-membership-trial/test_stats.py
-          python3 experiments/coupling-membership-trial/trial.py selfcheck
-      - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
-        run: python3 checks/test_disc_v2_sealing.py
   # The state estimator's own tests, apart from `spec` so that the two run at once.
   spec-estimator:
     # The Lean spec of the code (formal/supports/LearnerSimSpec/README.md): its drift guard, which fails when specified

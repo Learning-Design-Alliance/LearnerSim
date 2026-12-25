@@ -32,8 +32,9 @@ SPREAD    the logit's correlation with M is -.190 and with A +.253, by hand from
 SWITCH    clean_switches' no_goals (GOAL_SCALE_GB 0): each of the five reads the same whatever the goals. Help-seeking keeps its own.
 FAULTS    each fault planted in the functions' own source fails at least one of these; the same source with no fault passes all.
 
-Not covered: weekly goal change in adolescence and under GOAL_SHOCK, goals in who explains and in engagement, SKIP_FORM 2, and the size of
-any constant. The goal terms in asking for help, gaming and stopping belong to other mechanisms.
+Not covered here: weekly goal change in adolescence and under GOAL_SHOCK, goals in who explains and in engagement, and SKIP_FORM 2, which
+are in checks/test_goal_identity_rest.py; and the size of any constant. The goal terms in asking for help, gaming and stopping belong
+to other mechanisms.
 
     python3 checks/test_goal_rule.py
 """

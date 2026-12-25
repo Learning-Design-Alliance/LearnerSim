@@ -91,6 +91,19 @@ class Hints(unittest.TestCase):
 
 
 class Checks(unittest.TestCase):
+    def test_copy_follows_the_discrimination_ablation(self):
+        """ABL_CONFUSE 1 (nobody mistakes a question for a neighbour's) reaches the copy as it reaches test_score."""
+        pool, old = [W.comp(W.MATHS, 2), W.comp(W.MATHS, 3)], W.ABL_CONFUSE
+        off = W.test_score(warm(60), W.MATHS, comps=pool, form=9101)
+        W.ABL_CONFUSE = 1
+        try:
+            a, b = warm(60), warm(60)
+            x, y = W.test_score(a, W.MATHS, comps=pool, form=9101), WA.test_score_form_reference(W, b, W.MATHS, pool)
+        finally:
+            W.ABL_CONFUSE = old
+        self.assertTrue(np.array_equal(x, y))
+        self.assertFalse(np.array_equal(x, off))                 # the switch does something here
+
     def test_copy_is_bit_identical_to_test_score(self):
         for day in (60, 100):
             a, b = warm(day), warm(day)

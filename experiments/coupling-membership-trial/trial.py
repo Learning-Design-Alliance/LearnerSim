@@ -269,7 +269,7 @@ def match():
     c = float(np.clip((target - icpt) / slope, *C_BOX)) if slope != 0 else 1.0
     c = round(c, 3)
     tries = [c]
-    for _ in range(2):  # the check run, and one secant step if it misses
+    for _ in range(2):  # the check run, and one secant step if it misses  # settles: "matched" in the output records it
         name = f"COMMON@{c}"
         run_many([(name, s) for s in MATCH_SEEDS], extra=stop)
         r[name] = float(np.mean([load(name, s)["R"] for s in MATCH_SEEDS]))
@@ -314,7 +314,7 @@ def match2():
         r = round(float(np.clip(lo + (target - r_of[lo]) / slope, *R_BOX)), 3) if slope > 0 else grid[int(
             np.argmin([abs(r_of[x] - target) for x in grid]))]
         tries = [r]
-        for _ in range(2):  # the check run, and one secant step if it misses
+        for _ in range(2):  # the check run, and one secant step if it misses  # settles: "matched" in the output records it
             if r not in r_of:
                 read(r)
             if abs(r_of[r] - target) <= MATCH_TOL or not slope > 0:

@@ -10911,10 +10911,8 @@ entries:
   type_basis: 'band shape: a scalar band'
   source:
     citation: Bao & Redish 2006 (PR l.241, restated l.2080–2120)
-    locator: Table 2 (preprint p. 18), with Sec. V (p. 18), Table 1 (p. 13) and Fig. 6 (p. 19). Bao & Redish, arXiv physics/0207069
-      preprint (https://arxiv.org/abs/physics/0207069), read 25 Dec 2026. The journal pages (Phys. Rev. ST Phys. Educ. Res.
-      2, 010103) were not opened.
-    read_level: FULL
+    locator: unspecified
+    read_level: unspecified
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     band_review_2026_12_03:
@@ -10925,27 +10923,14 @@ entries:
     pending: ingest
   estimand:
     population_age: introductory university physics (FCI)
-    unit: 'A class type (classes of one recitation format pooled): the class model density matrix, the average over students
-      of each student''s model-use matrix (Sec. IV, preprint pp. 14-15; Table 2, p. 18). 14 classes, half of each format; 778
-      students in all at the pre-test. Students per format and at the post-test are not printed (searched Sec. V and Table 2).'
+    unit: unspecified
     instrument: test (catalogue code T)
-    reliability: 'unspecified: not reported in the source (searched the whole preprint for ''reliab'', and Secs. IV-V): no reliability
-      coefficient, standard error or interval for the matrix elements. The method assumes a student cued into a model applies
-      it inappropriately with small probability, ''(<10%)'', to be checked by interviews (pp. 12-13).'
-    timing_lag: Pre-test and post-test around one course of instruction ('pre-post testing of 14 introductory mechanics classes',
-      Sec. V, p. 18). The course length and the test dates are not printed, and the word 'semester' does not occur (searched).
-    contrast: Traditional recitations (a teaching assistant solving problems at the board) after instruction, against the same
-      classes before it and against Tutorial recitations (p. 18). The contrast is the recitation format; whether the teacher
-      knew the misconception was not measured.
-    controls: None. Both formats had traditional lectures (three hours a week), weekly readings, textbook homework and
-      one hour a week of recitation;
-      the pre-test states of the two formats are 'nearly the same' (p. 18; Table 2). How classes were given a format is not
-      described; no randomisation is stated.
-    estimator: 'The second diagonal element of the traditional classes'' post-test density matrix: the class-average share of
-      the five answers that fit the naive model, a force always acting in the direction of motion (Table 2, p. 18, ''Traditional'',
-      ''Post''; Model 2 is defined on p. 12). No standard error or interval is printed.'
-    observed_or_latent: 'Observed: shares of answers on five multiple-choice items, each answer mapped to a model by Table 1
-      (p. 13). The mapping is the authors'' rule; no latent model is fitted.'
+    reliability: unspecified
+    timing_lag: unspecified
+    contrast: unspecified
+    controls: unspecified
+    estimator: unspecified
+    observed_or_latent: unspecified
   harness:
     statistic: KPbT_weak_n (as KPbT_strong, the weak-misconception contrast, n)
     function: patterns.kp_term_pooled (from patterns.kp_term_end, patterns.py:1401-1416)

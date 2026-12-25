@@ -70,6 +70,24 @@ Two more off states (25 Dec 2026):
                         with it equals the code without discussion, the draws kept (checks/test_discussion_rule.py).
   no_capacity_growth    CAP_GROWTH 0: capacity is 3 + .8 b at every age. A run with it equals the code without the growth term
                         (checks/test_age_rule.py). The rest of age-development acts only once adolescence is started.
+Goals and belonging, with nothing of them left (25 Dec 2026; world.py switches ABL_GOALS_CUT and ABL_BELONGING_CUT, default off and
+byte-identical when off). no_goals and no_belonging above are unchanged, so results made with them stay explained; these are new arms:
+  no_goal_reads         GOAL_SCALE_GB 0, ABL_GOALS_CUT 1: no_goals, and no goal decides who explains or enters engagement. Every friend
+                        who has the component automatic and passes on no wrong idea explains (no_goals: at EXPLAIN_RATE, on a draw
+                        of its own), and engagement is half the belonging logit plus noise (no_goals: plus the cohort's mean goal).
+                        Why every able friend explains: the goal is one condition among three, and without it the other two
+                        stand; explaining and what the explainer gains from it belong to peer help, so they are not removed. The
+                        cost: more explaining than at the base, where about half of able friends have a mastery goal above 0. The
+                        other reading with no draw, that nobody explains, would take peer help's explaining away as well.
+                        Goals are still built and still move each week, and help-seeking, quitting and the board still read them.
+  no_belonging_reads    BS_TEACH, BS_PEER, BS_REC, BS_STEREO, BEL_SKIP, PROT_K 0, ABL_BELONGING_CUT 1: no_belonging, with identity 0
+                        for everyone (no_belonging: the cohort's mean) and no belonging term in engagement (no_belonging: the
+                        cohort's mean). Why 0: it is the value at which effort's identity term (IDC) is exactly 0, so this arm
+                        also takes away effort-state's identity path. The class-climate pull loses its identity factor,
+                        2 sigmoid(2 identity) - 1/2, and is GOAL_CLIMATE for everyone. In a built cohort of 40 that factor has
+                        mean 1.02 (range -.29 to 1.48), so the mean pull hardly moves; read at identity 0 it would be one half.
+                        Belonging itself is still computed from the lasting appraisal and still read by the harnesses.
+A run with either equals, byte for byte, one of the code from which the terms were cut (checks/test_off_states.py).
 
 The coupling arms are in discrimination_v2.SWITCHES, now the landed constants: no_growth_coupling ABL_GROWTH_COUP 1,
 no_anchor_encoding ABL_ANCHOR 1 (mechanism_map.yaml: a partial lesson-attachment arm, its anchor-dependence path).
@@ -146,6 +164,16 @@ SWITCHES = {
                               "learn nothing; the draws are still made)"},
     "no_capacity_growth": {"mechanism": "age-development", "set": {"CAP_GROWTH": 0.0},
                            "what": "capacity's growth with age off (CAP_GROWTH 0: capacity is 3 + .8 b at every age)"},
+    # goals and belonging with nothing left (25 Dec 2026): the older arms keep a cohort mean and, for goals, a draw of their own
+    "no_goal_reads": {"mechanism": "goals-behaviour", "set": {"GOAL_SCALE_GB": 0.0, "ABL_GOALS_CUT": 1},
+                      "what": "goals' effects on behaviour, on who explains and on engagement off (GOAL_SCALE_GB 0, ABL_GOALS_CUT 1: "
+                              "every able friend explains, with no added draw; engagement has no goal term)"},
+    "no_belonging_reads": {"mechanism": "belonging-identity",
+                           "set": {"BEL_SKIP": 0.0, "PROT_K": 0.0, "BS_TEACH": 0.0, "BS_PEER": 0.0, "BS_REC": 0.0, "BS_STEREO": 0.0,
+                                   "ABL_BELONGING_CUT": 1},
+                           "what": "belonging and identity off (appraisal sources, skip and protest 0; ABL_BELONGING_CUT 1: identity 0 "
+                                   "for everyone, so effort's identity term is 0; the class-climate pull is GOAL_CLIMATE for everyone; "
+                                   "engagement has no belonging term)"},
     "no_board": {"mechanism": "peer-help-networks", "set": {"VIS_COST": 0.0, "VIS_PAP": 0.0},
                  "what": "the leaderboard's effect off (VIS_COST, VIS_PAP 0: optional practice ignores the board)"},
 }

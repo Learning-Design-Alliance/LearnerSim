@@ -84,16 +84,16 @@ NEXT_NOW = {   # id -> plain "to move up" text, for a process model whose level 
  "attribution-persistence": "Settings fitted by a stated rule: how fast helplessness grows and fades has no source for its size.",
  "cognitive-load": "Settings fitted by a stated rule: the cost of overload has no source for its size, and one route a chunked task takes is still to be ruled a defect or a choice.",
  "peer-help-networks": "Settings fitted by a stated rule: too many learners end up isolated on one check run, and the cause is not yet established.",
+ "goals-behaviour": "Settings fitted by a stated rule: how strongly goals act was fitted to one result, and that result needs a correction for age.",
+ "belonging-identity": "Settings fitted by a stated rule: how much teachers, classmates and results each move belonging has no source for its size.",
+ "discrimination": "Settings fitted by a stated rule: how fast learners come to tell similar problems apart has no stated fitting rule.",
  "self-concept-comparison": "Settings fitted by a stated rule: the comparison between subjects was fitted to results that are now only reported, and no test-based result at age 10 is registered.",
  "task-class-rich-tasks": "Settings fitted by a stated rule: how much setting, task type and a wrong turn matter is still judgment.",
  "option-elimination": "Settings fitted by a stated rule: it has no setting of its own, and the one finding it is judged on is not met.",
 }
 NOTE_NOW = {   # id -> a step taken since 1.2.0 that has not yet moved the level
- "discrimination": "The rule for confusing neighboring components now meets cases worked out by hand and has its own off switch; a second rule, about practice of one kind, is still to be written down.",
  "age-development": "Every line of the rule now meets cases worked out by hand; the growth of working memory with age has no off switch yet.",
  "discussion-persuasion": "Every line of the rule now meets cases worked out by hand; no setting yet gives a discussion that changes nothing.",
- "goals-behaviour": "The goal terms now meet cases worked out by hand; switching goals off still leaves traces in explaining and in engagement.",
- "belonging-identity": "Belonging and its weekly updates now meet cases worked out by hand; switching them off still leaves traces in effort, class climate and engagement.",
 }
 LAYERS = ["Knowledge", "Beliefs and value", "State that day", "Traits, home and growth", "Action", "Observation",
           "Estimation", "Off by default"]

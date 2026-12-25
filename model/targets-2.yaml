@@ -7197,38 +7197,22 @@ entries:
   type_basis: 'band shape: a scalar band'
   source:
     citation: Shavelson et al. 1993 (PR l.19)
-    locator: 'Shavelson, R. J., Gao, X., & Baxter, G. P. (1993). Sampling variability of performance assessments. CSE Technical
-      Report 361, CRESST, UCLA (https://cresst.org/wp-content/uploads/TECH361.pdf, read 25 Dec 2026): person x rater x task
-      studies, text p. 14 and Figure 1 (p. 15); Table 3 (p. 13); samples pp. 8-10 and Table 1 (p. 6). The report says a version
-      on the education data sets alone was accepted by the Journal of Educational Measurement (p. 1, note 1); that article was
-      not opened.'
-    read_level: FULL
+    locator: unspecified
+    read_level: unspecified
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
   wiki:
     pending: ingest
   estimand:
     population_age: grades 5-6 (Shavelson 1993 CRESST TR 361)
-    unit: 'Percent of total score variance, one figure per data set: Science (50 students'' notebooks on two hands-on
-      tasks, two raters, from 186 fifth and sixth graders; p. 8 also says 48), Math (105 sixth graders, three written
-      tasks, two raters) and the California
-      Assessment Program science stations (120 students, five tasks, three raters) (pp. 8-10; Table 1, p. 6).'
+    unit: unspecified
     instrument: test (catalogue code T (rated tasks))
-    reliability: 'Relative and absolute generalizability coefficients for one rater and one task, and the tasks needed
-      for about .80, are printed for each data set on p. 16. They are not copied here: with rater variance near zero
-      they nearly give this held-out share. Rater variance was zero or negligible in every
-      data set (p. 16).'
-    timing_lag: Not a delay but scores from one administration of each task. The time between tasks is not printed for
-      Science or Math; CAP students rotated through stations of about 15 minutes each (p. 10). Occasion is a facet only
-      in the 26-student science study, tested in May and October (p. 12).
-    contrast: None (a variance share). The person x task interaction is reported apart from the residual (person x rater x task,
-      with error), which Figure 1 draws as its own bar (p. 15).
-    controls: Raters and tasks crossed with persons; every student did every task. No covariates.
-    estimator: Variance components of a random-effects person x rater x task design, each as a percent of the total; negative
-      estimates set to zero (pp. 12-14). The person x task figures for the three education data sets are printed in the text
-      on p. 14.
-    observed_or_latent: 'Observed: scores given by raters (science tasks out of 6 points; Math a 6-point rubric; CAP
-      0-4), split into variance components (pp. 8-10).'
+    reliability: unspecified
+    timing_lag: unspecified
+    contrast: unspecified
+    controls: unspecified
+    estimator: unspecified
+    observed_or_latent: unspecified
   harness:
     statistic: unspecified
     function: patterns.p5_p6_rich

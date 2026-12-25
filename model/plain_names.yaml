@@ -5092,6 +5092,20 @@ entries:
     How much more a learner can hold in mind at once after each school year. Higher means older learners are
     overloaded less by the same question. At 0 capacity does not change with age.
   code: World
+- id: ABL_GOALS_CUT
+  kind: switch
+  part: check
+  name: "Test: goals left out entirely"
+  text: >-
+    When on, no goal decides which friend explains or how much a learner speaks up, to see what goals do.
+  code: attempt
+- id: ABL_BELONGING_CUT
+  kind: switch
+  part: check
+  name: "Test: belonging left out entirely"
+  text: >-
+    When on, no learner sees a subject as theirs or not theirs, to see what that sense does.
+  code: weekly_belonging
 - id: ABL_PEERS
   kind: switch
   part: check

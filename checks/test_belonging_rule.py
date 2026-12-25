@@ -24,8 +24,8 @@ OFF       the no_belonging arm: with the sources at 0 and ABL_BELONGING 1 the ap
 FAULTS    each fault planted in world.py's source fails at least one of the above; an unchanged copy passes them all.
 
 The friend count and the help given are divided by their SD + 1e-6, so WEEK allows 1e-6. The rest allows 1e-9.
-Not covered: identity in effort (IDC) and in the pull of the class climate, the engagement rivals (AE_*), RELATIONAL 0, and whether any of
-it is true of learners.
+Not covered here: identity in effort (IDC) and in the pull of the class climate, and three of the engagement rivals, which are in
+checks/test_goal_identity_rest.py. Not covered anywhere: AE_INT, AE_EFF and AE_AUT, RELATIONAL 0, and whether any of it is true of learners.
 
     python3 checks/test_belonging_rule.py
 """
@@ -298,7 +298,7 @@ FAULTS = {
         "engagement ignores belonging": [("ae_now = 0.5 * g_map + 0.5 * bel_ae + w.rng", "ae_now = 0.5 * g_map + w.rng")],
         "engagement reads every subject's goal": [("[:, list(TAUGHT), MAP].mean(1)", "[:, :, MAP].mean(1)")],
         "the week's help kept for the next": [("    w.help_given[:] = 0\n", "")],
-        "the arm leaves identity moving": [("    if not ABL_BELONGING:", "    if True:")],
+        "the arm leaves identity moving": [("    if not ABL_BELONGING and not ABL_BELONGING_CUT:", "    if True:")],
         "the arm leaves engagement reading belonging": [("    if ABL_BELONGING:", "    if False:")]},
     "build": {
         "the arm leaves identity as built": [("    if ABL_BELONGING:", "    if False:")],

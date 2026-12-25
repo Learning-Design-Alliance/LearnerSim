@@ -309,6 +309,39 @@ ablations:
       keeps: 'the base 3 and the individual differences .8 b (cognitive-load''s); age() and its other readers (NO_AGE_INPUT);
         the cycle machinery (new_cycle, CARRY, to_middle_school); adolescence where a run starts it'
       anchors_at: world.py at CAP_GROWTH 0 (checks/test_age_rule.py OFF RUN)
+  no_goal_reads:
+    names:
+    - goals-behaviour
+    boundary:
+      decision: 'no_goals (GOAL_SCALE_GB 0) leaves two things of goals in the run: friends explain at EXPLAIN_RATE on a draw
+        from a stream the code as shipped never opens, and engagement keeps the cohort''s mean mastery goal. This arm leaves
+        neither. Without the goal, every friend who has the component automatic and passes on no wrong idea explains: the
+        goal is one of three conditions and the other two stand, and explaining belongs to peer help, so it is not taken
+        away. The cost is more explaining than at the base. The other reading with no draw, that nobody explains, would
+        remove peer help''s explaining as well. no_goals is unchanged.'
+      code_path: 'no_goals'' terms (GOAL_SCALE_GB 0), the explain gate in attempt and the goal terms of agentic engagement
+        in weekly_belonging (ABL_GOALS_CUT 1)'
+      removes: 'goals'' effects on effort, skipping, optional practice, careless and harvesting tries, on who explains and
+        on engagement (the mastery term and, where AE_PAP is on, the performance term)'
+      keeps: 'goals as built and their weekly change (unread by this mechanism), help propensity and gaming onset (GOAL_SCALE_HSG),
+        quitting''s goal term (GOAL_SCALE_Q), the board (GOAL_SCALE_VIS), every draw (none is added or dropped)'
+      anchors_at: world.py with the switch (checks/test_off_states.py)
+  no_belonging_reads:
+    names:
+    - belonging-identity
+    boundary:
+      decision: 'no_belonging holds identity at its cohort mean, which effort and the class-climate pull still read, and
+        leaves the cohort''s mean belonging in engagement. This arm sets identity to 0 for everyone, the value at which
+        effort''s identity term is exactly 0, and leaves identity''s factor out of the class-climate pull, which is then
+        GOAL_CLIMATE for everyone. In a built cohort of 40 the factor has mean 1.02, so the mean pull hardly moves; reading
+        identity 0 there would halve it. no_belonging is unchanged.'
+      code_path: 'no_belonging''s constants; identity at build and in weekly_belonging, its factor in weekly_beliefs'' pull,
+        and belonging''s term in agentic engagement (ABL_BELONGING_CUT 1)'
+      removes: 'appraisal formation, skipping''s and protest''s belonging terms, identity (0, never updated) and with it
+        effort''s identity term and the differences in the class-climate pull, and belonging''s term in engagement'
+      keeps: 'belonging itself as a measured state (afford x sigmoid(app_trait)), PROT_BASE, the class-climate pull at
+        GOAL_CLIMATE for everyone, teacher support''s response to engagement, every draw (aligned)'
+      anchors_at: world.py with the switch (checks/test_off_states.py)
   no_span:
     names:
     - transfer-span
@@ -3370,6 +3403,29 @@ constants:
       checks/test_age_rule.py)'
     read_in:
     - World.capacity
+  ABL_GOALS_CUT:
+    owner: goals-behaviour
+    reason: 'ablation switch (25 Dec 2026); default off, byte-identical when off (checks/test_off_states.py): no goal decides
+      who explains (every able friend who passes on no wrong idea explains, no draw added) and agentic engagement has no
+      goal term'
+    channels:
+      attempt: the explain gate reads the friend's mastery goal (goals-behaviour's input to peer help)
+      weekly_belonging: agentic engagement's goal term (goals-behaviour's input to belonging-identity's engagement)
+    read_in:
+    - attempt
+    - weekly_belonging
+  ABL_BELONGING_CUT:
+    owner: belonging-identity
+    reason: 'ablation switch (25 Dec 2026); default off, byte-identical when off (checks/test_off_states.py): identity 0 for
+      everyone and never updated, so effort''s identity term is 0; the class-climate pull is GOAL_CLIMATE for everyone;
+      no belonging term in agentic engagement'
+    channels:
+      build: sets belonging-identity's own initial state (w.ident) at build
+      weekly_beliefs: identity's factor in the class-climate pull on goals (belonging-identity's input to goals-behaviour)
+    read_in:
+    - build
+    - weekly_beliefs
+    - weekly_belonging
   ABL_BELONGING:
     owner: belonging-identity
     reason: 'ablation switch (12 Nov 2026, ablation-defects worker); default off, byte-identical when off (traces/ablation_defect_tests.py):
