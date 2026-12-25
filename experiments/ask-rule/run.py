@@ -49,7 +49,8 @@ ARMS = {"release": [], "a": ["ASK_NO_ETA0=1", "ASK_DT=0.0"], "b29": ["ASK_DT=0.2
         "b46": ["ASK_DT=0.46"]}
 CANDS = [a for a in ARMS if a != "release"]
 WANT = {"release": (0, 0.220698), "a": (1, 0.0), "b29": (0, 0.29), "b40": (0, 0.40), "b46": (0, 0.46)}
-STAGE = {1: dict(n=500, seeds=[2, 3, 4, 5, 6, 8, 9, 10], least=6), 2: dict(n=1500, seeds=[13, 14, 15, 16], least=4)}
+STAGE = {1: dict(n=500, seeds=[2, 3, 4, 5, 6, 8, 9, 10], least=4),  # amendment 1: at least 4 complete seeds (was 6)
+         2: dict(n=1500, seeds=[13, 14, 15, 16], least=4)}
 TC = {4: 3.182, 5: 2.776, 6: 2.571, 7: 2.447, 8: 2.365}  # two-sided .05 critical values of t at n - 1 degrees of freedom
 BAND = (0.02, 0.10)            # M4N_isolates; checked against targets.current() in the reading
 NAMED = (2.0, 3.0)             # the 31 Oct harness review's flag range for the mean named
@@ -271,6 +272,10 @@ def floor2():
           and st.verdict("x", {key: gone}) == "x NOT SETTLED: a target could not be read"
           and st.verdict("x", {key: same}) == "x KEEPS THE BAND SET: no registry target leaves its band")
     rows.append({"check": "the leave rule at 8 seeds, at least 6: same, leaves, enters, lost", "ok": bool(ok), "detail": ""})
+    i4, o4 = inside[:4], outside[:4]  # amendment 1: four seeds, all four needed
+    ok4 = (st.judge(i4, o4, lo, hi, 4)["leaves"] and not st.judge(i4, i4, lo, hi, 4)["leaves"] and st.judge(o4, i4, lo, hi, 4)["enters"]
+           and st.judge(i4, [None] + i4[1:], lo, hi, 4)["lost"])
+    rows.append({"check": "the leave rule at 4 seeds, at least 4: same, leaves, enters, lost", "ok": bool(ok4), "detail": ""})
     return rows
 
 
@@ -494,7 +499,7 @@ def read(stage):
         row["fast_targets_read"] = len(fast)
         table[a] = row
     for c in arms[1:]:
-        rows = {k: st.judge([r["targets"][k] for r in runs["release"]], [r["targets"][k] for r in runs[c]], lo, hi, STAGE[stage]["least"])
+        rows = {k: st.judge([r["targets"][k] for r in runs["release"]], [r["targets"][k] for r in runs[c]], lo, hi, min(6, len(seeds)))  # amendment 1
                 for k, (lo, hi) in st.BANDS.items()}
         registry[c] = {g: sorted(k for k, r in rows.items() if r[g]) for g in ("leaves", "enters", "moved", "lost")}
         registry[c]["rows"] = {k: rows[k] for k in sorted(set(sum((registry[c][g] for g in ("leaves", "enters", "moved", "lost")), [])))}
@@ -506,6 +511,8 @@ def read(stage):
             table[c][k]["paired_d"], table[c][k]["paired_se"] = mean_se(col(c, k) - col("release", k))
         finals[c] = v_final(c, strings[c])
     overall = v_overall(finals) if stage == 1 else "STAGE 2: " + "; ".join(finals.values())
+    if len(seeds) < len(STAGE[stage]["seeds"]):  # amendment 1
+        overall = f"INTERIM ({len(seeds)} of {len(STAGE[stage]['seeds'])} seeds): {overall}"
     res_file.write_text(json.dumps({"study": "ask-rule", "stage": stage, "n_learners": STAGE[stage]["n"], "seeds": seeds,
                                     "arms": {a: ARMS[a] for a in arms}, "definition": d, "definition_reproduced": reproduced,
                                     "release_inside_practice_range": bool(inside_prac(col("release", "practice_acc"))),

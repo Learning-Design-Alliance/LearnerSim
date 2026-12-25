@@ -1,5 +1,5 @@
 {
- "checks": 47,
+ "checks": 48,
  "failed": [],
  "floors": {
   "floor 1 (verdict rules)": [
@@ -207,6 +207,11 @@
    },
    {
     "check": "the leave rule at 8 seeds, at least 6: same, leaves, enters, lost",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "the leave rule at 4 seeds, at least 4: same, leaves, enters, lost",
     "ok": true,
     "detail": ""
    }
