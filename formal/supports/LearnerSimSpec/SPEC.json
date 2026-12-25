@@ -1144,6 +1144,13 @@
    "from": "1d8e5a4b7bd5bb1e81d49c143ece2fa5d7cfdc39cfba87cd4173928de129aaf7",
    "to": "dd57ad2b42d697d7cf98997befd41021ddd3f60db13a52293f453e58df68334b",
    "reason": "A branch behind ELIM_OWN_ONLY, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_elim_own_only.py OFF, against the code before the switch). On, a handed wrong answer is never an elimination error, with the same draws; the spec assumes ELIM_OWN_ONLY 0"
+  },
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "dd57ad2b42d697d7cf98997befd41021ddd3f60db13a52293f453e58df68334b",
+   "to": "fa7728461cd173da2cb8e42a22f2eeb067aa250ef98c1b0c71b03d486d767c8e",
+   "reason": "A branch behind ABL_CONFUSE, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_off_states.py ALSO, against the code before the switch). On, nobody is confused, with the same draws; the spec assumes ABL_CONFUSE 0"
   }
  ]
 }

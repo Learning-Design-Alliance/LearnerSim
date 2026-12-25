@@ -188,7 +188,7 @@
    "rung": "C2",
    "next_rung": "C3",
    "focus_score": 96,
-   "blockers": "C3: 5 of 7 constants are judgement. C4: no held corpus has an organiser or lesson-skip manipulation, and no lesson simulator statistic exists; organiser=True is never called. C2 residual: the ablation no_lesson_attachment leaves L / mean L in the gain, so the registry's null also needs LESSON_PREP 0; it also leaves A in the wrong-idea rule (mu > A), and the equation does not define A. The off sta…",
+   "blockers": "C3: 5 of 7 constants are judgement. C4: no held corpus has an organiser or lesson-skip manipulation, and no lesson simulator statistic exists; organiser=True is never called. C2 residual: the ablation no_lesson_attachment leaves L / mean L in the gain, so the registry's null also needs LESSON_PREP 0; it also leaves A in the wrong-idea rule (mu > A), and the equation does not define A. A run with…",
    "next_step": "a lesson simulator statistic driving organiser=True, with signature 3.1's effect computed again on the shipped base; then a pre-stated fitting rule (C3)"
   },
   {
@@ -209,6 +209,25 @@
    "focus_score": 72,
    "blockers": "C3: GAME_HARD's size can only be fitted (S1 or GC4; calibrated 2, not registered), sign sourced; the other help and gaming constants are judgement. C2 residual: judged is checked by exact computation (checks.py HelpSeekingClosedForm), the ask probability and the onset logit by a code-token match of their lines (they sit inside attempt's draws); byte-identity with GAME_HARD 0 from g2-gaming. C4: S…",
    "next_step": "register GAME_HARD (calibrated 2) with S1 as its pre-stated fitting statistic, on spent data (development only); done 20 Nov: checks.py HelpSeekingClosedForm"
+  },
+  {
+   "id": "mechanism-rung/goals-behaviour",
+   "kind": "mechanism-rung",
+   "title": "goals-behaviour: from C1 to C2",
+   "labels": [
+    "kind:mechanism-rung",
+    "rung:C2"
+   ],
+   "template": "rung-c2-switch-closed-form.yml",
+   "entry": {
+    "file": "model/mechanisms.yaml",
+    "id": "goals-behaviour"
+   },
+   "rung": "C1",
+   "next_rung": "C2",
+   "focus_score": 60,
+   "blockers": "C2: no clean off state. A run with no_goals equals, byte for byte, the code with the goal terms cut only when friends still explain at EXPLAIN_RATE, on a draw the shipped code never makes, and engagement keeps the cohort mean of the mastery goal (checks/test_off_states.py). The closed-form cases for the goal terms are done (checks/test_goal_rule.py); weekly change in adolescence or under GOAL_SHO…",
+   "next_step": "an off state that removes the goal terms from explaining and engagement too, compared byte for byte with the code without them; later (C3) the G4 age correction and a pre-stated fitting rule for GOAL_SCALE"
   },
   {
    "id": "mechanism-rung/response-and-within-task-learning",
@@ -249,42 +268,23 @@
    "next_step": "decide EXT_ALL_ROUTES as defect or design, with a record; a no_load entry in clean_switches.py; then a source or a pre-stated fitting rule for GAMMA_R and GAMMA_L (C3)"
   },
   {
-   "id": "mechanism-rung/goals-behaviour",
-   "kind": "mechanism-rung",
-   "title": "goals-behaviour: from C2 to C3",
-   "labels": [
-    "kind:mechanism-rung",
-    "rung:C3"
-   ],
-   "template": "rung-c3-rival-test.yml",
-   "entry": {
-    "file": "model/mechanisms.yaml",
-    "id": "goals-behaviour"
-   },
-   "rung": "C2",
-   "next_rung": "C3",
-   "focus_score": 45,
-   "blockers": "C3: GOAL_SCALE fitted on G1 (goal-refit). C4: S1 needs goals, value and logged behaviour in one on-age sample, S3b two-wave goals (none held). C2 residual: weekly change in adolescence or under GOAL_SHOCK, who explains, engagement and SKIP_FORM 2 have no hand-worked case. The off state is checked on single calls; no run is compared byte for byte with the code without the term",
-   "next_step": "apply the G4 age correction; then a pre-stated fitting rule for GOAL_SCALE (C3)"
-  },
-  {
    "id": "mechanism-rung/belonging-identity",
    "kind": "mechanism-rung",
-   "title": "belonging-identity: from C2 to C3",
+   "title": "belonging-identity: from C1 to C2",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C3"
+    "rung:C2"
    ],
-   "template": "rung-c3-rival-test.yml",
+   "template": "rung-c2-switch-closed-form.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "belonging-identity"
    },
-   "rung": "C2",
-   "next_rung": "C3",
-   "focus_score": 24,
-   "blockers": "C3: the weekly appraisal weights have no source and no stated fitting rule. C4: every signature needs on-age data (none held with belonging beside standing). C5: B1 off-age (route: ECLS-K:2011 grade 5, TIMSS 2019 grade 4). C2 residual: the class-climate pull and the IDC and AE rivals have no hand-worked case. The off state is checked on single calls; no run is compared byte for byte with the code…",
-   "next_step": "a source or a pre-stated fitting rule for the weekly appraisal weights (C3); later (C5) an on-age belonging-achievement band"
+   "rung": "C1",
+   "next_rung": "C2",
+   "focus_score": 32,
+   "blockers": "C2: no clean off state. A run with no_belonging equals, byte for byte, the code with the terms cut only when identity is held at its cohort mean from the build on (effort and the class-climate pull still read it) and engagement keeps the cohort mean of belonging (checks/test_off_states.py). The closed-form cases for belonging and the weekly updates are done (checks/test_belonging_rule.py); the cl…",
+   "next_step": "an off state that removes belonging and identity from effort, the climate pull and engagement, compared byte for byte with the code without them; later (C3) a source or a pre-stated fitting rule for the weekly appraisal weights"
   },
   {
    "id": "mechanism-rung/option-elimination",
@@ -435,8 +435,8 @@
    "rung": "C1",
    "next_rung": "C2",
    "focus_score": 0,
-   "blockers": "C2: no clean off state. no_discrimination (SIM_MAX 0) also sets the dissimilarity the sequential-attention term reads (IL_D2, d2_dissim) to 1 for every component, so more than confusion changes; and IL_D2, on in the release base (D0063), is in no registry equation. The closed-form cases for P(confuse) and disc are done (checks/test_discrimination_rule.py). C3: D1_G and D1_C0 have no stated fittin…",
-   "next_step": "an off state that removes confusion and leaves IL_D2's term as it was, checked against the code without confusion; and IL_D2's term written into the equation, or given its own entry"
+   "blockers": "C2: IL_D2, on in the release base (D0063), is in no registry equation, and what a run of one kind adds to its own answers has no hand-worked case. The off state is now no_confusion (ABL_CONFUSE 1, clean_switches.py): a run with it equals, byte for byte, one of the code without confusion when the confusion draw is left in, which the off state still makes (checks/test_off_states.py). no_discriminat…",
+   "next_step": "IL_D2's term written into the equation, or given its own entry, with hand-worked cases; then the rung decision (the off state no_confusion is checked against the code without confusion)"
   },
   {
    "id": "mechanism-rung/discussion-persuasion",
