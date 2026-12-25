@@ -1,0 +1,39 @@
+reference: >-
+  Susman, E. J., Houts, R. M., Steinberg, L., Belsky, J., Cauffman, E., DeHart, G., Friedman, S. L., Roisman, G. I., &
+  Halpern-Felsher, B. L. (2010). Longitudinal development of secondary sexual characteristics in girls and boys
+  between ages 9 1/2 and 15 1/2 years. Archives of Pediatrics & Adolescent Medicine, 164(2), 166-173.
+doi: 10.1001/archpediatrics.2009.261
+no_doi_reason: null
+free_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC2863107/
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    Girls were on average 9.8 years old in the first stage of breast development that shows puberty has begun, 11.3
+    in the next, 12.7 in the one after and 14.2 in the last. The spread between girls at each stage is a little
+    under a year.
+  number: "stage 2: 9.8 (SD 0.9); stage 3: 11.3 (0.9); stage 4: 12.7 (0.8); stage 5: 14.2 (1.0) years"
+  where: Table 2, all participants, breast development
+  who: 432 girls in the United States (373 white, 59 black), examined each year from 9.5 to 15.5 years
+  how: stages rated by a nurse practitioner or doctor at yearly visits; the age in each stage estimated from the visits
+  quote: null
+- says: >-
+    Boys were about half a year to a year later than girls at each stage of genital development, with a similar
+    spread.
+  number: "stage 2: 10.3 (SD 0.7); stage 3: 12.3 (0.7); stage 4: 13.4 (0.8); stage 5: 14.8 (0.8) years"
+  where: Table 4, all participants, genital development
+  who: 427 boys from the same study
+  how: the same
+  quote: null
+- says: Going from the first signs of puberty to full maturity took girls four to four and a half years.
+  number: 4 to 4.5 years from stage 2 to stage 5
+  where: Results, the paragraph on girls' time between stages (and Table 3)
+  who: the same girls
+  how: the same
+  quote: null
+bears_on: >-
+  The age and pace of puberty in the adolescence terms (ONSET_MEAN, ONSET_SD, P_WIDTH). The model's "onset" is the
+  age at which its 0-to-1 pubertal status is one half. Halfway between stages 3 and 4 is 12.0 for girls and about
+  12.9 for boys, near the model's 12, and the spread of about .7 to 1.0 within each sex is near its 1. The pace
+  differs: stage 2 to stage 5 takes over four years, and the model's status goes from .12 to .88 in two. How stages
+  map to a 0-to-1 status is my choice, not the paper's.

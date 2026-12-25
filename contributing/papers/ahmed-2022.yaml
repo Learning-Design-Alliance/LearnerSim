@@ -1,0 +1,41 @@
+reference: >-
+  Ahmed, S. F., Ellis, A., Ward, K. P., & Davis-Kean, P. E. (2022). Working memory development from early childhood to
+  adolescence using two nationally representative samples. Developmental Psychology, 58(10), 1962-1973.
+doi: 10.1037/dev0001396
+no_doi_reason: null
+free_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC9618361/
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    In a national sample followed from kindergarten, scores on a backward number-span test rose by 6 to 9 points a
+    year over the last four yearly waves, while the spread between children stayed near 22 points. That is a gain of
+    about .28 to .40 of the spread between children each year (my division, by the mean of the two waves' SDs).
+  number: >-
+    mean (SD) 480.68 (23.28), 489.80 (22.21), 497.24 (21.70), 503.31 (22.36) in the rows labelled spring 2014 to
+    spring 2017; the row before, 473.24 (24.33), has 74% missing
+  where: Table 1, right-hand block (Numbers Reversed)
+  who: >-
+    18,174 children in the United States who began kindergarten in 2010-11 (mean age 67 months that autumn); 24% to
+    37% of scores are missing at these waves
+  how: >-
+    Numbers Reversed from the Woodcock-Johnson tests, scored on its W scale (built to have equal intervals); raw
+    means, the same children each year, no comparison group. The table does not print grades, and its wave labels
+    do not all agree with the nine waves the text describes, so which row is which grade is not certain.
+  quote: null
+- says: >-
+    In a second national sample the yearly gain on backward digit span shrinks with age: it is about .57 points
+    from 8 to 9, .40 from 10 to 11 and .22 from 13 to 14. Growth is fastest in childhood and slows in adolescence.
+  number: "predicted means 3.59, 4.16, 4.64, 5.04, 5.37, 5.64, 5.86 at ages 8 to 14"
+  where: Table 4
+  who: 3,562 children and adolescents aged 3 to 19, United States, tested up to three times between 1997 and 2008
+  how: >-
+    Backward digit span scored as the number of sequences repeated correctly (0 to 16), not as a span in items;
+    means predicted from a growth model with a cubic in age; children of different ages followed for up to ten years
+  quote: null
+bears_on: >-
+  How fast the number of things a learner can hold in mind grows with age (CAP_GROWTH). The model adds .25 elements
+  a year against a spread of .8 between learners, which is .31 of that spread a year; these children gained .28 to
+  .40 a year at about the same ages, on one test. The paper also shows the gain slowing after about 11, which the
+  model's straight line does not. It does not give capacity in items, so it cannot say whether .25 elements is right
+  as a count.

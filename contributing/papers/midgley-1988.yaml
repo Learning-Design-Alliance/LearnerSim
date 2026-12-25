@@ -1,0 +1,50 @@
+reference: >-
+  Midgley, C., Feldlaufer, H., & Eccles, J. S. (1988). Student/teacher relations and attitudes toward mathematics
+  before and after the transition to junior high school. Institute for Social Research, University of Michigan. ERIC
+  document ED301477.
+doi: null
+no_doi_reason: >-
+  an ERIC report with no DOI; a later version appeared in Child Development, 60(4), 981-992 (1989), which was not
+  opened
+free_copy: https://files.eric.ed.gov/fulltext/ED301477.pdf
+read: full text
+added_by: maintainers
+findings:
+- says: >-
+    Pupils valued mathematics less at each of four times of asking, from the autumn of Grade 6 in elementary school
+    to the spring of Grade 7 in junior high. Liking for mathematics fell by .40 scale points in all, about a third
+    of the spread between pupils.
+  number: "intrinsic value, mean (SD): 3.95 (1.18), 3.87 (1.23), 3.74 (1.16), 3.55 (1.24)"
+  where: Table 1, all students, waves 1 to 4 (page 18 of the file)
+  who: >-
+    1,301 pupils in 12 school districts in Michigan, United States, who moved from a Grade 6 elementary class to a
+    Grade 7 junior high class; about 90% white, middle-income communities
+  how: >-
+    Four questionnaire items, mostly on a 1-to-7 scale, in autumn and spring of each year. The same pupils
+    throughout; no group that stayed in an elementary school.
+  quote: null
+- says: >-
+    How useful and important pupils thought mathematics was fell too, by .46 points in all, with the largest step
+    between the spring before the move and the autumn after it.
+  number: "importance and usefulness, mean (SD): 6.16 (.94), 6.06 (1.03), 5.84 (1.14), 5.70 (1.24)"
+  where: Table 1, all students
+  who: the same pupils
+  how: four items on a 1-to-7 scale
+  quote: null
+- says: >-
+    The fall was largest for pupils who moved from a teacher they saw as supportive to one they saw as less so, and
+    absent for those who moved the other way.
+  number: >-
+    intrinsic value from the spring of Grade 6 to the spring of Grade 7: 3.85 to 3.04 (high to low support, n 274),
+    4.18 to 3.94 (high both years, n 607), 3.59 to 3.80 (low to high, n 190), 3.34 to 2.93 (low both years, n 230)
+  where: Table 1, all students
+  who: the same pupils, split at 1.8 on a 4-point scale of teacher support that they rated themselves
+  how: >-
+    Groups formed from the pupils' own ratings of their teachers, so the same pupils rate both the teacher and
+    their liking for the subject. Not assigned. A pupil who comes to dislike mathematics may rate the teacher lower.
+  quote: null
+bears_on: >-
+  The size of the fall in value around the move to a middle school (FIT_V, and how value follows teacher support,
+  TV_W). In units of the spread between pupils, value fell .07 to .10 within the elementary year, .11 to .20 across
+  the move and .12 to .16 within the first junior high year (my divisions by the SD). There is no comparison school
+  without a move, and pubertal status was not measured, so it does not separate the school change from age.

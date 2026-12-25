@@ -9122,10 +9122,14 @@ entries:
         locator: Method, Procedure (scale 1 'Not at all confident' to 10 'Highly confident'); Results, Table 5 (own confidence
           .22, SE .05; partner confidence -.18, SE .05) and the text above it
         read_level: FULL
-    search: 'A second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED by a source independent of
-      the targets. Adults shown an argument against a wrong answer changed it no more often when less confident: 36%
-      and 42% for the lower and upper half, n 166; 35% and 48%, n 50 (Trouche, Sander & Mercier, 2014,
-      10.1037/a0037099, Experiments 2a and 2b). That is a response to an argument, not to a bare answer.'
+    search: 'A second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED by a source independent of the
+      targets. Adults shown an argument against a wrong answer changed it no more often when less confident: 36% and
+      42% for the lower and upper half, n 166; 35% and 48%, n 50 (Trouche, Sander & Mercier, 2014, 10.1037/a0037099,
+      Experiments 2a and 2b). That is a response to an argument, not to a bare answer. Searched again 25 Dec 2026,
+      open copies only: no new source. Not found: a study of pupils aged 8 to 12 that records both partners'' answers
+      and confidence before and after discussion. Miller, Schell, Ho, Lukoff & Mazur 2015
+      (10.1103/PhysRevSTPER.11.010104; answer switching and self-efficacy in a university physics course) is open
+      access, but every copy refused automated reading: not read.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
@@ -9156,12 +9160,14 @@ entries:
     basis: 'No published estimate exists: a weight inside the model''s own construction with no measured counterpart. Default
       half-to-double (a probability factor, well under 1). Peer-discussion studies (e.g. Smith et al. 2009) report the share
       of pairs switching to correct, a lead that conflates discussion of right and wrong pairs; not read here.'
-    search: 'Searched 24 Dec 2026: no range is supported. Pairs of adults who were both wrong agreed on the right answer
-      29% of the time (Singh 2005, doi 10.1119/1.1858450, Tables II-IV). In children aged 6 and 7 with different wrong answers,
-      a right answer was voiced on at most 24% of pair-items (Ames & Murray 1982, doi 10.1037/0012-1649.18.6.894), and whether
-      both then had it is not reported. The chance hardly follows what the pair knows: it rose from .26 to .39 as the share
-      right alone rose from .23 to .74, and the children had almost no mastery. A chance that vanishes at zero mastery does
-      not fit. It needs pairs aged 8 to 12, beside children who simply answer again.'
+    search: 'Searched 24 Dec 2026: no range is supported. Pairs of adults who were both wrong agreed on the right answer 29%
+      of the time (Singh 2005, doi 10.1119/1.1858450, Tables II-IV). In children aged 6 and 7 with different wrong
+      answers, a right answer was voiced on at most 24% of pair-items (Ames & Murray 1982, doi
+      10.1037/0012-1649.18.6.894), and whether both then had it is not reported. The chance hardly follows what the
+      pair knows: it rose from .26 to .39 as the share right alone rose from .23 to .74, and the children had almost
+      no mastery. A chance that vanishes at zero mastery does not fit. It needs pairs aged 8 to 12, beside children
+      who simply answer again. Searched again 25 Dec 2026, open copies only: no new source. Not found: pairs aged 8 to
+      12 who were both wrong, set beside children who answer again alone.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
@@ -9206,10 +9212,12 @@ entries:
           of keeping one's answer increased 4.48 times (2.92-6.89)'); Method, Participants and Table 1 (208 students, 1657 responses,
           86 questions)
         read_level: FULL
-    search: 'A second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED, sign positive. In
-      fifth-grade groups holding a right answer it won in 6 of 6, 8 of 9 and 8 of 13 (Trouche, Sander & Mercier, 2014,
+    search: 'A second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED, sign positive. In fifth-grade
+      groups holding a right answer it won in 6 of 6, 8 of 9 and 8 of 13 (Trouche, Sander & Mercier, 2014,
       10.1037/a0037099, Experiment 4). No study measures the strength of a reason, or mastery, from 0 to 1, so the
-      size is set by assumption.'
+      size is set by assumption. Searched again 25 Dec 2026, open copies only: no new source. Not found: a study that
+      scores the quality of the reason given, or the pair''s mastery, beside who gave way. Not identifiable from
+      published work as the constant is defined.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
@@ -9240,7 +9248,10 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). Searched
+      again 25 Dec 2026, open copies only: no new source. Not found: a study that splits who gave way on disagreement
+      by whether the wrong answer was a common misconception. Miller et al. 2015 (10.1103/PhysRevSTPER.11.010104) may
+      bear on it (switching to wrong answers by question difficulty, from its abstract only); not read (see SWITCH_K).'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
@@ -12429,7 +12440,12 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v7b: adolescence (off unless w.adol; set before any v7b run)); not
-    yet audited'
+    yet audited. Read 25 Dec 2026, a proposal: value and range unchanged. Susman et al. 2010 (doi
+    10.1001/archpediatrics.2009.261, Tables 2 and 4; 432 girls and 427 boys, US, examined yearly from 9.5 to 15.5):
+    mean age in stages 2, 3, 4, 5 was 9.8, 11.3, 12.7, 14.2 for girls (breast) and 10.3, 12.3, 13.4, 14.8 for boys
+    (genital). ONSET_MEAN is the age at which P = .5, a midpoint and not the start of puberty. Halfway between stages
+    3 and 4 is 12.0 for girls and 12.85 for boys, about 12.4 for both: supported to within half a year, if P = .5 is
+    read as stage 3.5 (that reading is a choice). Record: contributing/papers/susman-2010.yaml'
 - name: ONSET_SD
   value: 1.0
   line: 875
@@ -12458,7 +12474,9 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v7b: adolescence (off unless w.adol; set before any v7b run)); not
-    yet audited'
+    yet audited. Read 25 Dec 2026, a proposal: value and range unchanged. Susman et al. 2010 (Tables 2 and 4): the SD
+    of age in a stage is .7 to 1.0 within each sex; with boys about .85 years later than girls at the midpoint, the SD
+    over both sexes is about .95. Supported. Record: contributing/papers/susman-2010.yaml'
 - name: P_WIDTH
   value: 0.5
   line: 875
@@ -12487,7 +12505,12 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v7b: adolescence (off unless w.adol; set before any v7b run)); not
-    yet audited'
+    yet audited. Read 25 Dec 2026, a proposal: value and range unchanged. Too fast by a factor of 2 to 3 against
+    Susman et al. 2010 (Tables 2 to 5). The logistic takes 2.2 x P_WIDTH = 1.1 years to go from P .25 to .75. Children
+    took 4.4 (girls) and 4.5 (boys) years from the mean age in stage 2 to the mean age in stage 5. If stages 2 to 5
+    are spread evenly over P 0 to 1, P .25 to .75 takes 2.2 years (P_WIDTH 1.0); if stages 2, 3, 4 are P .25, .5, .75,
+    it takes 2.9 to 3.1 years (P_WIDTH 1.3 to 1.4). Both lie at or above the top of the range. The mapping of stages
+    to P is a choice. Record: contributing/papers/susman-2010.yaml'
 - name: RESIST_SLOPE
   value: 0.15
   line: 875
@@ -12674,7 +12697,15 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v7b: adolescence (off unless w.adol; set before any v7b run)); not
-    yet audited'
+    yet audited. Read 25 Dec 2026, a proposal: value and range unchanged. Midgley, Feldlaufer & Eccles 1988 (ERIC
+    ED301477, Table 1; 1,301 pupils, Michigan, Grade 6 elementary to Grade 7 junior high, four half-yearly waves):
+    intrinsic value of mathematics 3.95, 3.87, 3.74, 3.55 and usefulness 6.16, 6.06, 5.84, 5.70 (SDs .94 to 1.24).
+    From the spring before the move to the spring after, value fell .32 and .36 points, .27 and .32 SD. In the model a
+    learner halfway through puberty in a middle school has gap 1: the weekly pushes sum to .004 x 36 = .144 a year,
+    about .067 after relaxation (age-development record), which on value''s day-0 SD of .58 is .12 to .25 SD a year.
+    Same order: supported within a factor of about 2. Not separated: the source has no school without a move and no
+    pubertal rating, and its fall within the elementary year (.07 to .10 SD, autumn to spring) is one the model gives
+    only to learners with P above .5. Record: contributing/papers/midgley-1988.yaml'
 - name: FIT_G
   value: 0.01
   line: 876
@@ -12734,7 +12765,12 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v7b: adolescence (off unless w.adol; set before any v7b run)); not
-    yet audited'
+    yet audited. Read 25 Dec 2026, a proposal: value and range unchanged. Not identified. Midgley, Feldlaufer & Eccles
+    1988 (ERIC ED301477, Table 1): over the year of the move, intrinsic value fell .81 points for pupils who went from
+    a teacher they rated supportive to one they rated less so and .24 for those who rated both supportive, a
+    difference of .57 points or about .47 SD. The pupils rated both the teacher and the subject, and were not
+    assigned, so this is an upper bound on what a teacher''s support does. Record:
+    contributing/papers/midgley-1988.yaml'
 - name: LOW_W
   value: 1.0
   line: 877
@@ -12851,7 +12887,16 @@ entries:
       read_level: ABSTRACT
   verified_by: unverified
   audit: *id047
-  notes: '''a calibration on Scherrer & Preckel 2019'' (world.py docstring v7b); read only when w.adol is set.'
+  notes: '''a calibration on Scherrer & Preckel 2019'' (world.py docstring v7b); read only when w.adol is set. Read 25 Dec
+    2026, a proposal: value and range unchanged. The per-construct table of Scherrer & Preckel 2019 could still not be
+    opened (the open copy, in the first author''s thesis, sits behind a browser check). Two opened sources give the
+    order of size of the yearly fall in confidence in early adolescence: academic efficacy in mathematics 3.76, 3.17,
+    3.49 in Grades 5, 6, 7 (SDs .60 to .97), about -.3 SD over two years with a dip at the move to middle school
+    (Anderman & Midgley 1996, ERIC ED396226, Table 3); a combined utility and self-efficacy score in mathematics fell
+    .23 SD a year over Grades 7 to 9 (Geary et al. 2023, doi 10.1037/edu0000793, Table 2). The form''s slope at fixed
+    standing is -.08 standing SD a year on the default path and -.032 under V8E2 (age-development record). Neither
+    source holds standing fixed or measures self-concept alone: they do not contradict the range and do not narrow it.
+    Records: contributing/papers/anderman-1996.yaml, geary-2023.yaml'
 - name: WARM_DROP
   value: 0.6
   line: 878
@@ -12882,7 +12927,14 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v7b: adolescence (off unless w.adol; set before any v7b run)); not
-    yet audited'
+    yet audited. Read 25 Dec 2026, a proposal: value and range unchanged. Sign supported, size not identified. Hughes
+    & Cao 2018 (doi 10.1016/j.jsp.2017.10.003, Results and Table 3; 550 pupils, Texas, chosen for low early literacy):
+    teacher-rated warmth dropped .18 (SE .05) on a 5-point scale at the move, against a yearly decline of .05 before
+    it; the ratings'' SD is .82 to .98, so the drop is about .2 SD between pupils. WARM_DROP .6 is 1.2 SD of the
+    spread between classes (.5). The two meet only through the share of the ratings'' variance that lies between
+    teachers, which the paper does not report: the drop is 1.2 class SDs only if that share is about 3%; at 10% it is
+    .63 (WARM_DROP .32) and at 25% .4 (WARM_DROP .2). So .6 holds only if teachers differ very little. Record:
+    contributing/papers/hughes-2018.yaml'
 - name: CLIM_SHIFT
   value: 0.5
   line: 878
@@ -12913,7 +12965,13 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v7b: adolescence (off unless w.adol; set before any v7b run)); not
-    yet audited'
+    yet audited. Read 25 Dec 2026, a proposal: value and range unchanged. Sign supported, size not identified.
+    Anderman & Midgley 1996 (ERIC ED396226, Table 3; 283 pupils, one US district, Grade 5 elementary to Grade 6 middle
+    school): perceived class task goals fell 3.58 to 3.17 in mathematics (-.49 SD between pupils) and 3.48 to 3.41 in
+    English (-.08); class ability goals rose 2.00 to 2.24 (+.28) and 1.98 to 2.20 (+.23). CLIM_SHIFT .5 is 1 SD of the
+    spread between classes, which the paper does not report. Two things differ in form: in mathematics the fall in
+    mastery climate is larger than the rise in performance climate, and that rise is gone a year later (2.03); the
+    model moves both by the same amount and keeps it. Record: contributing/papers/anderman-1996.yaml'
 - name: CARRY
   value: 0.4
   line: 878
@@ -15418,9 +15476,20 @@ entries:
   - unsourced
   verified_by: unverified
   audit: []
-  notes: 'until 25 Dec 2026 the literal .25 in World.capacity; named so that capacity''s growth has an off state. At .25 a run is
-           byte-identical to one of the code before; at 0 to one of the code without the growth term (checks/test_age_rule.py).
-           That capacity rises with age is sourced in the age-development record (mechanisms.yaml); the rate is a judgement'
+  notes: 'until 25 Dec 2026 the literal .25 in World.capacity; named so that capacity''s growth has an off state. At .25 a
+    run is byte-identical to one of the code before; at 0 to one of the code without the growth term
+    (checks/test_age_rule.py). That capacity rises with age is sourced in the age-development record
+    (mechanisms.yaml); the rate is a judgement. Read 25 Dec 2026, a proposal: value and range unchanged. As a share of
+    the spread between learners the rate is supported: .25 / .8 = .31 SD a year, against .28 to .40 SD a year on a
+    backward number-span test in a US national sample at about these ages (Ahmed et al. 2022, doi 10.1037/dev0001396,
+    Table 1: yearly gains of 9.12, 7.44 and 6.07 W points on SDs of 21.7 to 23.3). As a count of chunks it looks high:
+    children of 8 to 10 held 2.66 chunks and adults 2.93 (Cowan et al. 2010, doi 10.1037/a0020618, General
+    Discussion), and a review gives about 2.5 at 7 to 8 against 3.5 in adults (Cowan 2016, doi
+    10.1177/1745691615621279, second-hand), so the whole gain to adulthood is .3 to 1 chunk, which .25 a year passes
+    in one to four years. The straight line has no ceiling: yearly gains on backward digit span fall from .57 points
+    at 8 to 9 to .22 at 13 to 14 (Ahmed et al. 2022, Table 4). A fitting rule that could be stated: CAP_GROWTH =
+    yearly gain in SD units x the coefficient on b = .34 x .8 = .27 (.22 to .32). Records:
+    contributing/papers/ahmed-2022.yaml, cowan-2010.yaml, cowan-2016.yaml'
 - name: EXT_ALL_ROUTES
   value: 0
   role: structural
