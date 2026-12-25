@@ -15,15 +15,20 @@ findings:
   who: pupils and students in primary, secondary and university classes; the studies' own samples
   how: >-
     A meta-analysis of classroom studies with course content. Spread practice had gaps of a day or more. The longest
-    delay before the test in any study was 42 days.
+    delay before the test in any study was 42 days. In some studies the delay was shorter for the spread group or not
+    stated; without those, the difference was 0.51 [0.31, 0.72] (16 studies, Analysis 3).
   quote: null
 - says: For mathematics content the gain was of about the same size, with a wide interval.
   number: 0.46 [0.09, 0.84]
   where: Table 3
   who: the mathematics studies among the 22
-  how: A meta-regression with the subject taught as the only moderator; it did not explain the disagreement.
+  how: >-
+    A meta-regression with the subject taught as the only moderator; it did not explain the disagreement. In a few of
+    the mathematics studies the spread practice also mixed topics, so spacing and mixing cannot be told apart there.
   quote: null
-- says: Primary-school studies gave the most results that favoured practice done in one go, and the most null results.
+- says: >-
+    Primary-school studies gave the largest number of results that favoured practice done in one go, and the highest
+    share of results that were not statistically significant.
   number: none printed
   where: Section 3.4 and Figure 7
   who: the primary-school studies among the 22
@@ -31,4 +36,6 @@ findings:
   quote: null
 bears_on: >-
   Whether spreading practice helps with school content, mathematics included, and by about how much at delays up to six
-  weeks. It gives a difference between two ways of practising, not how much one review lengthens a memory.
+  weeks. It gives a difference between two ways of practising, not how much one review lengthens a memory. It is not
+  independent of foot-seymour-2022, which is one of its 22 studies. It lists ebersbach-2020 as eligible but left it out
+  of the average because the results could not be extracted.

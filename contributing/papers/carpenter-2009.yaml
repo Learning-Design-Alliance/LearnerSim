@@ -8,18 +8,19 @@ read: full text
 added_by: maintainers
 findings:
 - says: >-
-    Pupils answered about half of the short-answer questions on their own course unit one week after it ended, and
-    about a third sixteen weeks after it ended. The two times were tested in different classes.
+    Pupils earned about half of the points on short questions about a unit of their own course one week after the
+    course exams, and about a third sixteen weeks after them. The two times were tested in different classes.
   number: 15.21 points (SD 8.97) at 1 week; 10.61 points (SD 6.88) at 16 weeks; 30 points possible
   where: page 765, Review session
-  who: 62 pupils in 8th grade (about 13 to 14 years old), one charter school, San Diego, United States
+  who: 62 pupils in 8th grade (ages not printed), one charter school, San Diego, United States
   how: >-
     Fifteen questions on a history unit, two points each, answered at a review held 1 week (29 pupils) or 16 weeks
-    (33 pupils) after the course exams. Whole class sections were assigned to a review time, not single pupils.
+    (33 pupils) after the course exams. Whole class sections were assigned to a review time, not single pupils. The
+    unit was taught before the exams; how long before is not printed.
   quote: null
 - says: >-
-    Facts that were never reviewed were almost all gone 36 weeks after the review date, which is 37 or 52 weeks after
-    the unit ended.
+    Facts that were never reviewed were almost all gone 36 weeks after the review date, which is about 37 or 52 weeks
+    after the course exams.
   number: 1.38 points (SD 1.84) and 1.76 points (SD 2.03); 30 points possible
   where: page 766, text under Figure 1
   who: the same pupils
@@ -46,6 +47,8 @@ findings:
     comparison between review times is weak.
   quote: null
 bears_on: >-
-  Three things in the memory of taught content. How much is left after most of a year with no use: here about a tenth of
-  the one-week level, for single facts recalled without help, not for a practised skill. Whether a later review leaves
-  more than an early one: the direction, not a size. Whether a test with the answer is worth more than reading.
+  How much is left after most of a year with little or no use: here about a tenth of the points earned at one week
+  (1.38 and 1.76 against 15.21, worked out here). These are single facts recalled without help, in points and not on
+  the model's scale of skill, and the level when teaching ended is not known, so this is not a value for the share that
+  is never forgotten. Whether a later review leaves more than an early one: a direction only, from five classes. Whether
+  a test with the answer leaves more than reading: yes here, but right and wrong first answers are not separated.

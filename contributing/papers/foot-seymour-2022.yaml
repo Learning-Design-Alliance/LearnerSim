@@ -10,20 +10,25 @@ findings:
 - says: >-
     Pupils taught in three weekly lessons recalled slightly more of what was taught, 35 days later, than pupils taught
     the same three lessons on three days in a row. The paper's two analyses disagree on whether the difference is real.
-  number: 2.58 against 2.30 of 4 categories; d = 0.21; multilevel model beta = 0.31, 95% CI [-0.01, 0.62]
-  where: Results, category recall
-  who: pupils aged 10 to 14 in 42 classrooms of 16 schools, Ontario, Canada; 1,054 recruited
+  number: 2.58 against 2.30 of 4 categories; d = 0.21; multilevel model beta = 0.31, 95% CI [-0.01, 0.62], p = .057
+  where: Results, Hypothesis 1; the p value from Table 6 (the text prints .57, which does not fit the interval)
+  who: >-
+    pupils aged 10 to 14 (grades 5 to 8), York Region, Ontario, Canada; 1,054 recruited in 42 classrooms of 16 schools,
+    716 analysed
   how: >-
-    Whole classes were assigned at random to weekly or daily lessons, taught by their own teachers. Pupils were asked
-    to name the four things to check when judging a website.
+    Whole classes were assigned at random to weekly or daily lessons. The lessons were online, with the
+    researchers' videos, and the class teachers led the discussions and later lessons. Pupils were asked to name
+    the four things to check when judging a website.
   quote: null
 - says: The weekly lessons made no difference to how well pupils used what they had learned on new websites.
-  number: d = 0.004 and d = 0.014 for rating two new websites
-  where: Results, final test ratings
+  number: d = 0.004 and d = 0.014 for rating two new websites; d from 0.02 to 0.09 for the written explanations
+  where: Results, Hypotheses 4 (ratings) and 2 (explanations)
   who: the same pupils
   how: Pupils rated two websites they had not seen and explained their ratings, 35 days after the last lesson.
   quote: null
 bears_on: >-
-  How much a longer gap between lessons lengthens a memory in school-age children. A gap of seven days against one day
-  gave a small gain in recall of facts and none in the skill. The lessons were teaching, not recall practice, and the
-  content was not mathematics.
+  Whether a longer gap between lessons leaves more in school-age children. Gaps of seven days against one day gave a
+  small and uncertain gain in recall of four headings and none in using them. The second and third lessons mixed group
+  recall, a video review and new practice, so the gain cannot be put down to recall practice or to teaching alone, and
+  success at recall in the lessons is not reported. There was one test delay, so it does not show how fast either group
+  forgot. Not mathematics. This study is also one of the 22 in mawson-2025, so the two are not separate evidence.

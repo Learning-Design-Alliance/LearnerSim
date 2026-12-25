@@ -9,16 +9,16 @@ read: the parts I cite
 added_by: maintainers
 findings:
 - says: >-
-    Children who had gained in two-digit addition and subtraction over a nine-month programme scored lower again after
+    Children who had gained in two-digit addition and subtraction over a school programme scored lower again after
     the break of about three months before they entered government school. More than half of the gain was gone.
   number: addition, gain 27 points and loss 16 (60% of the gain); subtraction, gain 27 and loss 15 (56%)
   where: page 9, text under Figure 1
   who: >-
-    1,166 children in northern Ghana who had been out of school, followed from 2016 to 2018; four in five had never
-    been to school before
+    1,166 children in Ghana, mostly the north, who had been out of school before the programme; ages not given in the
+    parts read. Of the 2,360 first sampled, 79% had never been to school
   how: >-
-    Percent correct on early-grade mathematics tasks at the end of the programme (June 2017) and at the start of
-    school (October 2017). No comparison group. The test used after the break was a different version, with other
+    Percent correct on early-grade mathematics tasks at the start (2016) and end of the programme (June 2017) and at
+    the start of school (October 2017). No comparison group. The test used after the break was a different version, with other
     numbers of questions, so part of the fall may come from the test.
   quote: null
 - says: On filling in a missing number in a sequence, the whole gain was gone.
@@ -28,14 +28,14 @@ findings:
   how: The same comparison; this task had 5 questions before the break and 10 after.
   quote: null
 - says: >-
-    The children with complete records did better and missed fewer days than those who dropped out of the study, so the
-    authors read their figures as the least loss to expect.
+    The children with complete records held a larger share of high performers and missed fewer school days than the full
+    sample, so the authors read their figures as likely the least loss to expect.
   number: 1,166 of 2,360 sampled children had complete records
   where: pages 6 and 7
   who: the original sample
   how: A comparison the authors report from an earlier paper on the same data.
   quote: null
 bears_on: >-
-  How much of a newly learned arithmetic skill is left after some months with no schooling, in children. It is one of
-  few studies that follows the same children's arithmetic across a break, but the change of test and the missing
-  comparison group mean it cannot give a firm share.
+  How much of a newly learned arithmetic skill is left after about three months without school, in children. The change
+  of test and the missing comparison group mean it cannot give a firm share. It is also a loss in percent correct after
+  one short break. It does not show where forgetting stops, so it is not a value for the share that is never forgotten.

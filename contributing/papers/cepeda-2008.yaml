@@ -9,10 +9,10 @@ added_by: maintainers
 findings:
 - says: >-
     People learned 32 facts, reviewed them once after an assigned gap, and were tested after an assigned delay. For
-    every delay, recall first rose with the gap and then fell.
+    every delay, recall broadly rose with the gap at first and then fell.
   number: 26 combinations of gap (0 to 105 days) and delay (7, 35, 70 or 350 days)
-  where: Table 1 and Figure 3a
-  who: 1,354 adults from an internet panel, mean age 34 (range 18 to 72), many countries
+  where: Table 1 (the combinations) and page 1099 with Figure 3a (the rise and fall)
+  who: 1,354 adults from an internet panel, mean age 34 (range 18 to 72); the panel has members in many countries
   how: >-
     Each person was assigned at random to one combination. First session: each fact answered correctly once. Review:
     each fact tested twice with the answer shown. Final test: recall with no answers shown.
@@ -30,6 +30,8 @@ findings:
   how: Read from smooth curves the authors fitted through the group means.
   quote: null
 bears_on: >-
-  How much a spaced review lengthens a memory, and how long the gap should be. The group means are printed only as a
-  figure, so a fit of the model's rule to them rests on values read off the figure by eye. The facts were single trivia
-  answers learned by adults, not school skills.
+  Whether a review after a longer gap leaves more, and which gap is best for a given delay. The paper measures recall
+  after one review, not how much that review lengthened the memory: turning one into the other needs a model of
+  forgetting. The review tested each fact twice with the answer shown, and recall at the review is not reported, so
+  right and wrong answers at the review cannot be told apart. The group means are printed only as a figure, so a fit to
+  them rests on values read off by eye; none is recorded here. Single trivia answers learned by adults, not school skills.
