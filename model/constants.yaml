@@ -21712,7 +21712,7 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band; no constant was added for 1 and 2; 3 (25 Dec 2026) reads
-    three fitted vectors (experiments/fixed-reference). Off, outputs are byte-identical
+    three fitted vectors (experiments/fixed-reference; its README has what was run under 3). Off, outputs are byte-identical
     (checks/test_known_reference.py). On, more skills count as known than in the release (world.py''s comment); what that does
     to the targets has not been run (experiments/known-reference/preregistration.md).'
 - name: NORM_START

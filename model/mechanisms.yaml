@@ -4447,7 +4447,9 @@ mechanisms:
       falsification_signature: 'experiments/known-reference/preregistration.md (committed, not run): the membership
         contrast T under each value against the stored coupled runs, and whether registry targets leave their bands
         (the known share roughly doubles under 1 with no constant refitted). For 3: experiments/fixed-reference
-        (the same contrast with a twin and a control, and the targets on the fast world). Not decided'
+        (run 25 Dec 2026: T +.053 [+.049, +.058] on ten seeds against the form''s -.019, the untreated group within
+        .010 of its twin; on the fast world three registry targets leave their bands, with no setting refitted and
+        no full-size stage). Not decided'
     certainty:
       equation: P = kappa (1 - SLIP) + (1 - kappa) q, kappa = sigmoid(KN_K (frac - AUTOMATED)) (world.py 1174-1180)
       sources:
