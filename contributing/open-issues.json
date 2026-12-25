@@ -211,25 +211,6 @@
    "next_step": "register GAME_HARD (calibrated 2) with S1 as its pre-stated fitting statistic, on spent data (development only); done 20 Nov: checks.py HelpSeekingClosedForm"
   },
   {
-   "id": "mechanism-rung/goals-behaviour",
-   "kind": "mechanism-rung",
-   "title": "goals-behaviour: from C1 to C2",
-   "labels": [
-    "kind:mechanism-rung",
-    "rung:C2"
-   ],
-   "template": "rung-c2-switch-closed-form.yml",
-   "entry": {
-    "file": "model/mechanisms.yaml",
-    "id": "goals-behaviour"
-   },
-   "rung": "C1",
-   "next_rung": "C2",
-   "focus_score": 60,
-   "blockers": "C2: no clean off state. A run with no_goals equals, byte for byte, the code with the goal terms cut only when friends still explain at EXPLAIN_RATE, on a draw the shipped code never makes, and engagement keeps the cohort mean of the mastery goal (checks/test_off_states.py). The closed-form cases for the goal terms are done (checks/test_goal_rule.py); weekly change in adolescence or under GOAL_SHO…",
-   "next_step": "an off state that removes the goal terms from explaining and engagement too, compared byte for byte with the code without them; later (C3) the G4 age correction and a pre-stated fitting rule for GOAL_SCALE"
-  },
-  {
    "id": "mechanism-rung/response-and-within-task-learning",
    "kind": "mechanism-rung",
    "title": "response-and-within-task-learning: from C0 to C1",
@@ -268,23 +249,42 @@
    "next_step": "decide EXT_ALL_ROUTES as defect or design, with a record; a no_load entry in clean_switches.py; then a source or a pre-stated fitting rule for GAMMA_R and GAMMA_L (C3)"
   },
   {
-   "id": "mechanism-rung/belonging-identity",
+   "id": "mechanism-rung/goals-behaviour",
    "kind": "mechanism-rung",
-   "title": "belonging-identity: from C1 to C2",
+   "title": "goals-behaviour: from C2 to C3",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C2"
+    "rung:C3"
    ],
-   "template": "rung-c2-switch-closed-form.yml",
+   "template": "rung-c3-rival-test.yml",
+   "entry": {
+    "file": "model/mechanisms.yaml",
+    "id": "goals-behaviour"
+   },
+   "rung": "C2",
+   "next_rung": "C3",
+   "focus_score": 45,
+   "blockers": "C3: GOAL_SCALE fitted on G1 (goal-refit). C4: S1 needs goals, value and logged behaviour in one on-age sample, S3b two-wave goals (none held). C2 residual: C2 is claimed for what goals do to effort, skipping, optional practice, careless and harvesting tries, who explains and engagement. The off state is no_goal_reads (GOAL_SCALE_GB 0, ABL_GOALS_CUT 1): a run with it equals, byte for byte, the cod…",
+   "next_step": "(C3) the G4 age correction and a pre-stated fitting rule for GOAL_SCALE; say beside any result which of no_goals and no_goal_reads it used"
+  },
+  {
+   "id": "mechanism-rung/belonging-identity",
+   "kind": "mechanism-rung",
+   "title": "belonging-identity: from C2 to C3",
+   "labels": [
+    "kind:mechanism-rung",
+    "rung:C3"
+   ],
+   "template": "rung-c3-rival-test.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "belonging-identity"
    },
-   "rung": "C1",
-   "next_rung": "C2",
-   "focus_score": 32,
-   "blockers": "C2: no clean off state. A run with no_belonging equals, byte for byte, the code with the terms cut only when identity is held at its cohort mean from the build on (effort and the class-climate pull still read it) and engagement keeps the cohort mean of belonging (checks/test_off_states.py). The closed-form cases for belonging and the weekly updates are done (checks/test_belonging_rule.py); the cl…",
-   "next_step": "an off state that removes belonging and identity from effort, the climate pull and engagement, compared byte for byte with the code without them; later (C3) a source or a pre-stated fitting rule for the weekly appraisal weights"
+   "rung": "C2",
+   "next_rung": "C3",
+   "focus_score": 24,
+   "blockers": "C3: the weekly appraisal weights have no source and no stated fitting rule. C4: every signature needs on-age data (none held with belonging beside standing). C5: B1 off-age (route: ECLS-K:2011 grade 5, TIMSS 2019 grade 4). C2 residual: the off state is no_belonging_reads (the appraisal sources, BEL_SKIP and PROT_K 0, ABL_BELONGING_CUT 1): a run with it equals, byte for byte, the code without the…",
+   "next_step": "(C3) a source or a pre-stated fitting rule for the weekly appraisal weights; say beside any result which of no_belonging and no_belonging_reads it used"
   },
   {
    "id": "mechanism-rung/option-elimination",
@@ -422,21 +422,21 @@
   {
    "id": "mechanism-rung/discrimination",
    "kind": "mechanism-rung",
-   "title": "discrimination: from C1 to C2",
+   "title": "discrimination: from C2 to C3",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C2"
+    "rung:C3"
    ],
-   "template": "rung-c2-switch-closed-form.yml",
+   "template": "rung-c3-rival-test.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "discrimination"
    },
-   "rung": "C1",
-   "next_rung": "C2",
+   "rung": "C2",
+   "next_rung": "C3",
    "focus_score": 0,
-   "blockers": "C2: IL_D2, on in the release base (D0063), is in no registry equation, and what a run of one kind adds to its own answers has no hand-worked case. The off state is now no_confusion (ABL_CONFUSE 1, clean_switches.py): a run with it equals, byte for byte, one of the code without confusion when the confusion draw is left in, which the off state still makes (checks/test_off_states.py). no_discriminat…",
-   "next_step": "IL_D2's term written into the equation, or given its own entry, with hand-worked cases; then the rung decision (the off state no_confusion is checked against the code without confusion)"
+   "blockers": "C3: D1_G and D1_C0 have no stated fitting rule. C4: S1 needs the on-age harness and the confusion flag logged; S4 and S5 lean against the form on held data, weakly. C2 residual: the off state of the whole equation is ABL_CONFUSE 1 with IL_D2 0, two settings with no ablation of their own in clean_switches.py: a run with them equals, byte for byte, the code without confusion and without sequential…",
+   "next_step": "set r to 0 in new_cycle behind a switch, or say why it carries over; name the off state of the whole equation in clean_switches.py and mechanism_map.yaml; then (C3) a stated fitting rule for D1_G and D1_C0"
   },
   {
    "id": "mechanism-rung/discussion-persuasion",

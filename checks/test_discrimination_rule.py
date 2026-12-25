@@ -1,6 +1,7 @@
 """Taking one kind of problem for a similar one, worked by hand: how likely it is, and when the learner gets better at telling them apart.
 
-world.attempt (practice), world.test_score (tests) and world.build (the similarities), in the release form IL_D1 1.
+world.attempt (practice), world.test_score (tests), world.build (the similarities) and world.d2_dissim, d2_eta and d2_eta_grid, in the
+release form IL_D1 1, IL_D2 1.
 
 THE RULE  Components next to each other in a subject make a pair, with a similarity s in [0, D1_SIM_MAX] and, for each learner, a
           discrimination d that starts at 0. An item that does not announce its component is taken for a neighbour with chance
@@ -17,11 +18,28 @@ GROW      .092 after another component, .276 when mistaken. None after the same 
 RUN       A A B B A in one day: only the first B and the last A grow. The next day starts again. A test changes nothing.
 DRAW      similarities scale with D1_SIM_MAX and do not depend on SIM_MAX; no pair crosses from one subject to the next.
 OFF       SIM_MAX 0 (the no_discrimination arm): every similarity is 0 and no item is mistaken.
+
+THE SECOND RULE (IL_D2, sequential attention)  Each learner has, for each component, a commonality r that starts at 0. It moves D2_G of
+          the way to 1 on every attempt at the component whose previous attempt that day was on the same component, and never falls.
+          Answers on the component gain D2_B x r x (1 - s / the top of the similarity scale) logits, s the larger of the similarities
+          of its two pairs: practice in a run helps most where the neighbours are unlike.
+COMMON    0, .1, .19, .271 over a run of four; .5 becomes .55. None after another component, on the day's first attempt, after or on a
+          task that combines components, or without learning. It grows whatever the attempt was like: announced, handed over, guessed
+          or gamed. Only that learner's r for that component moves. Forgetting and a test leave it as it is.
+BOTH      A A B B A in one day: r grows on the second A and the second B, discrimination on the first B and the last A, never both.
+UNLIKE    1 - s: pairs .6 and .8 give .2; the first component of a subject has one pair; the last has none on its right, whatever is
+          stored there; with D1_SIM_MAX 2 the same pairs give 1 - .8 / 2 = .6.
+GAIN      on an announced item, r and the pairs chosen so that the gain is .05, .1 or .15 logits: the chance of a right answer (found
+          as the code compares it with its draw) is the chance at r 0 with that much added to the answer's logit (ATT_ETA0, and C4_ETA0 for the
+          diagnostic reading of the same answer). Another learner's r,
+          another component's r and a task that combines components change nothing; nor does any r at IL_D2 0.
+GAIN_TEST the same on a test: .05 logits on every question equals the test with every question .05 easier, cell by cell; one learner's
+          r moves that learner's row only.
 FAULTS    each fault planted in world.py's source fails at least one of the above; an unchanged copy passes them all.
 
-Not covered: the forms IL_D1 0, R101 and R231; what a run of one kind adds to its own answers (IL_D2, on here as in the release);
-and whether D1_G or the rule is right about learners. d does not fade with time, and no check here says
-it should or should not.
+Not covered: the forms IL_D1 0, R101 and R231; r at the start of a new two-grade cycle (new_cycle sets d to 0 and, as the code
+reads, leaves r; not run here); and whether D1_G, D2_G, D2_B or either rule is right about learners. Neither d nor r fades with
+time, and no check here says it should or should not.
 
     python3 checks/test_discrimination_rule.py
 """
@@ -42,6 +60,7 @@ from checks import source_variant  # noqa: E402
 SRC = (MODEL / "world.py").read_text()
 N, LN3 = 30, 1.09861228867
 SETTINGS = dict(N_LEARNERS=N, IL_D1=1, IL_D2=1, R101=0, R231=0, D1_C0=0.0, D1_G=.092, DISC_ERR=2.0, D1_SIM_MAX=1.0, SIM_MAX=.6,
+                D2_G=.1, D2_B=.5, ATT_ETA0=3.40044, ATT_ETA0_OBS=0, C4S_DIAG=1, C4_ETA0=1.34405, OBS_2PL=0,
                 GUESS_NO_RETRIEVAL=1, PRAC_SEL=0)
 HANDED = W.ANSWER_AI
 KEEP = {}
@@ -225,7 +244,173 @@ def off(M):
     assert one(M, w, 2, [0.0, .3]).all()
 
 
-CHECKS = (mistake, on_test, grow, run, draw, off)
+# ------------------------------------------------------------------------------------- the second rule (IL_D2), by hand
+def common(M):
+    a = 2
+    w = world(M)
+    after(M, w, 3, days_ago=1)
+    seen = []
+    for _ in range(4):
+        one(M, w, a, [.5])
+        seen.append(w.d2_r[0, a])
+    assert near(seen, [0, .1, .19, .271]) and w.d2_r.sum() == seen[-1], "another learner or component moved"
+    n = np.ones(1)
+    #  last attempt, days ago, keywords, growth from .5
+    cases = [(2, 0, {}, .05), (5, 0, {}, 0), (2, 1, {}, 0), (-1, 0, {}, 0), (2, 0, dict(learn=False), 0),
+             (2, 0, dict(k_short=np.array([-1]), e_comp=np.array([0])), 0),          # a task that combines components
+             (0, 0, dict(k_short=np.array([-1]), e_comp=np.array([0])), 0),          # the same, after the subject's first component
+             (2, 0, dict(cued=n > 0), .05), (2, 0, dict(support=HANDED * n), .05), (2, 0, dict(tau=-9 * n), .05),
+             (2, 0, dict(support=W.HINT * n), .05)]
+    for last, ago, kw, want in cases:
+        w = world(M)
+        w.d2_r[:] = .5
+        after(M, w, last, ago)
+        expect = w.d2_r.copy()
+        expect[0, a] += want
+        one(M, w, a, [.5], **kw)
+        assert near(w.d2_r, expect), (last, ago, kw, w.d2_r[0, :4])
+    w = world(M)
+    w.day = 3  # the first week of the first year
+    after(M, w, a)
+    one(M, w, a, [.5])
+    assert near(w.d2_r[0, a], .1)
+    w = world(M)  # gamed: the learner clicks through, and the run still counts
+    after(M, w, a)
+    w.gaming[:] = 50
+    one(M, w, a, [.5], help_ok=True)
+    assert w.log["behav"][-1].tolist() == [1] and near(w.d2_r[0, a], .1) and w.d2_r.sum() == w.d2_r[0, a]
+    w.d2_r[:] = np.arange(N)[:, None] / 100
+    kept = w.d2_r.tobytes()
+    M.decay_to(w, M.calendar(w.day) + 300)
+    w.f_m[:] = 9.0
+    M.test_score(w, M.MATHS, n_items=12, comps=[1, 2, 3], fmt="cr")
+    assert w.d2_r.tobytes() == kept, "forgetting or a test moved commonality"
+
+
+def both(M):
+    w = world(M, d_right=0.0)
+    after(M, w, 3, days_ago=1)
+    a, b = 2, 1
+    seen = []
+    for k in (a, a, b, b, a):
+        d, r = w.discrim[0].copy(), w.d2_r[0].copy()
+        one(M, w, k, [.99])
+        seen.append((bool((w.discrim[0] != d).any()), np.round((w.d2_r[0] - r)[:4], 9).tolist()))
+    none = [0, 0, 0, 0]
+    assert seen == [(False, none), (False, [0, 0, .1, 0]), (True, none), (False, [0, .1, 0, 0]), (True, none)]
+
+
+def unlike(M):
+    w = world(M)
+    w.sim[0], w.sim[6], w.sim[7], w.sim[8] = .75, .5, .9, .3  # the pair stored at 7 would join two subjects, and is not one
+    #        component:  0 (one pair, .75)  1 (.75, .6)  2 (.6, .8)  3 (.8, 0)  6 (0, .5)  7 (.5, none)  8 (none, .3)
+    assert near(M.d2_dissim(w, np.array([0, 1, 2, 3, 6, 7, 8])), [.25, .25, .2, .2, .5, .5, .7])
+    M.D1_SIM_MAX = 2.0
+    assert near(M.d2_dissim(w, np.array([2, 0])), [.6, .625])
+    M.D1_SIM_MAX, M.IL_D1 = 1.0, 0
+    assert near(M.d2_dissim(w, np.array([1, 6])), [-.25, 1 / 6])  # the older form's scale tops at SIM_MAX .6: 1 - .75 / .6, 1 - .5 / .6
+    M.IL_D1 = 1
+    w.d2_r[4, 2], w.d2_r[4, 3], w.d2_r[5, 2] = .5, .9, .7
+    assert near(M.d2_eta(w, np.array([4, 4, 5, 6]), np.array([2, 3, 2, 2])), [.05, .09, .07, 0])  # .5 x r x .2
+    assert near(M.d2_eta_grid(w, np.array([[2, 3]] * 4 + [[2, 3], [3, 2]] + [[2, 2]] * (N - 6)))[3:7], [[0, 0], [.05, .09], [0, .07], [0, 0]])
+
+
+class Shown(np.ndarray):
+    """Uniform draws that keep what they are compared with."""
+    seen: list = []
+
+    def __lt__(self, other):
+        Shown.seen.append(np.array(other, float))
+        return np.asarray(self) < np.asarray(other)
+
+
+def chance(M, w, k, **kw):
+    """Every chance learner 0's one draw is compared with in an attempt at an announced item on component k: the chance of a right
+    answer among them. The draw is .5 each time, so the item is the same one."""
+    w.rng = stream([.5])
+    w.rng.u = w.rng.u.view(Shown)
+    Shown.seen = []
+    kw = dict(k_short=np.full(1, k), e_comp=np.full(1, -1), tau=np.zeros(1), help_ok=False, fmt="cr", sel_hi=7, cued=np.ones(1, bool),
+              learn=False) | kw
+    M.attempt(w, np.arange(1), M.MATHS, **kw)
+    return np.concatenate([np.ravel(x) for x in Shown.seen])
+
+
+def gain(M):
+    def at(k, r=0.0, more=0.0, sim=(), who=0, comp=None, **kw):
+        w = world(M)
+        for j, s in sim:
+            w.sim[j] = s
+        w.d2_r[who, k if comp is None else comp] = r
+        w.theta[0, k] = .4 * w.limit()[0, k]  # not so able that the chance is near 1
+        M.ATT_ETA0, M.C4_ETA0 = 3.40044 + more, 1.34405 + more  # the answer's logit, and the same answer read as a diagnostic question
+        try:
+            return chance(M, w, k, **kw)
+        finally:
+            M.ATT_ETA0, M.C4_ETA0 = 3.40044, 1.34405
+
+    def same(a, b):
+        return a.shape == b.shape and bool((a == b).all())
+    plain = at(2)
+    moved = np.abs(at(2, more=.05) - plain)
+    assert moved.max() > 1e-4, "the chance of a right answer is too near 0 or 1 to show a gain"
+    assert near(at(2, r=.5), at(2, more=.05), 1e-10)                                      # .5 x .5 x .2
+    assert near(at(1, r=.5), at(1, more=.1), 1e-10)                                       # .5 x .5 x .4
+    assert near(at(0, r=.8, sim=[(0, .75)]), at(0, more=.1, sim=[(0, .75)]), 1e-10)       # .5 x .8 x .25
+    assert near(at(7, r=.4, sim=[(6, .5), (7, .9)]), at(7, more=.1, sim=[(6, .5), (7, .9)]), 1e-10)   # .5 x .4 x .5
+    for kw in (dict(fmt="mc"), dict(cued=None), dict(cued=np.zeros(1, bool)), dict(help_ok=True)):  # multiple choice, not announced, help at hand
+        assert np.abs(at(2, more=.05, **kw) - at(2, **kw)).max() > 1e-4 and near(at(2, r=.5, **kw), at(2, more=.05, **kw), 1e-10), kw
+    M.D1_SIM_MAX = 2.0
+    assert near(at(2, r=.5), at(2, more=.15), 1e-10)                                      # .5 x .5 x .6
+    M.D1_SIM_MAX = 1.0
+    assert same(at(2, r=.9, who=1), plain) and same(at(2, r=.9, comp=3), plain)
+    task = dict(k_short=np.array([-1]), e_comp=np.array([0]))
+    w, v = world(M), world(M)
+    assert np.abs(at(2, more=.05, **task) - at(2, **task)).max() > 1e-4
+    v.d2_r[:] = .9
+    assert same(chance(M, w, 2, **task), chance(M, v, 2, **task)), "a task that combines components gained"
+    M.IL_D2 = 0
+    assert same(at(2, r=.9), at(2))
+
+
+class Watched(np.random.Generator):
+    def random(self, size=None, *a, **k):
+        out = super().random(size, *a, **k)
+        return out.view(Shown) if np.shape(out) == (N, 36) else out
+
+
+def gain_test(M):
+    def chances(r, offset=0.0, d=M.MATHS, fmt="cr"):
+        w = world(M)
+        w.f_m[:] = 9.0
+        w.d2_r[:] = r
+        if d != M.MATHS:  # the same pairs in the other subject
+            w.sim[M.comp(d, 1)], w.sim[M.comp(d, 2)] = w.sim[1], w.sim[2]
+        w.rng = Watched(np.random.PCG64(1))
+        Shown.seen = []
+        _, k = M.test_score(w, d, n_items=36, comps=[M.comp(d, j) for j in (1, 2, 3)], fmt=fmt, raw=True, select=False, offset=offset)
+        assert len(Shown.seen) == 1, "the test no longer compares one draw a question with its chance"
+        return Shown.seen[0], k
+    none = np.zeros((N, W.K))
+    plain, k = chances(none)
+    assert (k == chances(none, -.05)[1]).all() and min((k == j).sum() for j in (1, 2, 3)) > 200
+    r = none.copy()
+    r[:, 1], r[:, 2], r[:, 3], r[:, 4] = .25, .5, .5, .9      # .5 x .25 x .4 and .5 x .5 x .2: .05 logits on each of the three
+    easier = chances(none, -.05)[0]
+    assert np.abs(easier - plain).min() > 1e-5 and near(chances(r)[0], easier, 1e-10)
+    there = np.roll(r, M.comp(M.SCIENCE, 0), 1)                 # the same in science, and in multiple choice
+    for grown, kw in ((there, dict(d=M.SCIENCE)), (r, dict(fmt="mc"))):
+        more = chances(none, -.05, **kw)[0]
+        assert np.abs(more - chances(none, **kw)[0]).max() > 1e-4 and near(chances(grown, **kw)[0], more, 1e-10), kw
+    one_row = none.copy()
+    one_row[3] = r[3]
+    got = chances(one_row)[0]
+    assert near(got[3], easier[3], 1e-10) and (np.delete(got, 3, 0) == np.delete(plain, 3, 0)).all()
+    M.IL_D2 = 0
+    assert (chances(r)[0] == plain).all()
+
+
+CHECKS = (mistake, on_test, grow, run, draw, off, common, both, unlike, gain, gain_test)
 
 
 # ------------------------------------------------------------------------------------------------------------- faults
@@ -246,6 +431,8 @@ T_LEFT = "w.sim[kl] / (1 + np.exp(np.take_along_axis(w.discrim, kl, 1) - D1_C0))
 T_RIGHT = "w.sim[k] / (1 + np.exp(np.take_along_axis(w.discrim, k, 1) - D1_C0))"
 INC = "inc = D1_G * (1 + DISC_ERR * confused) * (prev_today & (prev_k >= 0) & (prev_k != k_c))"
 EITHER = "< 1 - (1 - p_l) * (1 - p_r)"
+RUN_ = "run_ = is_short & prev_today & (prev_k == k_c)"
+STEP = "w.d2_r[idx[run_], k_c[run_]] = r0 + D2_G * (1 - r0)"
 GROW_L, GROW_R = "np.add.at(w.discrim, (idx[dl], kl[dl]), inc[dl])", "np.add.at(w.discrim, (idx[dr], k_c[dr]), inc[dr])"
 FAULTS = {
     "attempt": {
@@ -276,6 +463,27 @@ FAULTS = {
         "the left pair does not grow": [(GROW_L, "pass")],
         "the right pair does not grow": [(GROW_R, "pass")],
         "the last attempt not kept": [("            w.il_prev_k[idx] = np.where(is_short, k_c, -1)\n", "")],
+        "commonality grows after another component": [(RUN_, RUN_.replace("prev_k == k_c", "prev_k != k_c"))],
+        "commonality grows on the day's first attempt": [(RUN_, RUN_.replace("prev_today & ", ""))],
+        "commonality grows on every attempt": [(RUN_, "run_ = is_short")],
+        "commonality: a task that combines components counts": [(RUN_, RUN_.replace("is_short & ", ""))],
+        "commonality grows by D2_G each time": [(STEP, STEP.replace("D2_G * (1 - r0)", "D2_G"))],
+        "commonality set to D2_G": [(STEP, STEP.replace("r0 + D2_G * (1 - r0)", "D2_G"))],
+        "commonality falls": [(STEP, STEP.replace("r0 + D2_G", "r0 - D2_G"))],
+        "commonality credited to the component before": [(STEP, STEP.replace("w.d2_r[idx[run_], k_c[run_]] =", "w.d2_r[idx[run_], k_c[run_] - 1] ="))],
+        "commonality grows without learning": [("        if IL_D2 and learn:", "        if IL_D2:")],
+        "commonality not on a guess": [(RUN_, RUN_.replace("is_short & ", "is_short & ~guess & "))],
+        "commonality not on an announced item": [(RUN_, RUN_.replace("is_short & ", "is_short & ~np.asarray(cued) & "))],
+        "commonality not after a hint": [(RUN_, RUN_ + " & (support != HINT)")],
+        "commonality not in the first year": [(RUN_, RUN_ + " & (w.day >= SUMMER_AT)")],
+        "the gain on constructed answers only": [("np.where(is_short, d2_eta(w, idx, k_c), 0.0) if IL_D2", "np.where(is_short & ~mc, d2_eta(w, idx, k_c), 0.0) if IL_D2")],
+        "the gain on announced items only": [("np.where(is_short, d2_eta(w, idx, k_c), 0.0) if IL_D2", "np.where(is_short & (cued is not None), d2_eta(w, idx, k_c), 0.0) if IL_D2")],
+        "the gain only where no help is at hand": [("np.where(is_short, d2_eta(w, idx, k_c), 0.0) if IL_D2", "np.where(is_short & (not help_ok), d2_eta(w, idx, k_c), 0.0) if IL_D2")],
+        "the gain left out of practice": [("            eta = eta + eta_d2\n", "            pass\n")],
+        "the gain taken away in practice": [("            eta = eta + eta_d2\n", "            eta = eta - eta_d2\n")],
+        "the gain on tasks that combine components": [("np.where(is_short, d2_eta(w, idx, k_c), 0.0) if IL_D2", "d2_eta(w, idx, np.maximum(k_c, 2)) if IL_D2")],
+        "the gain outside the chance": [("            eta = eta + eta_d2\n", "            pass\n"),
+                                         ("        return RSP.observed(q, mc, fam_f), over, q", "        return RSP.observed(q, mc, fam_f) + (eta_d2 if IL_D2 else 0), over, q")],
     },
     "test_score": {
         "the two chances added": [(EITHER, "< p_l + p_r")],
@@ -286,8 +494,41 @@ FAULTS = {
         "a component not on the test is chosen": [(f"p_l = np.where((pos > 0) & in_pool[kl],\n                           {T_LEFT}", f"p_l = np.where(pos > 0,\n                           {T_LEFT}")],
         "announced items mistaken": [("    if select:\n", "    if True:\n")],
         "a test trains discrimination": [("        confused = w.rng", "        w.discrim += D1_G\n        confused = w.rng")],
+        "a test builds commonality": [("        eta = eta + d2_eta_grid(w, k)\n", "        eta = eta + d2_eta_grid(w, k)\n        w.d2_r += D2_G * (1 - w.d2_r)\n")],
+        "the gain in tests on constructed answers only": [("    if IL_D2:\n        eta = eta + d2_eta_grid", "    if IL_D2 and fmt == \"cr\":\n        eta = eta + d2_eta_grid")],
+        "the gain in tests in maths only": [("    if IL_D2:\n        eta = eta + d2_eta_grid", "    if IL_D2 and d == MATHS:\n        eta = eta + d2_eta_grid")],
+        "the gain left out of tests": [("        eta = eta + d2_eta_grid(w, k)\n", "        pass\n")],
+        "the gain taken away in tests": [("        eta = eta + d2_eta_grid(w, k)\n", "        eta = eta - d2_eta_grid(w, k)\n")],
+        "the gain in tests after the answer's curve": [("        eta = eta + d2_eta_grid(w, k)\n", "        pass\n"),
+                                                       ("    lure = (np.random.default_rng(form)", "    q = q + (d2_eta_grid(w, k) if IL_D2 else 0)\n    lure = (np.random.default_rng(form)")],
+    },
+    "d2_dissim": {
+        "the smaller of the two similarities": [("np.maximum(s_l, s_r)", "np.minimum(s_l, s_r)")],
+        "the two similarities added": [("np.maximum(s_l, s_r)", "(s_l + s_r)")],
+        "similarity not over the top of its scale": [(" / top", "")],
+        "the older form on the newer scale": [("top = D1_SIM_MAX if IL_D1 else (R101_SIM_MAX if R101 else SIM_MAX)", "top = D1_SIM_MAX")],
+        "likeness, not unlikeness": [("return 1 - np.maximum(s_l, s_r) / top", "return np.maximum(s_l, s_r) / top")],
+        "the pair on the left ignored": [("s_l = np.where(pos > 0, w.sim[np.maximum(k - 1, 0)], 0.0)", "s_l = 0.0")],
+        "the pair on the right ignored": [("s_r = np.where(pos < PER_DOMAIN - 1, w.sim[np.minimum(k, K - 1)], 0.0)", "s_r = 0.0")],
+        "a pair across two subjects, on the right": [("np.where(pos < PER_DOMAIN - 1, w.sim[np.minimum(k, K - 1)], 0.0)", "w.sim[np.minimum(k, K - 1)]")],
+        "a pair across two subjects, on the left": [("np.where(pos > 0, w.sim[np.maximum(k - 1, 0)], 0.0)", "w.sim[np.maximum(k - 1, 0)]")],
+    },
+    "d2_eta": {
+        "practice: unlikeness left out": [(" * d2_dissim(w, k)", "")],
+        "practice: commonality left out": [("D2_B * w.d2_r[idx, k] * ", "D2_B * ")],
+        "practice: D2_B left out": [("return D2_B * ", "return ")],
+        "practice: the component before": [("w.d2_r[idx, k]", "w.d2_r[idx, k - 1]")],
+    },
+    "d2_eta_grid": {
+        "tests: unlikeness left out": [(" * d2_dissim(w, k)", "")],
+        "tests: D2_B left out": [("return D2_B * ", "return ")],
+        "tests: the first learner's commonality": [("np.take_along_axis(w.d2_r, k, 1)", "w.d2_r[0][k]")],
+    },
+    "decay_to": {
+        "commonality fades": [("    if cal <= w.decay_cal:\n        return\n", "    if cal <= w.decay_cal:\n        return\n    w.d2_r *= 0.9\n")],
     },
     "build": {
+        "commonality starts above 0": [("w.d2_r = np.zeros((n, K))", "w.d2_r = np.full((n, K), 0.05)")],
         "similarity left on the older scale": [("w.sim = w.sim * (D1_SIM_MAX / SIM_MAX)", "pass")],
         "a pair across two subjects": [("    w.sim[PER_DOMAIN - 1::PER_DOMAIN] = 0.0\n", "")],
     },

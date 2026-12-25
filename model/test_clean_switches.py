@@ -90,7 +90,7 @@ class CleanSwitches(unittest.TestCase):
     # The build arrays a switch is documented to change at build (world.py): ABL_BELONGING 1 builds identity at its
     # cohort mean (world.py ABL_BELONGING comment, build); ABL_MIS 1 creates no fragment at build, the draw still made.
     # Every other switch changes no build array. The draw stream is aligned for all of them.
-    BUILD_FIELDS = {"no_belonging": ["ident"], "no_misconceptions": ["prim", "prim_peak"]}
+    BUILD_FIELDS = {"no_belonging": ["ident"], "no_belonging_reads": ["ident"], "no_misconceptions": ["prim", "prim_peak"]}
 
     def test_draw_aligned_at_build(self):
         b = run("base")

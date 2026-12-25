@@ -15335,6 +15335,48 @@ entries:
   audit: []
   notes: 'ablation switch added 24 Dec 2026 (boundary in mechanism_map.yaml); at this value a run is byte-identical to one of the
            code before it, and at 1 to one of the code without confusion, the draw kept (checks/test_off_states.py)'
+- name: ABL_GOALS_CUT
+  value: 0
+  role: structural
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (an ablation switch, not a model quantity)
+  quantity_used: "1: no goal decides who explains (every able friend who passes on no wrong idea explains) and engagement has no goal term"
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'ablation switch added 25 Dec 2026 (boundary in mechanism_map.yaml); at this value a run is byte-identical to one of the
+           code before it, and the arm no_goal_reads to one of the code with the goal terms cut (checks/test_off_states.py)'
+- name: ABL_BELONGING_CUT
+  value: 0
+  role: structural
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (an ablation switch, not a model quantity)
+  quantity_used: "1: identity 0 for everyone, never updated; the class-climate pull GOAL_CLIMATE for everyone; engagement has no belonging term"
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'ablation switch added 25 Dec 2026 (boundary in mechanism_map.yaml); at this value a run is byte-identical to one of the
+           code before it, and the arm no_belonging_reads to one of the code with the terms cut (checks/test_off_states.py)'
 - name: EXT_ALL_ROUTES
   value: 0
   role: structural
