@@ -1113,15 +1113,17 @@ SLIP, KN_K = 0.05, 12.0  # v7d
 #   1: k_tilde, the learner's own limit: the part of L that does not move. No new state, and what a world without growth
 #      coupling (ABL_GROWTH_COUP) already reads, so there 1 changes nothing. In the release L / k_tilde is 1.10 at the start
 #      and 1.33 after a school year (1.51 after two), so more skills count as known: over the taught skills the mean known
-#      state is about twice the release's at the end of year 1 (.30 for .14, read on one release world of 600) and theta is
-#      past the reference in about a fifth of them. No constant was added to bring that back.
+#      state is about twice the release's at the end of year 1 (.30 for .14, read on one release world of 600) and four times
+#      it at day 360 (.53 for .13); theta is past the reference in about a fifth of them, then a third. No constant was added
+#      to bring that back.
 #   2: k_tilde x (the other learners' summed L / their summed k_tilde), per skill. The reference follows the cohort's mean L
-#      as it grows and through the summer, so the known state moves least (.16 for .14, the same read); a learner's own other skills still
-#      cannot move it. But it reads the other learners in the world (two at least), and practice given to all moves it for all.
+#      as it grows and through the summer, so the known state moves least (.16 for .14, the same read; .20 for .13 at day
+#      360); a learner's own other skills still cannot move it. But it reads the other learners in the world (two at least), and practice given to all moves it for all.
 # Set aside: L as it was at build (within 10% of 1, and one more stored array); the limit with every skill at its limit,
 # (I - M)^-1 k_tilde (3 to 7 times k_tilde: nothing would count as known); one reference for all learners (knowing would
 # then follow ability, where the release reads a share of the learner's own limit).
-# What follows the reference (known_ref): every read of theta / L as a level of knowing. That is known(), the automation
+# What follows the reference (known_ref): every read in world.py of theta / L as a level of knowing (and the evaluator's two
+# copies, model/evaluator; the estimator's and the harness's own reads of theta / L are not changed). That is known(), the automation
 # thresholds, the elements a skill poses, the trap readout and its fragment share, elimination, which misconception, careless
 # slips, who is asked and who explains, how far a correction, a teacher's refutation or a discussion lands, familiarity at the
 # start, the attainment that sets friends, classes and the next cycle's start, tests, probes and rich tasks. What keeps L:
