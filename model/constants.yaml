@@ -6942,7 +6942,15 @@ entries:
         read_level: FULL
   verified_by: unverified
   audit: []
-  notes: 'default entry generated from world.py (group: v5a); not yet audited'
+  notes: 'default entry generated from world.py (group: v5a); not yet audited | Source reading 25 Dec 2026 (a proposed note;
+    no value or range changed): on the ask rule. Nelson & Fyfe 2019 (contributing/papers/nelson-2019.yaml, Table 4; grades
+    1-3, n 52): children asked on about .47 of problems they thought they had got wrong, .16 of those they thought right and
+    .07 of those they were sure were right. At average goals the rule, HELP_PROP / (1 + exp(-3 (.5 + ASK_DT - ph))) below
+    the cut-off, gives .40 at ph .25, .26 at ph .7 and 0 above ph .82 (placing the certainty points at ph .25, .7 and .9 is
+    this note''s assumption). From doubtful to fairly sure the study falls by 1.5 logits and the rule by .7; above the cut-off
+    the study has a small rate, the rule none. Certainty there was rated on a twin problem in an earlier session. Shields
+    et al. 2024 (contributing/papers/shields-2024.yaml; ages 8-13, n 69) rated the item itself: confidence 1.4 of 3 when asking,
+    2.5 to 2.7 when not. Both studies are small.'
 - name: HINT_GEN
   value: 0.8
   line: 726
@@ -8727,7 +8735,12 @@ entries:
   flags: []
   verified_by: unverified
   audit: []
-  notes: 'default entry generated from world.py (group: v5c); not yet audited'
+  notes: 'default entry generated from world.py (group: v5c); not yet audited | Source reading 25 Dec 2026 (a proposed note;
+    no value or range changed): the model''s friend list is a mutual tie (a name given either way), about 3.8 per learner
+    at class size 25 (a stand-alone copy of make_friends, 400 classes; not a model run). Faur & Laursen 2022 (contributing/papers/faur-2022.yaml;
+    grades 3-5, n 235, one school): 3.04 (SD 1.65) and 3.66 (SD 1.53) friendships named by both children, 4.73 names given
+    (SD 2.31). Read as friendships named by both, the value is supported (3 to 25% above). Read as names given, the model''s
+    N_FRIENDS / 2 = 2 names per learner is under half of 4.73.'
 - name: PEER_SHARE
   value: 0.4
   line: 750
@@ -9710,8 +9723,14 @@ entries:
     search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
   verified_by: unverified
   audit: []
-  notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not
-    yet audited'
+  notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not yet
+    audited | Source reading 25 Dec 2026 (a proposed note; no value or range changed): Kiefer, Alley & Ellerbrock 2015 (contributing/papers/kiefer-2015.yaml,
+    p. 8; grades 6-8, n 209, one school): with teacher and peer support in one equation and earlier belonging held constant,
+    standardised weights .40 (teacher involvement) and .37 (peer support); taken alone r .62 and .54. Teacher to peer is 1.1
+    to 1.15. In the model the peer input is a z-score (SD 1) and tsup starts as class warmth (SD .5), so BS_TEACH x .5 against
+    BS_PEER is .25 against .30, a ratio of .83 at the build; the SD of tsup later in the year was not measured here. The ratio
+    is within about 30% of the study''s. The absolute size cannot be read from it. The study measures felt support reported
+    by the same student, not help received.'
 - name: BS_REC
   value: 0.3
   line: 759
@@ -9758,8 +9777,10 @@ entries:
         read_level: FULL
   verified_by: unverified
   audit: []
-  notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not
-    yet audited'
+  notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not yet
+    audited | Source reading 25 Dec 2026 (a proposed note; no value or range changed): the published counterpart of this weight
+    is the correlation of belonging with attainment, which is held out, so no source value is written here. Kiefer et al.
+    2015 (contributing/papers/kiefer-2015.yaml) has no attainment measure.'
 - name: BS_STEREO
   value: 0.5
   line: 759
@@ -11533,7 +11554,10 @@ entries:
   verified_by: unverified
   audit: &id042
   - 'PREREGISTRATION.md ''AT4 by route'''
-  notes: 'v6b judgement. AT4 by route: helplessness carries all of r5''s AT4 above the null.'
+  notes: 'v6b judgement. AT4 by route: helplessness carries all of r5''s AT4 above the null. | Source reading 25 Dec 2026
+    (a proposed note; no value or range changed): searched daily-diary and experience-sampling studies of failure, effort
+    and helplessness at school. Nothing read gives the size of the effort change after one failure put to ability in the model''s
+    effort units. Not identifiable from the published work read.'
 - name: EFF_TAU
   value: 0.15
   line: 795
@@ -11559,7 +11583,9 @@ entries:
     search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
   verified_by: unverified
   audit: *id042
-  notes: 'v6b judgement. AT4 by route: helplessness carries all of r5''s AT4 above the null.'
+  notes: 'v6b judgement. AT4 by route: helplessness carries all of r5''s AT4 above the null. | Source reading 25 Dec 2026
+    (a proposed note; no value or range changed): as HELP_TAU: nothing read gives the size of the effort change after one
+    failure put to effort or strategy. Not identifiable from the published work read.'
 - name: EXT_VAL
   value: 0.01
   line: 795
@@ -11623,8 +11649,14 @@ entries:
       lead (dogs) sits at the low end of the range.'
   verified_by: unverified
   audit: []
-  notes: 'default entry generated from world.py (group: v6b: attribution and persistence (set before any v6b run)); not
-    yet audited'
+  notes: 'default entry generated from world.py (group: v6b: attribution and persistence (set before any v6b run)); not yet
+    audited | Source reading 25 Dec 2026 (a proposed note; no value or range changed): analogue only. Niepel et al. 2022 (contributing/papers/niepel-2022.yaml;
+    Table 2, p. 1387; grades 9-10, n 372): within-person carry-over from one mathematics lesson to the next .320 [.251, .386]
+    (perceived achievement) and .171 [.106, .242] (self-concept in the lesson). Lessons were 15 school days / 10.11 = 1.48
+    school days apart, so per school day .320^(1/1.48) = .46 and .171^(1/1.48) = .30: a half-life of .9 and .6 school days
+    against 1.9 at the value. It is a feeling about the lesson, not effort withheld after a failure put to ability, and short
+    series read carry-over low. The value is 1.5 to 2.3 times this analogue; the range [.35, .9] covers it. No direct estimate
+    was found.'
 - name: Q0
   value: -4.0
   line: 796
@@ -15000,12 +15032,20 @@ entries:
   audit:
   - out/audit/target-ages.md
   notes: 'G1R fails 0/4 on base and v8e2 (v8e2 result). | Rederivation 1 (3 Nov, out/audit/rederivation-1.md s2): verdict
-           no. Only v5b (1.0) and v5b2 (0.3) exist in committed outputs; G1 FAILS at 0.3 (run-v5b2-seed0: map .355, pap
-           .018, pav -.279 against .05-.21 / .02-.18 / -.22 to -.06); README says 0.3 restored gaming/harvesting rates
-           (G2_share .026, Baker 2004, OFF) and self-concepts, not G1. Action: record as judgement until a registered,
-           centre-aimed grid re-fit on the current stack against G1R_*, G2_share, H1, S1. | v8h re-fit under OBS_2PL (traces/v8h_refit.md,
-           5 Nov, grid {.15, .30, .50, .80}, PREREGISTRATION rule) - .30 again the only qualifying value; G1R_pap .015
-           stays out (in band only at >= .50, which harms G2 and G3). the re-fit is done; G1 is a goal-mechanism miss.'
+    no. Only v5b (1.0) and v5b2 (0.3) exist in committed outputs; G1 FAILS at 0.3 (run-v5b2-seed0: map .355, pap .018, pav
+    -.279 against .05-.21 / .02-.18 / -.22 to -.06); README says 0.3 restored gaming/harvesting rates (G2_share .026, Baker
+    2004, OFF) and self-concepts, not G1. Action: record as judgement until a registered, centre-aimed grid re-fit on the
+    current stack against G1R_*, G2_share, H1, S1. | v8h re-fit under OBS_2PL (traces/v8h_refit.md, 5 Nov, grid {.15, .30,
+    .50, .80}, PREREGISTRATION rule) - .30 again the only qualifying value; G1R_pap .015 stays out (in band only at >= .50,
+    which harms G2 and G3). the re-fit is done; G1 is a goal-mechanism miss. | Source reading 25 Dec 2026 (a proposed note;
+    no value or range changed): Daumiller, Rinas & Dresel 2023 (contributing/papers/daumiller-2023.yaml, Table 1; 182 undergraduates,
+    logged activity): r of mastery goals with logged time .11 (task goals) and .04 (learning goals), with nine logged measures
+    .08 to .22 and -.01 to .13; performance goals -.10 to .07. Conversion: optional practice is multiplied by exp(GOAL_SCALE
+    x .4 MAP), a slope of .12 in log volume per unit of MAP, .13 per SD (SD about 1.12: general 1, domain .5). A correlation
+    r with a volume whose log has SD s is a slope of r s. Time has mean 122 and SD 70.3, so if lognormal s = sqrt(ln(1 + .576^2))
+    = .54, and r from .04 to .22 gives .02 to .12 (.02 to .13 at a goal reliability of .8). The value sits at the top of that
+    interval; half the value would sit in its middle. Adults, one two-week course, and one of the five behaviours the scale
+    acts on.'
 - name: ABL_GROWTH_COUP
   value: 0
   line: 1169
