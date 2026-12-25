@@ -174,7 +174,7 @@ for f, label, title, desc in PAGES:
         body = src.read_text()
     if f == "index.html":
         body = figures(body)
-    out = page(f, title, desc, terms(body, f))
+    out = lda.versioned(page(f, title, desc, terms(body, f)))
     if "[[" in out or "{{" in out:
         sys.exit(f"{f}: unconverted [[ or {{{{ macro")
     if CHECK:

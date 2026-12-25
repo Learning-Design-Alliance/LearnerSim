@@ -1030,7 +1030,7 @@ def build_page(wl: dict) -> str:
     data = build_data(wl)
     blob = json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     blob = blob.replace("</", "<\\/").replace("<!--", "<\\!--")
-    html = TEMPLATE.read_text()
+    html = lda.versioned(TEMPLATE.read_text())
     for mark, part in (("<!--LDA_BAR-->", lda.bar()), ("<!--LDA_MENU-->", lda.menu("explorer.html")),
                        ("<!--LDA_FOOT-->", lda.foot())):
         assert html.count(mark) == 1, mark
