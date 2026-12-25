@@ -1,0 +1,1119 @@
+{
+ "study": "ask-rule",
+ "stage": 1,
+ "n_learners": 500,
+ "seeds": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  8
+ ],
+ "arms": {
+  "release": [],
+  "a": [
+   "ASK_NO_ETA0=1",
+   "ASK_DT=0.0"
+  ],
+  "b29": [
+   "ASK_DT=0.29"
+  ],
+  "b40": [
+   "ASK_DT=0.40"
+  ],
+  "b46": [
+   "ASK_DT=0.46"
+  ]
+ },
+ "definition": {
+  "arm": "release",
+  "seed": 0,
+  "n_learners": 500,
+  "practice_acc": 0.7789730469748386,
+  "first_acc": 0.7394593207563308,
+  "attempts": 1975845,
+  "first_attempts": 374122
+ },
+ "definition_reproduced": false,
+ "release_inside_practice_range": true,
+ "overall": "INTERIM (6 of 8 seeds): NO CANDIDATE PASSES",
+ "finals": {
+  "a": "a FAILS: TAKES TARGETS OUT OF BAND",
+  "b29": "b29 FAILS: TAKES TARGETS OUT OF BAND",
+  "b40": "b40 FAILS: OFF CALIBRATION; TAKES TARGETS OUT OF BAND",
+  "b46": "b46 FAILS: OFF CALIBRATION; TAKES TARGETS OUT OF BAND"
+ },
+ "strings": {
+  "a": [
+   "a ISOLATES IN BAND (expected where requests rise; not support for the mechanism)",
+   "a RAISES PEER REQUESTS",
+   "a ON CALIBRATION",
+   "a KEEPS PRACTICE ACCURACY (paired, this study's definition)",
+   "a TAKES TARGETS OUT OF BAND: refit the settings they depend on"
+  ],
+  "b29": [
+   "b29 ISOLATES IN BAND (expected where requests rise; not support for the mechanism)",
+   "b29 RAISES PEER REQUESTS",
+   "b29 ON CALIBRATION",
+   "b29 KEEPS PRACTICE ACCURACY (paired, this study's definition)",
+   "b29 TAKES TARGETS OUT OF BAND: refit the settings they depend on"
+  ],
+  "b40": [
+   "b40 ISOLATES IN BAND (expected where requests rise; not support for the mechanism)",
+   "b40 RAISES PEER REQUESTS",
+   "b40 OFF CALIBRATION",
+   "b40 KEEPS PRACTICE ACCURACY (paired, this study's definition)",
+   "b40 TAKES TARGETS OUT OF BAND: refit the settings they depend on"
+  ],
+  "b46": [
+   "b46 ISOLATES IN BAND (expected where requests rise; not support for the mechanism)",
+   "b46 RAISES PEER REQUESTS",
+   "b46 OFF CALIBRATION",
+   "b46 KEEPS PRACTICE ACCURACY (paired, this study's definition)",
+   "b46 TAKES TARGETS OUT OF BAND: refit the settings they depend on"
+  ]
+ },
+ "table": {
+  "release": {
+   "M4N_isolates": {
+    "mean": 0.15933333333333335,
+    "se": 0.006338594306135848
+   },
+   "named_mean_7": {
+    "mean": 1.5346666666666666,
+    "se": 0.021283274601850595
+   },
+   "requests_mean": {
+    "mean": 37.74633333333333,
+    "se": 0.715143886066138
+   },
+   "requests_none": {
+    "mean": 0.041666666666666664,
+    "se": 0.0028944391128123215
+   },
+   "ask_share_y2": {
+    "mean": 0.09181449179104863,
+    "se": 0.0010779102412168688
+   },
+   "peer_ask_share_y2": {
+    "mean": 0.01859763599088819,
+    "se": 0.00036244114406812583
+   },
+   "practice_acc": {
+    "mean": 0.7754779744053008,
+    "se": 0.003202903715035822
+   },
+   "first_acc": {
+    "mean": 0.735091494353474,
+    "se": 0.0028208499600205386
+   },
+   "H1_bottom": {
+    "mean": 0.3281161370423686
+   },
+   "H1_top": {
+    "mean": 0.4146025541276805
+   },
+   "fast_targets_mean_outside_band": [],
+   "fast_targets_read": 13
+  },
+  "a": {
+   "M4N_isolates": {
+    "mean": 0.03933333333333333,
+    "se": 0.00618959700716542,
+    "paired_d": -0.12000000000000001,
+    "paired_se": 0.006303438215238836
+   },
+   "named_mean_7": {
+    "mean": 2.348333333333333,
+    "se": 0.03652731093913769
+   },
+   "requests_mean": {
+    "mean": 45.859,
+    "se": 0.8321632452029264,
+    "paired_d": 8.112666666666668,
+    "paired_se": 0.40271335270194836
+   },
+   "requests_none": {
+    "mean": 0.028333333333333332,
+    "se": 0.0036301209040165293
+   },
+   "ask_share_y2": {
+    "mean": 0.12116006486907253,
+    "se": 0.0011567138681485478
+   },
+   "peer_ask_share_y2": {
+    "mean": 0.022642154700799957,
+    "se": 0.0004179103387720779
+   },
+   "practice_acc": {
+    "mean": 0.7753415157350526,
+    "se": 0.0036330222014145145,
+    "paired_d": -0.00013645867024823324,
+    "paired_se": 0.0013744372352062384
+   },
+   "first_acc": {
+    "mean": 0.7365227766945459,
+    "se": 0.0035146491495446266,
+    "paired_d": 0.0014312823410720192,
+    "paired_se": 0.0015824858787659023
+   },
+   "H1_bottom": {
+    "mean": 0.3442106231799931
+   },
+   "H1_top": {
+    "mean": 0.6796907807517308
+   },
+   "fast_targets_mean_outside_band": [],
+   "fast_targets_read": 13
+  },
+  "b29": {
+   "M4N_isolates": {
+    "mean": 0.06466666666666666,
+    "se": 0.0026161889160464776,
+    "paired_d": -0.09466666666666669,
+    "paired_se": 0.005648992043817299
+   },
+   "named_mean_7": {
+    "mean": 2.220666666666667,
+    "se": 0.018943189922619785
+   },
+   "requests_mean": {
+    "mean": 60.91400000000001,
+    "se": 0.5736751694120984,
+    "paired_d": 23.167666666666662,
+    "paired_se": 0.31847277923099
+   },
+   "requests_none": {
+    "mean": 0.02733333333333333,
+    "se": 0.0034896672875473073
+   },
+   "ask_share_y2": {
+    "mean": 0.13004864356684387,
+    "se": 0.0005711404327547097
+   },
+   "peer_ask_share_y2": {
+    "mean": 0.03002178010869903,
+    "se": 0.00029053697994689884
+   },
+   "practice_acc": {
+    "mean": 0.7759291635393576,
+    "se": 0.0030160371660470585,
+    "paired_d": 0.00045118913405669164,
+    "paired_se": 0.001071929450538742
+   },
+   "first_acc": {
+    "mean": 0.7363675073057326,
+    "se": 0.003005280160356934,
+    "paired_d": 0.0012760129522587833,
+    "paired_se": 0.0012036678887407317
+   },
+   "H1_bottom": {
+    "mean": 0.4132621585418685
+   },
+   "H1_top": {
+    "mean": 0.5642896760265372
+   },
+   "fast_targets_mean_outside_band": [],
+   "fast_targets_read": 13
+  },
+  "b40": {
+   "M4N_isolates": {
+    "mean": 0.027000000000000007,
+    "se": 0.003415650255319867,
+    "paired_d": -0.13233333333333336,
+    "paired_se": 0.006119186583561942
+   },
+   "named_mean_7": {
+    "mean": 3.674666666666667,
+    "se": 0.0180049375943872
+   },
+   "requests_mean": {
+    "mean": 131.725,
+    "se": 0.7961424914339569,
+    "paired_d": 93.97866666666665,
+    "paired_se": 0.5307983086299758
+   },
+   "requests_none": {
+    "mean": 0.026999999999999996,
+    "se": 0.003415650255319866
+   },
+   "ask_share_y2": {
+    "mean": 0.25036230369252627,
+    "se": 0.0011599527308638266
+   },
+   "peer_ask_share_y2": {
+    "mean": 0.06502443578099858,
+    "se": 0.0003507241163942825
+   },
+   "practice_acc": {
+    "mean": 0.7784457773597543,
+    "se": 0.0035170009706322627,
+    "paired_d": 0.0029678029544534246,
+    "paired_se": 0.0009227590977188034
+   },
+   "first_acc": {
+    "mean": 0.7389251743896815,
+    "se": 0.002998730322265896,
+    "paired_d": 0.00383368003620758,
+    "paired_se": 0.0008906386593159353
+   },
+   "H1_bottom": {
+    "mean": 0.5093880754198924
+   },
+   "H1_top": {
+    "mean": 1.435470116955691
+   },
+   "fast_targets_mean_outside_band": [],
+   "fast_targets_read": 13
+  },
+  "b46": {
+   "M4N_isolates": {
+    "mean": 0.027000000000000007,
+    "se": 0.003415650255319867,
+    "paired_d": -0.13233333333333336,
+    "paired_se": 0.006119186583561942
+   },
+   "named_mean_7": {
+    "mean": 3.69,
+    "se": 0.018257418583505523
+   },
+   "requests_mean": {
+    "mean": 142.70966666666666,
+    "se": 0.8566428141945229,
+    "paired_d": 104.96333333333332,
+    "paired_se": 0.7990418706870797
+   },
+   "requests_none": {
+    "mean": 0.026999999999999996,
+    "se": 0.003415650255319866
+   },
+   "ask_share_y2": {
+    "mean": 0.2691606951384184,
+    "se": 0.0014805306725271384
+   },
+   "peer_ask_share_y2": {
+    "mean": 0.0704491025004641,
+    "se": 0.00035359356974413856
+   },
+   "practice_acc": {
+    "mean": 0.7791598339452338,
+    "se": 0.002816534337289847,
+    "paired_d": 0.003681859539932978,
+    "paired_se": 0.0011352491257166117
+   },
+   "first_acc": {
+    "mean": 0.7397891681321279,
+    "se": 0.0024399862983887012,
+    "paired_d": 0.004697673778653932,
+    "paired_se": 0.0006020718489775338
+   },
+   "H1_bottom": {
+    "mean": 0.5336879173540482
+   },
+   "H1_top": {
+    "mean": 1.5679656951566194
+   },
+   "fast_targets_mean_outside_band": [],
+   "fast_targets_read": 13
+  }
+ },
+ "registry": {
+  "a": {
+   "leaves": [
+    "H1_top",
+    "MF_longgap_drop"
+   ],
+   "enters": [
+    "M4N_isolates"
+   ],
+   "moved": [
+    "C4_gap",
+    "H1_top",
+    "M4N_isolates",
+    "M4_reciprocity",
+    "NWi_wicked"
+   ],
+   "lost": [
+    "NWc_gap_sd"
+   ],
+   "rows": {
+    "C4_gap": {
+     "n": 6,
+     "band": [
+      0.15,
+      Infinity
+     ],
+     "m0": 0.01841580409019801,
+     "m1": 0.0308780063497428,
+     "s0": 0.015210503467163124,
+     "d": 0.012462202259544789,
+     "se": 0.003201442839118482,
+     "t": 3.8926830450536047,
+     "base": "OUT",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "H1_top": {
+     "n": 6,
+     "band": [
+      0.03,
+      0.45
+     ],
+     "m0": 0.4146025541276805,
+     "m1": 0.6796907807517308,
+     "s0": 0.03655862626563833,
+     "d": 0.26508822662405035,
+     "se": 0.014467485088796387,
+     "t": 18.32303437653684,
+     "base": "IN",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": true,
+     "enters": false
+    },
+    "M4N_isolates": {
+     "n": 6,
+     "band": [
+      0.02,
+      0.1
+     ],
+     "m0": 0.15933333333333335,
+     "m1": 0.03933333333333333,
+     "s0": 0.015526321736543612,
+     "d": -0.12000000000000004,
+     "se": 0.006303438215238836,
+     "t": -19.03722950911057,
+     "base": "OUT",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": true
+    },
+    "M4_reciprocity": {
+     "n": 6,
+     "band": [
+      0.3,
+      0.6
+     ],
+     "m0": 0.8545709277407628,
+     "m1": 0.9789024974448646,
+     "s0": 0.010994760617587784,
+     "d": 0.12433156970410174,
+     "se": 0.004171377332269229,
+     "t": 29.805879401580142,
+     "base": "OUT",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "MF_longgap_drop": {
+     "n": 6,
+     "band": [
+      -0.17,
+      -0.072
+     ],
+     "m0": -0.06132313942501815,
+     "m1": -0.056160304198935924,
+     "s0": 0.014994145047016478,
+     "d": 0.00516283522608222,
+     "se": 0.0021926024526334642,
+     "t": 2.3546608824966446,
+     "base": "NEAR",
+     "on": "OUT",
+     "moved": false,
+     "lost": false,
+     "leaves": true,
+     "enters": false
+    },
+    "NWc_gap_sd": {
+     "n": 4,
+     "base": "UNREAD",
+     "on": "UNREAD",
+     "moved": false,
+     "leaves": false,
+     "enters": false,
+     "lost": true
+    },
+    "NWi_wicked": {
+     "n": 6,
+     "band": [
+      1.0,
+      3.0
+     ],
+     "m0": 1.9056591051417107,
+     "m1": 1.6296336527690471,
+     "s0": 0.5508683727551098,
+     "d": -0.2760254523726637,
+     "se": 0.07631001902323804,
+     "t": -3.617158741483317,
+     "base": "IN",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    }
+   }
+  },
+  "b29": {
+   "leaves": [
+    "H1_top"
+   ],
+   "enters": [
+    "M4N_isolates"
+   ],
+   "moved": [
+    "H1_bottom",
+    "H1_top",
+    "M4N_isolates",
+    "M4_reciprocity"
+   ],
+   "lost": [],
+   "rows": {
+    "H1_bottom": {
+     "n": 6,
+     "band": [
+      0.03,
+      0.45
+     ],
+     "m0": 0.3281161370423685,
+     "m1": 0.4132621585418684,
+     "s0": 0.01594693254470844,
+     "d": 0.08514602149949986,
+     "se": 0.007694023938647614,
+     "t": 11.066513722657595,
+     "base": "IN",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "H1_top": {
+     "n": 6,
+     "band": [
+      0.03,
+      0.45
+     ],
+     "m0": 0.4146025541276805,
+     "m1": 0.5642896760265372,
+     "s0": 0.03655862626563833,
+     "d": 0.14968712189885672,
+     "se": 0.01714782531251122,
+     "t": 8.729218963389108,
+     "base": "IN",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": true,
+     "enters": false
+    },
+    "M4N_isolates": {
+     "n": 6,
+     "band": [
+      0.02,
+      0.1
+     ],
+     "m0": 0.15933333333333335,
+     "m1": 0.06466666666666666,
+     "s0": 0.015526321736543612,
+     "d": -0.09466666666666669,
+     "se": 0.005648992043817299,
+     "t": -16.75815188486189,
+     "base": "OUT",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": true
+    },
+    "M4_reciprocity": {
+     "n": 6,
+     "band": [
+      0.3,
+      0.6
+     ],
+     "m0": 0.8545709277407628,
+     "m1": 0.9484729952291944,
+     "s0": 0.010994760617587784,
+     "d": 0.09390206748843156,
+     "se": 0.0022164807942400065,
+     "t": 42.36538738907908,
+     "base": "OUT",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    }
+   }
+  },
+  "b40": {
+   "leaves": [
+    "H1_bottom",
+    "H1_top"
+   ],
+   "enters": [
+    "C4S_top",
+    "M4N_isolates"
+   ],
+   "moved": [
+    "G2_share_time",
+    "H1_bottom",
+    "H1_top",
+    "KPbT_strong",
+    "KPbT_weak_e",
+    "KPb_strong",
+    "LB_ratio",
+    "M3_pairs",
+    "M4N_isolates",
+    "M4_reciprocity"
+   ],
+   "lost": [
+    "NWc_gap_sd"
+   ],
+   "rows": {
+    "C4S_top": {
+     "n": 6,
+     "band": [
+      0.6,
+      0.78
+     ],
+     "m0": 0.5507684223854507,
+     "m1": 0.5755281978085091,
+     "s0": 0.03386427908487565,
+     "d": 0.02475977542305848,
+     "se": 0.011855136507208167,
+     "t": 2.088527231044875,
+     "base": "OUT",
+     "on": "NEAR",
+     "moved": false,
+     "lost": false,
+     "leaves": false,
+     "enters": true
+    },
+    "G2_share_time": {
+     "n": 6,
+     "band": [
+      0.002,
+      0.071
+     ],
+     "m0": 0.017156139279661472,
+     "m1": 0.014770399100593455,
+     "s0": 0.001118443639451713,
+     "d": -0.002385740179068017,
+     "se": 0.00026200409850253635,
+     "t": -9.105736103761451,
+     "base": "IN",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "H1_bottom": {
+     "n": 6,
+     "band": [
+      0.03,
+      0.45
+     ],
+     "m0": 0.3281161370423685,
+     "m1": 0.5093880754198924,
+     "s0": 0.01594693254470844,
+     "d": 0.18127193837752384,
+     "se": 0.011195663310469343,
+     "t": 16.19126382695092,
+     "base": "IN",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": true,
+     "enters": false
+    },
+    "H1_top": {
+     "n": 6,
+     "band": [
+      0.03,
+      0.45
+     ],
+     "m0": 0.4146025541276805,
+     "m1": 1.435470116955691,
+     "s0": 0.03655862626563833,
+     "d": 1.0208675628280104,
+     "se": 0.024547190121100862,
+     "t": 41.587960079816575,
+     "base": "IN",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": true,
+     "enters": false
+    },
+    "KPbT_strong": {
+     "n": 6,
+     "band": [
+      0.55,
+      0.75
+     ],
+     "m0": 0.7292373338997328,
+     "m1": 0.7142994882483772,
+     "s0": 0.014576365617912158,
+     "d": -0.014937845651355733,
+     "se": 0.0018861468925745794,
+     "t": -7.919767919541867,
+     "base": "IN",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "KPbT_weak_e": {
+     "n": 6,
+     "band": [
+      0.4,
+      0.7
+     ],
+     "m0": 0.6445674781055085,
+     "m1": 0.6285125439282006,
+     "s0": 0.018103751370950875,
+     "d": -0.01605493417730791,
+     "se": 0.0027088431733462604,
+     "t": -5.926859973024977,
+     "base": "IN",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "KPb_strong": {
+     "n": 6,
+     "band": [
+      0.55,
+      0.75
+     ],
+     "m0": 0.6652009759348396,
+     "m1": 0.656552283108773,
+     "s0": 0.018949025293974943,
+     "d": -0.008648692826066525,
+     "se": 0.0018073574825268003,
+     "t": -4.785269604757496,
+     "base": "IN",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "LB_ratio": {
+     "n": 6,
+     "band": [
+      2.0,
+      Infinity
+     ],
+     "m0": 1.576075269762766,
+     "m1": 1.6147518525984526,
+     "s0": 0.05994320578067503,
+     "d": 0.03867658283568676,
+     "se": 0.0065201287797419395,
+     "t": 5.931874069091246,
+     "base": "OUT",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "M3_pairs": {
+     "n": 6,
+     "band": [
+      -0.16,
+      0.17
+     ],
+     "m0": -0.28675071909088085,
+     "m1": -0.27050325478050885,
+     "s0": 0.010102783230959702,
+     "d": 0.016247464310372033,
+     "se": 0.003132603115131961,
+     "t": 5.186569671685846,
+     "base": "OUT",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "M4N_isolates": {
+     "n": 6,
+     "band": [
+      0.02,
+      0.1
+     ],
+     "m0": 0.15933333333333335,
+     "m1": 0.027,
+     "s0": 0.015526321736543612,
+     "d": -0.13233333333333336,
+     "se": 0.006119186583561942,
+     "t": -21.625968014902874,
+     "base": "OUT",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": true
+    },
+    "M4_reciprocity": {
+     "n": 6,
+     "band": [
+      0.3,
+      0.6
+     ],
+     "m0": 0.8545709277407628,
+     "m1": 0.9999093710349828,
+     "s0": 0.010994760617587784,
+     "d": 0.14533844329421994,
+     "se": 0.00452951408526326,
+     "t": 32.086983406692006,
+     "base": "OUT",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "NWc_gap_sd": {
+     "n": 4,
+     "base": "UNREAD",
+     "on": "UNREAD",
+     "moved": false,
+     "leaves": false,
+     "enters": false,
+     "lost": true
+    }
+   }
+  },
+  "b46": {
+   "leaves": [
+    "H1_bottom",
+    "H1_top"
+   ],
+   "enters": [
+    "C4S_top",
+    "M4N_isolates"
+   ],
+   "moved": [
+    "C4_bottom",
+    "C4_top",
+    "G2_share_time",
+    "H1_bottom",
+    "H1_top",
+    "KPbT_strong",
+    "KPbT_weak_e",
+    "KPb_strong",
+    "KPb_weak_e",
+    "LB_ratio",
+    "M3_pairs",
+    "M4N_isolates",
+    "M4_reciprocity",
+    "P6_support"
+   ],
+   "lost": [],
+   "rows": {
+    "C4S_top": {
+     "n": 6,
+     "band": [
+      0.6,
+      0.78
+     ],
+     "m0": 0.5507684223854507,
+     "m1": 0.5996176856269527,
+     "s0": 0.03386427908487565,
+     "d": 0.04884926324150207,
+     "se": 0.01450308275344728,
+     "t": 3.368198614869721,
+     "base": "OUT",
+     "on": "NEAR",
+     "moved": false,
+     "lost": false,
+     "leaves": false,
+     "enters": true
+    },
+    "C4_bottom": {
+     "n": 6,
+     "band": [
+      0.2,
+      0.4
+     ],
+     "m0": 0.16353850461712788,
+     "m1": 0.17381430319811278,
+     "s0": 0.03067833153583892,
+     "d": 0.010275798580984907,
+     "se": 0.001512782162394399,
+     "t": 6.792649223679763,
+     "base": "OUT",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "C4_top": {
+     "n": 6,
+     "band": [
+      0.5,
+      0.75
+     ],
+     "m0": 0.18195430870732587,
+     "m1": 0.19902987573542816,
+     "s0": 0.039332436728521325,
+     "d": 0.01707556702810224,
+     "se": 0.0040520940785894865,
+     "t": 4.214010508375501,
+     "base": "OUT",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "G2_share_time": {
+     "n": 6,
+     "band": [
+      0.002,
+      0.071
+     ],
+     "m0": 0.017156139279661472,
+     "m1": 0.014595002253049662,
+     "s0": 0.001118443639451713,
+     "d": -0.0025611370266118093,
+     "se": 0.0002831561199007698,
+     "t": -9.044964408713266,
+     "base": "IN",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "H1_bottom": {
+     "n": 6,
+     "band": [
+      0.03,
+      0.45
+     ],
+     "m0": 0.3281161370423685,
+     "m1": 0.5336879173540482,
+     "s0": 0.01594693254470844,
+     "d": 0.20557178031167966,
+     "se": 0.006985118153254174,
+     "t": 29.429964647900682,
+     "base": "IN",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": true,
+     "enters": false
+    },
+    "H1_top": {
+     "n": 6,
+     "band": [
+      0.03,
+      0.45
+     ],
+     "m0": 0.4146025541276805,
+     "m1": 1.5679656951566194,
+     "s0": 0.03655862626563833,
+     "d": 1.153363141028939,
+     "se": 0.03707093293548265,
+     "t": 31.11233113653288,
+     "base": "IN",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": true,
+     "enters": false
+    },
+    "KPbT_strong": {
+     "n": 6,
+     "band": [
+      0.55,
+      0.75
+     ],
+     "m0": 0.7292373338997328,
+     "m1": 0.7094104817834617,
+     "s0": 0.014576365617912158,
+     "d": -0.019826852116271238,
+     "se": 0.00209238736900932,
+     "t": -9.475708183833396,
+     "base": "IN",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "KPbT_weak_e": {
+     "n": 6,
+     "band": [
+      0.4,
+      0.7
+     ],
+     "m0": 0.6445674781055085,
+     "m1": 0.6255014363825475,
+     "s0": 0.018103751370950875,
+     "d": -0.01906604172296093,
+     "se": 0.0027300862151537725,
+     "t": -6.98367751799627,
+     "base": "IN",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "KPb_strong": {
+     "n": 6,
+     "band": [
+      0.55,
+      0.75
+     ],
+     "m0": 0.6652009759348396,
+     "m1": 0.6543159564705777,
+     "s0": 0.018949025293974943,
+     "d": -0.010885019464261883,
+     "se": 0.0022922099234853706,
+     "t": -4.7487009600372465,
+     "base": "IN",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "KPb_weak_e": {
+     "n": 6,
+     "band": [
+      0.4,
+      0.7
+     ],
+     "m0": 0.5502181577718952,
+     "m1": 0.5412770579429923,
+     "s0": 0.019290670072133653,
+     "d": -0.008941099828902807,
+     "se": 0.0014253814235336843,
+     "t": -6.272777013423392,
+     "base": "IN",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "LB_ratio": {
+     "n": 6,
+     "band": [
+      2.0,
+      Infinity
+     ],
+     "m0": 1.576075269762766,
+     "m1": 1.6151652503132274,
+     "s0": 0.05994320578067503,
+     "d": 0.03908998055046157,
+     "se": 0.004695251922834373,
+     "t": 8.325427728458115,
+     "base": "OUT",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "M3_pairs": {
+     "n": 6,
+     "band": [
+      -0.16,
+      0.17
+     ],
+     "m0": -0.28675071909088085,
+     "m1": -0.2702183900380908,
+     "s0": 0.010102783230959702,
+     "d": 0.016532329052790073,
+     "se": 0.003923067338014686,
+     "t": 4.2141333880739476,
+     "base": "OUT",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "M4N_isolates": {
+     "n": 6,
+     "band": [
+      0.02,
+      0.1
+     ],
+     "m0": 0.15933333333333335,
+     "m1": 0.027,
+     "s0": 0.015526321736543612,
+     "d": -0.13233333333333336,
+     "se": 0.006119186583561942,
+     "t": -21.625968014902874,
+     "base": "OUT",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": true
+    },
+    "M4_reciprocity": {
+     "n": 6,
+     "band": [
+      0.3,
+      0.6
+     ],
+     "m0": 0.8545709277407628,
+     "m1": 0.9999093710349828,
+     "s0": 0.010994760617587784,
+     "d": 0.14533844329421994,
+     "se": 0.00452951408526326,
+     "t": 32.086983406692006,
+     "base": "OUT",
+     "on": "OUT",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    },
+    "P6_support": {
+     "n": 6,
+     "band": [
+      0.45,
+      1.5
+     ],
+     "m0": 0.5179605507088177,
+     "m1": 0.5353914162326009,
+     "s0": 0.017705015595404296,
+     "d": 0.017430865523783045,
+     "se": 0.0033822877590135086,
+     "t": 5.153572601068988,
+     "base": "IN",
+     "on": "IN",
+     "moved": true,
+     "lost": false,
+     "leaves": false,
+     "enters": false
+    }
+   }
+  }
+ }
+}
