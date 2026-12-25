@@ -27,7 +27,7 @@ folders the variables below name; only aggregates are written.
 
 ## What changed in the copy
 
-The registered logic and every verdict string are as flown. Three kinds of change were made, and nothing else.
+The registered logic and every verdict string are as flown. Four kinds of change were made, and nothing else.
 
 **E0 here is E3's prior-only arm.** In flight 1, the re-flight and flight 2's primary
 reading, E0 is the prior-only arm of E3's own model: it predicts each answer from the calibrated component means and
@@ -48,6 +48,9 @@ calibration.
    the spent half A the way the flown rehearsal ran spent bridge06: the gates hold as "spent corpus (reproduction)", the
    jobs are checked against the code as it is now (`reflight.PINNED` lists this repository's files), and H0 must still
    pass before the scorer reads. Flight 2's gates are unchanged and stay shut here; half B has been read once.
+4. **The encoder's check is written from the definition.** `kt_check.py --smoke` compares `encode` with the same features
+   counted one answer at a time (`encode_by_counting`), written from their definition; `checks/test_kt_encoder.py` runs
+   the comparison on made-up answers. `encode`, which the fits use, is as flown.
 
 Not ported: the training of flight 2's secondary rivals (eleven knowledge-tracing models fitted through the
 state-estimator benchmark's code, in process and on rented machines, with a sealed transport) and flight 2's roster
@@ -91,7 +94,7 @@ The scripts were compared with the copies that flew (SHA-256 of each source belo
 blanked: the functions that differ are the ones listed under "What changed" (the secondaries' roster and
 predictions; `set_retention`; the E0 lines' filter
 module, the flown study copy `gstate` imported as `model/e3_core.py`; the output and record paths; the gates'
-reproduction mode; `PINNED`) and nothing else.
+reproduction mode; `PINNED`; `kt_check.py`'s encoder check) and nothing else.
 
 | file here | SHA-256 of the copy that flew |
 |---|---|
