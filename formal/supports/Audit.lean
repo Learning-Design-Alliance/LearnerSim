@@ -649,6 +649,8 @@ import LearnerSimSpec
 #print axioms ObservationTies.and_clause_pairwise_certified
 #print axioms ObservationTies.parity_preserves_pairs
 #print axioms ObservationTies.or_clause_not_pairwise_certified
+#print axioms ObservationTies.pairs_differ_by_parity
+#print axioms ObservationTies.or_clause_pairwise_certified
 #print axioms ObservationTies.store_fast
 #print axioms ObservationTies.store_slow
 #print axioms ObservationTies.serial_eq_parallel

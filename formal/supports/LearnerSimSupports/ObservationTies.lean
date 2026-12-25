@@ -17,10 +17,12 @@ separation). The models are small and generic; every numeric witness is syntheti
 * **Gate arity** (`gated_tie`, `gated_and_or_add_none_tie`, `mapA_tie`, `mapA_or_none_tie`): a skill whose
   prerequisites combine by AND, OR, a compensatory sum or not at all ties under a design that offers it only after
   every named prerequisite is mastered; a design naming only one prerequisite ties OR with no prerequisite.
-* **Pairwise marginals** (`and_clause_pairwise_certified`, `parity_preserves_pairs`, `or_clause_not_pairwise_certified`):
+* **Pairwise marginals** (`and_clause_pairwise_certified`, `parity_preserves_pairs`, `or_clause_not_pairwise_certified`,
+  `pairs_differ_by_parity`, `or_clause_pairwise_certified`):
   for three binary skills, a law that never shows the dependant without a prerequisite pins that zero in one pairwise
   marginal, so every law with the same pairwise marginals keeps it; a law whose even-parity cells are positive (an OR
-  clause, for one) has a law with the same pairwise marginals that puts positive mass on the dependant alone.
+  clause, for one) has a law with the same pairwise marginals that puts positive mass on the dependant alone;
+  if an even-parity cell is empty, no law with the same pairwise marginals as an OR clause does.
 * **Serial and parallel stores** (`serial_eq_parallel`, `transfer_eq`, `impulse_eq`, `disruption_separates`,
   `twin_weight_mem_iff`): a fast store consolidating into a slow one and two independent stores give the same
   readout for every input schedule; a selective disruption of the fast store separates them; the parallel twin has a
@@ -216,6 +218,38 @@ theorem or_clause_not_pairwise_certified {ν : Law3} (hν : ∀ x y z, 0 ≤ ν 
     · have hp' : xor (xor x y) z = false := by simpa using hp
       simp only [parity, hp', Bool.false_eq_true, if_false]; nlinarith [heven x y z hp']
   · simp only [parity]; simp; nlinarith [hν false false true]
+
+/-- **The converse of `parity_preserves_pairs`.** Two laws with the same pairwise marginals differ by one multiple of
+the parity direction: the same amount `t` is added on every odd-parity cell and taken from every even-parity cell. -/
+theorem pairs_differ_by_parity {μ ν : Law3} (h01 : ∀ x y, m01 μ x y = m01 ν x y)
+    (h02 : ∀ x z, m02 μ x z = m02 ν x z) (h12 : ∀ y z, m12 μ y z = m12 ν y z) :
+    ∃ t : ℝ, ∀ x y z, μ x y z = ν x y z + t * parity x y z := by
+  refine ⟨μ false false true - ν false false true, ?_⟩
+  have a00 := h01 false false
+  have a01 := h01 false true
+  have a10 := h01 true false
+  have b01 := h02 false true
+  have c01 := h12 false true
+  have c10 := h12 true false
+  simp only [m01, m02, m12] at a00 a01 a10 b01 c01 c10
+  intro x y z
+  cases x <;> cases y <;> cases z <;> simp [parity] <;> linarith
+
+/-- **OR is certified by pairs when an even-parity cell is empty.** Let `ν` never show the dependant alone (an OR law,
+for one) and have no mass on some even-parity cell (none mastered, or exactly two). Then no nonnegative law with the
+same pairwise marginals shows the dependant alone either: mass there would make that empty cell negative. -/
+theorem or_clause_pairwise_certified {μ ν : Law3} (hμ : ∀ x y z, 0 ≤ μ x y z) (hν : ν false false true = 0)
+    {x y z : Bool} (hcell : xor (xor x y) z = false) (hempty : ν x y z = 0)
+    (h01 : ∀ x y, m01 μ x y = m01 ν x y) (h02 : ∀ x z, m02 μ x z = m02 ν x z)
+    (h12 : ∀ y z, m12 μ y z = m12 ν y z) : μ false false true = 0 := by
+  obtain ⟨t, ht⟩ := pairs_differ_by_parity h01 h02 h12
+  have halone : parity false false true = 1 := by simp [parity]
+  have heven : parity x y z = -1 := by simp only [parity, hcell, Bool.false_eq_true, if_false]
+  have h1 := ht false false true
+  have h2 := ht x y z
+  rw [halone, hν] at h1
+  rw [heven, hempty] at h2
+  linarith [hμ x y z, hμ false false true]
 
 end Pairwise
 
