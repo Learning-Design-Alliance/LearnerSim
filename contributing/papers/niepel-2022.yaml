@@ -1,0 +1,37 @@
+reference: >-
+  Niepel, C., Marsh, H. W., Guo, J., Pekrun, R., & Möller, J. (2022). Revealing dynamic relations between mathematics
+  self-concept and perceived achievement from lesson to lesson: An experience-sampling study. Journal of Educational
+  Psychology, 114(6), 1380-1393.
+doi: 10.1037/edu0000716
+no_doi_reason: null
+free_copy: https://orbilu.uni.lu/bitstream/10993/48593/1/Niepel%20Marsh%20Guo%20Pekrun%20M%c3%b6ller%202022.pdf
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    A student who felt they had done worse than usual in one mathematics lesson still felt somewhat worse than
+    usual in the next, but most of the dip had gone. The carry-over was smaller still for how good at mathematics
+    they felt.
+  number: >-
+    mean carry-over from one lesson to the next: .320 [.251, .386] for perceived achievement and .171 [.106, .242]
+    for self-concept in the lesson (95% credible intervals)
+  where: Table 2, fixed effects (means), rows 5 and 6, page 1387
+  who: 372 students in grades 9 and 10, Germany; 2,702 answered prompts
+  how: >-
+    Three questions for each measure on a phone at the end of each mathematics lesson for three weeks, about seven
+    answered prompts per student. The model separates each student's own average, so stable differences between students
+    are out. Measurement error is not: it uses plain means of the three answers, with within-person reliability .894
+    (perceived achievement) and .863 (self-concept), page 1386, so carry-over is read somewhat low. Each figure is a
+    partial one, with the other measure in the last lesson held constant. Unequal gaps between lessons were handled by a
+    time-interval option whose step is in the supplement, not read here; the authors read the figures as lesson to
+    lesson.
+  quote: null
+- says: Lessons came about every day and a half of school (15 school days divided by the mean number of lessons).
+  number: 10.11 mathematics lessons per class in the three weeks (SD 3.39, range 3 to 16)
+  where: Method, Procedure, pages 1383-1384
+  who: the same classes
+  how: From each class's timetable.
+  quote: null
+bears_on: >-
+  How fast a feeling about one's own work fades from one lesson to the next. It is not helplessness: no failure, no
+  cause given for it and no effort was measured, and ups and downs are treated alike. The students are about 15.

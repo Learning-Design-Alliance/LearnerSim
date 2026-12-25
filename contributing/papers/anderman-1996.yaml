@@ -1,0 +1,47 @@
+reference: >-
+  Anderman, E. M., & Midgley, C. (1996). Changes in achievement goal orientations after the transition to middle
+  school. Paper presented at the Biennial Meeting of the Society for Research on Adolescence, Boston, March 1996.
+  ERIC document ED396226.
+doi: null
+no_doi_reason: >-
+  a conference paper held by ERIC, with no DOI; a later version appeared in Contemporary Educational Psychology,
+  22(3), 269-298 (1997), which was not opened
+free_copy: https://files.eric.ed.gov/fulltext/ED396226.pdf
+read: full text
+added_by: maintainers
+findings:
+- says: >-
+    After the move to a middle school, pupils saw their mathematics class as stressing learning and improvement
+    less than their elementary class had, by about half the spread between pupils. In English the change was small.
+  number: "class task goals, mean (SD) in Grades 5, 6, 7: maths 3.58 (0.77), 3.17 (0.91), 3.22 (0.85); English 3.48 (0.85), 3.41 (0.92), 3.25 (0.91)"
+  where: Table 3
+  who: >-
+    283 pupils from six elementary schools who moved to two middle schools in one mostly working-class district in
+    the Midwest of the United States; asked in Grades 5, 6 and 7
+  how: questionnaire scales from 1 to 5, the same pupils each year; no group that stayed in an elementary school
+  quote: null
+- says: >-
+    They saw the class as stressing doing better than others a little more in the first middle-school year, by about
+    a quarter of the spread between pupils. In mathematics this was gone a year later.
+  number: "class ability goals: maths 2.00 (0.83), 2.24 (0.90), 2.03 (0.91); English 1.98 (0.88), 2.20 (1.02), 2.13 (0.88)"
+  where: Table 3
+  who: the same pupils
+  how: the same
+  quote: null
+- says: >-
+    Pupils' confidence that they could do the work fell sharply in the first middle-school year and partly came back
+    in the second. The same pupils' scores hardly correlate from year to year (-.15 to .07, Table 2), so the size of
+    the dip is doubtful.
+  number: "academic efficacy: maths 3.76 (0.89), 3.17 (0.60), 3.49 (0.97); English 3.86 (0.83), 3.14 (0.60), 3.59 (0.98)"
+  where: Table 3
+  who: the same pupils
+  how: the same
+  quote: null
+bears_on: >-
+  How far class climate moves from learning toward doing better than others at a middle school (CLIM_SHIFT), and
+  whether confidence drops at the move. The direction agrees with the model. The sizes are in units of the spread
+  between pupils; the model's shift is in units of the spread between classes, which this paper does not report, so
+  it does not size CLIM_SHIFT. In mathematics the fall in mastery climate is larger than the rise in
+  performance climate, and in English smaller, where the model makes them equal. The first digit of one Grade 5 mean
+  (pupils' own task goals in mathematics) cannot be read
+  in the scan and is not used.

@@ -1,0 +1,35 @@
+reference: >-
+  Daumiller, M., Rinas, R., & Dresel, M. (2023). Relevance of students' goals for learning engagement and knowledge
+  gains in an online learning course. Behavioral Sciences, 13(2), 161.
+doi: 10.3390/bs13020161
+no_doi_reason: null
+free_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC9952138/
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    Students who said they wanted to master the tasks did a little more in the course, by the system's own log.
+    Wanting to build one's competence in general had almost no link with logged activity.
+  number: >-
+    r between task goals and nine logged measures .08 to .22 (total time .11; extra-information views .22); between
+    learning goals and the same measures -.01 to .13 (total time .04). Only values above .14 differ from zero at
+    p < .05, so the total-time figures do not
+  where: Table 1, columns 1 and 2, rows 5 to 13, and its note
+  who: >-
+    182 first-year psychology undergraduates (mean age 21.4) in a two-week online course on research methods that was
+    part of their lecture
+  how: >-
+    Goals by questionnaire before the course; time, page views and clicks from the course log. Correlations, not an
+    experiment. Means and SDs: total time 122 and 70.3 (minutes), extra-information views 9.27 and 8.74, video views
+    1.75 and 2.27.
+  quote: null
+- says: Wanting to look good, or not to look bad, had no clear link with how much students did.
+  number: r from -.10 to .03 (performance approach) and from -.05 to .07 (performance avoidance) across the nine measures
+  where: Table 1, columns 3 and 4, rows 5 to 13
+  who: the same students
+  how: The same.
+  quote: null
+bears_on: >-
+  How strongly a learner's goals move how much work they do, where the work is logged and not self-reported. The
+  learners are adults, the course is short and belonged to a lecture, and the logged measures are not optional
+  practice, so it is a rough guide for children at best.

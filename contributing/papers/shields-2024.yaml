@@ -1,0 +1,34 @@
+reference: >-
+  Shields, M., Calabro, G., & Selmeczy, D. (2024). Active help-seeking and metacognition interact in supporting
+  children's retention of science facts. Journal of Experimental Child Psychology, 237, 105772.
+doi: 10.1016/j.jecp.2023.105772
+no_doi_reason: null
+free_copy: https://cogdevlab.uccs.edu/sites/default/files/inline-files/Shields_JECP_2023.pdf
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    On each fact, children rated how sure they were and then chose whether to ask for help (a hint or the answer).
+    When they asked, their confidence on that same fact was low; when they did not, it was high. Older children
+    separated the two a little more.
+  number: >-
+    confidence on a 3-point scale: 1.38 (SD 0.31, younger) and 1.37 (SD 0.37, older) when help was sought; 2.49
+    (SD 0.43) and 2.72 (SD 0.27) when it was not; interaction F(1, 66) = 7.38, p = .008
+  where: Results, "Confidence and help-seeking decision", page 9
+  who: 69 children aged 8 to 13 (mean 10.8), United States, mostly White and from high-income families
+  how: >-
+    An online memory task on animal facts, taken remotely. Confidence and the help decision were made on the same
+    item, one after the other. Preregistered. Split at the median age.
+  quote: null
+- says: Help was asked for on roughly a third of the items where it was on offer, more often by the younger half.
+  number: proportion of items with help sought .42 (SD .25) younger, .27 (SD .17) older
+  where: Results, "Frequency of help-seeking", page 9
+  who: the same children
+  how: >-
+    Hints and answers counted together. The age difference was no longer significant once memory for the facts was held
+    constant (p = .06).
+  quote: null
+bears_on: >-
+  Whether a child's request for help follows their own judged chance of success on the item in front of them. Here
+  it does, at ages 8 to 13, on recall of facts. It gives mean confidence by decision, not the rate of asking at each
+  level of confidence, so it does not size the slope.
