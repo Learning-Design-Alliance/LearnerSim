@@ -1,0 +1,44 @@
+reference: >-
+  Paquette, L., Baker, R. S., de Carvalho, A., & Ocumpaugh, J. (2015). Cross-System Transfer of Machine Learned and
+  Knowledge Engineered Models of Gaming the System. In User Modeling, Adaptation and Personalization (UMAP 2015),
+  Lecture Notes in Computer Science 9146, 183-194.
+doi: 10.1007/978-3-319-20267-9_15
+no_doi_reason: null
+free_copy: https://learninganalytics.upenn.edu/ryanbaker/UMAP-2015_submission_80.pdf
+read: the parts I cite
+added_by: anonymous
+findings:
+- says: >-
+    A trained person read the logged actions on 520 problems from a middle-school mathematics tutor and judged that
+    pupils were gaming on 18 of them, 3.46%. The problems were drawn so that their lengths matched the full log. A 95%
+    interval worked out here from 18 of 520 is 2.2% to 5.4%.
+  number: 3.46% of sample 1 (18 of 520 problems)
+  where: Section 3.2, paragraph "Data", page 8 of the author copy (read 25 December 2026)
+  who: >-
+    Logs of 1,367 pupils using ASSISTments, a web tutor for middle-school mathematics in the United States. Ages and
+    grades are not printed.
+  how: >-
+    Each unit judged is one problem: every action from a pupil's first try on it to the last before the next problem.
+    One coder, who had earlier reached agreement above kappa 0.6 with a second coder. The software stopped part way,
+    so 520 of the planned 1,000 problems were judged.
+  quote: The expert identified gaming behaviors in 3.46% of sample #1 and 8.47% of sample #2 (N1 = 18, N2 = 46)
+- says: >-
+    When only longer problems were sampled (4 to 25 actions), the share judged as gaming was 8.47%. Problems with
+    fewer than three actions are 73% of the log, and the authors expect little gaming on them.
+  number: 8.47% of sample 2 (46 of 543 problems)
+  where: Section 3.2, paragraph "Data", page 8 of the author copy
+  who: the same logs
+  how: the same coder; this sample leaves out short problems on purpose
+  quote: null
+- says: >-
+    In a high-school algebra tutor the same coder judged 6.81% of clips as gaming. A clip there is at least five
+    actions and 20 seconds, so this is a share of longer stretches of work, not of single attempts.
+  number: 6.81% (708 of 10,397 clips)
+  where: Section 2.1, "Data", page 3 of the author copy
+  who: 59 students using Cognitive Tutor Algebra for a school year, United States
+  how: clips drawn at random from 12 lessons and judged from text replays
+  quote: null
+bears_on: >-
+  How often learners guess or click through, as a share of attempts and not of time (GAME_BASE). This is a count by a
+  person, from a study other than the one already on the entry, and it gives about the same share: 3.5% of problems.
+  A problem counts as gamed if any part of it was, and the pupils' grades are not given.

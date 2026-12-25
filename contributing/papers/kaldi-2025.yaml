@@ -1,0 +1,42 @@
+reference: >-
+  Káldi, T., Szőllősi, Á., & Racsmány, M. (2025). Multiple Practice Success Scaffolds Long-Term Test-Enhanced Learning
+  in Preschoolers. Child Development, 96(6), 1934-1945.
+doi: 10.1111/cdev.70018
+no_doi_reason: null
+free_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC12598443/
+read: the parts I cite
+added_by: anonymous
+findings:
+- says: >-
+    When young children had learned little before practice, so that fewer tries to recall a name succeeded and the rest
+    were corrected, practising by recall left no more in memory a day later than hearing the names again.
+  number: recall d = 0.034 (p = 0.738); recognition d = 0.149 (p = 0.133)
+  where: Results, paragraphs on the final tests, Experiment 1 (Europe PMC full text, read 25 December 2026)
+  who: 102 children aged 5 to 6 in kindergartens in Hungary
+  how: >-
+    Six made-up animal names. Children were put at random into recall practice with the right name given after each
+    try, or into hearing each name twice. Test 24 hours later. The success rates in practice are shown only in a
+    figure.
+  quote: null
+- says: >-
+    With twice as much first learning, more tries succeeded, and recall practice then beat hearing the names again.
+  number: recall d = 0.315 (p = 0.007); recognition d = 0.324 (p = 0.001)
+  where: Results, paragraphs on the final tests, Experiment 2
+  who: 100 other children aged 5 to 6, Hungary
+  how: >-
+    The same design with two blocks of first learning. The two experiments were not one randomised comparison, and
+    the children in the second had also simply seen the names more.
+  quote: there was a considerable effect only when children reached a sufficient retrieval success rate during practice
+- says: >-
+    Names recalled on the final test had been recalled about 2.8 times in the four practice rounds. Names not recalled
+    had been recalled 0.5 to 0.9 times. This compares names of different difficulty, so it cannot show what success
+    causes.
+  number: 2.79 (SD 0.23) and 2.77 (SD 0.45) against 0.50 (SD 0.16) and 0.89 (SD 0.29)
+  where: Results, paragraph on the number of successful retrievals; Figure 3A
+  who: the recall-practice groups of both experiments
+  how: mean count of successful recalls in practice, split by final-test outcome
+  quote: null
+bears_on: >-
+  How much a wrong answer followed by the right one teaches, against a right answer (FAIL_LEARN). For children of 5
+  to 6 a corrected failure taught about as much as being told again, and less than a success. That points below 1,
+  against studies of adults that point to about 1. It gives no size, and the material is names, not mathematics.

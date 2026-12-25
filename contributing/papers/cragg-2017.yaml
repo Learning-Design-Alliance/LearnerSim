@@ -1,0 +1,44 @@
+reference: >-
+  Cragg, L., Richardson, S., Hubber, P. J., Keeble, S., & Gilmore, C. (2017). When is working memory important for
+  arithmetic? The impact of strategy and age. PLoS ONE, 12(12), e0188693.
+doi: 10.1371/journal.pone.0188693
+no_doi_reason: null
+free_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC5724815/
+read: the parts I cite
+added_by: anonymous
+findings:
+- says: >-
+    Children aged 9 to 11 added numbers a little less accurately while also holding one spoken word in mind than while
+    doing a second task that needed no memory. Turned into log-odds here, the fall is 0.13 when counting, 0.24 when
+    breaking the sum into parts and 0.32 when recalling the answer.
+  number: >-
+    proportion correct, control load then memory load: counting .92, .91; decomposition .87, .84; retrieval .83, .78
+  where: Table 1, verbal task, rows for 9-11-year-olds (Europe PMC full text, read 25 December 2026)
+  who: 44 children aged 9 to 11 (mean 10.1) from primary schools in UK cities
+  how: >-
+    Each child answered 20 two-number additions in every mix of strategy and load. The memory load was to say when a
+    word matched the one before it. Orders were balanced across children. Group means, so the fall for one child is
+    somewhat larger.
+  quote: working memory interfered with all three strategies to a similar extent
+- says: >-
+    With a memory task that needs two positions held in mind, the fall in log-odds for the same children is 0.25, 0.30
+    and 0.31, worked out here. Against no second task at all, the falls across both memory tasks are 0.55 to 0.85, but
+    that includes the cost of doing two things at once.
+  number: >-
+    proportion correct, control load then memory load: counting .92, .90; decomposition .90, .87; retrieval .82, .77
+  where: Table 1, visuospatial task, rows for 9-11-year-olds
+  who: the same 44 children
+  how: The memory load was to say when a box lit up in the same place as two boxes before.
+  quote: null
+- says: >-
+    The loss of accuracy under memory load was about the same for children of 9 to 11, children of 12 to 14 and adults,
+    and for all three ways of adding.
+  number: none printed for this comparison (no interaction of strategy, load and age for accuracy)
+  where: Results, "Accuracy", and the first paragraphs of the Discussion
+  who: 44 children aged 9 to 11, 39 aged 12 to 14 and 39 adults, UK
+  how: analysis of variance on mean accuracy
+  quote: null
+bears_on: >-
+  How much accuracy falls when a task asks for more than a child can hold in mind (GAMMA_R). One or two extra things
+  held in mind cost 0.1 to 0.3 log-odds on easy sums. It is a lower bound: the paper does not show that the sums alone
+  filled the children's memory, and the model charges only for what goes over the limit.

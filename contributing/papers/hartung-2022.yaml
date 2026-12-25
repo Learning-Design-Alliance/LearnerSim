@@ -1,0 +1,47 @@
+reference: >-
+  Hartung, J., Goecke, B., Schroeders, U., Schmitz, F., & Wilhelm, O. (2022). Latin square tasks: A multi-study
+  evaluation. Intelligence, 94, 101683.
+doi: 10.1016/j.intell.2022.101683
+no_doi_reason: null
+free_copy: https://psyarxiv.com/e65jy
+read: full text
+added_by: anonymous
+findings:
+- says: >-
+    In Latin square puzzles, each extra row or column that must be combined in the hardest step lowers the odds of a
+    right answer to 0.63 times what they were. In log-odds that is a fall of 0.46 (0.43 to 0.49), worked out here from
+    the printed odds ratio. The model has a term for each person, so this is the fall for one person, not for a group
+    average.
+  number: odds ratio 0.63, 95% CI 0.61 to 0.65
+  where: >-
+    Table 4, Model 2, row "highest vector complexity"; page 26 of the author copy at PsyArXiv, read 25 December 2026.
+    The journal's own pages were not compared with it.
+  who: >-
+    2,685 adults from three of the four studies, run from German universities: university students aged 15 to 30 and an online sample of
+    which 60% were Mensa members. No children.
+  how: >-
+    A logistic model of each answer with terms for the person and the test version, across 7 versions of the test.
+    Items differed in the number of steps and in how many rows and columns the hardest step combines. Not an experiment
+    on load during learning.
+  quote: With increasing complexity and steps the probability of solving an item decreases
+- says: >-
+    Each extra step whose result must be kept in mind lowers the odds to 0.41 times, a fall of 0.89 in log-odds (0.87
+    to 0.94), worked out here. Steps mattered more than the complexity of the hardest step. The two did not interact.
+  number: odds ratio 0.41, 95% CI 0.39 to 0.42
+  where: Table 4, Model 2, row "steps"; page 26 of the author copy
+  who: the same 2,685 adults
+  how: the same model
+  quote: null
+- says: >-
+    Counting every row or column used over all steps as one total, each one more lowers the odds to 0.68 times, a
+    fall of 0.39 in log-odds, worked out here. Steps and complexity together explain about 13% of the variation in
+    answers, so most of an item's difficulty is not explained by them.
+  number: odds ratio 0.68, 95% CI 0.67 to 0.69; marginal R2 .127 (Model 1) and .134 (Model 2)
+  where: Table 4, Model 1, row "vector sums", and the R2 row; page 26 of the author copy
+  who: the same 2,685 adults
+  how: the same kind of model with one predictor
+  quote: null
+bears_on: >-
+  How much the log-odds of a right answer fall for each element more than a learner can hold in mind (GAMMA_R). These
+  falls, 0.4 to 0.9 for each element, are averages over easy and hard items in adults. The model applies its fall only
+  past the limit, where Halford et al. (2005) found 1.4 to 2.7. Children and school mathematics are not covered.

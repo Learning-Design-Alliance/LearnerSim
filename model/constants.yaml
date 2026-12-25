@@ -1238,6 +1238,24 @@ entries:
       high: 1.0
       scale: log
       kind: judgement
+    confirmed_by:
+    - result: 'CONFIRMS the value in use, not the lower end: read 25 Dec 2026. Adults, Latin square items, a model with a
+        term for each person: each added row or column in the hardest step costs 0.46 log-odds (odds ratio .63) and each
+        added step to keep in mind 0.89 (odds ratio .41), averaged over easy and hard items; .7 lies between. A range
+        from these alone would start near 0.4, below the adopted 0.7. Children aged 9-11, sums with one or two extra things
+        held in mind: 0.13 to 0.32 on group means, a lower bound. Neither isolates the fall past the limit; no school-age
+        source for that was found.'
+      sources:
+      - citation: 'Hartung, J., Goecke, B., Schroeders, U., Schmitz, F., & Wilhelm, O. (2022). Latin square tasks: A multi-study
+          evaluation. Intelligence, 94, 101683. https://doi.org/10.1016/j.intell.2022.101683'
+        doi: 10.1016/j.intell.2022.101683
+        locator: Table 4, Model 2 (p. 26 of the PsyArXiv author copy; the journal pages not compared); contributing/papers/hartung-2022.yaml
+        read_level: FULL
+      - citation: 'Cragg, L., Richardson, S., Hubber, P. J., Keeble, S., & Gilmore, C. (2017). When is working memory important
+          for arithmetic? The impact of strategy and age. PLoS ONE, 12(12), e0188693. https://doi.org/10.1371/journal.pone.0188693'
+        doi: 10.1371/journal.pone.0188693
+        locator: Table 1, rows for 9-11-year-olds, control load against working memory load; contributing/papers/cragg-2017.yaml
+        read_level: PARTIAL
   verified_by: unverified
   audit:
   - decisions/D0085-six-base-values.md (the value moved from 0.5 to the nearest edge of its range)
@@ -7729,6 +7747,23 @@ entries:
         doi: 10.1007/s11257-010-9086-0
         locator: Discussion ('their gaming levels were much lower (in the 5% range)', high-school honours students, classroom);
           Section 6 (22.5% of tutor-student turn pairs gamed, college)
+        read_level: PARTIAL
+    confirmed_by:
+    - result: 'CONFIRMS as a share of attempts, from two studies other than the one above: read 25 Dec 2026. A person judged
+        18 of 520 problems (3.46%; interval worked out here 2.2% to 5.4%) as gamed in a middle-school web tutor, and written
+        rules marked 3.5% of steps in a middle-school Cognitive Tutor year. With the other terms at 0 these shares map to
+        GAME_BASE -5.45 (-5.95 to -4.95); -5.5 gives 3.4%. Limits: a problem or step counts as gamed if any action on it was;
+        grades are not printed; the same rules mark 16-18% of actions in another tutor (Huang et al. 2023).'
+      sources:
+      - citation: 'Paquette, L., Baker, R. S., de Carvalho, A., & Ocumpaugh, J. (2015). Cross-System Transfer of Machine Learned
+          and Knowledge Engineered Models of Gaming the System. UMAP 2015, LNCS 9146, 183-194. https://doi.org/10.1007/978-3-319-20267-9_15'
+        doi: 10.1007/978-3-319-20267-9_15
+        locator: Section 3.2, Data (p. 8 of the author copy); contributing/papers/paquette-2015.yaml
+        read_level: PARTIAL
+      - citation: 'Dang, S., & Koedinger, K. R. (2019). Exploring the Link Between Motivations and Gaming. Proceedings of the
+          12th International Conference on Educational Data Mining (EDM 2019), 276-281. ERIC ED599218.'
+        doi: NONE
+        locator: Section 4.2, p. 278; contributing/papers/dang-2019.yaml
         read_level: PARTIAL
   verified_by: unverified
   audit: []
