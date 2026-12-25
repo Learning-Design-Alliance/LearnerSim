@@ -33,8 +33,10 @@ separation). The models are small and generic; every numeric witness is syntheti
 * **Covariance and susceptibility** (`snapshot_twin`, `var_twin_lag0`, `var_twin_lag1`, `influence_spillover`,
   `factor_twin_lag0`, `factor_twin_lag1`, `factor_twin_lag2_separates`, `factor_twin_spillover`,
   `factor_twin_noise_posdef`): every stationary covariance is that of a world with no influence; every pair of
-  lag-0 and lag-1 covariances with an invertible lag 0 is matched by a first-order autoregression; a common factor
-  with no spillover is matched at lags 0 and 1 by an autoregression with spillover 4/11, and lag 2 separates them.
+  lag-0 and lag-1 covariances with an invertible lag 0 is matched by a first-order autoregression (the lemmas do not
+  show that its implied shock matrix is a covariance; it is one when the two come from the same stationary process, and
+  `factor_twin_noise_posdef` shows it for the example); a common factor with no spillover is matched at lags 0
+  and 1 by an autoregression with spillover 4/11, and lag 2 separates them.
 
 What is not shown: any law at a sample size (the separations are of exact laws), that a real design or corpus meets a
 hypothesis, or anything about structures other than the ones defined here.
@@ -421,8 +423,9 @@ theorem snapshot_twin {n : Type*} [Fintype n] [DecidableEq n] (S : Matrix n n �
     S = (0 : Matrix n n ℝ) * S * (0 : Matrix n n ℝ)ᵀ + S := by simp
 
 /-- **One lag is matched by an autoregression.** For any lag-0 covariance `S0` that is invertible and any lag-1
-covariance `S1`, the autoregression `A = S1 S0⁻¹` with shock covariance `S0 - A S0 Aᵀ` has the same lag-0 and lag-1
-covariances. -/
+covariance `S1`, the autoregression `A = S1 S0⁻¹` with shock matrix `S0 - A S0 Aᵀ` has the same lag-0 and lag-1
+covariances. This lemma and the next do not show that the shock matrix is a covariance. It is one when `S0` and `S1` come
+from the same stationary process (a standard fact, not proved here); `factor_twin_noise_posdef` shows it for the example. -/
 theorem var_twin_lag0 {n : Type*} [Fintype n] [DecidableEq n] (S0 S1 : Matrix n n ℝ) :
     S0 = (S1 * S0⁻¹) * S0 * (S1 * S0⁻¹)ᵀ + (S0 - (S1 * S0⁻¹) * S0 * (S1 * S0⁻¹)ᵀ) := by abel
 
