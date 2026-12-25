@@ -6819,87 +6819,6 @@
    "rung": "T2"
   },
   {
-   "id": "target-estimand/KPbT_strong",
-   "kind": "target-estimand",
-   "title": "KPbT_strong: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "unit",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "Bao & Redish 2006 (PR l.241, restated l.2080–2120)",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "KPbT_strong"
-   },
-   "role": "tuned",
-   "rung": "T0"
-  },
-  {
-   "id": "target-estimand/KPbT_weak_e",
-   "kind": "target-estimand",
-   "title": "KPbT_weak_e: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "unit",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "Bao & Redish 2006 (PR l.241, restated l.2080–2120)",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "KPbT_weak_e"
-   },
-   "role": "tuned",
-   "rung": "T0"
-  },
-  {
-   "id": "target-estimand/KPbT_weak_n",
-   "kind": "target-estimand",
-   "title": "KPbT_weak_n: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "unit",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "Bao & Redish 2006 (PR l.241, restated l.2080–2120)",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "KPbT_weak_n"
-   },
-   "role": "diagnostic",
-   "rung": "T0"
-  },
-  {
    "id": "target-estimand/KPb_weak_n",
    "kind": "target-estimand",
    "title": "KPb_weak_n: state its estimand",
@@ -6927,28 +6846,6 @@
    },
    "role": "diagnostic",
    "rung": "none"
-  },
-  {
-   "id": "target-estimand/KPc_second_ord",
-   "kind": "target-estimand",
-   "title": "KPc_second_ord: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "reliability",
-    "timing_lag"
-   ],
-   "source": "Steinle & Stacey 2003, Fig. 3 (grades 4-6, density reconstructed)",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "KPc_second_ord"
-   },
-   "role": "diagnostic",
-   "rung": "T0"
   },
   {
    "id": "target-fingerprint/KPc_second_ord",
@@ -7242,15 +7139,7 @@
    ],
    "template": "add-source.yml",
    "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
+    "reliability"
    ],
    "source": "van Rijsewijk, L., Dijkstra, J. K., Pattiselanno, K., Steglich, C., & Veenstra, R. (2016). Who helps whom? Investigating the development of adolescent prosocia…",
    "entry": {
@@ -7354,33 +7243,6 @@
    },
    "role": "diagnostic",
    "rung": "none"
-  },
-  {
-   "id": "target-estimand/NWc_gap_sd",
-   "kind": "target-estimand",
-   "title": "NWc_gap_sd: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "unit",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "Bilalić et al. 2008 (PR l.272)",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "NWc_gap_sd"
-   },
-   "role": "diagnostic",
-   "rung": "T0"
   },
   {
    "id": "target-estimand/P10_spurt",
@@ -7611,33 +7473,6 @@
    "rung": "T0"
   },
   {
-   "id": "target-estimand/P5_rich_pt",
-   "kind": "target-estimand",
-   "title": "P5_rich_pt: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "unit",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "Shavelson et al. 1993 (PR l.19)",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "P5_rich_pt"
-   },
-   "role": "diagnostic",
-   "rung": "T0"
-  },
-  {
    "id": "target-fingerprint/P7_item_ratio",
    "kind": "target-fingerprint",
    "title": "P7_item_ratio: no ablation singles it out",
@@ -7847,27 +7682,6 @@
    "rung": "none"
   },
   {
-   "id": "target-estimand/SM_slope",
-   "kind": "target-estimand",
-   "title": "SM_slope: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "reliability"
-   ],
-   "source": "TIMSS & PIRLS International Study Center (2020). Methods and Procedures: TIMSS 2019 Technical Report, chapter 10 (Exhibit 10.7, p. 10.15) and Appendix 10D (pp.…",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "SM_slope"
-   },
-   "role": "tuned",
-   "rung": "T0"
-  },
-  {
    "id": "target-fingerprint/SM_slope",
    "kind": "target-fingerprint",
    "title": "SM_slope: no ablation singles it out",
@@ -8042,33 +7856,6 @@
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "SS5_residual_dll_excess"
-   },
-   "role": "diagnostic",
-   "rung": "T0"
-  },
-  {
-   "id": "target-estimand/T1_dip_share",
-   "kind": "target-estimand",
-   "title": "T1_dip_share: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "unit",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "Donner & Hardy 2015 (PR l.82)",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "T1_dip_share"
    },
    "role": "diagnostic",
    "rung": "T0"
@@ -8383,13 +8170,7 @@
    ],
    "template": "add-source.yml",
    "missing": [
-    "unit",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
+    "reliability"
    ],
    "source": "Bastani et al. 2025 (PR l.85)",
    "entry": {

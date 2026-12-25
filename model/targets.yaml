@@ -10563,8 +10563,10 @@ entries:
   type_basis: 'band shape: a scalar band'
   source:
     citation: Bao & Redish 2006 (PR l.241, restated l.2080–2120)
-    locator: unspecified
-    read_level: unspecified
+    locator: Table 2 (preprint p. 18), with Sec. V (p. 18), Table 1 (p. 13) and Fig. 6 (p. 19). Bao & Redish, arXiv physics/0207069
+      preprint (https://arxiv.org/abs/physics/0207069), read 25 Dec 2026. The journal pages (Phys. Rev. ST Phys. Educ. Res.
+      2, 010103) were not opened.
+    read_level: FULL
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     band_review_2026_12_03:
@@ -10573,14 +10575,27 @@ entries:
   wiki: {pending: ingest}
   estimand:
     population_age: introductory university physics (FCI)
-    unit: unspecified
+    unit: 'A class type (classes of one recitation format pooled): the class model density matrix, the average over students
+      of each student''s model-use matrix (Sec. IV, preprint pp. 14-15; Table 2, p. 18). 14 classes, half of each format; 778
+      students in all at the pre-test. Students per format and at the post-test are not printed (searched Sec. V and Table 2).'
     instrument: test (catalogue code T)
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'unspecified: not reported in the source (searched the whole preprint for ''reliab'', and Secs. IV-V): no reliability
+      coefficient, standard error or interval for the matrix elements. The method assumes a student cued into a model applies
+      it inappropriately with small probability, ''(<10%)'', to be checked by interviews (pp. 12-13).'
+    timing_lag: Pre-test and post-test around one course of instruction ('pre-post testing of 14 introductory mechanics classes',
+      Sec. V, p. 18). The course length and the test dates are not printed, and the word 'semester' does not occur (searched).
+    contrast: Tutorial recitations (groups of 3-5 on research-based guided-discovery worksheets, McDermott & Shaffer) after
+      instruction, against the same classes before it and against traditional recitations led by a teaching assistant (p. 18).
+      The contrast is the recitation format; whether the teacher knew the misconception was not measured.
+    controls: None. Both formats had traditional lectures (three hours a week), weekly readings, textbook homework and
+      one hour a week of recitation;
+      the pre-test states of the two formats are 'nearly the same' (p. 18; Table 2). How classes were given a format is not
+      described; no randomisation is stated.
+    estimator: 'The first diagonal element of the Tutorial classes'' post-test density matrix: the class-average share of the
+      five answers that fit the expert model. Printed 0.66 (pre-test 0.27); primary eigenvalue 0.82 (Table 2, p. 18). No standard
+      error or interval is printed.'
+    observed_or_latent: 'Observed: shares of answers on five multiple-choice items, each answer mapped to a model by Table 1
+      (p. 13). The mapping is the authors'' rule; no latent model is fitted.'
   harness:
     statistic: KPbT_strong (the KP-b strong-misconception statistic at the term end, pooled over components by count)
     function: patterns.kp_term_pooled (from patterns.kp_term_end, patterns.py:1401-1416)
@@ -10815,8 +10830,10 @@ entries:
   type_basis: 'band shape: a scalar band'
   source:
     citation: Bao & Redish 2006 (PR l.241, restated l.2080–2120)
-    locator: unspecified
-    read_level: unspecified
+    locator: Table 2 (preprint p. 18), with Sec. V (p. 18), Table 1 (p. 13) and Fig. 6 (p. 19). Bao & Redish, arXiv physics/0207069
+      preprint (https://arxiv.org/abs/physics/0207069), read 25 Dec 2026. The journal pages (Phys. Rev. ST Phys. Educ. Res.
+      2, 010103) were not opened.
+    read_level: FULL
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     band_review_2026_12_03:
@@ -10826,14 +10843,27 @@ entries:
   wiki: {pending: ingest}
   estimand:
     population_age: introductory university physics (FCI)
-    unit: unspecified
+    unit: 'A class type (classes of one recitation format pooled): the class model density matrix, the average over students
+      of each student''s model-use matrix (Sec. IV, preprint pp. 14-15; Table 2, p. 18). 14 classes, half of each format; 778
+      students in all at the pre-test. Students per format and at the post-test are not printed (searched Sec. V and Table 2).'
     instrument: test (catalogue code T)
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'unspecified: not reported in the source (searched the whole preprint for ''reliab'', and Secs. IV-V): no reliability
+      coefficient, standard error or interval for the matrix elements. The method assumes a student cued into a model applies
+      it inappropriately with small probability, ''(<10%)'', to be checked by interviews (pp. 12-13).'
+    timing_lag: Pre-test and post-test around one course of instruction ('pre-post testing of 14 introductory mechanics classes',
+      Sec. V, p. 18). The course length and the test dates are not printed, and the word 'semester' does not occur (searched).
+    contrast: Traditional recitations (a teaching assistant solving problems at the board) after instruction, against the same
+      classes before it and against Tutorial recitations (p. 18). The contrast is the recitation format; whether the teacher
+      knew the misconception was not measured.
+    controls: None. Both formats had traditional lectures (three hours a week), weekly readings, textbook homework and
+      one hour a week of recitation;
+      the pre-test states of the two formats are 'nearly the same' (p. 18; Table 2). How classes were given a format is not
+      described; no randomisation is stated.
+    estimator: 'The first diagonal element of the traditional classes'' post-test density matrix: the class-average share of
+      the five answers that fit the expert model. Printed 0.46 (pre-test 0.27); primary eigenvalue 0.74, which the text calls
+      a mixed state (Table 2 and p. 19). No standard error or interval is printed.'
+    observed_or_latent: 'Observed: shares of answers on five multiple-choice items, each answer mapped to a model by Table 1
+      (p. 13). The mapping is the authors'' rule; no latent model is fitted.'
   harness:
     statistic: KPbT_weak_e (as KPbT_strong, the weak-misconception contrast, e)
     function: patterns.kp_term_pooled (from patterns.kp_term_end, patterns.py:1401-1416)
@@ -10881,8 +10911,10 @@ entries:
   type_basis: 'band shape: a scalar band'
   source:
     citation: Bao & Redish 2006 (PR l.241, restated l.2080–2120)
-    locator: unspecified
-    read_level: unspecified
+    locator: Table 2 (preprint p. 18), with Sec. V (p. 18), Table 1 (p. 13) and Fig. 6 (p. 19). Bao & Redish, arXiv physics/0207069
+      preprint (https://arxiv.org/abs/physics/0207069), read 25 Dec 2026. The journal pages (Phys. Rev. ST Phys. Educ. Res.
+      2, 010103) were not opened.
+    read_level: FULL
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     band_review_2026_12_03:
@@ -10893,14 +10925,27 @@ entries:
     pending: ingest
   estimand:
     population_age: introductory university physics (FCI)
-    unit: unspecified
+    unit: 'A class type (classes of one recitation format pooled): the class model density matrix, the average over students
+      of each student''s model-use matrix (Sec. IV, preprint pp. 14-15; Table 2, p. 18). 14 classes, half of each format; 778
+      students in all at the pre-test. Students per format and at the post-test are not printed (searched Sec. V and Table 2).'
     instrument: test (catalogue code T)
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'unspecified: not reported in the source (searched the whole preprint for ''reliab'', and Secs. IV-V): no reliability
+      coefficient, standard error or interval for the matrix elements. The method assumes a student cued into a model applies
+      it inappropriately with small probability, ''(<10%)'', to be checked by interviews (pp. 12-13).'
+    timing_lag: Pre-test and post-test around one course of instruction ('pre-post testing of 14 introductory mechanics classes',
+      Sec. V, p. 18). The course length and the test dates are not printed, and the word 'semester' does not occur (searched).
+    contrast: Traditional recitations (a teaching assistant solving problems at the board) after instruction, against the same
+      classes before it and against Tutorial recitations (p. 18). The contrast is the recitation format; whether the teacher
+      knew the misconception was not measured.
+    controls: None. Both formats had traditional lectures (three hours a week), weekly readings, textbook homework and
+      one hour a week of recitation;
+      the pre-test states of the two formats are 'nearly the same' (p. 18; Table 2). How classes were given a format is not
+      described; no randomisation is stated.
+    estimator: 'The second diagonal element of the traditional classes'' post-test density matrix: the class-average share of
+      the five answers that fit the naive model, a force always acting in the direction of motion (Table 2, p. 18, ''Traditional'',
+      ''Post''; Model 2 is defined on p. 12). No standard error or interval is printed.'
+    observed_or_latent: 'Observed: shares of answers on five multiple-choice items, each answer mapped to a model by Table 1
+      (p. 13). The mapping is the authors'' rule; no latent model is fitted.'
   harness:
     statistic: KPbT_weak_n (as KPbT_strong, the weak-misconception contrast, n)
     function: patterns.kp_term_pooled (from patterns.kp_term_end, patterns.py:1401-1416)
@@ -11992,8 +12037,15 @@ entries:
   type_basis: 'band shape: a scalar band'
   source:
     citation: Steinle & Stacey 2003, Fig. 3 (grades 4-6, density reconstructed)
-    locator: Fig. 3
-    read_level: unspecified
+    locator: Fig. 3 (p. 4-263) of Steinle, V., & Stacey, K. (2003). Grade-related trends in the prevalence and
+      persistence of
+      decimal misconceptions. Proceedings of PME 27, Vol. 4, pp. 259-266 (ERIC ED501133, read 25 Dec 2026). The figure is a
+      bar chart of the share of first tests coded A, L and S by grade; it prints no numbers, no density matrix and no eigenvalue.
+      The statistic (a ratio of eigenvalues) is Bao & Redish's (2006; preprint Table 2, p. 18). The band is KPc_ratio's
+      inverted, and the reviews record that band as reconstructed from this figure
+      (model/reviews/2026-12-04-band-review-existing-rows.md; D0086) without the steps, so it could not be recomputed
+      here. The two blind grades on the clause read Bao & Redish, not this figure.
+    read_level: FULL
     licence: unspecified
     catalogue: KPc_ratio's record (D0044)
   wiki:
@@ -12002,8 +12054,15 @@ entries:
     population_age: as KP-b
     unit: Ratio of the second-largest to the largest eigenvalue of the class model density matrix (dimensionless, 0 to 1).
     instrument: test (catalogue code T)
-    reliability: unspecified
-    timing_lag: unspecified
+    reliability: 'unspecified: not reported in the source (Steinle & Stacey 2003, all eight pages searched for ''reliab''):
+      no reliability of the Decimal Comparison Test''s codes. A code is given even with one answer off the expected pattern
+      (p. 4-261), and about 12% of tests coded A are not expert on the fuller test (p. 4-263). Bao & Redish 2006 report none
+      either (preprint searched).'
+    timing_lag: 'Steinle & Stacey: Fig. 3 uses each student''s first test only (3204 first tests over grades 4-10, more
+      than 250 a grade, taken between 1995 and 1999; the figure shows grades 4-6),
+      so it is a cross-section by grade and not a time after teaching; the time of year is not printed (pp. 4-260,
+      4-262, 4-263). Bao
+      & Redish: a post-test after one course, its length not printed (preprint p. 18).'
     contrast: None within the target.
     controls: None.
     estimator: Eigen-decomposition of the density; the inverse of KPc_ratio's ratio.

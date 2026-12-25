@@ -5521,22 +5521,38 @@ entries:
   type_basis: 'band shape: a scalar band'
   source:
     citation: Bastani et al. 2025 (PR l.85)
-    locator: unspecified
-    read_level: unspecified
+    locator: 'Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakci, O., & Mariman, R. (2025). Generative AI without guardrails
+      can harm learning: Evidence from high school mathematics. PNAS, 122(26), e2422633122. https://doi.org/10.1073/pnas.2422633122;
+      Table 1, column 2, row ''GPT base'', and Eq. 1. Main text at Europe PMC (PMC12232635), read 25 Dec 2026. Not opened: the
+      SI Appendix (the download failed). The published correction (PNAS 122(34), e2518204122; PMC12403119) changes one
+      author''s affiliation only.'
+    read_level: FULL
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
+    read_note: FULL is the main text only; the SI Appendix, which holds the grading details (A.5) and the session materials,
+      was not read
   wiki:
     pending: ingest
   estimand:
     population_age: Turkish high school, grades 9–11
-    unit: unspecified
+    unit: Difference in exam score between the GPT Base arm (a chat tutor that would give answers, with no safeguard
+      against it) and the control arm, on a grade normalised to 0-1,
+      per student per session; 2,848 student-session observations over all three arms, GPT Tutor included; classrooms
+      randomised (Table 1; Eq. 1).
     instrument: test (catalogue code T)
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'unspecified: the main text gives no agreement between graders and no test reliability; independent graders
+      used a teacher-designed rubric and were balanced across arms within each grade and session (Experimental design). The
+      SI Appendix (A.5, grading) could not be opened, so this is not established.'
+    timing_lag: 'The exam follows the assisted practice in the same 90-minute session: teacher review, assisted practice, then
+      a closed-book, closed-laptop exam. Four sessions in the Fall semester of 2023-2024; the estimate pools them. There is
+      no later test in the main text.'
+    contrast: GPT Base (a chat interface to GPT-4 during practice) against control (textbook and notes only), intention to treat.
+      Each exam problem matches a conceptually similar practice problem.
+    controls: Previous-year grade point average; session, grader, grade-level and teacher fixed effects; standard errors clustered
+      by classroom, the unit of randomisation; honours classrooms left out (Eq. 1 and the text after it).
+    estimator: Ordinary least squares coefficient on the GPT Base indicator, with its clustered standard error and the control
+      arm's mean and SD printed beside it (Table 1, column 2).
+    observed_or_latent: 'Observed: paper exam answers graded against a rubric.'
   harness:
     statistic: 'Z1_answer_test_unit under HARNESS_1104 (on by default since D0038; Z1_answer_test with it off): unit test
       on the practised components, answer arm minus control'
@@ -7405,7 +7421,11 @@ entries:
     population_age: elementary maths classrooms (Ocumpaugh et al. 2013); middle school (Baker et al. 2004)
     unit: share of 20-s observation windows coded gaming
     instrument: Obs (BROMP field observation)
-    reliability: 'unspecified: inter-rater kappa reported for the protocol, not for this share'
+    reliability: 'unspecified: Baker et al. (2004) say they ''cannot directly compute a traditional measure of'' inter-rater
+      reliability, because the two observers never watched the same student at once; from one practice class they give agreement
+      on the proportions of each behaviour, r = 0.99 for the class and r = 0.79 per student (author''s copy, fourth page, read
+      25 Dec 2026). Ocumpaugh et al. (2013) could not be opened in this pass; the earlier note for it: inter-rater kappa reported
+      for the protocol, not for this share.'
     timing_lag: within lessons
     contrast: none (a level)
     controls: none
@@ -7497,7 +7517,10 @@ entries:
     population_age: grade 4 (ages 9-10), 58 countries and 6 benchmarking entities
     unit: percent correct, second block minus first block of one booklet part, per 10 items
     instrument: T (TIMSS maths, MC and constructed response)
-    reliability: unspecified
+    reliability: 'unspecified: not reported in the source for the block-position difference: no reliability, standard error
+      or interval (Exhibit 10.7, p. 10.15; Appendix 10D gives one value per country). What the chapter does report is scoring
+      agreement: two scorers agreed exactly on 98 percent of about 200 double-scored constructed-response answers per item in
+      mathematics, on average across countries (p. 10.8; Appendix 10A). Chapter 10 (pp. 10.8, 10.14-10.15) and the first table of Appendix 10D re-read 25 Dec 2026 (https://timssandpirls.bc.edu/timss2019/methods/chapter-10.html).'
     timing_lag: within one sitting (two blocks, about 36 minutes)
     contrast: block position within a part, each block in both positions
     controls: block difficulty cancels by rotation
@@ -7667,7 +7690,10 @@ entries:
     population_age: US grades 3-8 (Chetty et al.); elementary grades (Jacob et al.)
     unit: next-year score difference / boost-year score difference, scores standardised within grade
     instrument: T (state tests)
-    reliability: unspecified
+    reliability: 'unspecified: Chetty et al. (2014) do not report the reliability of the test scores (author manuscript at Harvard
+      DASH, read 25 Dec 2026, searched for ''reliab''; Appendix Table 10 prints the coefficients 0.993 at t and 0.533 at
+      t+1, each with its standard error; their ratio is the .537 in the locator, this row''s unit). Jacob, Lefgren &
+      Sims could not be opened in this pass, so the field is not settled.'
     timing_lag: one school year
     contrast: teacher value-added boost
     controls: prior scores and demographics
