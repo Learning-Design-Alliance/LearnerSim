@@ -226,8 +226,8 @@
    "rung": "C0",
    "next_rung": "C1",
    "focus_score": 50,
-   "blockers": "C1: a falsification signature is not written. Carried to C3: FAIL_LEARN .5 sits at the lower edge of its sourced range (centre .9); the relative-rate form and the effort factor rest on analogues; the blend weight .5 and the log unit 1.6 are judgement",
-   "next_step": "write the falsification signature (a gain per opportunity outside the sourced .02-.12 log odds, or failed recalls learning more than successes, counts against the form); the blend weight per task type, the log curve's scale and FAIL_LEARN against its range are C3 matters"
+   "blockers": "C1: a draft specification (out/audit/c1-drafts-2026-12-25/response-and-within-task-learning.md, 25 Dec) had two independent reviews, both REVISE, and was revised; the revision is not yet reviewed. It holds signatures against the null and against an errorless rival it adds, and none against the process rival or the task-specific rule: the practice-arm ratio moves with RE_C as much as with FAIL_LEA…",
+   "next_step": "a second review of the revised draft specification, and a signature against the process rival and the task-specific rule, which it lacks (out/audit/c1-drafts-2026-12-25/response-and-within-task-learning.md; of the two starting points named here before, a gain per opportunity outside .02-.12 log odds separates the form from its null only, and failed recalls learning more than successes is what FAI…"
   },
   {
    "id": "mechanism-rung/cognitive-load",
@@ -340,8 +340,8 @@
    "rung": "C0",
    "next_rung": "C1",
    "focus_score": 15,
-   "blockers": "C1: a falsification signature is not written. Carried to C3: four terms rest on analogues (class incentive, daily noise, rapid-guess rule; the goal weights' sizes are judgement); the model's +.1 on performance-approach against a unique effect of about 0 (Putwain et al. 2018); five terms (value motive, conscientiousness, identity x difficulty, helplessness, stamina) name sources whose read level i…",
-   "next_step": "write the falsification signature (a lesson-level share of effort variance outside the sourced 17-41%, or rapid guesses above chance accuracy, counts against the form); read the five unspecified sources; a test of the engagement half-life against the sourced 3.5-9.5 weeks (the model's 8 is outside the 2016 value)"
+   "blockers": "C1: a draft specification (out/audit/c1-drafts-2026-12-25/effort-state.md, 25 Dec) had two independent reviews, both REVISE, and was revised; the revision is not yet reviewed. It holds signatures against the null, an episode-only and the ten-day state, no rapid rule and no stamina, at about the coded sizes; none against per-learner fatigue or the other recorded rivals; no data set known can deliv…",
+   "next_step": "a second review of the revised draft specification (out/audit/c1-drafts-2026-12-25/effort-state.md; the two starting points named here before, the lesson-level share of effort variance and rapid guesses above chance accuracy, are shown there not to separate the form from its null); read the five unspecified sources; a test of the engagement half-life against the sourced 3.5-9.5 weeks (the model's…"
   },
   {
    "id": "mechanism-rung/parental-help",
@@ -365,21 +365,21 @@
   {
    "id": "mechanism-rung/age-development",
    "kind": "mechanism-rung",
-   "title": "age-development: from C1 to C2",
+   "title": "age-development: from C2 to C3",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C2"
+    "rung:C3"
    ],
-   "template": "rung-c2-switch-closed-form.yml",
+   "template": "rung-c3-rival-test.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "age-development"
    },
-   "rung": "C1",
-   "next_rung": "C2",
+   "rung": "C2",
+   "next_rung": "C3",
    "focus_score": 0,
-   "blockers": "C2: capacity growth, the only part of this mechanism that acts in a release run, has no off state: .25 is written into World.capacity, so no setting gives the registry's null (no age dependence). The rest is ready: the hand-worked cases are done for every line of the equation (checks/test_age_rule.py); a run with NO_AGE_INPUT 1 equals, byte for byte, the code with the cycle cut out of age(), and…",
-   "next_step": "make the .25 in World.capacity a constant (byte-identical at .25) and compare a run at 0 with the code without the growth term; then restate the sizes of S1, S2 and S3 on the shipped base"
+   "blockers": "C3: 19 of 19 constants are judgement, and no target reads the mechanism (influence 0). C4: S1 needs surveys with a pubertal rating by school type, S2 self-concept at fixed standing across ages, S3 accuracy on overloaded items at matched knowledge across ages (out/audit/c1-drafts-2026-11-24/age-development.md); none registered. Their sizes need working out again on the shipped base: S2's slope is…",
+   "next_step": "restate the sizes of S1, S2 and S3 on the shipped base; then a source or a pre-stated fitting rule for CAP_GROWTH, the only constant of the mechanism that a release run reads (C3)"
   },
   {
    "id": "mechanism-rung/attendance",
@@ -436,26 +436,26 @@
    "next_rung": "C3",
    "focus_score": 0,
    "blockers": "C3: D1_G and D1_C0 have no stated fitting rule. C4: S1 needs the on-age harness and the confusion flag logged; S4 and S5 lean against the form on held data, weakly. C2 residual: the off state of the whole equation is ABL_CONFUSE 1 with IL_D2 0, two settings with no ablation of their own in clean_switches.py: a run with them equals, byte for byte, the code without confusion and without sequential…",
-   "next_step": "set r to 0 in new_cycle behind a switch, or say why it carries over; name the off state of the whole equation in clean_switches.py and mechanism_map.yaml; then (C3) a stated fitting rule for D1_G and D1_C0"
+   "next_step": "a stated fitting rule for D1_G and D1_C0 (C3); and a decision on switching D2_CYCLE_RESET on"
   },
   {
    "id": "mechanism-rung/discussion-persuasion",
    "kind": "mechanism-rung",
-   "title": "discussion-persuasion: from C1 to C2",
+   "title": "discussion-persuasion: from C2 to C3",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C2"
+    "rung:C3"
    ],
-   "template": "rung-c2-switch-closed-form.yml",
+   "template": "rung-c3-rival-test.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "discussion-persuasion"
    },
-   "rung": "C1",
-   "next_rung": "C2",
+   "rung": "C2",
+   "next_rung": "C3",
    "focus_score": 0,
-   "blockers": "C2: no off state. The null (discussion changes no answer and teaches nothing) cannot be reached by any setting: with SWITCH_K, ARG and CO_CONSTRUCT at 0 a pair that disagrees still ends on one answer at even odds, and the gain from a right answer taken uses constants shared with practice (G_PRACTICE, ROLE_GAIN_SOCIAL). The hand-worked cases are done for every line of the equation (checks/test_dis…",
-   "next_step": "a switch, off by default and byte-identical off, under which discuss_pairs and revise make their draws and return the first answers with nothing learned; compare a run with it with the code without discussion. Then register the stratified M1 and the Tudge 1986 M2; read Trouche et al. 2014 Exp. 4's rates (sizes 3.1 at school age)"
+   "blockers": "C3: 4 of 4 constants are judgement, and what a right answer taken adds has no constant of its own (it shares G_PRACTICE and ROLE_GAIN_SOCIAL with practice). C4: signatures 3.2 and 3.3 wait on an item-stratified M1 and the re-specified M2 (Tudge 1986) being registered. C2 residual: C2 is claimed for discussion as the harnesses run it; no school day and no evaluator design calls it. The off state i…",
+   "next_step": "register the stratified M1 and the Tudge 1986 M2; read Trouche et al. 2014 Exp. 4's rates (sizes 3.1 at school age); then a source or a pre-stated fitting rule for SWITCH_K, ARG, MIS_ARG and CO_CONSTRUCT (C3)"
   },
   {
    "id": "mechanism-rung/item-memory",
@@ -530,8 +530,8 @@
    "rung": "C0",
    "next_rung": "C1",
    "focus_score": 0,
-   "blockers": "C1 (stated reason it stays at C0, 24 Nov): its only target, P13_summer_loss, is the one its constants were tuned to, and no untuned registered target tests it (targets registry and the data atlas searched; SU5_true_r and SU1_sd_change_ratio are checks, not targets, and row 243 dials to them); disclosed, out/release/disclosures-draft.md section 34",
-   "next_step": "a held-out second-summer instrument (SU rows)"
+   "blockers": "C1: a draft specification (out/audit/c1-drafts-2026-12-25/summer-break.md, 25 Dec) had two independent reviews, both REVISE, and was revised; the revision is not yet reviewed. It holds a signature against no break and a uniform artefact, and none against summer use; the one source read for the spread of summer change does not tell the form from summer use. The reason stated on 24 Nov, kept: its o…",
+   "next_step": "a second review of the revised draft specification, and a signature against summer use, which it lacks (out/audit/c1-drafts-2026-12-25/summer-break.md); a held-out second-summer instrument (SU rows) is a matter for a later rung"
   },
   {
    "id": "mechanism-rung/task-class-rich-tasks",
@@ -5763,6 +5763,27 @@
    "drives": 0,
    "load_bearing": false,
    "used_as": "how many unautomated elements an assisted attempt takes off the load (attempt)",
+   "line": null,
+   "would_source": "Any published measure of it (its range is a judgement)"
+  },
+  {
+   "id": "unsourced-constant/CAP_GROWTH",
+   "kind": "unsourced-constant",
+   "title": "Source CAP_GROWTH (judgement)",
+   "labels": [
+    "kind:source",
+    "kind:unsourced-constant"
+   ],
+   "template": "add-source.yml",
+   "entry": {
+    "file": "model/constants.yaml",
+    "id": "CAP_GROWTH"
+   },
+   "role": "judgement",
+   "value": "0.25",
+   "drives": 0,
+   "load_bearing": false,
+   "used_as": "how much the number of elements a learner can hold grows in 180 school days (World.capacity: 3 + .8 b + CAP_GROWTH x (day + 360 cycle) / 180)",
    "line": null,
    "would_source": "Any published measure of it (its range is a judgement)"
   },

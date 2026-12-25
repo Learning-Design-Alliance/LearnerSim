@@ -5,8 +5,8 @@
 mechanisms:
   age-development:
   - fn: World
-    from: return 3.0 + 0.8 * self.b + 0.25 * (self.day + 360 * self.cycle) / 180
-    to: return 3.0 + 0.8 * self.b + 0.25 * (self.day + 360 * self.cycle) / 180
+    from: return 3.0 + 0.8 * self.b + CAP_GROWTH * (self.day + 360 * self.cycle) / 180
+    to: return 3.0 + 0.8 * self.b + CAP_GROWTH * (self.day + 360 * self.cycle) / 180
     was: 'world.py 805-806 at an earlier commit'
   - fn: puberty
     from: return 1 / (1 + np.exp(-(age(w) - w.onset) / P_WIDTH)) if w.adol else np.zeros(N_LEARNERS)
@@ -72,8 +72,8 @@ mechanisms:
     to: gain = (G_PRACTICE * rate(w, idx) * (1 / (1 + np.exp(-(1.5 + tau)))) * np.exp(-GAMMA_L * overload)
     was: 'world.py 1666-1666 at an earlier commit'
   - fn: World
-    from: return 3.0 + 0.8 * self.b + 0.25 * (self.day + 360 * self.cycle) / 180
-    to: return 3.0 + 0.8 * self.b + 0.25 * (self.day + 360 * self.cycle) / 180
+    from: return 3.0 + 0.8 * self.b + CAP_GROWTH * (self.day + 360 * self.cycle) / 180
+    to: return 3.0 + 0.8 * self.b + CAP_GROWTH * (self.day + 360 * self.cycle) / 180
     was: 'world.py 805-806 at an earlier commit'
   coupling:
   - fn: build

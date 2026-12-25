@@ -64,6 +64,12 @@ Discrimination's own arm (24 Dec 2026; world.py switch ABL_CONFUSE, default off 
                         (SIM_MAX 0) also sets the dissimilarity sequential attention reads (IL_D2) to 1; this one does not. A run
                         with it equals the code without confusion, the draw kept (checks/test_off_states.py).
 
+Two more off states (25 Dec 2026):
+  no_discussion         ABL_DISCUSS 1 (world.py switch, default off and byte-identical when off): discuss_pairs and revise make their
+                        draws and return the first answers; nothing is learned. The registry's null for discussion-persuasion. A run
+                        with it equals the code without discussion, the draws kept (checks/test_discussion_rule.py).
+  no_capacity_growth    CAP_GROWTH 0: capacity is 3 + .8 b at every age. A run with it equals the code without the growth term
+                        (checks/test_age_rule.py). The rest of age-development acts only once adolescence is started.
 Goals and belonging, with nothing of them left (25 Dec 2026; world.py switches ABL_GOALS_CUT and ABL_BELONGING_CUT, default off and
 byte-identical when off). no_goals and no_belonging above are unchanged, so results made with them stay explained; these are new arms:
   no_goal_reads         GOAL_SCALE_GB 0, ABL_GOALS_CUT 1: no_goals, and no goal decides who explains or enters engagement. Every friend
@@ -152,6 +158,12 @@ SWITCHES = {
                      "what": "confusion between neighbouring components off (ABL_CONFUSE 1: nobody mistakes an uncued question for a "
                              "neighbour's, in practice or in a test; the draw is still made, discrimination still kept, similarity "
                              "and so sequential attention's term untouched)"},
+    # 25 Dec 2026: discussion's null (no constant setting gives it) and capacity's growth, until then a literal
+    "no_discussion": {"mechanism": "discussion-persuasion", "set": {"ABL_DISCUSS": 1},
+                      "what": "discussion off (ABL_DISCUSS 1: pairs and a learner who meets a bare answer keep their first answers and "
+                              "learn nothing; the draws are still made)"},
+    "no_capacity_growth": {"mechanism": "age-development", "set": {"CAP_GROWTH": 0.0},
+                           "what": "capacity's growth with age off (CAP_GROWTH 0: capacity is 3 + .8 b at every age)"},
     # goals and belonging with nothing left (25 Dec 2026): the older arms keep a cohort mean and, for goals, a draw of their own
     "no_goal_reads": {"mechanism": "goals-behaviour", "set": {"GOAL_SCALE_GB": 0.0, "ABL_GOALS_CUT": 1},
                       "what": "goals' effects on behaviour, on who explains and on engagement off (GOAL_SCALE_GB 0, ABL_GOALS_CUT 1: "

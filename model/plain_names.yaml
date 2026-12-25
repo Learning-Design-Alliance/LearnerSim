@@ -1682,6 +1682,14 @@ entries:
     When on, doing the same kind of question several times in a row helps a learner see what those questions
     have in common, and do them better.
   code: attempt
+- id: D2_CYCLE_RESET
+  kind: switch
+  part: fluency
+  name: Repeats start again each stage
+  text: >-
+    When on, what a learner gained from doing the same kind of question in a row is cleared when the next stage of
+    school starts with new content. When off, it is kept. It counts only when older ages are simulated.
+  code: new_cycle
 - id: IMPASSE
   kind: constant
   part: fluency
@@ -5077,6 +5085,21 @@ entries:
   text: >-
     When on, no learner takes a question for one of a neighbouring kind, to see what mixing them up does.
   code: attempt
+- id: ABL_DISCUSS
+  kind: switch
+  part: check
+  name: "Test: discussion changes nothing"
+  text: >-
+    When on, learners who discuss a question keep their first answers and learn nothing from it, to see what discussion does.
+  code: discuss_pairs
+- id: CAP_GROWTH
+  kind: constant
+  part: age
+  name: Growth of capacity with age
+  text: >-
+    How much more a learner can hold in mind at once after each school year. Higher means older learners are
+    overloaded less by the same question. At 0 capacity does not change with age.
+  code: World
 - id: ABL_GOALS_CUT
   kind: switch
   part: check

@@ -89,11 +89,11 @@ NEXT_NOW = {   # id -> plain "to move up" text, for a process model whose level 
  "discrimination": "Settings fitted by a stated rule: how fast learners come to tell similar problems apart has no stated fitting rule.",
  "self-concept-comparison": "Settings fitted by a stated rule: the comparison between subjects was fitted to results that are now only reported, and no test-based result at age 10 is registered.",
  "task-class-rich-tasks": "Settings fitted by a stated rule: how much setting, task type and a wrong turn matter is still judgment.",
+ "age-development": "Settings fitted by a stated rule: all 19 of its settings are judgment, and no result it is compared with depends on it.",
+ "discussion-persuasion": "Settings fitted by a stated rule: all of its settings are judgment.",
  "option-elimination": "Settings fitted by a stated rule: it has no setting of its own, and the one finding it is judged on is not met.",
 }
 NOTE_NOW = {   # id -> a step taken since 1.2.0 that has not yet moved the level
- "age-development": "Every line of the rule now meets cases worked out by hand; the growth of working memory with age has no off switch yet.",
- "discussion-persuasion": "Every line of the rule now meets cases worked out by hand; no setting yet gives a discussion that changes nothing.",
 }
 LAYERS = ["Knowledge", "Beliefs and value", "State that day", "Traits, home and growth", "Action", "Observation",
           "Estimation", "Off by default"]

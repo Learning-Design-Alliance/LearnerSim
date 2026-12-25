@@ -284,6 +284,31 @@ ablations:
       keeps: 'the confusion draw (aligned), discrimination''s growth (w.discrim, unread), similarity as drawn, and with it
         sequential attention''s term (IL_D2, d2_r and d2_dissim), which is unchanged'
       anchors_at: world.py with the switch (checks/test_off_states.py)
+  no_discussion:
+    names:
+    - discussion-persuasion
+    boundary:
+      decision: 'no constant setting gives the null: at SWITCH_K, ARG and CO_CONSTRUCT 0 a pair that disagrees still ends on one
+        answer at even odds, and what a right answer taken teaches uses constants shared with practice (G_PRACTICE,
+        ROLE_GAIN_SOCIAL). This arm is a switch.'
+      code_path: 'discuss_pairs and revise return the first answers after their draws; _discussion_learning returns at once
+        (ABL_DISCUSS 1)'
+      removes: 'every change of answer in discussion (taking a partner''s or a bare answer, the joint right answer) and what
+        follows from one: the gain in the component and the weakening or passing on of a misconception'
+      keeps: 'the three draws (one in revise, two in discuss_pairs), so the main stream stays aligned; first answers and
+        confidence (answer_short), which are not discussion''s'
+      anchors_at: world.py with the switch (checks/test_discussion_rule.py OFF RUN)
+  no_capacity_growth:
+    names:
+    - age-development
+    boundary:
+      decision: 'capacity''s growth is the only part of age-development that acts in a release run; the rest acts only once
+        adolescence is started (w.adol), which no release run does.'
+      code_path: 'World.capacity at CAP_GROWTH 0: 3 + .8 b at every age'
+      removes: 'the growth of capacity with school days and cycles'
+      keeps: 'the base 3 and the individual differences .8 b (cognitive-load''s); age() and its other readers (NO_AGE_INPUT);
+        the cycle machinery (new_cycle, CARRY, to_middle_school); adolescence where a run starts it'
+      anchors_at: world.py at CAP_GROWTH 0 (checks/test_age_rule.py OFF RUN)
   no_goal_reads:
     names:
     - goals-behaviour
@@ -3364,6 +3389,20 @@ constants:
     read_in:
     - attempt
     - test_score
+  ABL_DISCUSS:
+    owner: discussion-persuasion
+    reason: 'ablation switch (25 Dec 2026); default off, byte-identical when off (checks/test_discussion_rule.py): discussion
+      changes no answer and teaches nothing; its draws are still made'
+    read_in:
+    - _discussion_learning
+    - discuss_pairs
+    - revise
+  CAP_GROWTH:
+    owner: age-development
+    reason: 'capacity''s growth in 180 school days, until 25 Dec 2026 the literal .25 in World.capacity (byte-identical at .25;
+      checks/test_age_rule.py)'
+    read_in:
+    - World.capacity
   ABL_GOALS_CUT:
     owner: goals-behaviour
     reason: 'ablation switch (25 Dec 2026); default off, byte-identical when off (checks/test_off_states.py): no goal decides
@@ -4487,6 +4526,13 @@ constants:
     read_in:
     - d2_eta
     - d2_eta_grid
+  D2_CYCLE_RESET:
+    owner: discrimination
+    reason: 'switch (25 Dec 2026), default off and byte-identical when off (checks/test_age_rule.py): 1 sets sequential
+      attention''s commonality (w.d2_r) to 0 at a new cycle, as discrimination already is; off, it carries over to the new
+      curriculum''s components'
+    read_in:
+    - new_cycle
   COND_LEVEL:
     owner: carry-over
     reason: 'D0036 (off): the learning-conditions level and its carried record (carry-over''s card)'

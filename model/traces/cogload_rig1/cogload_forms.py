@@ -279,7 +279,7 @@ def rig0():
     n = 200_000
     z = rng.normal(size=n)
     f = 1 / (1 + np.exp(-(-0.3 + 1.6 * z[:, None] + 0.4 * rng.normal(size=(n, 2)))))
-    c = 3.0 + 0.8 * rng.normal(size=n) + 0.25 * 270 / 180
+    c = 3.0 + 0.8 * rng.normal(size=n) + W.CAP_GROWTH * 270 / 180
     x = rng.choice(3, size=n, p=W.EXT_PROBS)
     th = W.auto_at(W.ROLE_AUTO_LOAD)
     auto = f > th

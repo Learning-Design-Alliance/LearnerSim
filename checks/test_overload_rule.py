@@ -310,9 +310,9 @@ def test_halved():
 # ------------------------------------------------------------------------------------------------------ planted faults
 FAULTS = {  # name: (function, text, replacement); the text must be found once
     "room falls with b": ("capacity", "return 3.0 + 0.8 * self.b", "return 3.0 - 0.8 * self.b"),
-    "room does not grow": ("capacity", "return 3.0 + 0.8 * self.b + 0.25 *", "return 3.0 + 0.8 * self.b + 0.0 *"),
-    "a year of 180 days": ("capacity", "return 3.0 + 0.8 * self.b + 0.25 * (self.day + 360",
-                           "return 3.0 + 0.8 * self.b + 0.25 * (self.day + 180"),
+    "room does not grow": ("capacity", "return 3.0 + 0.8 * self.b + CAP_GROWTH *", "return 3.0 + 0.8 * self.b + 0.0 *"),
+    "a year of 180 days": ("capacity", "return 3.0 + 0.8 * self.b + CAP_GROWTH * (self.day + 360",
+                           "return 3.0 + 0.8 * self.b + CAP_GROWTH * (self.day + 180"),
     "elements grow with the share, short": ("elements", "np.maximum(0, 1 - frac))\n    route", "frac)\n    route"),
     "elements grow with the share, task": ("elements", "np.maximum(0, 1 - frac)).sum(1)", "frac).sum(1)"),
     "automated components still pose elements": ("elements", "np.where(auto, 0, 1 + E_INNER * np.maximum(0, 1 - frac)).sum(1)",

@@ -5,6 +5,11 @@ K-8 track and a middle-school track (PREREGISTRATION.md, v7b; review K5).
     python3 adolescence.py --seed 0
 
 Writes out/adolescence-v7b-seed<seed>.json.
+
+The run sets world.V8_ADOL = 1 (start()). The release settings have the value stack on (V8E2, V8F), and world.py refuses
+that stack once adolescence is started unless V8_ADOL is 1, because teacher support would be counted twice (world.py,
+the comment above V8_ADOL). With the stack off, as in v7b's own base, V8_ADOL changes nothing. The five checks were
+registered against v7b's base: on the release settings this is a run of the script, not that registered reading.
 """
 from __future__ import annotations
 
@@ -41,13 +46,20 @@ def run_cycle(w, grade0, snaps):
     snaps.append(snapshot(w, grade0 + 1, 7200 + grade0 + 1))
 
 
+def start(seed):
+    """The cohort, built, with adolescence started and the value stack in adolescence mode (V8_ADOL 1: support counted once)."""
+    W.V8_ADOL = 1
+    w = W.build(seed)
+    W.start_adolescence(w, seed)
+    return w
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
     t0 = time.time()
-    w = W.build(args.seed)
-    W.start_adolescence(w, args.seed)
+    w = start(args.seed)
     snaps = []
     run_cycle(w, 3, snaps)          # grades 3-4
     W.new_cycle(w)
@@ -96,7 +108,7 @@ def main():
         "AD5": abs(r["AD5_r"]) <= 0.10,
     }
     verdict = f"V7B: {sum(checks.values())} OF 5" + (" | failed: " + ", ".join(c for c, v in checks.items() if not v) if not all(checks.values()) else "")
-    out = {"version": VERSION, "seed": args.seed, "seconds": round(time.time() - t0), "verdict": verdict, "checks": checks, "stats": r}
+    out = {"version": VERSION, "seed": args.seed, "V8_ADOL": W.V8_ADOL, "seconds": round(time.time() - t0), "verdict": verdict, "checks": checks, "stats": r}
     Path(__file__).with_name("out").joinpath(f"adolescence-{VERSION}-seed{args.seed}.json").write_text(json.dumps(out, indent=1, default=float))
     print(verdict)
     for key, v in r.items():
