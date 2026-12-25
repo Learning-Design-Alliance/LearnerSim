@@ -6736,7 +6736,7 @@ mechanisms:
           taught subjects, gap = max(0, AUT_NEED0 + AUT_P P - the class''s offer), value -= FIT_V gap, mastery goal -=
           FIT_G gap, value += TV_W support (1 + LOW_W max(0, -z_class)); then, in every subject, value += FRIEND_V
           peer weight (friends'' mean value - value); own standing in self-concept += OPT0 - OPT_SLOPE (age - 8.5).
-          new_cycle: theta = theta_start exp(CARRY z(attainment in taught components)). to_middle_school: classes by
+          A new cycle: theta = theta_start exp(CARRY z(attainment in taught components)). Middle school: classes by
           level plus noise, warmth ~ N(-WARM_DROP, .5), offer AUT_MS, climate moved by CLIM_SHIFT (world.py 805-806,
           2156-2157)'
       sources:
