@@ -150,8 +150,8 @@
    "rung": "C2",
    "next_rung": "C3",
    "focus_score": 264,
-   "blockers": "C3: M4N_isolates (diagnostic, off-age) reads .144 against [.02, .10] (checks/reference/release-base-n500-seed0.json); no file here establishes the cause. C4: no help-nomination dataset is held or open (every network signature rests on published tables at ages 11-14), no corpus logs who explains. C2 residual: build and make_friends measure level differently; HELP_PROP, WHO_KNOWS and the EXPLAIN ri…",
-   "next_step": "establish why M4N_isolates is high (asking since D0064 against the count threshold M4_C is the first suspect), with the runs kept; then narrow the M4 band to the mean's uncertainty"
+   "blockers": "C3: M4N_isolates (diagnostic, off-age) reads .144 against [.02, .10] (checks/reference/release-base-n500-seed0.json); the cause is that D0064 lowered peer requests (experiments/isolates-cause/README.md: .161 on the release, .031 with its constants put back, 12 seeds of the fast world): ATT_ETA0 raises judged success, so learners ask less, and ASK_DT brings back only part. C4: no help-nomination d…",
+   "next_step": "a registered study that brings peer requests back without undoing D0064's practice accuracy: a larger ASK_DT, or a judged chance of success that leaves ATT_ETA0 out, with practice accuracy and the help-seeking targets read; then narrow the M4 band to the mean's uncertainty"
   },
   {
    "id": "mechanism-rung/coupling",

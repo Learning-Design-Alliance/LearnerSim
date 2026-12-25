@@ -1,0 +1,369 @@
+{
+ "checks": 71,
+ "failed": [],
+ "floors": {
+  "floor 1 (decomposition, thresholds, planted faults)": [
+   {
+    "check": "decomposition at 7 equals the hand counts",
+    "ok": true,
+    "detail": "{'isolates': 1494, 'A': 1490, 'B': 2, 'B1': 1, 'B2': 1, 'C': 2, 'C1': 1, 'C2': 1, 'other': 0, 'isolates_asked_by_a_friend': 2}"
+   },
+   {
+    "check": "threshold 4: 17 of 25 isolates in the built class, here and in patterns.m4_nominations",
+    "ok": true,
+    "detail": "here 0.9946666666666667 patterns 0.9946666666666667"
+   },
+   {
+    "check": "threshold 6: 17 of 25 isolates in the built class, here and in patterns.m4_nominations",
+    "ok": true,
+    "detail": "here 0.9946666666666667 patterns 0.9946666666666667"
+   },
+   {
+    "check": "threshold 7: 19 of 25 isolates in the built class, here and in patterns.m4_nominations",
+    "ok": true,
+    "detail": "here 0.996 patterns 0.996"
+   },
+   {
+    "check": "threshold 8: 23 of 25 isolates in the built class, here and in patterns.m4_nominations",
+    "ok": true,
+    "detail": "here 0.9986666666666667 patterns 0.9986666666666667"
+   },
+   {
+    "check": "threshold 10: 25 of 25 isolates in the built class, here and in patterns.m4_nominations",
+    "ok": true,
+    "detail": "here 1.0 patterns 1.0"
+   },
+   {
+    "check": "mean named at 7 is 3 names over all learners",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "the sweep starts at threshold 2",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "planted fault 'strict' gives a wrong isolates",
+    "ok": true,
+    "detail": "1498 against 1494"
+   },
+   {
+    "check": "planted fault 'out_only' gives a wrong isolates",
+    "ok": true,
+    "detail": "1497 against 1494"
+   },
+   {
+    "check": "planted fault 'swap' gives a wrong C1",
+    "ok": true,
+    "detail": "2 against 1"
+   },
+   {
+    "check": "planted fault 'no_friend_gate' gives a wrong A",
+    "ok": true,
+    "detail": "0 against 1490"
+   }
+  ],
+  "floor 2 (refit)": [
+   {
+    "check": "mean named at thresholds 2-12 equals the hand values",
+    "ok": true,
+    "detail": "[1.0, 0.8, 0.8, 0.6, 0.6, 0.4, 0.4, 0.2, 0.2, 0.0, 0.0]"
+   },
+   {
+    "check": "isolate share at thresholds 2-12 is one minus it",
+    "ok": true,
+    "detail": "[0.0, 0.2, 0.2, 0.4, 0.4, 0.6, 0.6, 0.8, 0.8, 1.0, 1.0]"
+   },
+   {
+    "check": "refit to a mean of .5 gives an isolate share of .5 at threshold 6.5",
+    "ok": true,
+    "detail": "0.5 6.5 ok"
+   },
+   {
+    "check": "a target above the reachable mean is flagged unreachable",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "a real threshold reads between whole ones (2.5 -> .1)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "a real threshold under 2 is held at 2",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "refit to a mean of .7 gives an isolate share of .3 at threshold 4.5",
+    "ok": true,
+    "detail": "0.30000000000000004 4.5 ok"
+   }
+  ],
+  "floor 3 (verdict rules)": [
+   {
+    "check": "release above the band is read as reproduced",
+    "ok": true,
+    "detail": "None"
+   },
+   {
+    "check": "release at the band's edge is not reproduced",
+    "ok": true,
+    "detail": "NOT REPRODUCED: M4N_isolates is not above its band on these seeds"
+   },
+   {
+    "check": "Q1 plant: the reversal clears the excess",
+    "ok": true,
+    "detail": "Q1 D0064 ACCOUNTS FOR THE EXCESS: reverted whole, M4N_isolates is at or below .10"
+   },
+   {
+    "check": "Q1 plant: three quarters of the excess",
+    "ok": true,
+    "detail": "Q1 D0064 ACCOUNTS FOR MOST OF THE EXCESS; NOT SHOWN TO CLEAR IT"
+   },
+   {
+    "check": "Q1 plant: the mean is under .10 and its interval is not",
+    "ok": true,
+    "detail": "Q1 D0064 ACCOUNTS FOR MOST OF THE EXCESS; NOT SHOWN TO CLEAR IT"
+   },
+   {
+    "check": "Q1 plant: no effect",
+    "ok": true,
+    "detail": "Q1 D0064 DOES NOT ACCOUNT FOR MOST OF THE EXCESS"
+   },
+   {
+    "check": "Q1 plant: the reversal raises isolates (an unsigned rule would call it an effect)",
+    "ok": true,
+    "detail": "Q1 D0064 DOES NOT ACCOUNT FOR MOST OF THE EXCESS"
+   },
+   {
+    "check": "Q1 plant: exactly half the excess",
+    "ok": true,
+    "detail": "Q1 NOT SETTLED: D0064's share of the excess"
+   },
+   {
+    "check": "Q2 is not asked when Q1 does not account",
+    "ok": true,
+    "detail": "['Q2 NOT ASKED: D0064 does not account for most of the excess']"
+   },
+   {
+    "check": "Q2 plant: one carries it, one raises, one at exactly half, one flat: a verdict each",
+    "ok": true,
+    "detail": "[\"Q2 ATT_ETA0 UNDOES MOST OF D0064'S EFFECT ALONE\", 'Q2 ASK_DT DOES NOT UNDO HALF OF IT ALONE; RAISES ISOLATES', 'Q2 G_LESSON NOT SETTLED', 'Q2 G_PRACTICE+G9_M1_S1 DOES NOT UNDO HALF OF IT ALONE']"
+   },
+   {
+    "check": "Q2 plant: two constants each carry more than half",
+    "ok": true,
+    "detail": "[\"Q2 ATT_ETA0 UNDOES MOST OF D0064'S EFFECT ALONE\", \"Q2 G_LESSON UNDOES MOST OF D0064'S EFFECT ALONE\"]"
+   },
+   {
+    "check": "Q3 plant: in band at the source's mean named",
+    "ok": true,
+    "detail": "(None, \"Q3 VOLUME ONLY: at the source's mean named the isolate share is at or below .10 (expected; does not show the measure is at fault)\")"
+   },
+   {
+    "check": "Q3 plant: above band at the source's mean named",
+    "ok": true,
+    "detail": "(None, \"Q3 SHAPE TOO: above .10 even at the source's mean named\")"
+   },
+   {
+    "check": "Q3 plant: straddles the edge",
+    "ok": true,
+    "detail": "(None, \"Q3 NOT SETTLED: the isolate share at the source's mean named\")"
+   },
+   {
+    "check": "Q3 plant: mean named inside 2.0-3.0 is a note beside J's verdict, not SHAPE TOO",
+    "ok": true,
+    "detail": "(\"Q3 ON CALIBRATION: the count rule names the source's number on the release\", \"Q3 VOLUME ONLY: at the source's mean named the isolate share is at or below .10 (expected; does not show the measure is at fault)\")"
+   },
+   {
+    "check": "Q3 plant: on calibration and above band",
+    "ok": true,
+    "detail": "(\"Q3 ON CALIBRATION: the count rule names the source's number on the release\", \"Q3 SHAPE TOO: above .10 even at the source's mean named\")"
+   },
+   {
+    "check": "Q3 plant: unreachable on half the seeds",
+    "ok": true,
+    "detail": "(None, 'Q3 UNREACHABLE: no threshold from 2 up names 2.47 on the release')"
+   },
+   {
+    "check": "requests plant: fewer on the release",
+    "ok": true,
+    "detail": "REQUESTS FELL UNDER D0064"
+   },
+   {
+    "check": "requests plant: the same",
+    "ok": true,
+    "detail": "REQUESTS NOT SHOWN TO FALL UNDER D0064"
+   },
+   {
+    "check": "requests plant: more on the release (an unsigned rule would call it a fall)",
+    "ok": true,
+    "detail": "REQUESTS NOT SHOWN TO FALL UNDER D0064"
+   },
+   {
+    "check": "reverted base plant: names 2.4",
+    "ok": true,
+    "detail": "REVERTED BASE ON CALIBRATION"
+   },
+   {
+    "check": "reverted base plant: names 1.6",
+    "ok": true,
+    "detail": "REVERTED BASE OFF CALIBRATION"
+   },
+   {
+    "check": "reverted base plant: names 3.4",
+    "ok": true,
+    "detail": "REVERTED BASE OFF CALIBRATION"
+   },
+   {
+    "check": "D plant: most asked a friend",
+    "ok": true,
+    "detail": "D MOST ISOLATES: C asked a friend, under the threshold"
+   },
+   {
+    "check": "D plant: most friendless",
+    "ok": true,
+    "detail": "D MOST ISOLATES: A friendless"
+   },
+   {
+    "check": "D plant: most made no peer request",
+    "ok": true,
+    "detail": "D MOST ISOLATES: B have friends, no peer request"
+   },
+   {
+    "check": "D plant: pooled half but only 6 of 12 seeds",
+    "ok": true,
+    "detail": "D NO CATEGORY HOLDS HALF"
+   },
+   {
+    "check": "D plant: thirds",
+    "ok": true,
+    "detail": "D NO CATEGORY HOLDS HALF"
+   },
+   {
+    "check": "D plant: too few",
+    "ok": true,
+    "detail": "UNANSWERABLE: too few isolates to decompose"
+   },
+   {
+    "check": "WHO plant: into the band",
+    "ok": true,
+    "detail": "WHO_KNOWS tie BRINGS M4N_isolates INTO ITS BAND"
+   },
+   {
+    "check": "WHO plant: above",
+    "ok": true,
+    "detail": "WHO_KNOWS tie LEAVES IT ABOVE"
+   },
+   {
+    "check": "WHO plant: below",
+    "ok": true,
+    "detail": "WHO_KNOWS ask TAKES IT BELOW"
+   },
+   {
+    "check": "WHO plant: straddles",
+    "ok": true,
+    "detail": "WHO_KNOWS ask NOT SETTLED"
+   },
+   {
+    "check": "final plant: accounts, requests fell, reverted base on calibration",
+    "ok": true,
+    "detail": "THE ASKING RULE: D0064 lowered peer requests, and with it reverted the threshold names the source's number"
+   },
+   {
+    "check": "final plant: most, requests fell, on calibration",
+    "ok": true,
+    "detail": "THE ASKING RULE: D0064 lowered peer requests, and with it reverted the threshold names the source's number"
+   },
+   {
+    "check": "final plant: accounts, fell, on calibration, J above band (J does not enter)",
+    "ok": true,
+    "detail": "THE ASKING RULE: D0064 lowered peer requests, and with it reverted the threshold names the source's number"
+   },
+   {
+    "check": "final plant: accounts, fell, on calibration, J unreachable (J does not enter)",
+    "ok": true,
+    "detail": "THE ASKING RULE: D0064 lowered peer requests, and with it reverted the threshold names the source's number"
+   },
+   {
+    "check": "final plant: accounts, requests fell, reverted base off calibration",
+    "ok": true,
+    "detail": "BOTH: D0064 lowered peer requests, and the threshold misses the source's number even with it reverted"
+   },
+   {
+    "check": "final plant: accounts, requests not shown to fall",
+    "ok": true,
+    "detail": "NOT SETTLED: the reversal clears the excess but requests are not shown to fall"
+   },
+   {
+    "check": "final plant: accounts, requests not shown to fall, off calibration",
+    "ok": true,
+    "detail": "NOT SETTLED: the reversal clears the excess but requests are not shown to fall"
+   },
+   {
+    "check": "final plant: does not, volume only",
+    "ok": true,
+    "detail": "THRESHOLD OFF FOR TODAY'S VOLUME, NOT THROUGH D0064"
+   },
+   {
+    "check": "final plant: does not, shape too",
+    "ok": true,
+    "detail": "NEITHER: the shape of the help network"
+   },
+   {
+    "check": "final plant: does not, unreachable (not read as SHAPE TOO)",
+    "ok": true,
+    "detail": "NOT SETTLED"
+   },
+   {
+    "check": "final plant: does not, J open",
+    "ok": true,
+    "detail": "NOT SETTLED"
+   },
+   {
+    "check": "final plant: Q1 open",
+    "ok": true,
+    "detail": "NOT SETTLED"
+   }
+  ],
+  "floor 4 (held-out refusal)": [
+   {
+    "check": "the clean record passes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "check": "no pair count and no threshold 1 in the clean record",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "planted: a pair count is refused",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "planted: the same count under the patterns key is refused",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "planted: a held-out key nested in the fast targets is refused",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "planted: a sweep that starts at threshold 1 is refused",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "threshold 1 cannot be read",
+    "ok": true,
+    "detail": ""
+   }
+  ]
+ }
+}

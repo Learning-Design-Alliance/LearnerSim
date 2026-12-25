@@ -83,7 +83,7 @@ NEXT_NOW = {   # id -> plain "to move up" text, for a process model whose level 
  "known-state": "Settings fitted by a stated rule: first a decision on whether knowing a skill should be read against a limit that moves when linked skills improve.",
  "attribution-persistence": "Settings fitted by a stated rule: how fast helplessness grows and fades has no source for its size.",
  "cognitive-load": "Settings fitted by a stated rule: the cost of overload has no source for its size, and one route a chunked task takes is still to be ruled a defect or a choice.",
- "peer-help-networks": "Settings fitted by a stated rule: too many learners end up isolated on one check run, and the cause is not yet established.",
+ "peer-help-networks": "Settings fitted by a stated rule: too many learners end up isolated because they ask classmates too rarely, and the rule for asking needs a fix.",
  "goals-behaviour": "Settings fitted by a stated rule: how strongly goals act was fitted to one result, and that result needs a correction for age.",
  "belonging-identity": "Settings fitted by a stated rule: how much teachers, classmates and results each move belonging has no source for its size.",
  "discrimination": "Settings fitted by a stated rule: how fast learners come to tell similar problems apart has no stated fitting rule.",
