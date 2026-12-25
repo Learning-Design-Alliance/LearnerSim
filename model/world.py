@@ -1122,6 +1122,18 @@ SLIP, KN_K = 0.05, 12.0  # v7d
 #   2: k_tilde x (the other learners' summed L / their summed k_tilde), per skill. The reference follows the cohort's mean L
 #      as it grows and through the summer, so the known state moves least (.16 for .14, the same read; .20 for .13 at day
 #      360); a learner's own other skills still cannot move it. But it reads the other learners in the world (two at least), and practice given to all moves it for all.
+#   3: k_tilde x c[k](grade-time): knowing read against what is usual for the grade. c is a stored norm for each skill, how far
+#      a usual learner's limit stands above the own limit at that point of the two-grade cycle:
+#          c[k] = NORM_START[k] + NORM_RISE[k] x school day - NORM_SUMMER[k] x (1 once the state has been through the summer)
+#      (known_norm). Nothing in the world moves it: not the learner's other skills (as 1 and 2), and not anybody's practice
+#      (2 reads the live cohort, so practice given to half a cohort moved the other half's reference by 8 to 9% and their
+#      scores by -.025; experiments/known-reference/exploratory-why-kr2.md). The three vectors are FITTED to the release
+#      cohort's path, summed L over summed k_tilde, by the rule of experiments/fixed-reference/preregistration.md section 2
+#      (fit_norm.py: 1,500 learners, seeds 14, 15, 17, 18, least squares for each skill on the day and a summer step; mean
+#      absolute gap 0.5%, largest 4.9%, at unit boundaries). The step reads w.decay_cal, so a sitting at the start of day 180
+#      reads the norm before the summer; the day and the step restart with new_cycle, so every cycle reads the same norm. The
+#      norm is the release base's: under a setting that changes growth it no longer follows the cohort (fit_norm.py gap; above
+#      2% refit). Without growth coupling the limit is k_tilde and the norm would be wrong: 3 is refused there (use 1).
 # Set aside: L as it was at build (within 10% of 1, and one more stored array); the limit with every skill at its limit,
 # (I - M)^-1 k_tilde (3 to 7 times k_tilde: nothing would count as known); one reference for all learners (knowing would
 # then follow ability, where the release reads a share of the learner's own limit).
@@ -1134,6 +1146,25 @@ SLIP, KN_K = 0.05, 12.0  # v7d
 # degree of learning. Reasons: knowledge tracing gives each skill a known state of its own (the v7d convention; Corbett &
 # Anderson 1995), and near transfer in the registry's K55 sources is zero or positive, not negative.
 KNOWN_REF = 0
+# KNOWN_REF 3's norm, one value a skill (subject by subject, q0 to q7): read only under KNOWN_REF 3.
+NORM_START = (1.09556, 1.11952, 1.13229, 1.13682, 1.13751, 1.14549, 1.14918, 1.14256,
+              1.10039, 1.13064, 1.14557, 1.09764, 1.09906, 1.10586, 1.13284, 1.1261,
+              1.1018, 1.12618, 1.13833, 1.14312, 1.14363, 1.15226, 1.15515, 1.14873,
+              1.111, 1.14333, 1.15994, 1.09829, 1.09941, 1.10751, 1.13183, 1.12613,
+              1.086, 1.08581, 1.08561, 1.08572, 1.08582, 1.08539, 1.08579, 1.08573,
+              1.0859, 1.08545, 1.08583, 1.08596, 1.08609, 1.08539, 1.08519, 1.08582)
+NORM_RISE = (0.00159569, 0.0014941, 0.00153157, 0.00159272, 0.00166804, 0.00157959, 0.00153692, 0.0016001,
+             0.00207376, 0.00195538, 0.00199297, 0.00144079, 0.00150915, 0.00142078, 0.00172602, 0.00179613,
+             0.0016721, 0.00157101, 0.00159929, 0.00166185, 0.00173238, 0.00164344, 0.00161011, 0.00167295,
+             0.00224186, 0.00210473, 0.00215432, 0.00143944, 0.00150629, 0.00142844, 0.00171228, 0.00178578,
+             0.000504382, 0.000503201, 0.000502195, 0.000502797, 0.000503334, 0.000500955, 0.000503179, 0.000502884,
+             0.000503715, 0.00050123, 0.000503368, 0.000504104, 0.000504777, 0.000500866, 0.000499827, 0.000503233)
+NORM_SUMMER = (0.0414584, 0.0314484, 0.0398064, 0.0637468, 0.0849881, 0.056323, 0.0412274, 0.0429201,
+               0.049648, 0.0377887, 0.047831, 0.0510434, 0.0718425, 0.0445038, 0.0393022, 0.0410606,
+               0.0475331, 0.0375527, 0.0462461, 0.0695113, 0.0900234, 0.0619301, 0.0473261, 0.0489262,
+               0.0568313, 0.0432441, 0.0547094, 0.0514532, 0.0721744, 0.0451352, 0.0393372, 0.0409443,
+               0.00829824, 0.00827732, 0.00826213, 0.00827249, 0.00828019, 0.00824266, 0.00827745, 0.00827368,
+               0.00828446, 0.00824613, 0.00828037, 0.00829219, 0.00830239, 0.00823946, 0.00822442, 0.00827669)
 # ATT_ETA0 (practice observation intercept, D0064; 0.0 = the base before D0064): a constant added to attempt()'s
 # response logit, i.e. every item's difficulty as attempt() sees it shifted by -ATT_ETA0 (1PL). test_score's checks do
 # not read it. Release base: fitted jointly with C4_ETA0, ASK_DT and the learning rates (D0064).
@@ -2617,10 +2648,19 @@ def _others_sum(x):
     return np.concatenate([zero, np.cumsum(x, 0)[:-1]]) + np.concatenate([np.cumsum(x[::-1], 0)[::-1][1:], zero])
 
 
+def known_norm(w):
+    """KNOWN_REF 3's norm, one value a skill: how far a usual learner's limit stands above the own limit on this school day of
+    the cycle, less the summer's step once this world's state has been taken through the break (decay_to has reached the
+    first day after it). It reads the day and that clock only: no learner's level, limit or practice."""
+    after = w.decay_cal >= calendar(SUMMER_AT)
+    return np.array(NORM_START) + np.array(NORM_RISE) * w.day - np.array(NORM_SUMMER) * after
+
+
 def known_ref(w, L):
     """What a skill's level is divided by wherever the question is how well the learner knows it (KNOWN_REF). L is
     limit(), never a reference this function returned. 0: L itself, the same array. 1: the learner's own limit k_tilde.
-    2: k_tilde times, per skill, the other learners' summed L over their summed k_tilde. A gain's room to grow
+    2: k_tilde times, per skill, the other learners' summed L over their summed k_tilde. 3: k_tilde times the stored norm
+    for the skill at this point of the cycle (known_norm), which reads nothing a learner does. A gain's room to grow
     (1 - theta / L) does not call this: it keeps L."""
     if not KNOWN_REF:
         return L
@@ -2630,7 +2670,11 @@ def known_ref(w, L):
         if len(L) < 2:
             raise ValueError("KNOWN_REF 2 reads the other learners: it needs at least two")
         return w.k_tilde * (_others_sum(L) / _others_sum(w.k_tilde))
-    raise ValueError(f"KNOWN_REF {KNOWN_REF!r}: 0, 1 or 2")
+    if KNOWN_REF == 3:
+        if ABL_GROWTH_COUP:
+            raise ValueError("KNOWN_REF 3 reads a norm fitted with growth coupling on; without it the limit is k_tilde: use 1")
+        return w.k_tilde * known_norm(w)
+    raise ValueError(f"KNOWN_REF {KNOWN_REF!r}: 0, 1, 2 or 3")
 
 
 def frag_share(frac):
