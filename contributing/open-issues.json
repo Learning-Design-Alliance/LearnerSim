@@ -378,8 +378,8 @@
    "rung": "C1",
    "next_rung": "C2",
    "focus_score": 0,
-   "blockers": "C2: no checks.py closed-form case for capacity, puberty() or the weekly fit term. C3: 18 of 18 constants judgement, no target reads the mechanism (influence 0). C4: S1 needs surveys with a pubertal rating by school type, S2 self-concept at fixed standing across ages, S3 accuracy on overloaded items at matched knowledge across ages (out/audit/c1-drafts-2026-11-24/age-development.md); none register…",
-   "next_step": "a checks.py closed-form case for capacity (3 + .8 b + .25 (age - 8.5)), puberty() and the weekly fit term (S1's -.144 and -.072 per year), then register adolescence.py rows in targets.yaml"
+   "blockers": "C2: capacity growth, the only part of this mechanism that acts in a release run, has no off state: .25 is written into World.capacity, so no setting gives the registry's null (no age dependence). The rest is ready: the hand-worked cases are done for every line of the equation (checks/test_age_rule.py); a run with NO_AGE_INPUT 1 equals, byte for byte, the code with the cycle cut out of age(), and…",
+   "next_step": "make the .25 in World.capacity a constant (byte-identical at .25) and compare a run at 0 with the code without the growth term; then restate the sizes of S1, S2 and S3 on the shipped base"
   },
   {
    "id": "mechanism-rung/attendance",
@@ -454,8 +454,8 @@
    "rung": "C1",
    "next_rung": "C2",
    "focus_score": 0,
-   "blockers": "C2: no checks.py closed-form case for the switch probability, forced agreement or co-construction rate (the rig-1 isolation harness, item discussion-persuasion-rig1, is an isolation test, not C2 integrated); signatures 3.2 and 3.3 wait on an item-stratified M1 and the re-specified M2 (Tudge 1986) being registered",
-   "next_step": "checks.py closed-form cases for discuss_pairs/revise (switch probability on planted pairs, ARG 0 byte-identity, co-construction rate); register the stratified M1 and the Tudge 1986 M2; read Trouche et al. 2014 Exp. 4's rates (sizes 3.1 at school age)"
+   "blockers": "C2: no off state. The null (discussion changes no answer and teaches nothing) cannot be reached by any setting: with SWITCH_K, ARG and CO_CONSTRUCT at 0 a pair that disagrees still ends on one answer at even odds, and the gain from a right answer taken uses constants shared with practice (G_PRACTICE, ROLE_GAIN_SOCIAL). The hand-worked cases are done for every line of the equation (checks/test_dis…",
+   "next_step": "a switch, off by default and byte-identical off, under which discuss_pairs and revise make their draws and return the first answers with nothing learned; compare a run with it with the code without discussion. Then register the stratified M1 and the Tudge 1986 M2; read Trouche et al. 2014 Exp. 4's rates (sizes 3.1 at school age)"
   },
   {
    "id": "mechanism-rung/item-memory",
@@ -498,21 +498,21 @@
   {
    "id": "mechanism-rung/self-concept-comparison",
    "kind": "mechanism-rung",
-   "title": "self-concept-comparison: from C1 to C2",
+   "title": "self-concept-comparison: from C2 to C3",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C2"
+    "rung:C3"
    ],
-   "template": "rung-c2-switch-closed-form.yml",
+   "template": "rung-c3-rival-test.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "self-concept-comparison"
    },
-   "rung": "C1",
-   "next_rung": "C2",
+   "rung": "C2",
+   "next_rung": "C3",
    "focus_score": 0,
-   "blockers": "C2: no closed-form check of the update's fixed point; C3: A fitted to rows now report-only, V8E2 edges (open_items)",
-   "next_step": "an age-10 test-based far-contrast row (or a zero arm), then a closed-form check of the update"
+   "blockers": "C3: A is fitted to rows now report-only; V8E2 edges (open_items). C4: no registered age-10 test-based far-contrast row. C2 residual: the off state is V8E2_A 0 with V8E2_LAM 0 (V8E2_C is 0 already), with no ablation of its own in clean_switches.py. A run of 40 learners and 11 school days with it equals, byte for byte, the code without class standing, without the far and near terms and without the…",
+   "next_step": "an age-10 test-based far-contrast row (or a zero arm) registered, then A fitted by a pre-stated rule; name the off state in clean_switches.py (no_comparison: V8E2_A 0, V8E2_LAM 0) and add it to mechanism_map.yaml"
   },
   {
    "id": "mechanism-rung/summer-break",
@@ -536,21 +536,21 @@
   {
    "id": "mechanism-rung/task-class-rich-tasks",
    "kind": "mechanism-rung",
-   "title": "task-class-rich-tasks: from C1 to C2",
+   "title": "task-class-rich-tasks: from C2 to C3",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C2"
+    "rung:C3"
    ],
-   "template": "rung-c2-switch-closed-form.yml",
+   "template": "rung-c3-rival-test.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "task-class-rich-tasks"
    },
-   "rung": "C1",
-   "next_rung": "C2",
+   "rung": "C2",
+   "next_rung": "C3",
    "focus_score": 0,
-   "blockers": "C2: no checks.py closed-form case for rich_score (the psi scaling 2 sigmoid(-psi) of unautomated elements, the overload, the wrong-turn chance); C4 blocked on data (4b exposure logs beside rated rich tasks, 4c a crossed class x setting assessment); 4a registrable from Shavelson et al. 1993 once a two-occasion simulator statistic exists, and its published value already points against T1",
-   "next_step": "checks.py closed-form cases for rich_score at planted psi, x, level and state; then register 4a with a two-occasion statistic (diag/c1_rich_occasion.py is the development version)"
+   "blockers": "C3: the setting, class and wrong-turn constants (CONTEXT_SD, G_TASK, CASCADE) are judgement, and so is psi's spread. C4 blocked on data (4b exposure logs beside rated rich tasks, 4c a crossed class x setting assessment); 4a registrable from Shavelson et al. 1993 once a two-occasion simulator statistic exists. C2 residual: C2 is claimed for task-class knowledge, where a run with no_task_class (ABL…",
+   "next_step": "register 4a with a two-occasion statistic (diag/c1_rich_occasion.py is the development version); decide whether the per-sitting draw should also be keyed by cycle"
   },
   {
    "id": "mechanism-rung/transfer-span",

@@ -374,6 +374,14 @@ jobs:
           python3 checks/test_discrimination_rule.py
           python3 checks/test_belonging_rule.py
           python3 checks/test_option_elimination_rule.py
+      - name: "Growing up, self-concept from comparison, discussion and rich tasks, against hand-worked cases (checks/test_age_rule.py, checks/test_self_concept_rule.py, checks/test_discussion_rule.py, checks/test_rich_task_rule.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          python3 checks/test_age_rule.py
+          python3 checks/test_self_concept_rule.py
+          python3 checks/test_discussion_rule.py
+          python3 checks/test_rich_task_rule.py
       - name: "Which correct answers count as recalled (RECALL_SPLIT), off byte-identical to the code before it, and against hand-worked cases and a direct simulation (checks/test_recall_split.py)"
         env:
           OMP_NUM_THREADS: "1"
