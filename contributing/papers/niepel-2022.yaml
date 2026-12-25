@@ -18,16 +18,20 @@ findings:
   where: Table 2, fixed effects (means), rows 5 and 6, page 1387
   who: 372 students in grades 9 and 10, Germany; 2,702 answered prompts
   how: >-
-    Three questions on a phone at the end of each mathematics lesson for three weeks. Each student's own average is
-    removed, so this is carry-over within a person. The time between lessons was controlled. With few lessons per
-    student and short scales, carry-over is likely to be read too low.
+    Three questions for each measure on a phone at the end of each mathematics lesson for three weeks, about seven
+    answered prompts per student. The model separates each student's own average, so stable differences between students
+    are out. Measurement error is not: it uses plain means of the three answers, with within-person reliability .894
+    (perceived achievement) and .863 (self-concept), page 1386, so carry-over is read somewhat low. Each figure is a
+    partial one, with the other measure in the last lesson held constant. Unequal gaps between lessons were handled by a
+    time-interval option whose step is in the supplement, not read here; the authors read the figures as lesson to
+    lesson.
   quote: null
-- says: Lessons came about every day and a half of school.
+- says: Lessons came about every day and a half of school (15 school days divided by the mean number of lessons).
   number: 10.11 mathematics lessons per class in the three weeks (SD 3.39, range 3 to 16)
   where: Method, Procedure, pages 1383-1384
   who: the same classes
   how: From each class's timetable.
   quote: null
 bears_on: >-
-  How fast a setback fades from one day to the next. The nearest thing found to the daily fading of helplessness,
-  but it is a feeling about the lesson, not effort withheld after failure, and the students are 15 to 16.
+  How fast a feeling about one's own work fades from one lesson to the next. It is not helplessness: no failure, no
+  cause given for it and no effort was measured, and ups and downs are treated alike. The students are about 15.

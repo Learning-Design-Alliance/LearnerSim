@@ -6947,10 +6947,12 @@ entries:
     1-3, n 52): children asked on about .47 of problems they thought they had got wrong, .16 of those they thought right and
     .07 of those they were sure were right. At average goals the rule, HELP_PROP / (1 + exp(-3 (.5 + ASK_DT - ph))) below
     the cut-off, gives .40 at ph .25, .26 at ph .7 and 0 above ph .82 (placing the certainty points at ph .25, .7 and .9 is
-    this note''s assumption). From doubtful to fairly sure the study falls by 1.5 logits and the rule by .7; above the cut-off
-    the study has a small rate, the rule none. Certainty there was rated on a twin problem in an earlier session. Shields
-    et al. 2024 (contributing/papers/shields-2024.yaml; ages 8-13, n 69) rated the item itself: confidence 1.4 of 3 when asking,
-    2.5 to 2.7 when not. Both studies are small.'
+    this note''s assumption). From doubtful to fairly sure the study falls by 1.5 logits (95% limits about .7 to 2.3, wider
+    once problems within a child are counted) and the rule by .7, so a steeper fall is suggested, not shown. Whether anyone
+    asks above the cut-off is not settled: certainty was rated on a twin problem earlier in the same meeting, and the .07
+    is about 8 problems. Shields et al. 2024 (contributing/papers/shields-2024.yaml; ages 8-13, n 69) rated the item itself:
+    confidence 1.4 of 3 when asking, 2.5 to 2.7 when not; it does not give the rate of asking when sure. Both studies are
+    small.'
 - name: HINT_GEN
   value: 0.8
   line: 726
@@ -8736,11 +8738,13 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited | Source reading 25 Dec 2026 (a proposed note;
-    no value or range changed): the model''s friend list is a mutual tie (a name given either way), about 3.8 per learner
-    at class size 25 (a stand-alone copy of make_friends, 400 classes; not a model run). Faur & Laursen 2022 (contributing/papers/faur-2022.yaml;
-    grades 3-5, n 235, one school): 3.04 (SD 1.65) and 3.66 (SD 1.53) friendships named by both children, 4.73 names given
-    (SD 2.31). Read as friendships named by both, the value is supported (3 to 25% above). Read as names given, the model''s
-    N_FRIENDS / 2 = 2 names per learner is under half of 4.73.'
+    no value or range changed): the model ties two learners when either names the other (Poisson, mean N_FRIENDS / 2 = 2 names
+    each), about 3.75 friends per learner at class size 25 (world.build, seeds 0 and 1). Faur & Laursen 2022 (contributing/papers/faur-2022.yaml;
+    grades 3-5, n 235, one school, mean class size 15, children without friends left out): 3.04 (SD 1.65) and 3.66 (SD 1.53)
+    friendships named by both children, 4.73 names given (SD 2.31). The model''s count is 2 to 23% above the friendships named
+    by both, but that is not its own rule. By its rule (named either way) the study would give about 4.73 + 4.73 - 3.04 =
+    6.4, if every name went to a child in the sample. So the value is near one reading and well under the other two; one school
+    with small classes does not settle it.'
 - name: PEER_SHARE
   value: 0.4
   line: 750
@@ -9726,11 +9730,12 @@ entries:
   notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not yet
     audited | Source reading 25 Dec 2026 (a proposed note; no value or range changed): Kiefer, Alley & Ellerbrock 2015 (contributing/papers/kiefer-2015.yaml,
     p. 8; grades 6-8, n 209, one school): with teacher and peer support in one equation and earlier belonging held constant,
-    standardised weights .40 (teacher involvement) and .37 (peer support); taken alone r .62 and .54. Teacher to peer is 1.1
-    to 1.15. In the model the peer input is a z-score (SD 1) and tsup starts as class warmth (SD .5), so BS_TEACH x .5 against
-    BS_PEER is .25 against .30, a ratio of .83 at the build; the SD of tsup later in the year was not measured here. The ratio
-    is within about 30% of the study''s. The absolute size cannot be read from it. The study measures felt support reported
-    by the same student, not help received.'
+    standardised weights .40 (teacher involvement, one of six teacher scales) and .37 (peer support); taken alone r .62 and
+    .54. Teacher to peer is 1.1 to 1.15. In the model the peer input is half the friend count and half the help given, each
+    in SDs (RELATIONAL, on by default), not help received. In one run (seed 0, 180 school days, defaults) its SD was about
+    .8 and that of tsup rose from .54 to .70, so BS_TEACH x SD against BS_PEER x SD went from 1.1 in the first week to 1.5
+    at the end. The order of size agrees; no standard errors are printed, so a closer comparison is not possible. The absolute
+    size cannot be read from it. The study measures felt support reported by the same student, not friends or help given.'
 - name: BS_REC
   value: 0.3
   line: 759
@@ -11650,13 +11655,15 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6b: attribution and persistence (set before any v6b run)); not yet
-    audited | Source reading 25 Dec 2026 (a proposed note; no value or range changed): analogue only. Niepel et al. 2022 (contributing/papers/niepel-2022.yaml;
-    Table 2, p. 1387; grades 9-10, n 372): within-person carry-over from one mathematics lesson to the next .320 [.251, .386]
-    (perceived achievement) and .171 [.106, .242] (self-concept in the lesson). Lessons were 15 school days / 10.11 = 1.48
-    school days apart, so per school day .320^(1/1.48) = .46 and .171^(1/1.48) = .30: a half-life of .9 and .6 school days
-    against 1.9 at the value. It is a feeling about the lesson, not effort withheld after a failure put to ability, and short
-    series read carry-over low. The value is 1.5 to 2.3 times this analogue; the range [.35, .9] covers it. No direct estimate
-    was found.'
+    audited | Source reading 25 Dec 2026 (a proposed note; no value or range changed): a distant analogue, not a source. Niepel
+    et al. 2022 (contributing/papers/niepel-2022.yaml; Table 2, p. 1387; grades 9-10, n 372): within-person carry-over from
+    one mathematics lesson to the next .320 [.251, .386] (perceived achievement) and .171 [.106, .242] (self-concept in the
+    lesson), each with the other held constant. Read as per lesson, with lessons 15 / 10.11 = 1.48 school days apart, that
+    is .320^(1/1.48) = .46 and .171^(1/1.48) = .30 per school day: a half-life of .9 and .6 school days against 1.9 at the
+    value. Stable differences between students are removed; measurement error is not (reliability .894 and .863; dividing
+    by it gives about .50 and .34 a day). The step of the study''s time grid was not read, so the conversion to days is uncertain.
+    The range [.35, .9] holds the first figure and not the second. It is a feeling about any lesson, not effort withheld after
+    a failure put to ability, so it gives no reason to move the value. No direct estimate was found.'
 - name: Q0
   value: -4.0
   line: 796
@@ -15039,13 +15046,14 @@ entries:
     .50, .80}, PREREGISTRATION rule) - .30 again the only qualifying value; G1R_pap .015 stays out (in band only at >= .50,
     which harms G2 and G3). the re-fit is done; G1 is a goal-mechanism miss. | Source reading 25 Dec 2026 (a proposed note;
     no value or range changed): Daumiller, Rinas & Dresel 2023 (contributing/papers/daumiller-2023.yaml, Table 1; 182 undergraduates,
-    logged activity): r of mastery goals with logged time .11 (task goals) and .04 (learning goals), with nine logged measures
-    .08 to .22 and -.01 to .13; performance goals -.10 to .07. Conversion: optional practice is multiplied by exp(GOAL_SCALE
-    x .4 MAP), a slope of .12 in log volume per unit of MAP, .13 per SD (SD about 1.12: general 1, domain .5). A correlation
-    r with a volume whose log has SD s is a slope of r s. Time has mean 122 and SD 70.3, so if lognormal s = sqrt(ln(1 + .576^2))
-    = .54, and r from .04 to .22 gives .02 to .12 (.02 to .13 at a goal reliability of .8). The value sits at the top of that
-    interval; half the value would sit in its middle. Adults, one two-week course, and one of the five behaviours the scale
-    acts on.'
+    logged activity in a two-week course that was part of their lecture). Model: optional practice is multiplied by exp(GOAL_SCALE
+    x .4 MAP), a slope of .12 in log volume per unit of MAP, .13 per SD (SD about 1.12: general 1, domain .5); about .17 per
+    SD once the correlated work-avoidance term is counted, as a plain correlation would count it. Conversion: if volume is
+    lognormal in the goal, slope per SD = r x SD / mean of that same measure. Total time (122, SD 70.3): r .11 (task goals)
+    and .04 (learning goals) give .06 and .02, with 95% limits of about -.02 to .15 and -.06 to .11. Extra-information views
+    (9.27, SD 8.74): r .22 and .13 give .21 and .12. Video views (1.75, SD 2.27): r .20 and .07 give .26 and .09. The value
+    is above the total-time figures and inside those for the extras, which are nearer to optional practice. The study gives
+    no reason to raise or lower it. Adults, and one of the several behaviours the scale acts on.'
 - name: ABL_GROWTH_COUP
   value: 0
   line: 1169

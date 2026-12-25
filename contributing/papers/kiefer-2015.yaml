@@ -8,7 +8,8 @@ read: the parts I cite
 added_by: maintainers
 findings:
 - says: >-
-    With both in one equation, and belonging in the autumn held constant, a teacher's personal involvement and
+    With both in one equation, and belonging in the autumn, sex, ethnic group and five other kinds of teacher support
+    held constant, a teacher's personal involvement and
     support from classmates each went with belonging in the spring, about equally strongly.
   number: >-
     standardised weights in the last step: teacher involvement .40, peer support .37, teacher respect .15, teacher
@@ -17,7 +18,7 @@ findings:
   who: 209 students in grades 6 to 8, one large urban middle school, southeastern United States
   how: >-
     Student questionnaires in autumn and spring of one school year. Support and belonging were reported by the
-    same student at the same time, which raises the weights. Not an experiment.
+    same student at the same time, which can raise the weights. No standard errors are printed. Not an experiment.
   quote: null
 - says: Taken one at a time, both kinds of support went with belonging, teacher involvement a little more.
   number: r = .62 (teacher involvement) and r = .54 (peer support) with school belonging; the two supports r = .31
@@ -33,5 +34,6 @@ findings:
   quote: null
 bears_on: >-
   How much teachers and classmates each move a learner's sense of belonging, relative to one another. It says
-  nothing about what results do. The learners are older than the model's, and "peer support" here is felt support,
-  not help actually received.
+  nothing about what results do. "Peer support" here is the feeling that classmates care and want one to do well, not
+  the number of friends or the help given, which is what the model counts. Teacher involvement is one of six kinds of
+  teacher support measured.

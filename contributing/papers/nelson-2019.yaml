@@ -15,31 +15,36 @@ findings:
   who: 52 children in grades 1 to 3 (mean age 8.1), five classrooms in four schools, Midwest United States
   how: >-
     Problems of the kind 3 + 4 = 5 + __ on a computer, one child at a time with an experimenter the child did not
-    know. A hint showed a worked example on a like problem. No comparison group.
+    know. A hint explained what the equal sign means, without giving the answer. It came only after all five
+    problems, so pressing the button meant putting the problem off. The authors say an unfamiliar
+    experimenter and an on-screen button may have held asking down; they doubt that the delay did. No comparison group.
   quote: null
 - says: >-
     Asking fell as certainty rose. Of the problems a child thought they had got wrong, about half drew a request
-    for help; of those they were sure they had got right, about one in fourteen did. The surest children still
-    asked sometimes.
+    for help; of those they were sure they had got right, about one in fourteen did. Help was still asked on a few
+    problems whose match had been rated "know right".
   number: >-
     share of all problems, asked / did not ask: "know wrong" under 1% / 1%; "think wrong" 7% / 8%; "think right"
     7% / 36%; "know right" 3% / 38%. Dividing: asked on about .47, .16 and .07 of the last three kinds
-  where: Table 4 (manuscript page 44); the three rates are this record's division, not printed
-  who: the same 52 children, 260 problems in each session
+  where: >-
+    Table 4 (manuscript page 44); the three rates are this record's division of rounded percentages, not printed. The
+    quotation is from the Discussion, page 24
+  who: the same 52 children, 5 problems each (260) in each session
   how: >-
-    Certainty (four points) was given in an earlier session with no help on offer, on a matched problem of the
-    same form. The help decision came later, on the twin problem. So the certainty is not a rating of the very
-    item on which help was offered. The "know wrong" row holds about five problems.
+    Certainty (four points) was given in the first part of one 30-40 minute meeting, with no help on offer, after
+    answering a matched problem of the same form. The help decision came in the second part, on the twin problem. So
+    the certainty is not a rating of the very item on which help was offered. The "think wrong" row holds about 39
+    problems, the "know wrong" row fewer than five, and asking when "know right" about 8. The quotation counts the
+    other way: among problems where help was asked, certain and uncertain ratings were about as common.
   quote: "children were equally likely to ask for help when they felt certain or uncertain"
 - says: >-
-    The children were very sure of themselves on problems most of them got wrong, so their judged chance of
-    success was far above their real one.
-  number: about 84% of problems were rated "think right" or "know right" (7 + 36 + 3 + 38 in Table 4)
-  where: Table 4 (manuscript page 44); the abstract says the same in words
+    The children were sure of themselves far more often than they were right.
+  number: 84% of problems rated "think right" (43%) or "know right" (41%); 2.35 of 5 problems solved (47%, SD 2.16)
+  where: Results, Research Question 1 (manuscript page 17)
   who: the same children
   how: the same certainty ratings
   quote: null
 bears_on: >-
   The rule for asking for help: how steeply asking falls with the learner's own judged chance of success, and
-  whether the most confident never ask. One small study of young children; the rates by certainty rest on few
-  problems.
+  whether help is ever asked for on work the child feels sure of. It cannot settle the second: the rating and the
+  request are on different problems. One small study of young children; the rates by certainty rest on few problems.

@@ -8,15 +8,20 @@ read: the parts I cite
 added_by: maintainers
 findings:
 - says: >-
-    Children named as many classmates as they liked as friends. Each named between four and five on average, and
-    had three to four friendships in which both children named each other.
+    Children named as many classmates as they liked as friends. Those with at least one friend named between four and
+    five on average, and had three to four friendships in which both children named each other.
   number: >-
     4.73 friends named (SD 2.31); 3.04 friendships named by both (SD 1.65) at the first survey and 3.66 (SD 1.53)
     at the second, 13 to 14 weeks later
   where: Method, "Friend Nominations", pages 2-3
-  who: 235 children in grades 3 to 5 (ages 8 to 11), one public primary school in Florida, United States
-  how: A list of classmates, no limit on names, same class only. A count, not a comparison.
+  who: >-
+    235 children in grades 3 to 5 (ages 8 to 11), one public primary school in Florida, United States; 17 classes of 11
+    to 19 pupils (mean 15)
+  how: >-
+    A list of classmates, no limit on names, same class only. About 70% of the invited pupils took part. Children without
+    friends (19 at the first survey) were left out, so the averages are too high for a whole class. The survey the 4.73
+    belongs to is not stated. A count, not a comparison.
   quote: null
 bears_on: >-
-  How many friends a learner has in class. The model's friend list is closest to friendships named by both
-  children; the number of names a child gives is larger.
+  How many friends a learner has in class. The count depends on the rule: names given, friendships named by both, or
+  a tie when either names the other, which is how the model builds its list and which the paper does not report.

@@ -24,7 +24,9 @@ findings:
   number: proportion of items with help sought .42 (SD .25) younger, .27 (SD .17) older
   where: Results, "Frequency of help-seeking", page 9
   who: the same children
-  how: Hints and answers counted together.
+  how: >-
+    Hints and answers counted together. The age difference was no longer significant once memory for the facts was held
+    constant (p = .06).
   quote: null
 bears_on: >-
   Whether a child's request for help follows their own judged chance of success on the item in front of them. Here
