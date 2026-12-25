@@ -1,0 +1,128 @@
+{
+ "form, logged use does nothing seed 5": {
+  "uses_per_learner_mean": 4.13,
+  "share_of_learners_with_a_use": 0.827,
+  "slope_share_correct_per_use": 0.0019,
+  "se_at_1500_learners": 0.0017,
+  "slope_with_spring_topic_score_partialled_out": 0.0019,
+  "se_of_that": 0.0015,
+  "slope_on_latent_ability_logit_per_use": 0.0021
+ },
+ "summer use as coded seed 5": {
+  "uses_per_learner_mean": 4.13,
+  "share_of_learners_with_a_use": 0.827,
+  "slope_share_correct_per_use": 0.0065,
+  "se_at_1500_learners": 0.0018,
+  "slope_with_spring_topic_score_partialled_out": 0.0065,
+  "se_of_that": 0.0015,
+  "slope_on_latent_ability_logit_per_use": 0.0264
+ },
+ "summer use, gain .2 seed 5": {
+  "uses_per_learner_mean": 4.13,
+  "share_of_learners_with_a_use": 0.827,
+  "slope_share_correct_per_use": 0.0285,
+  "se_at_1500_learners": 0.0022,
+  "slope_with_spring_topic_score_partialled_out": 0.0285,
+  "se_of_that": 0.0018,
+  "slope_on_latent_ability_logit_per_use": 0.1126
+ },
+ "summer use, rate 1, gain .05 seed 5": {
+  "uses_per_learner_mean": 1.04,
+  "share_of_learners_with_a_use": 0.488,
+  "slope_share_correct_per_use": 0.0056,
+  "se_at_1500_learners": 0.0037,
+  "slope_with_spring_topic_score_partialled_out": 0.0038,
+  "se_of_that": 0.003,
+  "slope_on_latent_ability_logit_per_use": 0.0164
+ },
+ "artefact: forgetting differs by learner (log SD .8), logged use does nothing seed 5": {
+  "uses_per_learner_mean": 4.13,
+  "share_of_learners_with_a_use": 0.827,
+  "slope_share_correct_per_use": 0.0015,
+  "se_at_1500_learners": 0.0017,
+  "slope_with_spring_topic_score_partialled_out": 0.0015,
+  "se_of_that": 0.0014,
+  "slope_on_latent_ability_logit_per_use": 0.0052
+ },
+ "artefact: uses fall on the topics a learner knows best, and do nothing seed 5": {
+  "uses_per_learner_mean": 4.13,
+  "share_of_learners_with_a_use": 0.827,
+  "slope_share_correct_per_use": -0.0032,
+  "se_at_1500_learners": 0.0014,
+  "slope_with_spring_topic_score_partialled_out": 0.008,
+  "se_of_that": 0.0012,
+  "slope_on_latent_ability_logit_per_use": -0.0039
+ },
+ "artefact: autumn rapid guessing on 15% of items for a third of learners, logged use does nothing seed 5": {
+  "uses_per_learner_mean": 4.13,
+  "share_of_learners_with_a_use": 0.827,
+  "slope_share_correct_per_use": 0.0019,
+  "se_at_1500_learners": 0.0017,
+  "slope_with_spring_topic_score_partialled_out": 0.0018,
+  "se_of_that": 0.0014,
+  "slope_on_latent_ability_logit_per_use": 0.0021
+ },
+ "form, logged use does nothing seed 6": {
+  "uses_per_learner_mean": 4.04,
+  "share_of_learners_with_a_use": 0.81,
+  "slope_share_correct_per_use": -0.0004,
+  "se_at_1500_learners": 0.0018,
+  "slope_with_spring_topic_score_partialled_out": -0.0002,
+  "se_of_that": 0.0014,
+  "slope_on_latent_ability_logit_per_use": -0.0021
+ },
+ "summer use as coded seed 6": {
+  "uses_per_learner_mean": 4.04,
+  "share_of_learners_with_a_use": 0.81,
+  "slope_share_correct_per_use": 0.0049,
+  "se_at_1500_learners": 0.0018,
+  "slope_with_spring_topic_score_partialled_out": 0.0052,
+  "se_of_that": 0.0015,
+  "slope_on_latent_ability_logit_per_use": 0.0253
+ },
+ "summer use, gain .2 seed 6": {
+  "uses_per_learner_mean": 4.04,
+  "share_of_learners_with_a_use": 0.81,
+  "slope_share_correct_per_use": 0.0284,
+  "se_at_1500_learners": 0.0021,
+  "slope_with_spring_topic_score_partialled_out": 0.0286,
+  "se_of_that": 0.0017,
+  "slope_on_latent_ability_logit_per_use": 0.1168
+ },
+ "summer use, rate 1, gain .05 seed 6": {
+  "uses_per_learner_mean": 1.03,
+  "share_of_learners_with_a_use": 0.497,
+  "slope_share_correct_per_use": 0.0069,
+  "se_at_1500_learners": 0.004,
+  "slope_with_spring_topic_score_partialled_out": 0.0083,
+  "se_of_that": 0.0032,
+  "slope_on_latent_ability_logit_per_use": 0.0199
+ },
+ "artefact: forgetting differs by learner (log SD .8), logged use does nothing seed 6": {
+  "uses_per_learner_mean": 4.04,
+  "share_of_learners_with_a_use": 0.81,
+  "slope_share_correct_per_use": -0.001,
+  "se_at_1500_learners": 0.0018,
+  "slope_with_spring_topic_score_partialled_out": -0.0008,
+  "se_of_that": 0.0015,
+  "slope_on_latent_ability_logit_per_use": -0.0037
+ },
+ "artefact: uses fall on the topics a learner knows best, and do nothing seed 6": {
+  "uses_per_learner_mean": 4.04,
+  "share_of_learners_with_a_use": 0.81,
+  "slope_share_correct_per_use": -0.0012,
+  "se_at_1500_learners": 0.0015,
+  "slope_with_spring_topic_score_partialled_out": 0.0091,
+  "se_of_that": 0.0013,
+  "slope_on_latent_ability_logit_per_use": -0.0043
+ },
+ "artefact: autumn rapid guessing on 15% of items for a third of learners, logged use does nothing seed 6": {
+  "uses_per_learner_mean": 4.04,
+  "share_of_learners_with_a_use": 0.81,
+  "slope_share_correct_per_use": -0.0007,
+  "se_at_1500_learners": 0.0018,
+  "slope_with_spring_topic_score_partialled_out": -0.0005,
+  "se_of_that": 0.0014,
+  "slope_on_latent_ability_logit_per_use": -0.0021
+ }
+}

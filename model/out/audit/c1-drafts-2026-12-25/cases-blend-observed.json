@@ -1,0 +1,146 @@
+{
+ "form: every task .5 min + .5 mean seed 5": {
+  "day": 20,
+  "share_of_learners_weaker_on_the_weak_component": 0.999,
+  "mean_level_over_limit_weak_strong": [
+   0.11,
+   0.55
+  ],
+  "single_component_gain_logit_weak_strong": [
+   0.912,
+   0.189
+  ],
+  "pass_rate_no_practice": 0.394,
+  "answers_a_task_an_arm": 6000,
+  "mean_d": 0.091,
+  "sd_of_d_over_tasks": 0.038,
+  "error_sd_of_one_d": 0.037,
+  "H": 0.01
+ },
+ "rival: 2 of 10 tasks min, 8 mean (the record's 21.6% conjunctive) seed 5": {
+  "day": 20,
+  "share_of_learners_weaker_on_the_weak_component": 0.999,
+  "mean_level_over_limit_weak_strong": [
+   0.11,
+   0.55
+  ],
+  "single_component_gain_logit_weak_strong": [
+   0.912,
+   0.189
+  ],
+  "pass_rate_no_practice": 0.435,
+  "answers_a_task_an_arm": 6000,
+  "mean_d": 0.074,
+  "sd_of_d_over_tasks": 0.29,
+  "error_sd_of_one_d": 0.038,
+  "H": 0.288
+ },
+ "rival: task weights spread evenly from .17 to .83 (SD .21) seed 5": {
+  "day": 20,
+  "share_of_learners_weaker_on_the_weak_component": 0.999,
+  "mean_level_over_limit_weak_strong": [
+   0.11,
+   0.55
+  ],
+  "single_component_gain_logit_weak_strong": [
+   0.912,
+   0.189
+  ],
+  "pass_rate_no_practice": 0.387,
+  "answers_a_task_an_arm": 6000,
+  "mean_d": 0.117,
+  "sd_of_d_over_tasks": 0.144,
+  "error_sd_of_one_d": 0.037,
+  "H": 0.139
+ },
+ "form: every task .5 min + .5 mean seed 6": {
+  "day": 20,
+  "share_of_learners_weaker_on_the_weak_component": 1.0,
+  "mean_level_over_limit_weak_strong": [
+   0.11,
+   0.55
+  ],
+  "single_component_gain_logit_weak_strong": [
+   1.008,
+   0.189
+  ],
+  "pass_rate_no_practice": 0.395,
+  "answers_a_task_an_arm": 6000,
+  "mean_d": 0.139,
+  "sd_of_d_over_tasks": 0.048,
+  "error_sd_of_one_d": 0.037,
+  "H": 0.029
+ },
+ "rival: 2 of 10 tasks min, 8 mean (the record's 21.6% conjunctive) seed 6": {
+  "day": 20,
+  "share_of_learners_weaker_on_the_weak_component": 1.0,
+  "mean_level_over_limit_weak_strong": [
+   0.11,
+   0.55
+  ],
+  "single_component_gain_logit_weak_strong": [
+   1.008,
+   0.189
+  ],
+  "pass_rate_no_practice": 0.43,
+  "answers_a_task_an_arm": 6000,
+  "mean_d": 0.097,
+  "sd_of_d_over_tasks": 0.258,
+  "error_sd_of_one_d": 0.038,
+  "H": 0.256
+ },
+ "rival: task weights spread evenly from .17 to .83 (SD .21) seed 6": {
+  "day": 20,
+  "share_of_learners_weaker_on_the_weak_component": 1.0,
+  "mean_level_over_limit_weak_strong": [
+   0.11,
+   0.55
+  ],
+  "single_component_gain_logit_weak_strong": [
+   1.008,
+   0.189
+  ],
+  "pass_rate_no_practice": 0.387,
+  "answers_a_task_an_arm": 6000,
+  "mean_d": 0.164,
+  "sd_of_d_over_tasks": 0.144,
+  "error_sd_of_one_d": 0.037,
+  "H": 0.139
+ },
+ "not to be read, day 60: form: every task .5 min + .5 mean seed 5": {
+  "day": 60,
+  "share_of_learners_weaker_on_the_weak_component": 0.995,
+  "mean_level_over_limit_weak_strong": [
+   0.42,
+   0.72
+  ],
+  "single_component_gain_logit_weak_strong": [
+   0.274,
+   0.085
+  ],
+  "pass_rate_no_practice": 0.731,
+  "answers_a_task_an_arm": 6000,
+  "mean_d": 0.023,
+  "sd_of_d_over_tasks": 0.028,
+  "error_sd_of_one_d": 0.042,
+  "H": -0.031
+ },
+ "not to be read, day 60: form: every task .5 min + .5 mean seed 6": {
+  "day": 60,
+  "share_of_learners_weaker_on_the_weak_component": 0.994,
+  "mean_level_over_limit_weak_strong": [
+   0.42,
+   0.72
+  ],
+  "single_component_gain_logit_weak_strong": [
+   0.285,
+   0.089
+  ],
+  "pass_rate_no_practice": 0.717,
+  "answers_a_task_an_arm": 6000,
+  "mean_d": 0.043,
+  "sd_of_d_over_tasks": 0.044,
+  "error_sd_of_one_d": 0.042,
+  "H": 0.013
+ }
+}

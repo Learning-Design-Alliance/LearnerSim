@@ -51,7 +51,7 @@ same for every learner.** Its size is the memory mechanisms'.
 | null | no break: the first day back follows the last day like any Monday | SUMMER_DAYS 0 | S1 |
 | measurement artefact, the same for every topic | the loss is made by test dates and scaling, not by a fall in what learners know | no switch; a claim about the instrument | S1 |
 | measurement artefact, not the same for every topic | learners try less in the first week back, and guess most on what they find hardest | no switch; the world freezes effort across the break and cannot make it | S1 only with a response-time filter |
-| summer use | some learners use maths out of school over the break, which refreshes and adds to what they practised | SUMMER_USE 1, US_RATE, US_G, US_SD, US_RH | **none** (section 4) |
+| summer use | some learners use maths out of school over the break, which refreshes and adds to what they practised | SUMMER_USE 1, US_RATE, US_G, US_SD, US_RH | **none** on scores alone (section 4); with a log of use, S3 in section 8 |
 | forgetting differs, no use (added after review) | nobody practises and nobody gains; learners lose at different rates | no switch: each learner's loss in ability logits is multiplied by a lognormal factor of mean 1 (log SD .5 or .8) | not needed: S1 does not separate it, and it is why S2 fell |
 
 For summer use a second setting is run, because the coded one is too weak to tell from the form: **summer use,
@@ -256,3 +256,87 @@ rising is latent and no observable recovers it here.
 - The evidence in hand neither supports nor counts against the form without use.
 
 No data are claimed.
+
+## 8. Second wave (25 Dec, later): summer use
+
+Written by a second writer who had not seen the first draft being made. Nothing above is changed except pointers to
+this section. Sizes: `closed` (names beginning `U.`) and the world part `use_obs` (`cases-use-observed.json`: seeds 5
+and 6, named before any run; seed 0 was the trial on which the line was set). The line is not blind to the model. No
+data set was opened.
+
+### On scores alone: not separated, as section 4 found
+
+Section 4's reason holds and is not repeated. In short: the form says no learner's true score rises; on scores a
+rise cannot be told from a small loss plus error, and unequal forgetting fills the same range of statistics. Nothing
+new was found on scores alone. The coded rival moves 1.5% to 1.9% of learners above zero change, by small amounts.
+
+### S3. With a record of who used what: logged use predicts which topics are kept
+
+**What is added to the observables.** A record of use over the break by learner and topic: an app's log, or a diary
+by topic. This is a response log, not a latent quantity. A study without one cannot run S3.
+
+**The two accounts as equations.** For learner i and topic q, with `u_iq` logged uses over the break:
+- Form: the change is the forgetting clock's, `change_iq = -loss_q(state of i at the break) + error`. Whatever is
+  logged adds nothing: the slope on `u_iq` is 0.
+- Summer use: each use on day d first decays the topic to d, adds `US_G x (1 - level / limit)`, and restarts the
+  topic's decay from d. So `change_iq` rises with `u_iq`.
+- Unequal forgetting (section 2): `change_iq = -f_i x loss_q`, `f_i` a learner's own factor. It has no `u_iq` in it.
+
+**Statistic.** Two sittings a side on different days, ten constructed-response items a topic a sitting (section 3's
+design). `c_iq` = autumn minus spring share correct on topic q. Centre `c_iq` and `u_iq` within learner and within
+topic, and take the slope of c on u: **share correct per logged use**. Centring within learner removes a learner's
+own rate of loss and anything a sitting adds to all of a learner's topics (occasion error, low effort on return).
+Centring within topic removes each topic's own loss.
+
+**Predictions** (`use_obs`; 4 uses a learner on average, .84 of learners with at least one; the standard error at
+1,500 learners is .0018).
+
+| | slope, seed 0 (trial) | seeds 5 / 6 | on latent ability, logits a use |
+|---|---|---|---|
+| **form: use is logged and does nothing** | .0013 | **.0019 / -.0004** | .00 |
+| summer use as coded (US_G .05) | .0060 | .0065 / .0049 | .026 |
+| summer use, US_G .2 | .0314 | .0285 / .0284 | .12 |
+| summer use at a quarter of the rate (1 use a learner) | .0041 | .0056 / .0069 (se .004) | .02 |
+| artefact: forgetting differs by learner, log SD .8, use does nothing | .0015 | .0015 / -.0010 | |
+| artefact: a third of learners guess on 15% of autumn items, use does nothing | .0014 | .0019 / -.0007 | |
+| artefact: uses fall on the topics a learner knows best, and do nothing | .0002 | -.0032 / -.0012 | |
+
+**Sink rule.** Decision point **.003 share correct per logged use**, half the coded rival's trial value, set before
+seeds 5 and 6.
+- The form is sunk in favour of summer use if the slope's 95% lower bound is above .003.
+- Summer use of the coded size or more is sunk if the upper bound is below .003.
+- On seeds 5 and 6 the form and all three artefacts are below the line and every use case above it. At 1,500 learners
+  the form's and the coded rival's intervals both still cross the line: the world run shows the sides, not the reach.
+
+**Reach.** About **5,000 learners** put the form 3 standard errors under the line, and about **7,800** put the coded
+rival 3 over it (`closed`), with 4 logged uses a learner. With a quarter as many uses logged the error is twice as
+large and the same takes about 23,000. With US_G .2 a few hundred learners are enough.
+
+**What passes as what.**
+- *Choice of topic.* If learners practise what they know best, the slope moves down a little (-.003 to +.000): the
+  form's side. By the same construction, practising what they know least would move it up by as much, to about the
+  line. That case was not run. A study must show the slope does not change when the spring topic score's rank within
+  the learner is balanced across used and unused topics.
+- *Do not partial out the spring topic score.* With that covariate added the best-known-topics artefact read .008 to
+  .0095, above the coded rival, with no effect of use at all (the covariate is noisy and the correction overshoots).
+- *Use that is not logged* lowers the slope's precision but not its sign, as long as logged and unlogged use are not
+  opposed across topics.
+- The world's four topics were all practised to within a day of the break. Where early topics were dropped months
+  before, use on them is a first retrieval after a long gap and may be worth more than the coded gain.
+
+**What S3 is a test of.** That out-of-school use over the break is too small or too rare to move topic scores. It
+does not test the SD-over-mean or riser claims of section 4, which stay withdrawn. US_RATE and US_G are calibration
+constants with no source; the coded size is the smallest tried, and S3 separates it.
+
+### What this changes in the verdict
+
+- With a log of use by topic, summer use now has a signature that put a true form and a true rival on their own
+  sides on two fresh seeds, and three plain artefacts on the form's side.
+- Without such a log the pair is not separated, and nothing here suggests it can be. Whether the rival is then
+  recorded as not distinguishable on scores, or C1 read as met through S3, is the maintainers' call. The rung is not
+  moved.
+
+### Independent check of the signature that stands (seed 5, not used before)
+
+`summer_obs` on seed 5: D on topic scores was -.30 for the form (standard error .023), -.33 and -.31 under summer
+use, -.26 and -.28 under unequal forgetting; line -.12. S1 holds, and as section 3 says it does not separate use.
