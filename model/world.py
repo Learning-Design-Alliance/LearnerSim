@@ -1161,6 +1161,11 @@ C4S_DIAG, C4_ETA0 = 1, 1.34405  # release base (D0064); 0, 0.0 before it
 # ASK_DT (release base .220698, fitted jointly, D0064; 0.0 before D0064): shifts the help-ask rule's judged-success threshold and its cut-off (.5 and .6) together.
 # A behavioural constant: refitted with ATT_ETA0, which raises judged success and so lowers asking (M4_isolates).
 ASK_DT = 0.220698
+# ASK_NO_ETA0 (0 = the release rule; experiments/ask-rule, not adopted): 1, the help-ask rule alone judges the item without
+# ATT_ETA0: its judged chance of success is read from the chance of answering with the intercept taken off (no draw). The
+# answer itself, the rapid-guess rule and the confidence in a corrected error still read the chance with it. With
+# ATT_ETA0_OBS 1 the chance has no intercept and the switch does nothing.
+ASK_NO_ETA0 = 0
 SP_G, SP_T, HALF_MAX = 0.15, 10.0, 2000.0  # v7f
 RELATIONAL = os.environ.get("RELATIONAL", "1") == "1"  # v7g
 SP_G2, SP_FAIL, RG0, RG_K = 2.0, 0.85, -3.0, 4.0  # v7h
@@ -3759,6 +3764,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     if help_ok and self_help.any():
         g0 = goals(w, idx, d)
         ph = judged(w, idx, d, p0)
+        if ASK_NO_ETA0 and not ATT_ETA0_OBS:  # the ask rule's own judgement, without the observation intercept (no draw)
+            ph = judged(w, idx, d, p_of(n_un, -ATT_ETA0)[0])
         prop = HELP_PROP * np.exp(GOAL_SCALE * GOAL_SCALE_HSG * (HELP_MAP * g0[:, MAP] - HELP_PAV * g0[:, PAV]))
         if not hints:  # row 8: nobody asks (as HELP_PROP 0); the ask and peer draws are still made
             prop = np.zeros_like(prop)
