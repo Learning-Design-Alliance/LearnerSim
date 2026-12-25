@@ -1682,6 +1682,14 @@ entries:
     When on, doing the same kind of question several times in a row helps a learner see what those questions
     have in common, and do them better.
   code: attempt
+- id: D2_CYCLE_RESET
+  kind: switch
+  part: fluency
+  name: Repeats start again each stage
+  text: >-
+    When on, what a learner gained from doing the same kind of question in a row is cleared when the next stage of
+    school starts with new content. When off, it is kept. It counts only when older ages are simulated.
+  code: new_cycle
 - id: IMPASSE
   kind: constant
   part: fluency

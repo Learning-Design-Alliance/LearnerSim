@@ -34,6 +34,10 @@ START     onsets from the stream seed + 7101 around 12 with SD 1; every class of
 CYCLE     attainment .1, .3, .5, .7 by quarters of the cohort: z -/+ 3 / sqrt 5 and -/+ 1 / sqrt 5. Only taught components count.
           Practice history is cleared; ability, value, self-concept and friends carry.
 SCHOOL    eight learners, classes of three: one learner's noise lifts them a class. Warmth, autonomy and climate by hand.
+CARRIED   sequential attention across a new cycle. A learner with commonality .4 and discrimination .7 on a component: after the
+          cycle discrimination is 0 and commonality still .4, worth D2_B x .4 x 1 = .2 logits on that component's place in the
+          new curriculum (no neighbour similar). With D2_CYCLE_RESET 1 commonality is 0 for everyone and the term is 0. In
+          the off run: D2_CYCLE_RESET 0 equals the code before the switch, 1 the code that always clears it.
 CALLED    the weekly rule runs once in a week's update, after value's and before belonging's, on class standing (0 where a subject was
           not practised), and only once adolescence is started. The optimism also enters the copy of self-concept kept for value.
 OFF RUN   (40 learners; 6 school days, a new cycle, 6 more; V8_ADOL 1 where adolescence is started.) NO_AGE_INPUT 1 equals, byte
@@ -77,7 +81,8 @@ N, HALF_LN3 = 32, .54930614433
 SETTINGS = dict(N_LEARNERS=N, NO_AGE_INPUT=0, CAP_GROWTH=.25, ONSET_MEAN=12.0, ONSET_SD=1.0, P_WIDTH=.5, RESIST_SLOPE=.15, AUT_NEED0=0.0, AUT_P=1.0,
                 AUT_ELEM=.5, AUT_MS=-.5, FIT_V=.004, FIT_G=.01, TV_W=.004, LOW_W=1.0, FRIEND_V=.02, OPT0=.2, OPT_SLOPE=.04, WARM_DROP=.6,
                 CLIM_SHIFT=.5, CARRY=.4, V8_ADOL=0, V8E=0, V8E2=1, V8F=1, V8F_AF=0, COND_LEVEL=0.0, CARRY_KAPPA=0.0, KNOWN_REF=0,
-                RHO_SELF=.10, V8E2_S=.57, V8E2_A=.4, V8E2_C=0.0, V8E2_LAM=.5, CLASS_SIZE=25, TEACHER_KNOWS=None, ABL_GROWTH_COUP=0)
+                RHO_SELF=.10, V8E2_S=.57, V8E2_A=.4, V8E2_C=0.0, V8E2_LAM=.5, CLASS_SIZE=25, TEACHER_KNOWS=None, ABL_GROWTH_COUP=0, D2_CYCLE_RESET=0,
+                IL_D2=1, D2_B=.5)
 KEEP = {}
 
 
@@ -315,6 +320,20 @@ def cleared(M):
     assert w.M.any() and near(w.fam, np.clip(w.theta / (w.k_tilde + w.theta @ w.M.T), 0, 1), 1e-6)  # the limit at the new levels
 
 
+def carried(M):
+    for reset, left in ((0, .4), (1, 0.0)):
+        M.D2_CYCLE_RESET = reset
+        w = real(M)
+        M.start_adolescence(w, 0)
+        w.sim[:] = 0  # no neighbour is similar: the dissimilarity is 1
+        w.d2_r[:], w.discrim[:] = .1, .2
+        w.d2_r[3, 5], w.discrim[3, 5] = .4, .7
+        M.new_cycle(w)
+        assert not w.discrim.any()
+        assert near(w.d2_r[3, 5], left) and near(w.d2_r[[0, 9], [1, 7]], [.1 * (1 - reset)] * 2) and w.d2_r.any() == (not reset)
+        assert near(M.d2_eta(w, np.array([3, 0]), np.array([5, 1])), [.5 * left, .05 * (1 - reset)])
+
+
 class Stream:
     """The middle school's stream: what it is asked for, and planted answers."""
 
@@ -366,7 +385,7 @@ def school(M):
     assert near(stream.asked[0][2], .0067820420) and w.cls.tolist() == [1, 0, 2, 2, 1, 0, 1, 0]
 
 
-CHECKS = (age, capacity, puberty, week, stacked, called, optimism, start, cycle, cleared, school)
+CHECKS = (age, capacity, puberty, week, stacked, called, optimism, start, cycle, cleared, carried, school)
 STUBBED = ("make_friends", "value_update", "weekly_adolescence", "weekly_belonging")
 
 
@@ -384,6 +403,7 @@ def planted(fn, *edits):
 
 
 CAP = "        return 3.0 + 0.8 * self.b + CAP_GROWTH * (self.day + 360 * self.cycle) / 180\n"
+D2_RESET = "    if D2_CYCLE_RESET:  # sequential attention's commonality starts again with the new curriculum\n        w.d2_r[:] = 0\n"
 CAP_COND = "            return 0.8 * _cond_eff(self) + (3.0 + 0.8 * self.b + CAP_GROWTH * (self.day + 360 * self.cycle) / 180)\n"
 PUB = "1 / (1 + np.exp(-(age(w) - w.onset) / P_WIDTH))"
 PW = "(1 + puberty(w)) * max(0.0, 1 - RESIST_SLOPE * max(0.0, age(w) - 14))"
@@ -406,6 +426,10 @@ FAULTS = {
     "capacity, grows .25 a school year of 360 days": ("capacity", [(CAP, CAP.replace(") / 180", ") / 360"))]),
     "capacity, ability not read": ("capacity", [(CAP, CAP.replace("0.8 * self.b", "0.0 * self.b"))]),
     "capacity, the able hold less": ("capacity", [(CAP, CAP.replace("+ 0.8 * self.b", "- 0.8 * self.b"))]),
+    "cycle, D2_CYCLE_RESET not read": ("new_cycle", [(D2_RESET, D2_RESET.replace("if D2_CYCLE_RESET:", "if False:"))]),
+    "cycle, commonality cleared whatever the switch": ("new_cycle", [(D2_RESET, D2_RESET.replace("if D2_CYCLE_RESET:", "if True:"))]),
+    "cycle, the switch clears one learner's commonality": ("new_cycle", [(D2_RESET, D2_RESET.replace("w.d2_r[:] = 0", "w.d2_r[3] = 0"))]),
+    "cycle, the switch clears discrimination again, not commonality": ("new_cycle", [(D2_RESET, D2_RESET.replace("w.d2_r[:] = 0", "w.discrim[:] = 0"))]),
     "capacity, CAP_GROWTH not read": ("capacity", [(CAP, CAP.replace("CAP_GROWTH", "0.25"))]),
     "capacity, CAP_GROWTH not read under the conditions branch": ("capacity", [(CAP_COND, CAP_COND.replace("CAP_GROWTH", "0.25"))]),
     "capacity, CAP_GROWTH added, not a rate": ("capacity", [(CAP, CAP.replace("CAP_GROWTH * (self.day", "CAP_GROWTH + 0.25 * (self.day"))]),
@@ -655,6 +679,18 @@ def test_off_run():
     assert differ(run(NO_AGE, V8_ADOL=1, CAP_GROWTH=0.0), flat), "a run that starts adolescence is the same with everyone 8.5: the cut of age() shows nothing"
 
 
+def test_carried_run():
+    """D2_CYCLE_RESET in the two-cycle run: off, the code before the switch; on, the code that always clears commonality."""
+    base, reset = run(adol=False), run(adol=False, D2_CYCLE_RESET=1)
+    assert not differ(base, run(((D2_RESET, ""),), adol=False)), "D2_CYCLE_RESET 0 is not the code before the switch"
+    assert not differ(reset, run(((D2_RESET, "    w.d2_r[:] = 0\n"),), adol=False)), "D2_CYCLE_RESET 1 is not the code that always clears it"
+    gap = differ(reset, base)
+    assert "d2_r" in gap, "nothing was gained from same-kind runs before the new cycle: the comparison is empty"
+    assert differ(run(adol=False, one=True, D2_CYCLE_RESET=1), run(adol=False, one=True)) == [], "the switch acts within one cycle"
+    print(f"  D2_CYCLE_RESET 0: equal to the code before the switch; 1: equal to the code that always clears commonality, "
+          f"{len(gap)} of {len(base)} entries differ ({', '.join(gap[:6])}); within one cycle nothing differs")
+
+
 def test_script():
     """adolescence.py's cohort runs its first weekly update at the release settings; the same cohort with V8_ADOL 0 is refused."""
     import adolescence as A
@@ -686,5 +722,6 @@ if __name__ == "__main__":
     test_rules()
     test_faults()
     test_off_run()
+    test_carried_run()
     test_script()
     print(f"AGE RULE: PASS ({', '.join(c.__name__.upper() for c in CHECKS)}; {len(FAULTS)} faults, each caught; the off state runs)")

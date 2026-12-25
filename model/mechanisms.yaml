@@ -6878,7 +6878,7 @@ mechanisms:
           table reads the new year''s age), and a new cycle still starts each learner by last cycle''s attainment
           (CARRY), with no off state. The hand-worked cases cover every line of the equation; a run with
           NO_AGE_INPUT 1 equals the code with the cycle cut out of age(), and a run that never starts adolescence
-          equals the code without the adolescence lines (all in checks/test_age_rule.py, 116 planted faults caught).
+          equals the code without the adolescence lines (all in checks/test_age_rule.py, 120 planted faults caught).
           The comparisons are one seed, 40 learners, 12 school days. adolescence.py now sets V8_ADOL 1, so it runs at
           the release settings (support counted once); its first weekly update is tested, its three cycles are not
           run. C3: 19 of 19 constants judgement, no target reads the mechanism (influence 0). C4: S1 needs surveys

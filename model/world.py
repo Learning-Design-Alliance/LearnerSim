@@ -1001,6 +1001,11 @@ IL_D1, D1_C0, D1_SIM_MAX, D1_G = 1, 0.0, 1.0, 0.092  # IL_D1: release base (D006
 # to the component's execution, s its larger neighbour similarity on [0, 1] (blocking helps most for dissimilar kinds).
 # On in the release base (D0063). D2_G and D2_B are not sourced (no source gives them); the values are stated, not fitted.
 IL_D2, D2_G, D2_B = 1, 0.1, 0.5  # IL_D2: release base (D0063); 0 = off
+# D2_CYCLE_RESET (switch, default 0 = off, byte-identical; 25 Dec 2026): a new cycle (new_cycle) clears discrimination
+# (w.discrim) with the rest of the practice history but keeps sequential attention's commonality (w.d2_r), so what was
+# gained on the old curriculum's components adds to answers on the new one's, not yet met. 1: w.d2_r is set to 0 there
+# too. Only runs of several cycles differ (checks/test_age_rule.py CARRIED). The default is left as it was.
+D2_CYCLE_RESET = 0
 NOTICE_K, NOTICE_0, RE_C = 8.0, 2.0, 1.0  # v6a2
 # v6b: attribution and persistence (set before any v6b run)
 STYLE_GEN, STYLE_DOM, AB0, EF0, EX0, SSB = 0.3, 0.8, -1.0, 0.0, -0.5, 0.5
@@ -4880,6 +4885,8 @@ def new_cycle(w: World):
     w.fam_peak = w.fam.copy()
     w.span[:] = SPAN0
     w.discrim[:] = 0
+    if D2_CYCLE_RESET:  # sequential attention's commonality starts again with the new curriculum
+        w.d2_r[:] = 0
     w.r231_choice[:] = 0
     w.last_seen[:] = -999
     w.stab[:] = 0

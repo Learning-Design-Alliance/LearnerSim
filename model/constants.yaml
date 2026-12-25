@@ -18325,6 +18325,27 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'added off by LearnerSim #413 (4 Dec 2026); 1.1.0 base (D0063): 1'
+- name: D2_CYCLE_RESET
+  value: 0
+  role: structural
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: '1: a new cycle sets sequential attention''s commonality (w.d2_r) to 0, as it does discrimination; 0: it carries over'
+  match:
+    verdict: n/a
+    reason: a switch, scale or unit, not a sourced number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'added off 25 Dec 2026; byte-identical off, and on it differs only in runs of several cycles (checks/test_age_rule.py CARRIED)'
 - name: D2_G
   value: 0.1
   role: judgement

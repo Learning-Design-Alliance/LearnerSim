@@ -4526,6 +4526,13 @@ constants:
     read_in:
     - d2_eta
     - d2_eta_grid
+  D2_CYCLE_RESET:
+    owner: discrimination
+    reason: 'switch (25 Dec 2026), default off and byte-identical when off (checks/test_age_rule.py): 1 sets sequential
+      attention''s commonality (w.d2_r) to 0 at a new cycle, as discrimination already is; off, it carries over to the new
+      curriculum''s components'
+    read_in:
+    - new_cycle
   COND_LEVEL:
     owner: carry-over
     reason: 'D0036 (off): the learning-conditions level and its carried record (carry-over''s card)'
