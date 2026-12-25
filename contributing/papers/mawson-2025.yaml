@@ -1,0 +1,34 @@
+reference: >-
+  Mawson, R. D., & Kang, S. H. K. (2025). The Distributed Practice Effect on Classroom Learning: A Meta-Analytic Review
+  of Applied Research. Behavioral Sciences, 15(6), 771.
+doi: 10.3390/bs15060771
+no_doi_reason: null
+free_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC12189222/
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    In real classrooms, practice spread over days left more at a later test than the same practice done in one go. The
+    studies disagree with each other a great deal.
+  number: standardised mean difference 0.54 [0.31, 0.77]; 22 studies, 31 comparisons; I2 = 92%
+  where: Table 2, Analysis 1
+  who: pupils and students in primary, secondary and university classes; the studies' own samples
+  how: >-
+    A meta-analysis of classroom studies with course content. Spread practice had gaps of a day or more. The longest
+    delay before the test in any study was 42 days.
+  quote: null
+- says: For mathematics content the gain was of about the same size, with a wide interval.
+  number: 0.46 [0.09, 0.84]
+  where: Table 3
+  who: the mathematics studies among the 22
+  how: A meta-regression with the subject taught as the only moderator; it did not explain the disagreement.
+  quote: null
+- says: Primary-school studies gave the most results that favoured practice done in one go, and the most null results.
+  number: none printed
+  where: Section 3.4 and Figure 7
+  who: the primary-school studies among the 22
+  how: A description of the plotted effects, not a statistical test.
+  quote: null
+bears_on: >-
+  Whether spreading practice helps with school content, mathematics included, and by about how much at delays up to six
+  weeks. It gives a difference between two ways of practising, not how much one review lengthens a memory.

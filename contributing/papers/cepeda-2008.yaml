@@ -1,0 +1,35 @@
+reference: >-
+  Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., & Pashler, H. (2008). Spacing effects in learning: A temporal
+  ridgeline of optimal retention. Psychological Science, 19(11), 1095-1102.
+doi: 10.1111/j.1467-9280.2008.02209.x
+no_doi_reason: null
+free_copy: https://www.yorku.ca/ncepeda/publications/CVRWP2008.pdf
+read: full text
+added_by: maintainers
+findings:
+- says: >-
+    People learned 32 facts, reviewed them once after an assigned gap, and were tested after an assigned delay. For
+    every delay, recall first rose with the gap and then fell.
+  number: 26 combinations of gap (0 to 105 days) and delay (7, 35, 70 or 350 days)
+  where: Table 1 and Figure 3a
+  who: 1,354 adults from an internet panel, mean age 34 (range 18 to 72), many countries
+  how: >-
+    Each person was assigned at random to one combination. First session: each fact answered correctly once. Review:
+    each fact tested twice with the answer shown. Final test: recall with no answers shown.
+  quote: null
+- says: The best gap, set against no gap, raised final recall more the longer the delay, except at the longest delay.
+  number: 10%, 59%, 111% and 77% more recall at delays of 7, 35, 70 and 350 days
+  where: page 1099, Results
+  who: the same people
+  how: The best of the gaps tested for each delay, compared with a review about three minutes after learning.
+  quote: null
+- says: The gap that gave the most recall grew with the delay, but as a share of the delay it shrank.
+  number: about 3, 8, 12 and 27 days for delays of 7, 35, 70 and 350 days (43%, 23%, 17% and 8% of the delay)
+  where: page 1099, Results
+  who: the same people
+  how: Read from smooth curves the authors fitted through the group means.
+  quote: null
+bears_on: >-
+  How much a spaced review lengthens a memory, and how long the gap should be. The group means are printed only as a
+  figure, so a fit of the model's rule to them rests on values read off the figure by eye. The facts were single trivia
+  answers learned by adults, not school skills.

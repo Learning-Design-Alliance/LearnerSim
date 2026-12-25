@@ -1,0 +1,29 @@
+reference: >-
+  Foot-Seymour, V., & Wiseheart, M. (2022). Judging the credibility of websites: an effectiveness trial of the spacing
+  effect in the elementary classroom. Cognitive Research: Principles and Implications, 7, 5.
+doi: 10.1186/s41235-022-00358-w
+no_doi_reason: null
+free_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC8763985/
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    Pupils taught in three weekly lessons recalled slightly more of what was taught, 35 days later, than pupils taught
+    the same three lessons on three days in a row. The paper's two analyses disagree on whether the difference is real.
+  number: 2.58 against 2.30 of 4 categories; d = 0.21; multilevel model beta = 0.31, 95% CI [-0.01, 0.62]
+  where: Results, category recall
+  who: pupils aged 10 to 14 in 42 classrooms of 16 schools, Ontario, Canada; 1,054 recruited
+  how: >-
+    Whole classes were assigned at random to weekly or daily lessons, taught by their own teachers. Pupils were asked
+    to name the four things to check when judging a website.
+  quote: null
+- says: The weekly lessons made no difference to how well pupils used what they had learned on new websites.
+  number: d = 0.004 and d = 0.014 for rating two new websites
+  where: Results, final test ratings
+  who: the same pupils
+  how: Pupils rated two websites they had not seen and explained their ratings, 35 days after the last lesson.
+  quote: null
+bears_on: >-
+  How much a longer gap between lessons lengthens a memory in school-age children. A gap of seven days against one day
+  gave a small gain in recall of facts and none in the skill. The lessons were teaching, not recall practice, and the
+  content was not mathematics.

@@ -1,0 +1,35 @@
+reference: >-
+  Ebersbach, M., & Barzagar Nazari, K. (2020). No Robust Effect of Distributed Practice on the Short- and Long-Term
+  Retention of Mathematical Procedures. Frontiers in Psychology, 11, 811.
+doi: 10.3389/fpsyg.2020.00811
+no_doi_reason: null
+free_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC7201105/
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    Practising a mathematical procedure in two sittings one or eleven days apart left no more at a later test than
+    practising it in one sitting.
+  number: spread against one sitting, B = -0.02 (SE 0.18), p = .909; 11 days against 1 day, B = 0.26 (SE 0.15), p = .103
+  where: Table 2
+  who: 235 university students, mean age 24, Germany
+  how: >-
+    Counting arrangements (permutation problems): a tutorial, then eight practice problems in one sitting or split
+    four and four. A five-problem test one or five weeks later. People were assigned at random to one of six groups.
+  quote: null
+- says: Scores were lower after five weeks than after one week.
+  number: M = 1.63 (SD 1.82) against M = 2.53 (SD 2.01), out of 5
+  where: Results, text above Table 2
+  who: the same students
+  how: The same test, different groups at each delay.
+  quote: null
+- says: After an eleven-day gap the students did worse on the second set of practice problems than on the first.
+  number: t(77) = 2.49, p = .045
+  where: Results, text under Table 1
+  who: the two groups with the eleven-day gap
+  how: Second practice set against first, within person.
+  quote: null
+bears_on: >-
+  Whether a spaced review lengthens the memory of a mathematical procedure as it does for facts. Here it did not, in
+  adults and with only two sittings. The paper names an earlier classroom study by the same authors with pupils in
+  grades 3 and 7; that one was not read.

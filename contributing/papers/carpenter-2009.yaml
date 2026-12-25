@@ -1,0 +1,51 @@
+reference: >-
+  Carpenter, S. K., Pashler, H., & Cepeda, N. J. (2009). Using tests to enhance 8th grade students' retention of U.S.
+  history facts. Applied Cognitive Psychology, 23(6), 760-771.
+doi: 10.1002/acp.1507
+no_doi_reason: null
+free_copy: https://www.yorku.ca/ncepeda/publications/CPC2009.pdf
+read: full text
+added_by: maintainers
+findings:
+- says: >-
+    Pupils answered about half of the short-answer questions on their own course unit one week after it ended, and
+    about a third sixteen weeks after it ended. The two times were tested in different classes.
+  number: 15.21 points (SD 8.97) at 1 week; 10.61 points (SD 6.88) at 16 weeks; 30 points possible
+  where: page 765, Review session
+  who: 62 pupils in 8th grade (about 13 to 14 years old), one charter school, San Diego, United States
+  how: >-
+    Fifteen questions on a history unit, two points each, answered at a review held 1 week (29 pupils) or 16 weeks
+    (33 pupils) after the course exams. Whole class sections were assigned to a review time, not single pupils.
+  quote: null
+- says: >-
+    Facts that were never reviewed were almost all gone 36 weeks after the review date, which is 37 or 52 weeks after
+    the unit ended.
+  number: 1.38 points (SD 1.84) and 1.76 points (SD 2.03); 30 points possible
+  where: page 766, text under Figure 1
+  who: the same pupils
+  how: >-
+    Fifteen questions per pupil that were left out of the review, asked for the first time at the final test. The paper
+    reports no test of these facts before teaching, so the starting level is not known.
+  quote: null
+- says: >-
+    A review by test with the answers shown afterwards left more 36 weeks later than a review by reading, and reading
+    was not reliably better than no review.
+  number: test then answers 3.08 (SD 2.74); reading 2.18 (SD 2.70); no review 1.58 (SD 1.94); 30 points possible
+  where: page 765, Final test
+  who: the same pupils, both review times together
+  how: Each pupil had 15 questions in each of the three conditions, drawn at random.
+  quote: null
+- says: >-
+    The class sections reviewed after 16 weeks scored more at the final test than those reviewed after 1 week, though
+    they had recalled less at the review. The difference fell short of the usual test of significance.
+  number: 8.06 points (SD 5.51) against 5.45 (SD 5.17) over all 45 questions; F(1, 60) = 3.67, p = .06
+  where: page 765, Final test
+  who: the same pupils
+  how: >-
+    The final test came 36 weeks after each group's own review. Only five class sections were assigned, so the
+    comparison between review times is weak.
+  quote: null
+bears_on: >-
+  Three things in the memory of taught content. How much is left after most of a year with no use: here about a tenth of
+  the one-week level, for single facts recalled without help, not for a practised skill. Whether a later review leaves
+  more than an early one: the direction, not a size. Whether a test with the answer is worth more than reading.

@@ -1,0 +1,36 @@
+reference: >-
+  Vaughn, K. E., Hausman, H., & Kornell, N. (2016). Retrieval attempts enhance learning regardless of time spent
+  trying to retrieve. Memory, 25(3), 298-316 (online 14 April 2016; in print 2017).
+doi: 10.1080/09658211.2016.1170152
+no_doi_reason: null
+free_copy: https://hausman.sites.ucsc.edu/files/2023/02/Vaughn.Hausman.Kornell.2016.pdf
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    Trying to answer a trivia question before being shown the answer left more than being shown the answer straight
+    away, both on a test at once and on a test two days later.
+  number: at once, .84 (SD .15) against .76 (SD .21); after 48 hours, .64 (SD .20) against .56 (SD .21)
+  where: Experiments 1a and 1b, Results, Final test
+  who: adults recruited online in the United States; a different group at each delay
+  how: >-
+    Each person had some questions with 5, 10 or 30 seconds to try and some with the answer shown at once. The scores
+    mix tries that found the answer with tries that did not; how many succeeded is shown only in a figure, not read
+    here. The two delays were separate experiments.
+  quote: null
+- says: A second pair of experiments gave the same direction with a larger gap at once than after two days.
+  number: at once, .81 (SD .16) against .64 (SD .22); after 48 hours, .68 (SD .18) against .56 (SD .21)
+  where: Experiments 2a and 2b, Results
+  who: adults recruited online; 68 people in the 48-hour experiment
+  how: The same design with 0, 5 or 10 seconds to try and the answer shown for 2 or 7 seconds.
+  quote: null
+- says: How long people tried made no difference to the final test, though longer tries found more answers at the time.
+  number: Experiment 1a, F(2, 92) = 0.75, p = .48; Experiment 1b, F(2, 96) = 0.50, p = .61
+  where: Table 4
+  who: the same people
+  how: A comparison of the 5, 10 and 30 second conditions.
+  quote: null
+bears_on: >-
+  Whether an attempt followed by the answer, failed or not, is forgotten faster or slower than the answer alone. Setting the
+  48-hour scores against the scores at once, the two kinds of item fell at about the same rate; the comparison is
+  across separate experiments and is not precise. Adults and trivia, over two days only.

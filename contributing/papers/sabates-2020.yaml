@@ -1,0 +1,41 @@
+reference: >-
+  Sabates, R., Carter, E., & Stern, J. (2020). Using educational transitions to estimate learning loss due to Covid-19
+  school closures: The case of Complementary Basic Education in Ghana. Research and Policy Paper 20/8. REAL Centre,
+  University of Cambridge.
+doi: 10.5281/zenodo.3888219
+no_doi_reason: null
+free_copy: https://www.educ.cam.ac.uk/centres/real/publications/Using%20educational%20transitions%20to%20estimate%20learning%20loss%20due%20to%20Covid-19%20school%20closures.pdf
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    Children who had gained in two-digit addition and subtraction over a nine-month programme scored lower again after
+    the break of about three months before they entered government school. More than half of the gain was gone.
+  number: addition, gain 27 points and loss 16 (60% of the gain); subtraction, gain 27 and loss 15 (56%)
+  where: page 9, text under Figure 1
+  who: >-
+    1,166 children in northern Ghana who had been out of school, followed from 2016 to 2018; four in five had never
+    been to school before
+  how: >-
+    Percent correct on early-grade mathematics tasks at the end of the programme (June 2017) and at the start of
+    school (October 2017). No comparison group. The test used after the break was a different version, with other
+    numbers of questions, so part of the fall may come from the test.
+  quote: null
+- says: On filling in a missing number in a sequence, the whole gain was gone.
+  number: gain 16 points, loss nearly 18
+  where: page 9, text under Figure 1
+  who: the same children
+  how: The same comparison; this task had 5 questions before the break and 10 after.
+  quote: null
+- says: >-
+    The children with complete records did better and missed fewer days than those who dropped out of the study, so the
+    authors read their figures as the least loss to expect.
+  number: 1,166 of 2,360 sampled children had complete records
+  where: pages 6 and 7
+  who: the original sample
+  how: A comparison the authors report from an earlier paper on the same data.
+  quote: null
+bears_on: >-
+  How much of a newly learned arithmetic skill is left after some months with no schooling, in children. It is one of
+  few studies that follows the same children's arithmetic across a break, but the change of test and the missing
+  comparison group mean it cannot give a firm share.
