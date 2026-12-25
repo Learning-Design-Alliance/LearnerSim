@@ -1008,7 +1008,7 @@ def part_process_obs(seeds, day=60, k=1, reps=20, half=-3.5, hard=-12.0, warm=2,
                     one(a, idx, 0.0)
                 eng, tot, suc = np.zeros(n, int), np.zeros(n, int), np.zeros(n, int)
                 sh = np.full(n, 0.0 if shift is None else shift)
-                for _ in range(cap if shift is not None else engaged):
+                for _ in range(cap if shift is not None else engaged):  # settles: the share who reach the engaged count by the cap is reported (`reached`)
                     act = idx if shift is None else np.flatnonzero(eng < engaged)
                     if len(act) == 0:
                         break
