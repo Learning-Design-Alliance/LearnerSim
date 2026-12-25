@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Three corrections to the code, in two arms: which registry targets move, does any leave its band. The plan is preregistration.md.
+"""Three corrections to the code, in two arms: which registry targets move, does any leave its band. The plan is preregistration.md, with amendment-1.md.
 
     python3 study.py floor            # the leave rule on planted seeds; run before anything else
     python3 study.py run 1            # stage 1: the fast world, three arms, 15 seeds (resumes)
@@ -66,7 +66,7 @@ def judge(base, on, lo, hi, least):
     pairs = [(a, b) for a, b in zip(base, on) if ok(a) and ok(b)]
     n = len(pairs)
     if n < least:
-        return dict(n=n, base="UNREAD", on="UNREAD", moved=False, leaves=False, enters=False)
+        return dict(n=n, base="UNREAD", on="UNREAD", moved=False, leaves=False, enters=False, lost=sum(map(ok, base)) >= least)
     m0, s0 = mean_sd([a for a, _ in pairs])
     m1, _ = mean_sd([b for _, b in pairs])
     d, sd = mean_sd([b - a for a, b in pairs])
@@ -76,24 +76,39 @@ def judge(base, on, lo, hi, least):
     away = (m1 > hi and d > 0) or (m1 < lo and d < 0)
     back = (m0 > hi and d < 0) or (m0 < lo and d > 0)
     return dict(n=n, band=[lo, hi], m0=m0, m1=m1, s0=s0, d=d, se=se, t=t if math.isfinite(t) else None, base=a, on=b,
-                moved=abs(t) >= 3.5, leaves=a != "OUT" and b == "OUT" and away and abs(t) >= 2,
+                moved=abs(t) >= 3.5, lost=False, leaves=a != "OUT" and b == "OUT" and away and abs(t) >= 2,
                 enters=a == "OUT" and b != "OUT" and back and abs(t) >= 2)
+
+
+def verdict(arm, rows, good=True):
+    if not good:
+        return "FLOOR FAIL: the leave rule misses its plant"
+    if any(r["leaves"] for r in rows.values()):
+        return f"{arm} TAKES TARGETS OUT OF BAND: refit the settings they depend on"
+    if any(r["lost"] for r in rows.values()):
+        return f"{arm} NOT SETTLED: a target could not be read"
+    return f"{arm} KEEPS THE BAND SET: no registry target leaves its band"
 
 
 def floor():
     sds = json.loads(FT.FAST_SD.read_text())["targets"]
     key = "P9_testing"
     lo, hi = BANDS[key]
-    s = sds[key]["sd"]
-    rng, n = random.Random(1), 15
-    mid, step = (lo + hi) / 2, 4 * s / math.sqrt(n)
-    noise = [rng.gauss(0, s) for _ in range(n)]
-    c = sum(noise) / n
-    inside = [mid + v - c for v in noise]
-    small = [rng.gauss(0, s / 10) for _ in range(n)]
-    outside = [hi + step + v - c + e for v, e in zip(noise, small)]
-    same, leave, enter = judge(inside, inside, lo, hi, 6), judge(inside, outside, lo, hi, 6), judge(outside, inside, lo, hi, 6)
-    good = not (same["leaves"] or same["moved"]) and leave["leaves"] and not leave["enters"] and enter["enters"] and not enter["leaves"]
+    s, good = sds[key]["sd"], True
+    for n, least in ((15, 6), (8, 5)):
+        rng = random.Random(1)
+        mid, step = (lo + hi) / 2, 4 * s / math.sqrt(n)
+        noise = [rng.gauss(0, s) for _ in range(n)]
+        c = sum(noise) / n
+        inside = [mid + v - c for v in noise]
+        small = [rng.gauss(0, s / 10) for _ in range(n)]
+        outside = [hi + step + v - c + e for v, e in zip(noise, small)]
+        same, leave, enter, gone = (judge(a, b, lo, hi, least) for a, b in
+                                    ((inside, inside), (inside, outside), (outside, inside), (inside, [None] * n)))
+        good &= (not (same["leaves"] or same["moved"] or same["lost"]) and leave["leaves"] and not leave["enters"]
+                 and enter["enters"] and not enter["leaves"] and gone["lost"] and not gone["leaves"]
+                 and "KEEPS" in verdict("X", {key: same}) and "OUT OF BAND" in verdict("X", {key: leave})
+                 and "NOT SETTLED" in verdict("X", {key: gone}))
     print("FLOOR PASS" if good else "FLOOR FAIL: the leave rule misses its plant")
     return good
 
@@ -105,17 +120,14 @@ def read(stage):
     for arm in s["arms"][1:]:
         rows = {k: judge([r[k] for r in got["BASE"]], [r[k] for r in got[arm]], lo, hi, s["least"]) for k, (lo, hi) in BANDS.items()}
         left = [k for k, r in rows.items() if r["leaves"]]
-        verdict = "FLOOR FAIL: the leave rule misses its plant" if not good else \
-            f"{arm} TAKES TARGETS OUT OF BAND: refit the settings they depend on" if left else \
-            f"{arm} KEEPS THE BAND SET: no registry target leaves its band"
-        out[arm] = dict(verdict=verdict, leaves=left, enters=[k for k, r in rows.items() if r["enters"]],
+        out[arm] = dict(verdict=verdict(arm, rows, good), leaves=left, lost=[k for k, r in rows.items() if r["lost"]], enters=[k for k, r in rows.items() if r["enters"]],
                         moved=[k for k, r in rows.items() if r["moved"]], unread=[k for k, r in rows.items() if r["base"] == "UNREAD"], rows=rows)
         if arm == "RECALL":
             out[arm]["P2"] = {"IN": "P2 STAYS", "NEAR": "P2 AT ITS EDGE", "OUT": "P2 LEAVES"}.get(rows["P2_achievement"]["on"], "UNREAD")
     (HERE / "out").mkdir(exist_ok=True)
     (HERE / "out" / f"stage{stage}.json").write_text(json.dumps(dict(stage=stage, n_learners=s["n"], seeds=s["seeds"], arms={a: ARMS[a] for a in s["arms"]}, reading=out), indent=1) + "\n")
     for arm, r in out.items():
-        print(arm, "|", r["verdict"], "| leaves", r["leaves"], "enters", r["enters"], "moved", r["moved"], r.get("P2", ""))
+        print(arm, "|", r["verdict"], "| leaves", r["leaves"], "enters", r["enters"], "moved", r["moved"], "lost", r["lost"], "unread", r["unread"], r.get("P2", ""))
 
 
 if __name__ == "__main__":
