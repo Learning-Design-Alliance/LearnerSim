@@ -1,0 +1,46 @@
+reference: >-
+  Kim, J. S., Gilbert, J. B., Relyea, J. E., Rich, P., Scherer, E., Burkhauser, M. A., & Tvedt, J. N. (2024). Time to
+  transfer: Long-term effects of a sustained and spiraled content literacy intervention in the elementary grades.
+  Developmental Psychology, 60(7), 1279-1297.
+doi: 10.1037/dev0001710
+no_doi_reason: null
+free_copy: https://edworkingpapers.com/sites/default/files/ai23-769.pdf
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    Children whose schools taught science and social studies topics through reading and writing lessons for up to
+    three years scored higher in mathematics at the end of Grade 3 than children in schools that taught as usual.
+    Mathematics was not taught by the programme.
+  number: effect size .12 (standard error .04), 1,987 children
+  where: Table 7, intent-to-treat row, in the free working-paper copy (EdWorkingPaper 23-769)
+  who: 30 elementary schools in one United States district, 2,870 children followed from Grade 1 to Grade 4
+  how: >-
+    Schools assigned at random, 15 to each arm. The state end-of-grade mathematics test, adjusted for earlier
+    reading and mathematics scores. The authors note that this test leans on word problems.
+  quote: null
+- says: The mathematics difference was still there 14 months later, at the end of Grade 4.
+  number: effect size .16 (standard error .04), 2,020 children
+  where: Table 8, intent-to-treat row
+  who: the same schools
+  how: the same comparison a year on
+  quote: null
+- says: General reading comprehension, also not tied to the taught topics, rose by about the same amount.
+  number: effect size .11 (standard error .04) in Grade 3 and .12 (standard error .03) in Grade 4
+  where: Tables 7 and 8
+  who: the same schools
+  how: the state end-of-grade reading test
+  quote: null
+- says: >-
+    On science reading passages written for the study, the gain was no smaller on the passage furthest from the
+    taught topics than on the nearest one.
+  number: effect sizes .11 (near), .11 (middle) and .14 (far)
+  where: Table 7 and the text under Research Question 2
+  who: about 1,200 to 1,300 of the Grade 3 children
+  how: three passages at set distances from the taught topics; the authors report no reliable difference between them
+  quote: null
+bears_on: >-
+  Whether more work in one school subject raises or lowers scores in another (C_COUPLING and the sign found in
+  experiments/coupling-membership-trial). Here it raises them. It also bears on how far a taught idea carries
+  (transfer span): reading gains did not shrink with distance. I read the free working-paper copy, not the journal's
+  typeset pages. The comparison is with teaching as usual, not with equal extra work in another subject.

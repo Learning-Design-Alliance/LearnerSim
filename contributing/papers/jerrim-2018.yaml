@@ -1,0 +1,42 @@
+reference: >-
+  Jerrim, J., Macmillan, L., Micklewright, J., Sawtell, M., & Wiggins, M. (2018). Does Teaching Children How to Play
+  Cognitively Demanding Games Improve Their Educational Attainment? Evidence from a Randomized Controlled Trial of
+  Chess Instruction in England. Journal of Human Resources, 53(4), 993-1021.
+doi: 10.3368/jhr.53.4.0516.7952R
+no_doi_reason: null
+free_copy: https://discovery.ucl.ac.uk/id/eprint/1556447/
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: A year of weekly chess lessons did not change mathematics scores a year after the lessons ended.
+  number: effect size 0.01 (standard error 0.08) with the earlier mathematics score held constant; 0.00 with all controls
+  where: Table 4, Models 2 and 3 (accepted manuscript on the university repository)
+  who: 4,009 pupils aged 9 to 10 in 100 primary schools in England
+  how: >-
+    Schools assigned at random, 50 to chess and 50 to teaching as usual. About 30 hours of chess in Year 5; national
+    tests at age 11.
+  quote: null
+- says: Reading scores did not change either. The estimate is slightly below zero and its interval includes zero.
+  number: -0.06, 95% interval -0.21 to +0.09
+  where: section "Impact upon reading and science attainment"; Table 4, Model 3
+  who: the same pupils
+  how: the same comparison on the national reading test at age 11
+  quote: null
+- says: Science did not change. Science at this age was scored by the pupils' own teachers, not by an outside test.
+  number: -0.03, 95% interval -0.13 to +0.08
+  where: the same section and table
+  who: the same pupils
+  how: teacher-assessed science level at age 11
+  quote: null
+- says: >-
+    Leaving out the seven schools that dropped a weekly mathematics lesson to make room for chess did not raise the
+    estimate.
+  number: -0.03, 95% interval -0.18 to +0.13
+  where: results text just before the reading and science section
+  who: the remaining schools
+  how: the main comparison repeated on fewer schools
+  quote: null
+bears_on: >-
+  What practice in an unrelated skill does to school scores (the far-transfer pattern that uses chess, and the size of
+  any carry-over between unlinked skills). The answer here is nothing, to within about 0.15 of a standard deviation
+  either way.

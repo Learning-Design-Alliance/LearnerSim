@@ -1,0 +1,37 @@
+reference: >-
+  Kievit, R. A., Hofman, A. D., & Nation, K. (2019). Mutualistic Coupling Between Vocabulary and Reasoning in Young
+  Children: A Replication and Extension of the Study by Kievit et al. (2017). Psychological Science, 30(8), 1245-1252.
+doi: 10.1177/0956797619841265
+no_doi_reason: null
+free_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC6691592/
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    Children with better reasoning went on to gain more vocabulary over the next year, beyond what their own
+    vocabulary predicted. The link is positive at both intervals.
+  number: standardised paths .218 (to wave 2) and .276 (to wave 3)
+  where: Results, the paragraph on mutualistic coupling (the values are also in Figure 2a)
+  who: 227 children in England, tested at about 6.2, 7.2 and 8.2 years
+  how: >-
+    Vocabulary and matrix reasoning from one short intelligence scale, three yearly waves, a latent change score
+    model. No one was assigned to anything, so a shared cause could give the same paths.
+  quote: null
+- says: Children with a larger vocabulary went on to gain more in reasoning. Also positive at both intervals.
+  number: standardised paths 0.329 (to wave 2) and 0.449 (to wave 3)
+  where: the same paragraph and figure
+  who: the same children
+  how: the same model
+  quote: null
+- says: >-
+    Both links are larger than in the earlier sample aged 14 to 25 (.155 and 0.203), as the authors had predicted
+    before seeing these data.
+  number: none printed beyond the four paths above
+  where: the same paragraph
+  who: the same children, set against the older sample of the 2017 paper
+  how: comparison of standardised paths between two studies
+  quote: null
+bears_on: >-
+  The sign of how one skill's level moves another skill's growth (C_COUPLING): positive in young children. It gives no
+  size for the model's setting, because the paths are between two test scores a year apart and not between practice in
+  one subject and answers in another.

@@ -1,0 +1,23 @@
+reference: >-
+  Al-araida, M. A. A., & Alshraifin, N. K. (2022). The detection of the contribution of multiple sources of variance in
+  the reliability of a test in mathematics by using generalizability theory. Journal of Educational Sciences (King Saud
+  University), 34(2), 193-218.
+doi: null
+no_doi_reason: the copy on the journal's site prints no DOI
+free_copy: https://jes.ksu.edu.sa/sites/jes.ksu.edu.sa/files/02lryd_wlshryfyn.pdf
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    Fifth graders sat the same mathematics tasks twice, two weeks apart. Differences that held across both sittings
+    were about twelve times as large as differences that came from the sitting.
+  number: variance parts 0.495 (pupil, 24.9%) and 0.04 (pupil by sitting, 2%); the sitting's share of the two is .075
+  where: Table 2 (the variance table for the full design)
+  who: 243 fifth-grade pupils in Jordan
+  how: >-
+    Twelve number tasks scored by three judges, given twice; every pupil did every task both times. The article is
+    in Arabic with an English abstract; I read the abstract and the numbers in the table. No intervals are printed.
+  quote: null
+bears_on: >-
+  How much a good or bad day moves answers in mathematics (ZETA in practice, OCC_SD in tests), at the model's ages.
+  The tasks are longer written tasks, not short practice items, and two weeks is not the next day.
