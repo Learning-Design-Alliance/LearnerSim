@@ -1,0 +1,28 @@
+reference: >-
+  Anderson, D., Alonzo, J., & Tindal, G. (2013). Study of the reliability of CCSS-aligned math measures (2012 research
+  version): Grades 6-8 (Technical Report No. 1312). Behavioral Research and Teaching, University of Oregon.
+doi: null
+no_doi_reason: a university technical report; it has no DOI
+free_copy: https://brtprojects.org/wp-content/uploads/2022/07/TechRpt1312.pdf
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    When pupils sat the same short mathematics tests a week apart, the part of the score differences that belonged to
+    a pupil on one of the two days was small beside the steady differences between pupils.
+  number: >-
+    Total score, student and student-by-day parts of the variance: .382 and .034 in Grade 6, .374 and .000 in Grade 7,
+    .378 and .032 in Grade 8. The day's share of the two is .08, .00 and .08 (my division). By single form in Grade 6
+    the student-by-day part is .001 to .024 beside a student part of .082 to .116.
+  where: Appendix B, the total score analyses for Grades 6, 7 and 8 and the six item analyses for Grade 6
+  who: all pupils in two middle schools in one district in the Pacific Northwest (about 250 and about 860 pupils across Grades 6 to 8)
+  how: >-
+    Two short forms on one day and the same forms a week later; a generalizability study that splits score
+    differences into pupil, day, item and their mixes. The total score analysis also takes out how many items a pupil
+    answered (.337 of the variance in Grade 6), so a day on which a pupil left more blank may not count as a day effect.
+    No intervals are printed.
+  quote: null
+bears_on: >-
+  How much a good or bad day moves answers in mathematics (ZETA in practice, OCC_SD in tests). Grade 6 is the top
+  edge of the model's ages. The student-by-day part also holds any real change over the week that differed between
+  pupils, and it comes from tests, not everyday practice.

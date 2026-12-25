@@ -1292,8 +1292,11 @@ entries:
   verified_by: unverified
   audit:
   - reviews/2026-11-01-v8f-r2-design-and-stub.md (ranges, rows, selection rule; amendments 1-2)
-  notes: v0 judgement. Halving ZETA brought r(SC, pre) and r(value, pre) into band in the r3 probe (v8f stub amendment 2);
-    left unchanged because it governs practice too.
+  notes: "v0 judgement. Halving ZETA brought r(SC, pre) and r(value, pre) into band in the r3 probe (v8f stub amendment 2);
+    left unchanged because it governs practice too. Open, 25 Dec 2026: the range's top divides by STATE_SD 0.3 alone, but
+    effort() also draws DAILY_SD 0.45 for each learner, subject and day, so the day-to-day SD of tau in practice is
+    sqrt(.3^2 + .45^2) = .54 (measured on seed 0: .536 to .542 within a week). Divided by that, the top is about .94, not 1.7,
+    and .50 to .83 with weekly engagement counted. The range is left for a maintainer to change."
 - name: MEM_FAST
   value: 1.2
   line: 384
@@ -7729,6 +7732,25 @@ entries:
         doi: 10.1007/s11257-010-9086-0
         locator: Discussion ('their gaming levels were much lower (in the 5% range)', high-school honours students, classroom);
           Section 6 (22.5% of tutor-student turn pairs gamed, college)
+        read_level: PARTIAL
+    confirmed_by:
+    - result: 'CONFIRMS (range kept) as a share of attempts, in two other sets of pupils, not independently: the rules in the
+        second were modelled on the coder in the first, and both papers share an author with Baker et al. 2004. Read 25 Dec
+        2026. A person judged 18 of 520 problems (3.46%; interval worked out here 2.2% to 5.4%) as gamed in a middle-school
+        web tutor, and written rules marked 3.5% of steps in a middle-school Cognitive Tutor year. With the other terms at 0
+        these shares map to GAME_BASE -5.45 (-5.95 to -4.95); -5.5 gives 3.4%, and more once the other terms are added.
+        Limits: a problem or step counts as gamed if any action on it was; grades are not printed; the same rules mark 16-18%
+        of actions in another tutor (Huang et al. 2023).'
+      sources:
+      - citation: 'Paquette, L., Baker, R. S., de Carvalho, A., & Ocumpaugh, J. (2015). Cross-System Transfer of Machine Learned
+          and Knowledge Engineered Models of Gaming the System. UMAP 2015, LNCS 9146, 183-194. https://doi.org/10.1007/978-3-319-20267-9_15'
+        doi: 10.1007/978-3-319-20267-9_15
+        locator: Section 3.2, Data (p. 8 of the author copy); contributing/papers/paquette-2015.yaml
+        read_level: PARTIAL
+      - citation: 'Dang, S., & Koedinger, K. R. (2019). Exploring the Link Between Motivations and Gaming. Proceedings of the
+          12th International Conference on Educational Data Mining (EDM 2019), 276-281. ERIC ED599218.'
+        doi: NONE
+        locator: Section 4.2, p. 278; contributing/papers/dang-2019.yaml
         read_level: PARTIAL
   verified_by: unverified
   audit: []
@@ -15313,6 +15335,48 @@ entries:
   audit: []
   notes: 'ablation switch added 24 Dec 2026 (boundary in mechanism_map.yaml); at this value a run is byte-identical to one of the
            code before it, and at 1 to one of the code without confusion, the draw kept (checks/test_off_states.py)'
+- name: ABL_GOALS_CUT
+  value: 0
+  role: structural
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (an ablation switch, not a model quantity)
+  quantity_used: "1: no goal decides who explains (every able friend who passes on no wrong idea explains) and engagement has no goal term"
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'ablation switch added 25 Dec 2026 (boundary in mechanism_map.yaml); at this value a run is byte-identical to one of the
+           code before it, and the arm no_goal_reads to one of the code with the goal terms cut (checks/test_off_states.py)'
+- name: ABL_BELONGING_CUT
+  value: 0
+  role: structural
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (an ablation switch, not a model quantity)
+  quantity_used: "1: identity 0 for everyone, never updated; the class-climate pull GOAL_CLIMATE for everyone; engagement has no belonging term"
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'ablation switch added 25 Dec 2026 (boundary in mechanism_map.yaml); at this value a run is byte-identical to one of the
+           code before it, and the arm no_belonging_reads to one of the code with the terms cut (checks/test_off_states.py)'
 - name: EXT_ALL_ROUTES
   value: 0
   role: structural
@@ -21647,7 +21711,7 @@ entries:
   audit: []
   notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band; no constant was added. Off, outputs are byte-identical
     (checks/test_known_reference.py). On, more skills count as known than in the release (world.py''s comment); what that does
-    to the targets has not been run (experiments/known-reference/preregistration.md).'
+    to the targets is in experiments/known-reference/README.md: at 1 ten leave their bands, at 2 two do.'
 - name: HELP_DAY
   value: 0
   role: structural

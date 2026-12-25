@@ -18,7 +18,7 @@ Design (paper 4.2, Gervet's code where the paper is silent):
   - 5-fold learner-level nested CV: C in {0.1, 1, 10} chosen by AUC on 20% of the training learners, refit on the
     whole training set; AUC over the pooled test predictions (the paper's estimand), plus per-fold AUCs.
 Controls / smoke checks (same author, so smoke checks, not an independent floor):
-  - encoder equivalence against a literal port of encode.py on 20 learners;
+  - `encode` against the same features counted one answer at a time (`encode_by_counting`) on 20 learners;
   - planted 1PL + KC-practice world on the real lengths and Q-matrix: IRT within .005 of the oracle item-only AUC,
     Best-LR - IRT > .01.
 Failures that shaped it: the planted-world IRT clause failed as pre-stated (+0.013 vs oracle at gamma=0.3): sigma(-delta)
@@ -136,29 +136,30 @@ def encode(df, Q, best: bool):
     return sparse.hstack(blocks).tocsr()
 
 
-def encode_literal(df_user, Q):
-    """Literal port of encode.py's count branch for one learner (features s, a, w with sc, ic, tc)."""
+def encode_by_counting(df, Q):
+    """The features of `encode(best=True)` after the item one-hot, for one learner, written from their definition with
+    plain counts: a check on the vectorised code, too slow for a corpus. df: the learner's rows in time order. Q: item x
+    skill. Dense array, one row per answer; columns: skills | attempts (each skill, the item, in total) | correct (same).
+    """
     n_skills = Q.shape[1]
-    du = df_user[["user_id", "item_id", "timestamp", "correct", "skill_id"]].values
-    n = du.shape[0]
-    skills = Q[du[:, 1].astype(int)].astype(float)
-    item_ids = du[:, 1].astype(int)
-    labels = du[:, 3].reshape(-1, 1).astype(float)
-    att = np.zeros((n, n_skills + 2))
-    tmp = np.vstack((np.zeros(n_skills), skills))[:-1]
-    att[:, :n_skills] = np.log1p(np.cumsum(tmp, 0) * skills)
-    oh = np.eye(item_ids.max() + 1)[item_ids]
-    tmp = np.vstack((np.zeros(oh.shape[1]), np.cumsum(oh, 0)))[:-1]
-    att[:, -2] = np.log1p(tmp[np.arange(n), item_ids])
-    att[:, -1] = np.log1p(np.arange(n))
-    win = np.zeros((n, n_skills + 2))
-    tmp = np.vstack((np.zeros(n_skills), skills))[:-1]
-    corrects = np.hstack((np.array(0), du[:, 3])).reshape(-1, 1)[:-1]
-    win[:, :n_skills] = np.log1p(np.cumsum(tmp * corrects, 0) * skills)
-    tmp = np.vstack((np.zeros(oh.shape[1]), np.cumsum(oh * labels, 0)))[:-1]
-    win[:, -2] = np.log1p(tmp[np.arange(n), item_ids])
-    win[:, -1] = np.log1p(np.concatenate((np.zeros(1), np.cumsum(du[:, 3])[:-1])))
-    return np.hstack([skills, att, win])
+    skills_of = {i: [k for k in range(n_skills) if Q[i, k]] for i in set(df["item_id"])}
+    answered, right = {}, {}      # earlier answers and earlier correct answers, by ("skill", k), ("item", i) or "total"
+    table = []
+    for item, correct in zip(df["item_id"], df["correct"]):
+        # what this answer is counted under, and the column of each within a block of counts
+        column = {("skill", k): k for k in skills_of[item]}
+        column[("item", item)] = n_skills
+        column["total"] = n_skills + 1
+        needed = [1.0 if k in skills_of[item] else 0.0 for k in range(n_skills)]
+        attempts, wins = [0.0] * (n_skills + 2), [0.0] * (n_skills + 2)
+        for key, c in column.items():
+            attempts[c] = np.log1p(float(answered.get(key, 0)))
+            wins[c] = np.log1p(float(right.get(key, 0)))
+        table.append(needed + attempts + wins)
+        for key in column:        # only now does this answer count, for the answers after it
+            answered[key] = answered.get(key, 0) + 1
+            right[key] = right.get(key, 0) + int(correct)
+    return np.array(table, dtype=np.float64).reshape(len(df), n_skills + 2 * (n_skills + 2))
 
 
 # ---------------------------------------------------------------- CV
@@ -256,7 +257,7 @@ def smoke():
     for u in users:
         idx = np.nonzero(df.user_id.values == u)[0]
         mine = X[idx][:, n_items:].toarray()
-        lit = encode_literal(df.iloc[idx], Q)
+        lit = encode_by_counting(df.iloc[idx], Q)
         maxdiff = max(maxdiff, float(np.abs(mine - lit).max()))
         assert (X[idx][:, :n_items].toarray().argmax(1) == df.item_id.values[idx]).all()
     out["encoder_max_abs_diff_20_learners"] = maxdiff

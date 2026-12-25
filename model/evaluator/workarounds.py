@@ -158,6 +158,8 @@ def _score(W, w, d, k, delta, a_it, form, fmt, dist, select, raw, options, pool,
             p_r = np.where((pos < W.PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)],
                            w.sim[k] / (1 + np.exp(np.take_along_axis(w.discrim, k, 1))), 0.0)
         confused = w.rng.random((n, n_items)) < 1 - (1 - p_l) * (1 - p_r)
+        if getattr(W, "ABL_CONFUSE", 0):  # world.py test_score's ablation: no confusion (the draw above is still made)
+            confused = np.zeros_like(confused)
         p = np.where(confused, W.RSP.floor(fmt == "mc", options), p)
     y = w.rng.random((n, n_items)) < p
     return (y, k) if raw else y.mean(1)

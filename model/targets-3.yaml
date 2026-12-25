@@ -7405,7 +7405,11 @@ entries:
     population_age: elementary maths classrooms (Ocumpaugh et al. 2013); middle school (Baker et al. 2004)
     unit: share of 20-s observation windows coded gaming
     instrument: Obs (BROMP field observation)
-    reliability: 'unspecified: inter-rater kappa reported for the protocol, not for this share'
+    reliability: 'unspecified: Baker et al. (2004) say they ''cannot directly compute a traditional measure of'' inter-rater
+      reliability, because the two observers never watched the same student at once; from one practice class they give agreement
+      on the proportions of each behaviour, r = 0.99 for the class and r = 0.79 per student (author''s copy, fourth page, read
+      25 Dec 2026). Ocumpaugh et al. (2013) could not be opened in this pass; the earlier note for it: inter-rater kappa reported
+      for the protocol, not for this share.'
     timing_lag: within lessons
     contrast: none (a level)
     controls: none
@@ -7497,7 +7501,10 @@ entries:
     population_age: grade 4 (ages 9-10), 58 countries and 6 benchmarking entities
     unit: percent correct, second block minus first block of one booklet part, per 10 items
     instrument: T (TIMSS maths, MC and constructed response)
-    reliability: unspecified
+    reliability: 'unspecified: not reported in the source for the block-position difference: no reliability, standard error
+      or interval (Exhibit 10.7, p. 10.15; Appendix 10D gives one value per country). What the chapter does report is scoring
+      agreement: two scorers agreed exactly on 98 percent of about 200 double-scored constructed-response answers per item in
+      mathematics, on average across countries (p. 10.8; Appendix 10A). Chapter 10 (pp. 10.8, 10.14-10.15) and the first table of Appendix 10D re-read 25 Dec 2026 (https://timssandpirls.bc.edu/timss2019/methods/chapter-10.html).'
     timing_lag: within one sitting (two blocks, about 36 minutes)
     contrast: block position within a part, each block in both positions
     controls: block difficulty cancels by rotation
@@ -7667,7 +7674,10 @@ entries:
     population_age: US grades 3-8 (Chetty et al.); elementary grades (Jacob et al.)
     unit: next-year score difference / boost-year score difference, scores standardised within grade
     instrument: T (state tests)
-    reliability: unspecified
+    reliability: 'unspecified: Chetty et al. (2014) do not report the reliability of the test scores (author manuscript at Harvard
+      DASH, read 25 Dec 2026, searched for ''reliab''; Appendix Table 10 prints the coefficients 0.993 at t and 0.533 at
+      t+1, each with its standard error; their ratio is the .537 in the locator, this row''s unit). Jacob, Lefgren &
+      Sims could not be opened in this pass, so the field is not settled.'
     timing_lag: one school year
     contrast: teacher value-added boost
     controls: prior scores and demographics

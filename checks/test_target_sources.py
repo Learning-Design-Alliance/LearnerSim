@@ -21,8 +21,8 @@ import target_registry as T  # noqa: E402
 
 KNOWN = {
     "AT2_r": {"age"},
-    **{k: {"source"} for k in ("G3_value", "KPbT_strong", "KPbT_weak_e", "KPb_before", "KPc_l1", "KPc_ratio", "M4_isolates",
-                               "M4N_isolates", "NWc_gap_sd", "T1_dip_share", "Z1_hint_test")},  # a paper, and no place in it
+    **{k: {"source"} for k in ("G3_value", "KPb_before", "KPc_l1", "KPc_ratio", "M4_isolates",
+                               "M4N_isolates", "Z1_hint_test")},  # a paper, and no place in it
 }
 
 

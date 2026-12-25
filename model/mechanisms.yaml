@@ -651,7 +651,7 @@ mechanisms:
   # added 3 Nov 2026 after an outside review of the self-concept equation
   - id: self-concept-comparison
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: motivation, beliefs and behaviour
       boundary_inputs:
@@ -661,9 +661,14 @@ mechanisms:
       - w.week_correct
       harness: none
     certainty:  # model map record, PLAYBOOK 5b (4 Nov 2026); checked by mechanisms_registry.py
-      equation: 'weekly_beliefs (world.py 1994-2036): zs = lambda z_class + (1 - lambda) z_cohort of the week''s practice accuracy
-        (2016-2021); beta += rho (s (own + sigma resid) - beta) - s [k_far (mean far - own) - k_near (near - own)] (2028-2031);
-        near domain from FAMILY (391).'
+      equation: 'weekly_beliefs, each week, for each taught subject d of a learner who practised all four: zs =
+          V8E2_LAM z_class + (1 - V8E2_LAM) z_cohort of the week''s practice accuracy; beta += RHO_SELF (S (own +
+          SIGMA resid) - beta) - S RHO_SELF [A (far - own) - C (near - own)], own = zs in d, far = the mean zs of the
+          two subjects of the other family, near = zs in the paired subject (FAMILY); S, SIGMA, A, C = V8E2_S .57,
+          V8E2_SIGMA 2, V8E2_A .4, V8E2_C 0. Fixed point S (own + SIGMA resid - A (far - own) + C (near - own)). resid
+          = sqrt(PHI) general + sqrt(PSI) family + sqrt(1 - PHI - PSI) subject, each an AR(1) of V8E2_TAU weeks on its
+          own stream. Once adolescence is started, own is raised by OPT0 - OPT_SLOPE (age - 8.5) (age-development)
+          (world.py 1994-2036; near domain from FAMILY 391)'
       sources:
       - term: internal/external and dimensional comparison (far contrast, near assimilation)
         source: Moller & Marsh 2013 (K14); Marsh, Kuyper et al. 2014; Guo et al. 2018 (K53)
@@ -732,7 +737,7 @@ mechanisms:
         tier: inferred
         basis: rests on literature at the strand level and 14 of 21 judgement or structural constants; no data test or held-out
           mapped target supports it
-      rung: C1
+      rung: C2
       rung_evidence:
       - rung: C0
         evidence:
@@ -742,8 +747,17 @@ mechanisms:
         evidence:
         - out/audit/beliefs.md
         - out/EQUATION-AUDIT.md
-      rung_blockers: 'C2: no closed-form check of the update''s fixed point; C3: A fitted to rows now report-only, V8E2 edges
-        (open_items)'
+      - rung: C2
+        evidence:
+        - checks/test_self_concept_rule.py
+      rung_blockers: 'C3: A is fitted to rows now report-only; V8E2 edges (open_items). C4: no registered age-10
+          test-based far-contrast row. C2 residual: the off state is V8E2_A 0 with V8E2_LAM 0 (V8E2_C is 0 already),
+          with no ablation of its own in clean_switches.py. A run of 40 learners and 11 school days with it equals,
+          byte for byte, the code without class standing, without the far and near terms and without the wait for the
+          other subjects. It is the registry''s null: cohort standing, a small general residual and noise. The wait
+          stays in the code: a learner who skipped another subject that week is not updated (6 of 7,998 practised
+          learner-subject-weeks in one run of 100 learners and 100 days), so a longer run can differ from the code
+          without it. V8E2_A 0 alone leaves class standing in. FAMILY_FORM, V8F_AF 4 and v8e4_es are not covered'
       performance:
         held_out_targets:
         - AT3_beta
@@ -764,14 +778,17 @@ mechanisms:
         level: form
         rival: reverse route self-concept -> value -> accuracy (out/audit/beliefs.md)
       next_step:
-        action: an age-10 test-based far-contrast row (or a zero arm), then a closed-form check of the update
-        rung_it_reaches: C2
+        action: 'an age-10 test-based far-contrast row (or a zero arm) registered, then A fitted by a pre-stated rule;
+            name the off state in clean_switches.py (no_comparison: V8E2_A 0, V8E2_LAM 0) and add it to
+            mechanism_map.yaml'
+        rung_it_reaches: C3
         horizon: weeks
-        needs_people: "none (the maintainer answered option 1, DC rows report-only; reviews/2026-11-04-QUESTION-FOR-DAVID.md)"
+        needs_people: 'none (the maintainer answered option 1, DC rows report-only;
+            reviews/2026-11-04-QUESTION-FOR-DAVID.md)'
       focus_score: 0
       focus_inputs:
         influence: 17
-        distance_to_C5: 4
+        distance_to_C5: 3
         open_misses: 0
       inputs:
         ablations: []
@@ -3942,7 +3959,7 @@ mechanisms:
 
   - id: discrimination
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "C2", "subsystem": "none", "integrated": "C1"}
+    validation_levels: {"isolated": "C2", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: attempt and response
       boundary_inputs:
@@ -3993,7 +4010,7 @@ mechanisms:
         about -.01 (power .56 at 10 points); Patel, Liu & Koedinger 2016 Exp. 2 asymmetric (K49 DI7)'
       repo_evidence: 'weak, for: extras/confusion-errors/README.md (ds1190)'
     certainty:
-      equation: P(confuse) = 1 - (1 - sim_l sigmoid(D1_C0 - disc_l)) (1 - sim_r sigmoid(D1_C0 - disc_r)), sim ~ U(0, D1_SIM_MAX); disc += D1_G (1 + DISC_ERR confused) on an uncued choice whose previous attempt that day was on a different component, 0 on any other (IL_D1 1, the release base since D0063, with D1_C0 0, D1_SIM_MAX 1 and D1_G .092). At IL_D1 0, the 1.0 form, there is no D1_C0, sim ~ U(0, SIM_MAX) and disc += DISC_G (1 + DISC_ERR confused) on every uncued choice
+      equation: P(confuse) = 1 - (1 - sim_l sigmoid(D1_C0 - disc_l)) (1 - sim_r sigmoid(D1_C0 - disc_r)), sim ~ U(0, D1_SIM_MAX); disc += D1_G (1 + DISC_ERR confused) on an uncued choice whose previous attempt that day was on a different component, 0 on any other (IL_D1 1, the release base since D0063, with D1_C0 0, D1_SIM_MAX 1 and D1_G .092). At IL_D1 0, the 1.0 form, there is no D1_C0, sim ~ U(0, SIM_MAX) and disc += DISC_G (1 + DISC_ERR confused) on every uncued choice. Sequential attention (IL_D2 1, the release base since D0063, with D2_G .1 and D2_B .5) keeps a commonality r for each learner and component, which starts at 0; r += D2_G (1 - r) on every attempt at one component, with learning on, whose previous attempt that day was on the same component (announced or not, answered, guessed, gamed or handed over); r never decays and a test does not change it. The response logit of an item on one component gains D2_B r (1 - max(sim_l, sim_r) / D1_SIM_MAX), in attempt and in test_score (at IL_D1 0 the divisor is SIM_MAX)
       sources:
       - term: discriminative contrast
         source: Taylor & Rohrer 2010; Rohrer 2012; Rohrer et al. 2014; Brunmair & Richter 2019 (manuscript) (K49)
@@ -4038,7 +4055,7 @@ mechanisms:
         tier: inferred
         basis: rests on literature at the strand level and 3 of 3 judgement or structural constants; no data test or held-out
           mapped target supports it
-      rung: C1
+      rung: C2
       rung_evidence:
       - rung: C0
         evidence:
@@ -4048,13 +4065,21 @@ mechanisms:
         - out/audit/c1-drafts-2026-11-06/discrimination.md
         - 'an earlier decision'
         - 'an earlier decision'
-      rung_blockers: 'C2: IL_D2, on in the release base (D0063), is in no registry equation, and what a run of one kind adds to its
-          own answers has no hand-worked case. The off state is now no_confusion (ABL_CONFUSE 1, clean_switches.py): a
-          run with it equals, byte for byte, one of the code without confusion when the confusion draw is left in, which
-          the off state still makes (checks/test_off_states.py). no_discrimination (SIM_MAX 0) is not that code: it also
-          sets the dissimilarity IL_D2 reads (d2_dissim) to 1 for every component. The closed-form cases for P(confuse)
-          and disc are done (checks/test_discrimination_rule.py). C3: D1_G and D1_C0 have no stated fitting rule. C4: S1
-          needs the on-age harness and the confusion flag logged; S4 and S5 lean against the form on held data, weakly'
+      - rung: C2
+        evidence:
+        - checks/test_discrimination_rule.py
+        - checks/test_off_states.py
+      rung_blockers: 'C3: D1_G and D1_C0 have no stated fitting rule. C4: S1 needs the on-age harness and the confusion
+          flag logged; S4 and S5 lean against the form on held data, weakly. C2 residual: the off state of the whole
+          equation is ABL_CONFUSE 1 with IL_D2 0, two settings with no ablation of their own in clean_switches.py: a run
+          with them equals, byte for byte, the code without confusion and without sequential attention, the confusion
+          draw kept and not read. no_confusion (ABL_CONFUSE 1) removes confusion alone and leaves sequential attention
+          as it is. no_discrimination (SIM_MAX 0), the null the stored results were made with, is neither: it also sets
+          the unlikeness sequential attention reads to 1 for every component. A defect that is not corrected: new_cycle,
+          which starts a new curriculum, sets disc to 0 and leaves r. In one run of 100 learners r had mean .91 after
+          the first two grades, so the next two began with a gain of .16 logits on content not yet met (.018 on mean
+          test score that day, .011 sixty days later). Only runs of several cycles reach it. The forms IL_D1 0, R101 and
+          R231 have no hand-worked case of their own'
       performance:
         held_out_targets: []
         passing: 0
@@ -4070,15 +4095,15 @@ mechanisms:
         level: harness
         rival: chess/typing session vs Grade 7 maths (FLAGS.yaml)
       next_step:
-        action: 'IL_D2''s term written into the equation, or given its own entry, with hand-worked cases; then the rung
-            decision (the off state no_confusion is checked against the code without confusion)'
-        rung_it_reaches: C2
+        action: 'set r to 0 in new_cycle behind a switch, or say why it carries over; name the off state of the whole
+            equation in clean_switches.py and mechanism_map.yaml; then (C3) a stated fitting rule for D1_G and D1_C0'
+        rung_it_reaches: C3
         horizon: now
         needs_people: none
       focus_score: 0
       focus_inputs:
         influence: 1
-        distance_to_C5: 4
+        distance_to_C5: 3
         open_misses: 0
       inputs:
         ablations:
@@ -4426,7 +4451,7 @@ mechanisms:
       discriminating_prediction: 'practice on a linked skill, with this skill untouched, lowers the chance of a right
         answer on this skill in the form (up to -.044 for L up 10%; experiments/coupling-membership-trial) and leaves it
         unchanged under the rival; near transfer in the registry''s K55 sources is zero or positive'
-      falsification_signature: 'experiments/known-reference/preregistration.md (committed, not run): the membership
+      falsification_signature: 'experiments/known-reference/preregistration.md (run; README.md there): the membership
         contrast T under each value against the stored coupled runs, and whether registry targets leave their bands
         (the known share roughly doubles under 1 with no constant refitted). Not decided'
     certainty:
@@ -4849,7 +4874,7 @@ mechanisms:
 
   - id: goals-behaviour
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: motivation, beliefs and behaviour
       boundary_inputs:
@@ -4928,7 +4953,16 @@ mechanisms:
       - '9 Nov 2026, multi-outcome (a separate study): quitting is mostly content: templates carry 23% of session ends,
           36% of assignment exits: a rival to learner-driven quitting (findings.yaml F-multi-outcome)'
     certainty:
-      equation: behaviour logits = base + GOAL_SCALE (w_MAP MAP + w_PAP PAP + w_PAV PAV + w_WA WA) (world.py 1626-1628, 1767-1774)
+      equation: 'behaviour logits = base + GOAL_SCALE (w_MAP MAP + w_PAP PAP + w_PAV PAV + w_WA WA), a goal being its
+          lasting part plus the week''s state. Effort += GOAL_SCALE (.2 MAP + .1 PAP - .15 WA - .05 PAV); skipping''s
+          logit += GOAL_SCALE (SKIP_WA WA + SKIP_PAV PAV - SKIP_MAP MAP); optional practice x exp(GOAL_SCALE (.4 MAP -
+          .4 WA)); the chance of a careless try x exp(GOAL_SCALE CARELESS_PAP PAP); harvesting''s logit += GOAL_SCALE
+          (HARV_WA WA + HARV_PAP PAP - HARV_MAP MAP). A friend who could explain does so only if their MAP is above 0
+          (peer help). Engagement holds .5 x the mean MAP over the taught subjects (belonging and identity). Each week,
+          f = max(0, - z in the class): MAP state - GOAL_FAIL f, PAV state + GOAL_FAIL f, every state x (1 -
+          GOAL_DECAY); then MAP moves toward the class''s mastery climate, PAP and PAV toward its performance climate,
+          by GOAL_CLIMATE (2 sigmoid(2 identity) - .5) of the distance, and WA toward the class''s mean by WA_SPREAD x
+          peer weight (world.py 1626-1628, 1767-1774)'
       sources:
       - term: goals and behaviours
         source: I2 (achievement goal meta-analyses; Fritz et al. 2023)
@@ -5015,7 +5049,7 @@ mechanisms:
         tier: inferred
         basis: rests on literature at the strand level and 18 of 18 judgement or structural constants; no data test or held-out
           mapped target supports it
-      rung: C1
+      rung: C2
       rung_evidence:
       - rung: C0
         evidence:
@@ -5026,12 +5060,23 @@ mechanisms:
         - diag/c1_goals_pp.py
         - 'an earlier decision'
         - 'an earlier decision'
-      rung_blockers: 'C2: no clean off state. A run with no_goals equals, byte for byte, the code with the goal terms cut only when
-          friends still explain at EXPLAIN_RATE, on a draw the shipped code never makes, and engagement keeps the cohort
-          mean of the mastery goal (checks/test_off_states.py). The closed-form cases for the goal terms are done
-          (checks/test_goal_rule.py); weekly change in adolescence or under GOAL_SHOCK, who explains, engagement and
-          SKIP_FORM 2 have none. C3: GOAL_SCALE fitted on G1 (goal-refit). C4: S1 needs goals, value and logged
-          behaviour in one on-age sample, S3b two-wave goals (none held)'
+      - rung: C2
+        evidence:
+        - checks/test_goal_rule.py
+        - checks/test_goal_identity_rest.py
+        - checks/test_off_states.py
+      rung_blockers: 'C3: GOAL_SCALE fitted on G1 (goal-refit). C4: S1 needs goals, value and logged behaviour in one
+          on-age sample, S3b two-wave goals (none held). C2 residual: C2 is claimed for what goals do to effort,
+          skipping, optional practice, careless and harvesting tries, who explains and engagement. The off state is
+          no_goal_reads (GOAL_SCALE_GB 0, ABL_GOALS_CUT 1): a run with it equals, byte for byte, the code without those
+          terms, no draw added or dropped. Goals are still built and still move each week, and asking for help, the
+          start of gaming, quitting and the board still read them: those terms belong to other mechanisms and have their
+          own scales (GOAL_SCALE_HSG, GOAL_SCALE_Q, GOAL_SCALE_VIS), which GOAL_SCALE_GB does not touch. With those
+          three at 0 as well, nothing but the goals themselves depends on any goal. Without the goal every able friend
+          who passes on no wrong idea explains, which is a choice: 116 of 116 asked in one short run, against 61 of 126
+          at the defaults, so a comparison with this arm also holds the effect of more explaining. no_goals, the null
+          the stored results were made with, is a different arm: friends explain at EXPLAIN_RATE on a draw of its own,
+          and engagement keeps the cohort''s mean goal. SKIP_FORM 2 has hand-worked cases and is in no whole run'
       performance:
         held_out_targets:
         - G3_pap
@@ -5064,15 +5109,15 @@ mechanisms:
         level: unspecified
         rival: value-common-cause
       next_step:
-        action: 'an off state that removes the goal terms from explaining and engagement too, compared byte for byte with
-            the code without them; later (C3) the G4 age correction and a pre-stated fitting rule for GOAL_SCALE'
-        rung_it_reaches: C2
+        action: '(C3) the G4 age correction and a pre-stated fitting rule for GOAL_SCALE; say beside any result which of
+            no_goals and no_goal_reads it used'
+        rung_it_reaches: C3
         horizon: now
         needs_people: none
-      focus_score: 60
+      focus_score: 45
       focus_inputs:
         influence: 5
-        distance_to_C5: 4
+        distance_to_C5: 3
         open_misses: 3
       inputs:
         ablations:
@@ -5589,7 +5634,7 @@ mechanisms:
 
   - id: belonging-identity
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: motivation, beliefs and behaviour
       boundary_inputs:
@@ -5735,8 +5780,14 @@ mechanisms:
         by construction (no support term given those), the rival .114-.122; an interval wholly above .057 sinks the form
         in favour of this rival. The source''s within-person RI-CLPM path is a different estimand (a C5 mapping)'
     certainty:
-      equation: belonging = afford sigmoid(app_trait + app_state); app_state += RHO_APP (BS_TEACH tsup + BS_PEER peer + BS_REC
-        z - BS_STEREO stereo low - app_state) (world.py 1239-1241, 2140-2141)
+      equation: 'belonging = afford sigmoid(app_trait + app_state); app_state += RHO_APP (BS_TEACH tsup + BS_PEER peer +
+          BS_REC z - BS_STEREO stereo low - app_state), low = max(0, -z). Identity starts at logit(belonging), and each
+          week identity += RHO_ID (logit(belonging) + ID_REC z - identity). What they do: skipping''s logit - BEL_SKIP
+          (belonging - .5); a deliberate wrong answer has logit PROT_BASE - PROT_K logit(belonging); effort + IDC
+          (identity - its cohort mean) (difficulty - its cohort mean), difficulty = 1 - yesterday''s accuracy; the class
+          climate''s pull on goals is GOAL_CLIMATE (2 sigmoid(2 identity) - .5); engagement = .5 mean MAP + .5 mean
+          logit(belonging) + N(0, .5), means over the taught subjects; tsup += RHO_TS (class warmth + TS_AE x last
+          week''s engagement - tsup) (world.py 1239-1241, 2140-2141)'
       sources:
       - term: belonging
         source: Walton et al. 2023; Walton & Cohen 2007; Good et al. 2012 (I2)
@@ -5802,7 +5853,7 @@ mechanisms:
         tier: inferred
         basis: rests on literature at the strand level and 18 of 18 judgement or structural constants; no data test or held-out
           mapped target supports it
-      rung: C1
+      rung: C2
       rung_evidence:
       - rung: C0
         evidence:
@@ -5813,13 +5864,23 @@ mechanisms:
         - diag/c1_belonging_pp.py
         - 'an earlier decision'
         - 'an earlier decision'
-      rung_blockers: 'C2: no clean off state. A run with no_belonging equals, byte for byte, the code with the terms cut only when
-          identity is held at its cohort mean from the build on (effort and the class-climate pull still read it) and
-          engagement keeps the cohort mean of belonging (checks/test_off_states.py). The closed-form cases for belonging
-          and the weekly updates are done (checks/test_belonging_rule.py); the class-climate pull and the IDC and AE
-          rivals have none. C3: the weekly appraisal weights have no source and no stated fitting rule. C4: every
-          signature needs on-age data (none held with belonging beside standing). C5: B1 off-age (route: ECLS-K:2011
-          grade 5, TIMSS 2019 grade 4)'
+      - rung: C2
+        evidence:
+        - checks/test_belonging_rule.py
+        - checks/test_goal_identity_rest.py
+        - checks/test_off_states.py
+      rung_blockers: 'C3: the weekly appraisal weights have no source and no stated fitting rule. C4: every signature
+          needs on-age data (none held with belonging beside standing). C5: B1 off-age (route: ECLS-K:2011 grade 5,
+          TIMSS 2019 grade 4). C2 residual: the off state is no_belonging_reads (the appraisal sources, BEL_SKIP and
+          PROT_K 0, ABL_BELONGING_CUT 1): a run with it equals, byte for byte, the code without the terms, and no other
+          array of the run depends on the appraisal. It also removes effort-state''s identity term (IDC). The class
+          climate''s pull is then GOAL_CLIMATE for everyone, which is a choice: the identity factor it replaces has mean
+          1.02 in one built cohort of 40, and reading identity 0 there would halve the pull. Belonging is still computed
+          from the lasting appraisal, so the harnesses'' belonging rows (B1, B2) still read a number under it, and the
+          class practice game (N1), which reads identity, then has every learner conform with chance one half: do not
+          read those rows as belonging switched off. Engagement and teacher support still run, without belonging.
+          no_belonging, the null the stored results were made with, is a different arm: it keeps the cohort''s mean
+          identity and belonging. AE_INT, AE_EFF, AE_AUT and RELATIONAL 0 have no hand-worked case'
       performance:
         held_out_targets:
         - B1_test
@@ -5843,16 +5904,15 @@ mechanisms:
         level: target
         rival: off-age band (age status OFF)
       next_step:
-        action: 'an off state that removes belonging and identity from effort, the climate pull and engagement, compared
-            byte for byte with the code without them; later (C3) a source or a pre-stated fitting rule for the weekly
-            appraisal weights'
-        rung_it_reaches: C2
+        action: '(C3) a source or a pre-stated fitting rule for the weekly appraisal weights; say beside any result
+            which of no_belonging and no_belonging_reads it used'
+        rung_it_reaches: C3
         horizon: now
         needs_people: none
-      focus_score: 32
+      focus_score: 24
       focus_inputs:
         influence: 4
-        distance_to_C5: 4
+        distance_to_C5: 3
         open_misses: 2
       inputs:
         ablations:
@@ -6143,10 +6203,15 @@ mechanisms:
         about 3:1, Tullis & Goldstone) and the re-specified M2 (Tudge 1986; PREREGISTRATION "Corrections to M1 and M2",
         2026-10-31) are registered: M1 and M2 as registered cannot carry them'
     certainty:
-      equation: pull = SWITCH_K (c_b - c_a) + ARG follow (R_b - R_a), follow the pair's mean share of limit, forced agreement;
-        R = share of limit if right, MIS_ARG x misconception strength if wrong on a trap item, 0 otherwise; co-construction
-        CO_CONSTRUCT x mean share when both are wrong (world.py reason 2087, revise 2095, discuss_pairs 2108-2127,
-        _discussion_learning 2128)
+      equation: 'discuss_pairs, partners a and b who disagree: a takes b''s answer with chance sigmoid(SWITCH_K (c_b -
+          c_a) + ARG follow (R_b - R_a)), otherwise b takes a''s (forced agreement); follow = the pair''s mean share
+          of the limit; R = own share of the limit if right, MIS_ARG x misconception strength in the question''s
+          wording if wrong on a trap question, 0 otherwise. Both wrong: right together with chance CO_CONSTRUCT x mean
+          share. revise, a bare answer held with confidence c'': taken with chance sigmoid(SWITCH_K (c'' - c) - ARG
+          share R). _discussion_learning: wrong to right, theta += G_PRACTICE ROLE_GAIN_SOCIAL max(0, 1 - share) and
+          misconception x (1 - REFUTE REFUTE_DISC share); right to wrong on a trap question, misconception += MIS_PASS
+          (1 - misconception); the other wording follows by SPILL of the change (world.py reason 2087, revise 2095,
+          discuss_pairs 2108-2127, _discussion_learning 2128)'
       sources:
       - term: confidence and reasons
         source: K6 (Laughlin & Ellis 1986; Tudge 1992)
@@ -6203,9 +6268,14 @@ mechanisms:
         evidence:
         - out/audit/c1-drafts-2026-11-06/discussion-persuasion.md
         - 'an earlier decision'
-      rung_blockers: 'C2: no checks.py closed-form case for the switch probability, forced agreement or co-construction rate
-        (the rig-1 isolation harness, item discussion-persuasion-rig1, is an isolation test, not C2 integrated); signatures
-        3.2 and 3.3 wait on an item-stratified M1 and the re-specified M2 (Tudge 1986) being registered'
+      rung_blockers: 'C2: no off state. The null (discussion changes no answer and teaches nothing) cannot be reached
+          by any setting: with SWITCH_K, ARG and CO_CONSTRUCT at 0 a pair that disagrees still ends on one answer at
+          even odds, and the gain from a right answer taken uses constants shared with practice (G_PRACTICE,
+          ROLE_GAIN_SOCIAL). The hand-worked cases are done for every line of the equation
+          (checks/test_discussion_rule.py). ARG 0, the confidence-only rival, equals, byte for byte, the code without
+          the reason terms; CO_CONSTRUCT 0 does so only with its draw left in. No school day calls discussion, only
+          the harnesses do. Signatures 3.2 and 3.3 wait on an item-stratified M1 and the re-specified M2 (Tudge 1986)
+          being registered'
       performance:
         held_out_targets: []
         passing: 0
@@ -6221,9 +6291,10 @@ mechanisms:
         level: target
         rival: mis-specified against Tudge (STATUS)
       next_step:
-        action: checks.py closed-form cases for discuss_pairs/revise (switch probability on planted pairs, ARG 0
-          byte-identity, co-construction rate); register the stratified M1 and the Tudge 1986 M2; read Trouche et al. 2014
-          Exp. 4's rates (sizes 3.1 at school age)
+        action: 'a switch, off by default and byte-identical off, under which discuss_pairs and revise make their
+            draws and return the first answers with nothing learned; compare a run with it with the code without
+            discussion. Then register the stratified M1 and the Tudge 1986 M2; read Trouche et al. 2014 Exp. 4''s
+            rates (sizes 3.1 at school age)'
         rung_it_reaches: C2
         horizon: now
         needs_people: none
@@ -6404,7 +6475,7 @@ mechanisms:
 
   - id: task-class-rich-tasks
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: attempt and response
       boundary_inputs:
@@ -6463,8 +6534,14 @@ mechanisms:
         for:
           - 'absorbed into the current form on 20 Nov (row 263: the per-sitting fit term OCC_PT_SD), so it is no longer a rival (rival backlog screen, 8 Dec 2026; issue #339 closed)'
     certainty:
-      equation: eta = A(level) - GAMMA_R overload + ZETA tau + CONTEXT_SD x + SUPPORT support + OCC_PT_SD z_(learner,
-        setting, day), unautomated x 2 sigmoid(-psi); wrong turn CASCADE (world.py 2457-2488; OCC_PT_SD row 263)
+      equation: 'rich_score: eta = 1.6 ln(level / .6) - GAMMA_R overload + ZETA tau + CONTEXT_SD x_setting + SUPPORT
+          support + OCC_PT_SD z(seed, calendar day, setting; one per learner); level = .5 min + .5 mean over the
+          task''s components, a chunk that lies wholly inside the task read at its mean; overload = max(0, U + .3
+          automated - capacity), U = the sum over unautomated components of 1 + E_INNER (1 - theta/L), x 2 / (1 +
+          exp(psi_class)) when a task class is given, then less 2 (not below 0) with support; tau = .5 value (cohort
+          units, mean over the task''s subjects) + .4 pi + state + N(0, DAILY_SD). With a task class a wrong turn has
+          chance 1 / (1 + exp(eta)) and costs CASCADE. Score = eta + N(0, .3). weekly_task: psi of class (day // 5)
+          mod 12 rises by G_TASK x rate (G_TASK 0: psi is fixed at entry) (world.py 2457-2488; OCC_PT_SD row 263)'
       sources:
       - term: person x task variance
         source: C-task (generalisability studies; Shavelson, Baxter & Gao 1993 p x r x t x o study)
@@ -6518,7 +6595,7 @@ mechanisms:
         tier: inferred
         basis: rests on literature at the strand level and 5 of 5 judgement or structural constants; no data test or held-out
           mapped target supports it
-      rung: C1
+      rung: C2
       rung_evidence:
       - rung: C0
         evidence:
@@ -6529,10 +6606,18 @@ mechanisms:
         - diag/c1_rich_occasion.py
         - 'an earlier decision'
         - 'an earlier decision'
-      rung_blockers: 'C2: no checks.py closed-form case for rich_score (the psi scaling 2 sigmoid(-psi) of unautomated
-        elements, the overload, the wrong-turn chance); C4 blocked on data (4b exposure logs beside rated rich tasks, 4c a
-        crossed class x setting assessment); 4a registrable from Shavelson et al. 1993 once a two-occasion simulator
-        statistic exists, and its published value already points against T1'
+      - rung: C2
+        evidence:
+        - checks/test_rich_task_rule.py
+      rung_blockers: 'C3: the setting, class and wrong-turn constants (CONTEXT_SD, G_TASK, CASCADE) are judgement, and
+          so is psi''s spread. C4 blocked on data (4b exposure logs beside rated rich tasks, 4c a crossed class x
+          setting assessment); 4a registrable from Shavelson et al. 1993 once a two-occasion simulator statistic
+          exists. C2 residual: C2 is claimed for task-class knowledge, where a run with no_task_class (ABL_TASK_CLASS
+          1) equals, byte for byte, the code without the scaling line. psi is still drawn at the build and is then not
+          read. The switch leaves the wrong turn (given a class), the setting, the per-sitting term and overload; each
+          has hand-worked cases. The per-sitting draw is keyed by setting and calendar day, not by task or by cycle:
+          two tasks in one setting on one day share it, and in a run of several cycles the same day of each cycle
+          repeats it. CHUNK_1104, KNOWN_REF and COND_LEVEL are not covered'
       performance:
         held_out_targets: []
         passing: 0
@@ -6545,15 +6630,15 @@ mechanisms:
         from: out/discrimination-v2/result-fixed.json no_task_class (|z| >= 3)
       suspected_causes: []
       next_step:
-        action: 'checks.py closed-form cases for rich_score at planted psi, x, level and state; then register 4a with a
-          two-occasion statistic (diag/c1_rich_occasion.py is the development version)'
-        rung_it_reaches: C2
-        horizon: now
+        action: 'register 4a with a two-occasion statistic (diag/c1_rich_occasion.py is the development version);
+            decide whether the per-sitting draw should also be keyed by cycle'
+        rung_it_reaches: C3
+        horizon: weeks
         needs_people: none
       focus_score: 0
       focus_inputs:
         influence: 1
-        distance_to_C5: 4
+        distance_to_C5: 3
         open_misses: 0
       inputs:
         ablations:
@@ -6701,7 +6786,15 @@ mechanisms:
         the sleep window's age table and the V8F_AF 4 / 1 age terms read the cycle-0 ages at every cycle; capacity
         keeps its own clock. Within cycle 0 it changes nothing (checks/test_no_age_input.py).
     certainty:
-      equation: capacity = 3 + .8 b + .25 (day + 360 cycle)/180; P = sigmoid((age - onset)/P_WIDTH) (world.py 805-806, 2156-2157)
+      equation: 'age = 8.5 + 2 cycle + day/180 (NO_AGE_INPUT 1 drops the cycle); capacity = 3 + .8 b + .25 (day + 360
+          cycle)/180. Only once adolescence is started (w.adol): P = sigmoid((age - onset)/P_WIDTH), onset ~
+          N(ONSET_MEAN, ONSET_SD); peer weight = (1 + P) max(0, 1 - RESIST_SLOPE max(0, age - 14)); each week, in
+          taught subjects, gap = max(0, AUT_NEED0 + AUT_P P - the class''s offer), value -= FIT_V gap, mastery goal -=
+          FIT_G gap, value += TV_W support (1 + LOW_W max(0, -z_class)); then, in every subject, value += FRIEND_V
+          peer weight (friends'' mean value - value); own standing in self-concept += OPT0 - OPT_SLOPE (age - 8.5).
+          A new cycle: theta = theta_start exp(CARRY z(attainment in taught components)). Middle school: classes by
+          level plus noise, warmth ~ N(-WARM_DROP, .5), offer AUT_MS, climate moved by CLIM_SHIFT (world.py 805-806,
+          2156-2157)'
       sources:
       - term: stage-environment fit
         source: Eccles et al.; Simmons & Blyth (K5)
@@ -6781,10 +6874,19 @@ mechanisms:
       - rung: C1
         evidence:
         - 'out/audit/c1-drafts-2026-11-24/age-development.md'
-      rung_blockers: 'C2: no checks.py closed-form case for capacity, puberty() or the weekly fit term. C3: 18 of 18 constants
-                       judgement, no target reads the mechanism (influence 0). C4: S1 needs surveys with a pubertal rating
-                       by school type, S2 self-concept at fixed standing across ages, S3 accuracy on overloaded items at
-                       matched knowledge across ages (out/audit/c1-drafts-2026-11-24/age-development.md); none registered'
+      rung_blockers: 'C2: capacity growth, the only part of this mechanism that acts in a release run, has no off
+          state: .25 is written into World.capacity, so no setting gives the registry''s null (no age dependence). The
+          rest is ready: the hand-worked cases are done for every line of the equation (checks/test_age_rule.py); a
+          run with NO_AGE_INPUT 1 equals, byte for byte, the code with the cycle cut out of age(), and a run that
+          never starts adolescence equals the code without the adolescence lines. At the release settings a run that
+          starts adolescence stops with an error by design (the value stack would count teacher support twice) unless
+          V8_ADOL is 1; adolescence.py does not set it. C3: 18 of 18 constants judgement, no target reads the
+          mechanism (influence 0). C4: S1 needs surveys with a pubertal rating by school type, S2 self-concept at
+          fixed standing across ages, S3 accuracy on overloaded items at matched knowledge across ages
+          (out/audit/c1-drafts-2026-11-24/age-development.md); none registered. Their sizes need working out again on
+          the shipped base: S2''s slope is -.032 a year under V8E2, not -.08; S3''s is .175 at GAMMA_R .7, not .125;
+          S1''s -.144 is the sum of the weekly pushes, of which about -.067 is left after 36 weeks because value
+          relaxes by RHO_VALUE a week'
       performance:
         held_out_targets: []
         passing: 0
@@ -6797,8 +6899,8 @@ mechanisms:
         from: harness reads (no ablation)
       suspected_causes: []
       next_step:
-        action: 'a checks.py closed-form case for capacity (3 + .8 b + .25 (age - 8.5)), puberty() and the weekly fit term
-          (S1''s -.144 and -.072 per year), then register adolescence.py rows in targets.yaml'
+        action: 'make the .25 in World.capacity a constant (byte-identical at .25) and compare a run at 0 with the
+            code without the growth term; then restate the sizes of S1, S2 and S3 on the shipped base'
         rung_it_reaches: C2
         horizon: now
         needs_people: none

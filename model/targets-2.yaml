@@ -2917,8 +2917,11 @@ entries:
       Investigating the development of adolescent prosocial relationships. Developmental Psychology, 52(6), 894-908. Replication:
       van Rijsewijk, L. G. M., Snijders, T. A. B., Dijkstra, J. K., Steglich, C., & Veenstra, R. (2020). The interplay between
       adolescents'' friendships and the exchange of help. Journal of Research on Adolescence, 30(1), 63-77.'
-    locator: '2016 Table 2, "Reciprocity (%)": 49.1 / 43.5 / 44.5 (waves 1-3; per classroom, averaged over 40 classrooms;
-      unlimited nominations of general help). 2020 Table 2: 45.7 / 44.2 / 43.9.'
+    locator: '2020 paper, Table 2, ''% Reciprocity'' of the help network: 45.7 / 44.2 / 43.9 (waves 1-3; averaged over
+      classrooms, table note a), read in full at Europe
+      PMC (PMC7064895), read 25 Dec 2026. The 2016 paper (recorded earlier as Table 2: 49.1 / 43.5 / 44.5, waves 1-3,
+      per classroom, averaged over 40 classrooms, unlimited nominations of general help) could not be opened
+      in this pass (the repository page refused automated access), so its values and wording are not re-checked.'
     read_level: ABSTRACT
     licence: unspecified
     catalogue: unspecified
@@ -2936,19 +2939,32 @@ entries:
       how_found: 'PREREGISTRATION.md l.125; K16-target-sources.md 1.1-1.3 and the corrections table; J1-multiagent-models.md
                    l.319; reviews/2026-10-31-target-corrections-review.md M1.'
     citation_pointer_before: unspecified
+    read_note: ABSTRACT is the 2016 paper, the band's source, known from its abstract and a second-hand citation. The 2020 replication
+      was read in full (25 Dec 2026) and the estimand fields below describe it. Both papers use the SNARE study, so the
+      2020 paper is not an independent replication; whether students overlap was not established
   wiki:
     - {observation: van-rijsewijk-2016/reciprocated-nominations-share, pooled: true}
     - {observation: vanrijsewijk-2019/help-reciprocity-by-wave, pooled: true}
   estimand:
-    population_age: unspecified
-    unit: unspecified
-    instrument: unspecified
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    population_age: '2020 paper: all seventh-grade classrooms of two Dutch secondary schools (SNARE study; its two
+      cohorts entered in 2011-2012 and a year later),
+      41 classrooms, 953 students at wave 1, mean age 12.7, 50.5% boys (Method, ''Participants''). 2016 paper, from its
+      abstract only: also SNARE, 40 classes, N = 840, mean age 13.4.'
+    unit: Percent of help nominations that are mutual, per wave (Table 2; the text reads 'about 45% of the help nominations
+      were mutual'). It is averaged over classrooms (Table 2, note a).
+    instrument: 'Peer nomination questionnaire: ''who helps you with problems (for example, with homework, with repairing a
+      flat [bicycle] tire, or when you are feeling down)?''; any number of classmates of either sex (Method, ''Measures'').
+      The network is the help a student reports receiving, not help that was observed.'
+    reliability: 'unspecified: the 2020 paper reports none (searched for ''reliab''): single-question nominations. The 2016
+      paper was not opened, so the field is not settled.'
+    timing_lag: 'Each figure is one wave: October (six weeks into the school year), December and April (Method).'
+    contrast: None (a level).
+    controls: None for this figure, but the help nominations of students who named almost everyone, and were hardly
+      named back, were recoded as missing (1, 13 and 8 students at the three waves; Method), which may raise the
+      percentage. The paper's network models control for sex and network structure; the descriptive percentage
+      does not.
+    estimator: 'Descriptive network statistic: mutual help nominations as a percent of help nominations.'
+    observed_or_latent: 'Observed: self-reported nominations.'
   harness:
     statistic: unspecified
     function: patterns.m4_help_network
@@ -4179,21 +4195,37 @@ entries:
   type_basis: 'band shape: a scalar band'
   source:
     citation: Bilalić et al. 2008 (PR l.272)
-    locator: unspecified
-    read_level: unspecified
+    locator: 'Bilalic, M., McLeod, P., & Gobet, F. (2008). Inflexibility of experts - reality or myth? Quantifying the Einstellung
+      effect in chess masters. Cognitive Psychology, 56(2), 73-102. https://doi.org/10.1016/j.cogpsych.2007.02.001. Authors''
+      manuscript in Brunel University''s repository (https://bura.brunel.ac.uk/handle/2438/641), read 25 Dec 2026: Experiment
+      1 results, manuscript pp. 17-18, Tables 1-2 (pp. 54-55); Experiment 2 results p. 24. The typeset pages were not opened.
+      The same authors'' Cognition paper of 2008 (''Why good thoughts block better ones'') only restates the figure.'
+    read_level: FULL
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
   wiki: {pending: ingest}
   estimand:
     population_age: adult chess players
-    unit: unspecified
+    unit: A difference in skill class, in standard deviations of the Elo rating scale (mean 1500, SD 200; manuscript
+      note 3, p. 52). Groups of 6 to 11 players per class in Experiment 1 and 12 per expert class in Experiment 2 (Table
+      1, p. 54). The same 24 weaker players are the comparison group in both experiments (p. 22), so the two are not
+      independent.
     instrument: lab or online task (catalogue code Lab)
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'unspecified: not reported in the source (searched the manuscript for ''reliab''): no reliability of the solve
+      rates and no interval on the three-SD figure. Experiment 1 gives the logistic regression of solving on rating for the
+      experts (B = .013, SE = .005, p. 17).'
+    timing_lag: 'One sitting. Experiment 1: unlimited time, thinking aloud (pp. 16-17). Experiment 2: five minutes a problem
+      (p. 22).'
+    contrast: 'Experts on the problem with the familiar solution present, against weaker players on the same problem with it
+      removed: the classes whose solve rates are closest. Experiment 1 pairs 50% with 63%, 18% with 13% and 0% with 0%, each
+      pair three classes apart (pp. 17-18; Table 2, p. 55); Experiment 2 pairs 92% with 91%, 69% with 66% and 35% with 47% (p.
+      24).'
+    controls: The two versions of a problem differ by one piece (p. 16). Experts who missed the best solution all found
+      it once the familiar one was removed (Table 2; p. 23 for Experiment 2). Players were not randomised to version;
+      the comparison is between skill classes.
+    estimator: Comparison by eye of percentages across classes one SD apart; 'about' three SDs is the authors' summary (p. 18,
+      p. 24). No fitted matching point and no interval.
+    observed_or_latent: Observed solve rates; skill is the players' Elo rating.
   harness:
     statistic: unspecified
     function: open_tasks.run
@@ -12375,21 +12407,36 @@ entries:
   type_basis: 'band shape: a scalar band'
   source:
     citation: Donner & Hardy 2015 (PR l.82)
-    locator: unspecified
-    read_level: unspecified
+    locator: 'Donner, Y., & Hardy, J. L. (2015). Piecewise power laws in individual learning curves. Psychonomic Bulletin &
+      Review, 22, 1308-1319. https://doi.org/10.3758/s13423-015-0811-x; Results, ''Properties of transitions'', and Fig. 2b:
+      ''performance dropped in 78 % of the transitions''. Open-access text at Europe PMC (PMC4577530), read 25 Dec 2026; that
+      copy has no page numbers, so sections are named.'
+    read_level: FULL
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
   wiki: {pending: ingest}
   estimand:
     population_age: online brain-training users (adults); "transition rate fell with age"
-    unit: unspecified
+    unit: 'Share of fitted transitions between power-law pieces at which the fitted score falls. A transition belongs to one
+      learning curve: one user on one of four tasks, 500 scores each; 25,280 curves from 22,460 users (Method, ''Participants'').
+      The number of transitions is not printed.'
     instrument: lab or online task (catalogue code Lab)
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'unspecified: not reported in the source (searched the whole article): no reliability of the task scores or
+      of the transition points. The paper estimates one measurement-noise variance per task and removes it from variance explained
+      (Method, ''Estimation of inherent measurement noise''), and shows the distance between fitted and true transition points
+      on simulated curves (Fig. 2c).'
+    timing_lag: The score change at the transition point itself, between the fitted piece before and the fitted piece after
+      ('Immediately posttransition'). One score is one exercise of 45 s (60 s for verbal fluency), not one answer. The first
+      piece of a curve lasts a median of about 125 exercises and 2-3 months (Results; Fig. 3).
+    contrast: Fitted score just after a transition against the fitted score just before it, within one curve.
+    controls: Pieces are at least 50 scores long; the number of pieces is chosen by a strict pairwise AICc rule; low-score outliers
+      are removed first (Method). The average-curve figure subtracts a control with the pieces in shuffled order (Fig. 2a);
+      the 78% is not stated to be so corrected.
+    estimator: Each curve fitted by a piecewise power law (dynamic programming over transition points) on scores rank-normalised
+      within task; the share is the count of transitions with a drop over all transitions. No interval is printed. Transitions
+      are found by the fit, not observed as a change of strategy.
+    observed_or_latent: 'Fitted: the drop is a difference between two fitted curves at a fitted change point, on observed scores
+      (number correct in 45 s for three tasks; words produced for the fourth).'
   harness:
     statistic: unspecified
     function: patterns.t1_transitions

@@ -1036,15 +1036,16 @@ rate is a gate of the first two's mastery: AND, OR, compensatory (`r` times the 
 offers the third skill only when both others are mastered ties all four gates with one rate, on every channel. A
 design that waits only for the first skill ties OR with no prerequisite.
 
-**Pairwise marginals** (`and_clause_pairwise_certified`, `parity_preserves_pairs`, `or_clause_not_pairwise_certified`).
+**Pairwise marginals** (`and_clause_pairwise_certified`, `parity_preserves_pairs`, `or_clause_not_pairwise_certified`,
+`pairs_differ_by_parity`, `or_clause_pairwise_certified`).
 For a law on three binary skills, adding any multiple of the parity direction (+1 on odd cells, -1 on even ones) leaves
 every pairwise marginal unchanged. So a law with at least ε > 0 on each even-parity cell (an OR clause, for one) is
 matched on all pairs by a law that puts positive mass on the dependant alone; while a law that never shows the
 dependant without the first prerequisite pins that zero in one pairwise marginal, so every nonnegative law with the
 same pairs keeps it. A pairwise structure read always certifies an AND clause. It cannot certify an OR clause when all
-four even-parity cells have mass. When one of them is empty it does: any other law with the same pairs that shows the
-dependant alone would need negative mass in that cell. This last case rests on that hand argument and on a count over
-every way to place six learners in the eight cells; it is not proved in Lean.
+four even-parity cells have mass. When one of them is empty it does (`or_clause_pairwise_certified`): two laws
+with the same pairs differ by a multiple of the parity direction (`pairs_differ_by_parity`), so any other law with the
+same pairs that shows the dependant alone would need negative mass in that cell.
 
 **Serial and parallel stores** (`serial_eq_parallel`, `transfer_eq`, `impulse_eq`, `disruption_separates`,
 `twin_weight_mem_iff`). In discrete time a fast store (retention `α`) consolidating at `γ` into a slow store (retention

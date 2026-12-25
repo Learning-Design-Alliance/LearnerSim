@@ -1,0 +1,34 @@
+reference: >-
+  Sala, G., & Gobet, F. (2020). Cognitive and academic benefits of music training with children: A multilevel
+  meta-analysis. Memory & Cognition, 48(8), 1429-1441.
+doi: 10.3758/s13421-020-01060-2
+no_doi_reason: null
+free_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC7683441/
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    Across all studies, children given music training scored a little higher on thinking and school tests than
+    children who were not. Outcomes in school subjects and in thinking skills did not differ.
+  number: g = 0.184, 95% interval 0.101 to 0.268
+  where: Results, overall model
+  who: 54 studies, 254 effect sizes, 6,984 participants; studies could include ages 3 to 16
+  how: A meta-analysis of experiments with a comparison group, not all of them randomised; outcomes include reading, mathematics, memory and intelligence.
+  quote: null
+- says: >-
+    When the comparison group also did some other new activity, the difference was close to zero.
+  number: g = 0.056, 95% interval -0.069 to 0.182 (23 studies); -0.021, interval -0.109 to 0.068, after removing studies with large baseline differences and overly influential results (20 studies)
+  where: Results, the sections on active controls (main and sensitivity analysis)
+  who: the studies with an active comparison group
+  how: the same meta-analysis on that subset
+  quote: null
+- says: Among studies that assigned children at random, the estimate after correcting for unpublished results was about zero.
+  number: g = 0.009, 95% interval -0.095 to 0.113 (one trim-and-fill estimate; the other gives -0.034, interval -0.131 to 0.063)
+  where: Results, publication bias analysis for randomised studies
+  who: the randomised studies with a passive comparison group
+  how: trim-and-fill correction
+  quote: null
+bears_on: >-
+  How much training in one skill moves unrelated skills in children. Against an active comparison group it is about
+  zero, and not reliably below zero; the wider of the two intervals still allows up to about 0.18. Music is not a school subject in the model, so this bounds carry-over between unlinked skills
+  only.

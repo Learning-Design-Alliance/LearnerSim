@@ -21,8 +21,8 @@ OFF       PEER_SHARE 0: no request reaches a classmate, and nobody is helped. AB
           friends and help given leave the weekly appraisal as it is.
 FAULTS    each fault planted in world.py's source fails at least one of the above; an unchanged copy passes them all.
 
-Not covered: how often learners ask (HELP_PROP), WHO_KNOWS (test_who_knows.py), the EXPLAIN_PROB and EXPLAIN_GOAL_SCALE rivals, the
-leaderboard, and whether the rule is true of classrooms.
+Not covered: how often learners ask (HELP_PROP), WHO_KNOWS (test_who_knows.py), the EXPLAIN_PROB and EXPLAIN_GOAL_SCALE rivals
+(test_goal_identity_rest.py), the leaderboard, and whether the rule is true of classrooms.
 
     python3 checks/test_peer_help_rule.py
 """

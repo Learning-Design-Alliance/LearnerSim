@@ -1,0 +1,40 @@
+reference: >-
+  Kievit, R. A., Hofman, A. D., & Nation, K. (2019). Mutualistic Coupling Between Vocabulary and Reasoning in Young
+  Children: A Replication and Extension of the Study by Kievit et al. (2017). Psychological Science, 30(8), 1245-1252.
+doi: 10.1177/0956797619841265
+no_doi_reason: null
+free_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC6691592/
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    Children with better reasoning went on to gain more vocabulary over the next year, beyond what their own
+    vocabulary predicted. The link is positive at both intervals.
+  number: standardised paths .218 (to wave 2) and .276 (to wave 3)
+  where: Results, the paragraph on mutualistic coupling (the values are also in Figure 2a)
+  who: 227 children (a convenience sample the paper calls the Oxford sample), tested at about 6.2, 7.2 and 8.2 years
+  how: >-
+    Vocabulary and matrix reasoning from one short intelligence scale, three yearly waves, a latent change score
+    model. An earlier wave at 4.8 years used another test and was left out. No one was assigned to anything, so a shared cause could give the same paths.
+  quote: null
+- says: Children with a larger vocabulary went on to gain more in reasoning. Also positive at both intervals.
+  number: standardised paths 0.329 (to wave 2) and 0.449 (to wave 3)
+  where: the same paragraph and figure
+  who: the same children
+  how: the same model
+  quote: null
+- says: >-
+    All four paths are larger than in the earlier sample aged 14 to 25. For vocabulary to reasoning the difference is
+    reliable at both intervals; for reasoning to vocabulary it is not clearly so. The analysis was not preregistered.
+  number: >-
+    older sample .155 (reasoning to vocabulary; z for the difference 0.92 and 1.72) and 0.203 (vocabulary to reasoning;
+    z 2.21 and 4.66)
+  where: the same paragraph
+  who: the same children, set against the older sample of the 2017 paper
+  how: comparison of standardised paths between two studies
+  quote: null
+bears_on: >-
+  Whether children who are higher in one skill gain more in another (C_COUPLING): here they do, in vocabulary and
+  reasoning. This is an association. It does not show that raising one skill raises the other, and neither skill is a
+  school subject. It gives no size for the model's setting and says nothing about extra practice in one subject at the
+  cost of another.

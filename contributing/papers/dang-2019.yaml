@@ -1,0 +1,41 @@
+reference: >-
+  Dang, S., & Koedinger, K. R. (2019). Exploring the Link Between Motivations and Gaming. In Proceedings of the 12th
+  International Conference on Educational Data Mining (EDM 2019), 276-281.
+doi: null
+no_doi_reason: a conference paper in open proceedings; it has no DOI. ERIC number ED599218.
+free_copy: https://files.eric.ed.gov/fulltext/ED599218.pdf
+read: the parts I cite
+added_by: anonymous
+findings:
+- says: >-
+    Over a school year in a mathematics tutor, 3.5% of problem steps were marked as gamed. A step counts as gamed if
+    any action on it was part of a guessing or hint-abuse pattern.
+  number: 3.5% of student steps
+  where: Section 4.2, page 278 (ERIC copy, read 25 December 2026)
+  who: >-
+    189 pupils in 7 pre-algebra and 5 geometry classes of one suburban middle school in the United States; over two
+    million logged actions. Grades are not printed.
+  how: >-
+    Marked by a set of 13 written rules (Paquette and others), not by a person. The rules were checked against human
+    judgements in earlier work, not in this data. Pupils with few sessions were left out.
+  quote: The overall dataset included 3.5% gamed student steps.
+- says: >-
+    Pupils differed, but not widely: the average pupil gamed 3.66% of steps, with a standard deviation of 1.16 points.
+    No pupil gamed less than 1.98% or more than 11.95%.
+  number: mean 3.66%, SD 1.16%, minimum 1.98%, maximum 11.95%
+  where: Section 4.2, page 278
+  who: the same 189 pupils
+  how: each pupil's share of gamed steps over the year, from the same rules
+  quote: null
+- says: >-
+    Gaming depended on the material. Across 206 sections of the course the mean share was 1.95% with a standard
+    deviation of 1.7 points; some sections had none and one had 12.12%.
+  number: mean 1.95%, SD 1.7%, maximum 12.12%
+  where: Section 4.2, page 278
+  who: the same data, by curriculum section
+  how: share of gamed steps in each section
+  quote: null
+bears_on: >-
+  How often learners guess or click through, as a share of attempts (GAME_BASE), and how much learners differ in it.
+  The share of steps agrees with the 3% of observation windows already on the entry. The spread between pupils is
+  much narrower than the model's, but rules that mark some honest work as gaming would also narrow it.
