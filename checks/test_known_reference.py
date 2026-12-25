@@ -44,8 +44,10 @@ before 3   with 1 and with 2 the worlds of `off` equal the worlds of the code be
 faults     each planted fault fails at least one of these, and an unchanged copy passes them all.
 
 Not covered: the option a wrong idea lands on under MISVAR, and FRAG (both off by default): no fault planted there is caught.
-`divisors` checks the divisor under 1 only; 2 and 3 go through the same lines, and their values are checked by hand in reference
-and sites. Under 3: no world is grown through a summer or a second cycle with it on here (the step and the restart are checked on
+`divisors` checks the readers' divisor under 1, and under 3 with a norm of 1, which must be the same; practice and composite
+questions under 1 only. 2 goes through the same lines, and its values are checked by hand in reference and sites. Lessons and
+the day's growth are checked under 3 as well. The familiarity new_cycle writes under 3 is not checked: it reads the norm of day 360 where the norm of day 0 is
+meant (experiments/fixed-reference/README.md). Under 3: no world is grown through a summer or a second cycle with it on here (the step and the restart are checked on
 the clock, one school day and one new_cycle), and how well the stored norm follows a cohort is not a test (fit_norm.py gap). What the switch does to any target or to the membership contrast is not read here
 (experiments/known-reference/preregistration.md). Whether learners know skills this way is not tested here.
 
@@ -95,6 +97,7 @@ WANT = {0: dict(A=.6496478727151707, B=.8259797071790285, C=.6165990556121483, D
 #    share = level / (own x 1.3)              A .75 / 1.3            B 2 / 2.6            C .65 / 1.3 = .5      D 2 / 5.2
 SHARE_3 = dict(A=.75 / 1.3, B=2 / 2.6, C=.5, D=2 / 5.2)
 WANT[3] = {c: .6 + .35 / (1 + math.exp(-12 * (v - .75))) for c, v in SHARE_3.items()}  # A .6389.., B .8442.., C .6165.., D .6043..
+NORM_1 = dict(NORM_START=(1.,) * 48, NORM_RISE=(0.,) * 48, NORM_SUMMER=(0.,) * 48)  # a norm of 1: 3 must then be 1, byte for byte
 NORM3 = dict(NORM_START=(1.25,) * 48, NORM_RISE=(.01,) * 48, NORM_SUMMER=(.5,) * 48)
 # One learner's other skills raised by 40%: that learner's limit goes from own + (limit - own) to own + 1.4 (limit - own).
 #    0: share = level / the new limit         A .75 / 1.35           B 2 / 2.7            C .65 / 1.42          D 2 / 9.6
@@ -386,6 +389,7 @@ def norm(M):
        day 180, the clock at 249 (a sitting before the break):       1.1 + .18 = 1.28          1.2 + .36 = 1.56
        day 180, the clock at 336 (the break applied):                1.28 - .05 = 1.23         1.56 - .1 = 1.46
        day 200, the clock at 364:                                    1.1 + .2 - .05 = 1.25     1.2 + .4 - .1 = 1.5
+       day 300, the clock at 504, also in a second cycle:            1.1 + .3 - .05 = 1.35     1.2 + .6 - .1 = 1.7
      reference = own limit x norm: own 2 and 3 at day 200 give 2.5 and 4.5."""
     planted = dict(NORM_START=(1.1, 1.2) + (1.,) * 46, NORM_RISE=(.001, .002) + (0.,) * 46, NORM_SUMMER=(.05, .1) + (0.,) * 46)
     put(M, KNOWN_REF=3, **planted)
@@ -393,8 +397,8 @@ def norm(M):
     own = np.ones((3, 48))
     own[:, 0], own[:, 1] = 2., 3.
     for day, clock, want in ((0, 0, (1.1, 1.2)), (100, 137, (1.2, 1.4)), (180, 249, (1.28, 1.56)), (180, 335, (1.28, 1.56)),
-                             (180, 336, (1.23, 1.46)), (200, 364, (1.25, 1.5))):
-        w = types.SimpleNamespace(k_tilde=own, day=day, decay_cal=clock)
+                             (180, 336, (1.23, 1.46)), (200, 364, (1.25, 1.5)), (300, 504, (1.35, 1.7))):
+        w = types.SimpleNamespace(k_tilde=own, day=day, decay_cal=clock, cycle=int(day == 300))
         c = M.known_norm(w)
         np.testing.assert_allclose(c[:2], want, rtol=0, atol=1e-14, err_msg=f"the norm at day {day}, clock {clock}")
         assert (c[2:] == 1).all()
@@ -503,7 +507,8 @@ def divisors(M):
 
     readers   calls that only read a level of knowing: under 1 everything they leave behind equals the release's without
               coupling, and differs from the release's with it (so the line was reached and L mattered there).
-    lessons   read the limit only: under 1 they equal the release with coupling, and differ from it without.
+    lessons   read the limit only: under 1 they equal the release with coupling, and differ from it without; under 3 they
+              equal the release with coupling too.
     talk      revise and discuss_pairs: who changes an answer and how far the fragment weakens follow k_tilde; the gain of a
               learner who took the right answer is G_PRACTICE x ROLE_GAIN_SOCIAL x (1 - theta / L), by hand.
     practice  attempts that teach: under 1, a skill's gain times (1 - theta / k_tilde) is the gain without coupling times
@@ -579,12 +584,14 @@ def divisors(M):
         on, bare, rel = go(call, 1, True, **more), go(call, 0, False, **more), go(call, 0, True, **more)
         assert not all_unlike(on, bare), f"{name}: under 1 it is not the release without coupling in {all_unlike(on, bare)[:6]}"
         assert all_unlike(on, rel), f"{name}: under 1 it is the release: the line was not reached, or L is k_tilde there"
+        assert not all_unlike(go(call, 3, True, **more, **NORM_1), on), f"{name}: under 3 with a norm of 1 it is not 1"
 
     for name, call in (("the day's lesson", lambda x, L: (setattr(x, "day", M.DAYS_PER_COMP), M.lessons(x))[1]),
                        ("a lesson on two skills", lambda x, L: M.lessons(x, IDX, [k, km]))):
         on, bare, rel = go(call, 1, True), go(call, 0, False), go(call, 0, True)
         assert not all_unlike(on, rel), f"{name}: under 1 it is not the release in {all_unlike(on, rel)[:6]}"
         assert "theta" in all_unlike(on, bare), f"{name}: the limit did not matter: the comparison is empty"
+        assert not all_unlike(go(call, 3, True), rel), f"{name}: under 3 it is not the release"
 
     gain = M.G_PRACTICE * M.ROLE_GAIN_SOCIAL * np.maximum(0, 1 - w.theta[:, km] / L0[:, km])
     for name, call in (("revise", lambda x, L: M.revise(x, T20(IDX), item_m, T20(y), T20(c), T20(~y), T20(oc))),
@@ -592,6 +599,7 @@ def divisors(M):
         (on,), (bare,), (rel,) = go(call, 1, True), go(call, 0, False), go(call, 0, True)
         assert unlike(on, bare) == ["theta"], f"{name}: under 1, {unlike(on, bare)} are not the release's without coupling"
         assert unlike(on, rel), f"{name}: under 1 it is the release"
+        assert not unlike(go(call, 3, True, **NORM_1)[0], on), f"{name}: under 3 with a norm of 1 it is not 1"
         up = on["theta"][:, km] != w.theta[:, km]
         assert up.sum() >= 3 and (on["theta"][:, np.arange(w.theta.shape[1]) != km] == w.theta[:, np.arange(w.theta.shape[1]) != km]).all()
         np.testing.assert_allclose(on["theta"][up, km], (w.theta[:, km] + gain)[up], rtol=0, atol=1e-15, err_msg=name)
@@ -634,7 +642,7 @@ def divisors(M):
         assert some >= 10, f"{name}: too few gains to compare"
 
     # the day's growth, through school_day
-    for v in (1, 2):
+    for v in (1, 2, 3):
         put(M, KNOWN_REF=v)
         x, x0 = copy.deepcopy(w), copy.deepcopy(w)
         r_int = M.R_INTRINSIC
@@ -649,7 +657,7 @@ def divisors(M):
         want = x0.theta + r_int * x0.theta * np.maximum(0, 1 - x0.theta / Lx)
         np.testing.assert_allclose(x.theta, want, rtol=0, atol=1e-15, err_msg=f"KNOWN_REF {v}: the day's growth is not toward L")
         past = (x0.theta >= known_ref_of(M, x0)) & (x0.theta < Lx)
-        assert past.sum() >= (20, 1)[v - 1] and (x.theta[past] > x0.theta[past]).all(), f"KNOWN_REF {v}: no learner past the reference grew ({past.sum()})"
+        assert past.sum() >= (20, 1, 1)[v - 1] and (x.theta[past] > x0.theta[past]).all(), f"KNOWN_REF {v}: no learner past the reference grew ({past.sum()})"
     put(M)
 
 
@@ -836,6 +844,19 @@ FAULTS = {
          "        gain = G_LESSON * rate(w)[:, None] * prep * np.maximum(0, 1 - w.theta[:, ks] / known_ref(w, L)[:, ks])\n", 1)],
     "a lesson on named skills grows toward the reference": [
         ("prep * np.maximum(0, 1 - th / Li)\n", "prep * np.maximum(0, 1 - th / known_ref(w, L)[np.ix_(idx, ks)])\n", 1)],
+    "3's step is taken in the first cycle only": [("    after = w.decay_cal >= calendar(SUMMER_AT)\n",
+                                                    "    after = w.decay_cal >= calendar(SUMMER_AT) and w.cycle == 0\n", 1)],
+    "3's norm stops rising at day 270": [("np.array(NORM_RISE) * w.day", "np.array(NORM_RISE) * min(w.day, 270)", 1)],
+    "starting familiarity keeps the limit, under 3 only": [
+        ("    if KNOWN_REF:\n        w.fam = np.clip(theta / known_ref", "    if KNOWN_REF in (1, 2):\n        w.fam = np.clip(theta / known_ref", 1)],
+    "revise keeps the limit, under 3 only": [
+        ("    if KNOWN_REF:\n        own = ", "    if KNOWN_REF in (1, 2):\n        own = ", 1)],
+    "a lesson grows toward the reference, under 3 only": [
+        ("        gain = G_LESSON * rate(w)[:, None] * prep * np.maximum(0, 1 - w.theta[:, ks] / L[:, ks])\n",
+         "        gain = G_LESSON * rate(w)[:, None] * prep * np.maximum(0, 1 - w.theta[:, ks] / (known_ref(w, L) if KNOWN_REF == 3 else L)[:, ks])\n", 1)],
+    "the day's growth is toward the reference, under 3 only": [
+        ("    w.theta += R_INTRINSIC * w.theta * np.maximum(0, 1 - w.theta / L)\n",
+         "    w.theta += R_INTRINSIC * w.theta * np.maximum(0, 1 - w.theta / (known_ref(w, L) if KNOWN_REF == 3 else L))\n", 1)],
     "the day's growth is toward the reference": [
         ("    w.theta += R_INTRINSIC * w.theta * np.maximum(0, 1 - w.theta / L)\n",
          "    w.theta += R_INTRINSIC * w.theta * np.maximum(0, 1 - w.theta / known_ref(w, L))\n", 1)],

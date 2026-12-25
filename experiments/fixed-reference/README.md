@@ -5,6 +5,15 @@ Plan: `preregistration.md` (committed alone, before the switch existed). Code: `
 `checks/test_known_reference.py`. Results: `out/`. Simulation only. The switch is off by default; nothing here changes
 a default, a band or a target.
 
+A review on the day of the run added the cases marked "review" below. They were not in the plan, are one seed each, and
+change no verdict and nothing in `out/`.
+
+**What git shows about the order.** The plan's commit comes three minutes before the one that adds the switch, the fit
+and this 363-line runner. So the plan was fixed before any run was kept with the switch on; that the code was not yet
+drafted cannot be shown. The plan was not blind (its section 3 says so): seeds 0 to 5 had been seen under a near copy
+of the reference, the margin was set knowing it would be passed, the calls on `P6_support` and `C4S_bottom` were made
+knowing that both leave under `KNOWN_REF 2`, and the form of the norm was chosen on fit seed 14.
+
 ## The defect and the candidate
 
 In the release, how well a learner knows a skill is read as theta / L, and L rises when linked skills improve. So extra
@@ -43,11 +52,36 @@ its first quarter and 2.9% in its last. By the plan's rule the norm is stale the
 of a later cycle is read. That reading is one seed, and the release base reaches a second cycle only with the age
 switches on, which change growth too; the two were not separated.
 
-Defined, by construction: the summer (the step keys on the state's own clock, so a sitting at the start of day 180 reads
-the pre-summer norm; tested); each cycle (the day and the clock restart with `new_cycle`; tested); any cohort size (the
-constants do not read N). Refused: `ABL_GROWTH_COUP` (the limit is k_tilde there; use 1). Under any other setting that
-changes growth the norm is the release base's and is not refitted by itself: `fit_norm.py gap` under that setting says
-how far off it is.
+Defined, by construction: the summer (the step keys on the state's own clock, so a sitting at the start of day 180
+reads the pre-summer norm; tested); each cycle (the day and the clock restart with `new_cycle`; tested, with one
+fault, next); any cohort size (the constants do not read N). Refused: `ABL_GROWTH_COUP` (the limit is k_tilde there;
+use 1). Under any other setting that changes growth the norm is the release base's and is not refitted by itself:
+`fit_norm.py gap` under that setting says how far off it is.
+
+**A fault, not fixed (review).** `new_cycle` sets the new cycle's starting familiarity before it restarts the day, so
+under 3 the new level is read against the norm of day 360, not of day 0. Mean familiarity at the start of the second
+cycle is .085 where the norm of day 0 gives .116 (300 learners, seed 3); under 0, 1 and 2 the two agree. It is reached
+only with a second cycle (the age switches). Nothing read here is affected: parts A and B stay in the first cycle, and
+the gap runs had the switch off. Setting the day and the clock to 0 before the familiarity lines would mend it.
+
+**What the norm does to a cohort that grows differently (review).** Release world, 500 learners, seed 14, day 135, q0-2
+of the four taught subjects; the gap is the live ratio over the norm, less 1.
+
+| cohort | gap under 3 | mean score grown and read under 0, 2, 3 | change from the usual programme under 0, 2, 3 |
+|---|---|---|---|
+| the usual programme | -0.9% | .595, .591, .587 | |
+| lesson and practice gains x 0.7 for everybody | -4.6% | .504, .513, .503 | -.091, -.078, -.085 |
+| lesson and practice gains x 1.3 for everybody | +2.1% | .646, .647, .651 | +.052, +.056, +.064 |
+| the trial's extra maths for everybody | +10.9% | .650, .649, .673 | +.055, +.058, +.085 |
+
+With the extra maths given to everybody, the score on science q0-2 (not practised) moves -.009 under 0, -.003 under 2
+and +.030 under 3. So a whole cohort that does better than the release's usual learner is read as knowing more, and a
+weaker one as knowing less. That is what a norm is for, but it has a price: how much a programme for everybody is
+worth depends on the norm's cohort. **The 2% rule does not say what to do here.** On this day and these skills all
+three changed cohorts are more than 2% off (the rule's own statistic, every skill over 360 days, was not computed for
+them), so the rule would tend to call the norm stale; refitting it to the treated cohort would take the science gain
+away again, as `KNOWN_REF 2` does. The rule can only be meant for a new base, not for a programme being judged on a
+base. It needs to say so before the switch is used.
 
 ## Part A: the membership trial, seeds 0 to 9
 
@@ -79,6 +113,21 @@ above 0 (.7): right. The control includes 0 (.7): right; readable (.8): it was (
 
 What the strings do not say:
 
+- **The two main signs follow from the design; the sizes do not.** Under 3 the reference is the same number in P and in
+  the twin, so a difference in score has to come from what the learners
+  themselves gained, chiefly theta. Practice in a linked skill raises a member's theta (through L in the
+  room to grow, the growth of each day and the lessons), so T and the treated group's gain could hardly be
+  negative, and the untreated group could not fall as it did under `KNOWN_REF 2`. `T POSITIVE` and `HOLDS` check that
+  the switch does what it was built to do. They are not evidence that learners know skills this way.
+- **What the treated group's +.029 rests on**: its member theta is higher by .092 in log, read at about .32 a unit.
+  The untreated group's +.0036 is its own +.011 read at the same .32. So U shows growth through the weak links, as far
+  as these two numbers tell; the reference cannot enter it. The release already has a gain in theta (+.056 in the
+  exploratory run) and reads it as a lower score; the rest appears only when the year is grown under the new reference
+  (which reader carries it was not separated). The norm's level sets where on the curve this is read. The size is the
+  model's coupling at a very large dose, not a finding about transfer. Review, seed 6 (R .0277 as stored, reproduced):
+  .0241 with the lesson anchor's differences between learners removed (`ABL_ANCHOR=1`), .0312 with `LESSON_PREP=0`,
+  .0288 with both (SE .003 each). So most of it does not need either lesson route, which leaves the limit in the room
+  to grow and what follows from it; that part was not isolated.
 - **The untreated group is not at 0.** It scores +.0036 above its twin, a tenth of the treated group's gain, with its
   own theta in the member skills up by 1.1%. Its own practice reaches those skills through the background links (.005
   to every skill), so a small real gain is expected; under `KNOWN_REF 2` the same statistic was -.025. The design
@@ -87,8 +136,10 @@ What the strings do not say:
 - **The control can hardly move.** No skill in the model is unlinked, so the plan took chess q0-2 (untaught,
   unpractised, tied to both practised subjects alike). Its contrast in P equals the twin's to four digits and each
   group's chess score differs from its twin's by .0001: nothing reaches it. That is what a clean control shows, and also
-  what a control with no sensitivity shows; scores sit at .11. It rules out a reference that moves for everybody (the
-  KR2 fault), which the twin comparison already does.
+  what a control with no sensitivity shows; scores sit at .11. It is not
+  evidence for this reference: on seed 0 the release, which has the defect, gives the same reading (each group's chess
+  score within .0001 of its twin's). It could not show a reference that moves for everybody either: chess is tied to the
+  practised subjects by .005 only, and T_ctl is a contrast between groups, in which a common shift cancels.
 - **q3 still moves** (+.019), as under every reference tried: it is in the members' own subject. It is not evidence
   against this reference.
 - **Seeds 0 to 5 had in effect been seen** under a near copy of this reference (the exploratory run's table for each
@@ -135,11 +186,14 @@ This is the fast world only. No setting was refitted and no full-size stage was 
 
 1. **Whether the negative transfer is a defect to be fixed.** The repository has not decided that the release's
    theta / L readout is unintended. This study shows what one fix costs; it does not make that decision.
-2. **If so, whether this reference is the candidate.** For it: T has the published sign (+.053), the untreated group
-   stays within .010 of its twin (+.004, where the live-cohort form read -.025), nothing in a world can move the
-   reference (tested exactly), and it takes three targets out of band on the fast world where the own-limit form took
-   nine. Against it: it adds 144 fitted constants that are tied to the release base's growth; in a second cycle the
-   one seed read is over the 2% rule; and the three targets that leave need a refit that has not been planned.
+2. **If so, whether this reference is the candidate.** For it: T is positive (+.053), and near transfer in the
+   registry's K55 sources is zero or positive, the untreated group stays within .010 of its twin (+.004, where the
+   live-cohort form read -.025), nothing in a world can move the reference (by construction; tested exactly), and it
+   takes three targets out of band on the fast world where, on other seeds, the own-limit form took nine and the
+   live-cohort form two. The first two of these follow from the design (part A). Against it: it adds 144 fitted
+   constants that are tied to the release base's growth; in a second cycle the one seed read is over the 2% rule, and
+   that cycle's starting familiarity is wrong; a programme given to everybody is judged against the release's cohort,
+   and the 2% rule does not cover that; and the three targets that leave need a refit that has not been planned.
 3. **A registered refit before it can be a candidate base.** `P6_support`, `C4S_bottom` and `M1_switch_rw` leave.
    The settings they depend on are for their owners to name; a refit changes growth, and then the norm must be
    refitted by its rule too (the two fits depend on each other, so the plan has to say in which order, or jointly).
@@ -159,13 +213,14 @@ This is the fast world only. No setting was refitted and no full-size stage was 
   seed read.
 - The norm's form is a line with a summer step. It misses the path's kinks at unit boundaries by up to 5% for a few
   days. A table would follow them and was set aside for the reasons in the plan.
-- Not run: any setting that changes growth; a world where part of a class is treated and classmates are not (the
-  trial's groups are spread over classes, so this is partly in it, but it was not read by class); a dose a school would
-  use; a refit of any setting.
+- Not run in the study: any setting that changes growth (one seed each in the review's table); a world where part of a
+  class is treated and classmates are not (the trial's groups are spread over classes, so this is partly in it, but it
+  was not read by class); a dose a school would use; a refit of any setting.
 - The statistics whose definition reads theta / L in the harness (`known-reference/amendment-1.md`) are read as
   registered; none is among the targets part B reads.
 - `checks/test_known_reference.py` grows no world through a summer or a second cycle with the switch on; the step and
-  the restart are checked on the clock and over one school day. Part B's 500-learner runs do go through the summer.
+  the restart are checked on the clock and over one school day. It checks the readers' divisor line by line under 1,
+  and under 3 with a norm of 1. Part B's 500-learner runs do go through the summer.
 - Before the runner was committed, one smoke run with the switch on (200 learners, 8 school days) printed its toy
   numbers; nothing was kept.
 
