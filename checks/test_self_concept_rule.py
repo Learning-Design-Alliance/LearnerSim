@@ -23,9 +23,13 @@ SETTLES   a self-concept at S x (...) stays there; one elsewhere closes a tenth 
 DRIFT     at TAU 1 / ln 2 each part keeps half and takes sqrt(.75) of a new draw; the residual is rebuilt before the week's update
           reads it; the family part is read through the lower subject of each pair. At TAU 36: .9726044771.
 OLD       the rule before v8e2 (class standing only), and the SC_V7W form (LAM .45, A .296, C .062, SIGMA 1, S 1), four cells each.
+APART     one learner far from seven equal ones: 2.6457513 SDs above the cohort, 1.7320508 above the class (a mean, not a median; no cap).
+ORDER     value's update already sees the week's new self-concept; goals and belonging read the class standing, not zs.
 OFF RUN   no named off state exists. Three settings of constants each equal, byte for byte over a short whole run (40 learners,
           11 school days), the code with a term cut: V8E2_A 0 (C is 0 already): no far or near term; V8E2_LAM 0: no class standing;
-          RHO_SELF 0: no weekly update of self-concept at all. In all three the residual is still drawn and still drifts.
+          RHO_SELF 0: no weekly update of self-concept at all. V8E2_A 0 with V8E2_LAM 0 is the registry's null, no comparison: it equals
+          the code without the class standing, the far and near terms and the wait for the other subjects (that wait stays in the
+          code, and no learner met it in this run). In all of them the residual is still drawn and still drifts.
 FAULTS    each fault planted in world.py's source fails at least one of the above; an unchanged copy passes them all.
 
 The standings divide by an SD + 1e-6, so the self-concepts allow 5e-6.
@@ -244,7 +248,33 @@ def old(M):
     assert near(w.beta[[0, 0, 7, 7], [0, 2, 1, 3]], [-.57402, -.010672, .122016, .647984])
 
 
-CHECKS = (standing, week, gate, settles, drift, old)
+def apart(M):
+    M.V8E2_A, M.V8E2_C = 0.0, 0.0
+    # accuracy .2, and .6 for learner 3. Class 0: mean .3, SD sqrt(.03). Cohort: mean .25, SD sqrt(.0175). Class 1: all alike.
+    for lam, zs in ((1.0, [-.5773503, -.5773503, -.5773503, 1.7320508, 0, 0, 0, 0]), (0.0, [-.3779645] * 3 + [2.6457513] + [-.3779645] * 4)):
+        M.V8E2_LAM = lam
+        w = world(M)
+        w.week_correct[P, :4] = np.where(np.array(P) == 3, .6, .2)[:, None] * w.week_n[P, :4]
+        w.beta[:], w.sc_resid[:] = 0, 0
+        M.weekly_beliefs(w)
+        assert near(w.beta[P, :4], .057 * np.array(zs)[:, None] * np.ones(4))
+
+
+def order(M):
+    seen = {}
+    M.value_update = lambda w: seen.update(beta=w.beta.copy())
+    M.weekly_belonging = lambda w, z: seen.update(z=z.copy())
+    M.GOAL_DECAY, M.GOAL_CLIMATE, M.WA_SPREAD, M.GOAL_FAIL = 0.0, 0.0, 0.0, .5
+    w = world(M)
+    w.goal_state[:] = 0
+    M.weekly_beliefs(w)
+    z = np.array([[-1, -1, 1, -1], [-1, 1, -1, 1], [1, -1, -1, 1], [1, 1, 1, -1]] * 2)  # SDs from the class mean
+    assert near(seen["beta"][P, :4], NEW) and near(seen["z"][P, :4], z, 1e-4) and not seen["z"][4].any()
+    assert near(w.goal_state[P, :4, M.MAP], -.5 * (z < 0), 1e-4)
+
+
+CHECKS = (standing, week, gate, settles, drift, old, apart, order)
+OTHERS = ("value_update", "weekly_belonging", "GOAL_DECAY", "GOAL_CLIMATE", "WA_SPREAD", "GOAL_FAIL")  # what ORDER replaces
 
 
 # ------------------------------------------------------------------------------------------------------------- faults
@@ -323,6 +353,11 @@ BELIEFS = {
     "old rule: far assimilates": [(OLD_UP, OLD_UP.replace("- k_far * (other - own)", "+ k_far * (other - own)"))],
     "old rule: near contrasts": [(OLD_UP, OLD_UP.replace("+ k_near * (nb - own)", "- k_near * (nb - own)"))],
     "old rule: no pull to own standing": [(OLD_UP, OLD_UP.replace("RHO_SELF * (own - w.beta[ok, d])", "RHO_SELF * (0 - w.beta[ok, d])"))],
+    "the class median, not the mean": [("mu, sd = np.nanmean(a, 0)", "mu, sd = np.nanmedian(a, 0)")],
+    "standing capped at 2": [(ZMIX, "        zs = np.clip(lam * z + (1 - lam) * zc, -2, 2)\n")],
+    "value updated first": [("    value_update(w)\n", ""), ("    for d in TAUGHT:\n", "    value_update(w)\n    for d in TAUGHT:\n")],
+    "goals read self-concept's standing": [("    zz = np.nan_to_num(z)\n", "    zz = np.nan_to_num(zs)\n")],
+    "belonging reads self-concept's standing": [("    weekly_belonging(w, np.nan_to_num(z))\n", "    weekly_belonging(w, np.nan_to_num(zs))\n")],
     "drift: the time constant multiplies": [("rho_r = np.exp(-1.0 / tau_r)", "rho_r = np.exp(-1.0 * tau_r)")],
     "drift: half-life, not time constant": [("rho_r = np.exp(-1.0 / tau_r)", "rho_r = 2 ** (-1.0 / tau_r)")],
     "drift: the new draw at sqrt(1 - rho)": [(DRIFT_G, DRIFT_G.replace("np.sqrt(1 - rho_r ** 2)", "np.sqrt(1 - rho_r)"))],
@@ -346,7 +381,7 @@ FAULTS["family, maths paired with verbal"] = ("family", [("return FAMILY if FAMI
 
 
 def holds(check, M):
-    saved = {k: getattr(M, k) for k in SETTINGS}
+    saved = {k: getattr(M, k) for k in (*SETTINGS, *OTHERS)}
     try:
         for k, v in SETTINGS.items():
             setattr(M, k, v)
@@ -380,6 +415,8 @@ def test_faults():
 # ------------------------------------------------------------------------------------------------ the off states, a run
 NO_COMPARE = ((UP, UP.replace(COMPARE, ")\n")), (SHADOW_UP, SHADOW_UP.replace("\n                                    - scale * (k_far * (other - own) - k_near * (nb - own)))", ")")))
 NO_CLASS = ((ZMIX, "        zs = zc\n"),)
+WAIT = "        ok = have[:, d] & have[:, far].all(1) & have[:, near]\n"
+NO_COMPARISON = NO_COMPARE + NO_CLASS + ((WAIT, "        ok = have[:, d]\n"),)
 NO_UPDATE = ((UP, "            pass\n"), (SHADOW_UP, "                pass\n"))
 DRIFT_BLOCK = SRC[SRC.index("    if sc_on and tau_r > 0:\n"):SRC.index("    zs = z  # standing for self-concept")]
 NO_DRIFT = NO_UPDATE + ((DRIFT_BLOCK, ""),)
@@ -419,6 +456,7 @@ def test_off_run():
     base = run()
     assert SRC.count("RHO_SELF") == 6 and SRC.count("V8E2_A,") == 2 and SRC.count("V8E2_LAM") == 2  # each is read in weekly_beliefs alone
     for what, const, cut in (("V8E2_A 0 (no far or near term)", dict(V8E2_A=0.0), NO_COMPARE), ("V8E2_LAM 0 (no class standing)", dict(V8E2_LAM=0.0), NO_CLASS),
+                             ("V8E2_A 0 and V8E2_LAM 0 (no comparison)", dict(V8E2_A=0.0, V8E2_LAM=0.0), NO_COMPARISON),
                              ("RHO_SELF 0 (no weekly update)", dict(RHO_SELF=0.0), NO_UPDATE)):
         off = run(**const)
         gap = differ(off, run(cut))
@@ -428,7 +466,7 @@ def test_off_run():
         print(f"  {what}: equal to the code without the term; against the default {len(gap)} of {len(base)} entries differ")
     gap = differ(run(RHO_SELF=0.0), run(NO_DRIFT))
     assert gap and all(k.startswith("sc_") for k in gap), gap
-    print(f"  all three keep the residual's weekly drift: with it cut as well, {', '.join(gap)} differ")
+    print(f"  all four keep the residual's weekly drift: with it cut as well, {', '.join(gap)} differ")
     assert differ(run(((UP, UP.replace("RHO_SELF * (scale", "0.10 * (scale")),), RHO_SELF=0.0), run(NO_UPDATE)), "a place round RHO_SELF is not caught"
 
 

@@ -32,6 +32,8 @@ START     onsets from the stream seed + 7101 around 12 with SD 1; every class of
 CYCLE     attainment .1, .3, .5, .7 by quarters of the cohort: z -/+ 3 / sqrt 5 and -/+ 1 / sqrt 5. Only taught components count.
           Practice history is cleared; ability, value, self-concept and friends carry.
 SCHOOL    eight learners, classes of three: one learner's noise lifts them a class. Warmth, autonomy and climate by hand.
+CALLED    the weekly rule runs once in a week's update, after value's and before belonging's, on class standing (0 where a subject was
+          not practised), and only once adolescence is started. The optimism also enters the copy of self-concept kept for value.
 OFF RUN   (40 learners; 6 school days, a new cycle, 6 more; V8_ADOL 1 where adolescence is started.) NO_AGE_INPUT 1 equals, byte
           for byte, the code with the cycle cut out of age(); capacity still grows across cycles. A run that never starts
           adolescence equals the code with every adolescence line cut. At the release settings a run that starts adolescence
@@ -168,24 +170,65 @@ def week(M):
     assert not hasattr(w, "f_adol")
 
 
+def stacked(M):
+    M.V8_ADOL = 1
+    w, z = four(M)  # with friends: the offset holds the friends' pull too, so it is taken last
+    w.f_vbase = np.full((4, 6), .1) * np.arange(1, 7)
+    M.weekly_adolescence(w, z)
+    # before friends, subject 5: .5, 1, 1.5, -2; learner 0 moves .03 of the way to 1.25, 1 .035 to .5, 2 .025 to -2
+    assert near(w.value[:, 5], [.5225, .9825, 1.4125, -2]) and near(w.f_adol[:, 5], [-.0775, .3825, .8125, -2.6])
+    M.V8E = M.V8E2 = 0  # V8_ADOL without the value stack: each learner's own support, as at V8_ADOL 0
+    w, z = four(M, friends=False)
+    w.f_vbase = np.zeros((4, 6))
+    M.weekly_adolescence(w, z)
+    assert near(w.value[:, 0], [.002, .9954, -.991, 1.9964]) and not hasattr(w, "f_adol")
+
+
+def called(M):
+    M.V8_ADOL = 1
+    calls = []
+    M.value_update = lambda w: calls.append("value")
+    M.weekly_adolescence = lambda w, z: calls.append(z.copy())
+    M.weekly_belonging = lambda w, z: calls.append("belonging")
+    for adol in (True, False):
+        w = real(M)
+        if adol:
+            M.start_adolescence(w, 0)
+        w.cls = np.repeat([0, 1], N // 2)
+        w.week_n[:] = 10
+        w.week_correct[:] = (np.tile([3, 7], N // 2) + 2 * w.cls)[:, None]  # class 0 at .3 and .7, class 1 at .5 and .9
+        w.week_n[5, 2] = 0
+        del calls[:]
+        M.weekly_beliefs(w)
+        if not adol:
+            assert len(calls) == 2 and calls == ["value", "belonging"]
+            continue
+        assert [c if isinstance(c, str) else "adolescence" for c in calls] == ["value", "adolescence", "belonging"]
+        want = np.tile([-1.0, 1.0], N // 2)[:, None] * np.ones(M.N_DOMAINS)  # one SD from the class mean, not from the cohort's
+        rest = [d for d in range(M.N_DOMAINS) if d != 2]
+        assert near(calls[1][:, rest], want[:, rest], 1e-4) and calls[1][5, 2] == 0 and not np.isnan(calls[1]).any()
+
+
 def optimism(M):
     M.V8_ADOL = 1  # without it the value stack refuses to run with adolescence
-    for cycle, gap in ((1, .0047880), (3, -.0079800)):  # .57 x (.10 + .4 x .10) x (.2 - .04 x 3.5), and x (.2 - .04 x 7.5)
-        beta = {}
+    # .57 x (.10 + .4 x .10) x (.2 - .04 x 3.5), x (.2 - .04 x 7.5), and at 11.5 x (.2 - .04 x 3)
+    for cycle, day, gap in ((1, 270, .0047880), (3, 270, -.0079800), (1, 180, .0063840)):
+        beta, copy = {}, {}
         for adol in (False, True):
             w = real(M)
             if adol:
                 M.start_adolescence(w, 0)
-            w.cycle, w.day = cycle, 270
+            w.cycle, w.day = cycle, day
             w.week_n[:] = 10
             w.week_correct[:] = (np.arange(N)[:, None] * 3 + np.arange(M.N_DOMAINS) * 5) % 11
             w.week_n[5, 2] = 0  # learner 5 did not practise subject 2 this week
-            beta[adol] = w.beta.copy()
+            beta[adol], copy[adol] = w.beta.copy(), w.f_bach.copy()
             M.weekly_beliefs(w)
-            beta[adol] = w.beta - beta[adol]
+            beta[adol], copy[adol] = w.beta - beta[adol], w.f_bach - copy[adol]
         want = np.zeros((N, M.N_DOMAINS))
         want[:, :4] = gap
         want[5] = 0
+        assert near(copy[True] - copy[False], want)  # the copy kept for value
         assert near(beta[True] - beta[False], want) and np.abs(np.delete(beta[False], 5, 0)[:, :4]).min() > 0 and not beta[True][5].any()
 
 
@@ -197,6 +240,10 @@ def start(M):
     assert w.adol and near(w.onset, np.random.default_rng(7106).normal(12.0, 1.0, size=N), 0)
     assert near(w.aut_offer, [.5] * (w.cls.max() + 1)) and w.cls.max() == 1
     assert near(w.theta_start, w.theta, 0) and w.theta_start is not w.theta
+    M.V8_ADOL = 1
+    w = real(M)
+    M.start_adolescence(w, 5)
+    assert near(w.f_adol, np.zeros((N, M.N_DOMAINS)), 0)  # adolescence has added nothing to value yet
 
 
 def cycle(M):
@@ -224,6 +271,27 @@ def cycle(M):
         assert near(getattr(w, k), v, 0), f"{k} did not carry"
 
 
+def cleared(M):
+    """What else a new cycle starts again, each set to something else first."""
+    M.V8_ADOL = 1
+    w = real(M)
+    M.start_adolescence(w, 0)
+    w.theta *= np.linspace(1, 2, N)[:, None]
+    zero = ("stab", "rev_day", "disc", "last_fail", "together", "pK", "prof", "lab", "lab_t", "day_tried", "day_succ")
+    for k in (*zero, "chunk_day", "disc_n", "last_seen"):
+        getattr(w, k)[:] = 1
+    w.span[:] = .8
+    w.day, w.decay_cal, w.f_summer, w.help_edges, w.weekly_ae = 360, 500, True, [1], [1]
+    M.new_cycle(w)
+    assert not any(getattr(w, k).any() for k in zero) and (w.span == .3).all()
+    assert (w.chunk_day == -1).all() and (w.disc_n == -1).all() and (w.last_seen == -999).all()
+    assert w.decay_cal == 0 and w.f_summer is False and w.help_edges == [] and w.weekly_ae == []
+    assert near(w.dur, w.theta, 0) and near(w.theta_last, w.theta, 0)
+    held = [w.theta, w.theta0, w.peak, w.dur, w.theta_last]  # copies: later learning must not move the starting level or the peak
+    assert not any(np.shares_memory(a, b) for i, a in enumerate(held) for b in held[:i])
+    assert w.M.any() and near(w.fam, np.clip(w.theta / (w.k_tilde + w.theta @ w.M.T), 0, 1), 1e-6)  # the limit at the new levels
+
+
 class Stream:
     """The middle school's stream: what it is asked for, and planted answers."""
 
@@ -245,9 +313,9 @@ def school(M):
     level = np.array([.5, .1, .9, .3, .7, .2, .8, .4])
     L = np.column_stack([np.full(8, 2.0), np.arange(1.0, 9.0)])  # limits differ, so a level is a share and not an amount
     w = SimpleNamespace(theta=level[:, None] * L, limit=lambda: L, cls=np.zeros(8, int))
-    stream, plain, seen = Stream(), np.random.default_rng, []
+    stream, plain, seen, grouped = Stream(), np.random.default_rng, [], []
     np.random.default_rng = lambda seed=None: seen.append(seed) or stream
-    M.make_friends = lambda w_, r: seen.append(r)
+    M.make_friends = lambda w_, r: seen.append(r) or grouped.append(w_.cls.tolist())
     try:
         M.to_middle_school(w, 11)
     finally:
@@ -261,10 +329,22 @@ def school(M):
     assert near(w.aut_offer, [-.5, -.5, -.5])
     assert stream.asked[2] == ("normal", 0.0, .5, (3, 2)) and near(w.climate, [[-.4, .7], [-.5, .5], [-.8, .9]])  # mastery down, performance up
     assert stream.asked[3] == ("random", (3, M.K)) and w.teacher_knows.tolist() == [[True] * M.K, [True] * M.K, [False] * M.K]
-    assert len(stream.asked) == 4
+    assert len(stream.asked) == 4 and grouped == [w.cls.tolist()]  # friends are made in the new classes
+    # level on one untaught component of 40 alone: it counts, for a fortieth. The noise puts learner 3 last.
+    L = np.ones((8, 40))
+    w = SimpleNamespace(theta=np.zeros((8, 40)), limit=lambda: L, cls=np.zeros(8, int))
+    w.theta[:, 35] = level
+    stream = Stream()
+    np.random.default_rng = lambda seed=None: stream
+    try:
+        M.to_middle_school(w, 11)
+    finally:
+        np.random.default_rng = plain
+    assert near(stream.asked[0][2], .0067820420) and w.cls.tolist() == [1, 0, 2, 2, 1, 0, 1, 0]
 
 
-CHECKS = (age, capacity, puberty, week, optimism, start, cycle, school)
+CHECKS = (age, capacity, puberty, week, stacked, called, optimism, start, cycle, cleared, school)
+STUBBED = ("make_friends", "value_update", "weekly_adolescence", "weekly_belonging")
 
 
 # ------------------------------------------------------------------------------------------------------------- faults
@@ -287,6 +367,9 @@ FR = "    w.value[some] += FRIEND_V * peer_weight(w)[some, None] * (fv[some] - w
 TV = "    w.value[:, T] += TV_W * sup[:, None] * (1 + LOW_W * low)\n"
 FV = "    fv = np.where(has[:, :, None], w.value[np.maximum(fr, 0)], 0.0).sum(1) / np.maximum(has.sum(1), 1)[:, None]\n"
 OPT = "            own = own + OPT0 - OPT_SLOPE * (age(w) - 8.5)\n"
+CALL = "    if w.adol:\n        weekly_adolescence(w, np.nan_to_num(z))\n"
+BEL = "    weekly_belonging(w, np.nan_to_num(z))\n"
+OFFSET = "    if stack and V8F:  # (b): this week's increments join the offset\n        w.f_adol = w.value - w.f_vbase\n"
 ORDER = "    order = np.argsort(noise if os.environ.get(\"MS_CLASSES\") == \"random\" else lvl + noise)\n"
 FAULTS = {
     "age, a cycle is one year": ("age", [("2 * w.cycle", "w.cycle")]),
@@ -337,6 +420,34 @@ FAULTS = {
     "week, the friendless pulled to 0": ("weekly_adolescence", [(FR, FR.replace("[some]", "[:]").replace("[some, None]", "[:, None]"))]),
     "week, friends in the taught subjects only": ("weekly_adolescence", [(FR, FR.replace("w.value[some] +=", "w.value[some, :4] +=").replace("(fv[some] - w.value[some])", "(fv[some] - w.value[some])[:, :4]"))]),
     "week, the offset kept without V8F": ("weekly_adolescence", [("    if stack and V8F:", "    if stack:")]),
+    "week, the offset taken before friends": ("weekly_adolescence", [(OFFSET, ""), ("    fr = w.friends\n", OFFSET + "    fr = w.friends\n")]),
+    "week, the cohort's support by V8_ADOL alone": ("weekly_adolescence", [("stack = V8_ADOL and (V8E or V8E2)", "stack = V8_ADOL")]),
+    "called, never": ("weekly_beliefs", [(CALL, "")]),
+    "called, twice": ("weekly_beliefs", [(CALL, CALL + CALL)]),
+    "called, after belonging": ("weekly_beliefs", [(CALL, ""), (BEL, BEL + CALL)]),
+    "called, on self-concept's standing": ("weekly_beliefs", [(CALL, CALL.replace("(z)", "(zs)"))]),
+    "called, missing standings passed on": ("weekly_beliefs", [(CALL, CALL.replace("np.nan_to_num(z)", "z"))]),
+    "optimism, not in the copy kept for value": ("weekly_beliefs", [("scale * own - w.f_bach[ok, d]", "scale * zs[ok, d] - w.f_bach[ok, d]")]),
+    "optimism, age in whole years": ("weekly_beliefs", [(OPT, OPT.replace("age(w)", "np.floor(age(w))"))]),
+    "start, the offset not at 0": ("start_adolescence", [("np.zeros_like(w.value)", "w.value.copy()")]),
+    "cycle, the summer step not started again": ("new_cycle", [("        w.f_summer = False", "        pass")]),
+    "cycle, starting level and peak move with the level": ("new_cycle", [("w.peak, w.theta0 = w.theta.copy(), w.theta.copy()", "w.peak, w.theta0 = w.theta, w.theta")]),
+    "cycle, last seen kept": ("new_cycle", [("    w.last_seen[:] = -999\n", "")]),
+    "cycle, transfer span kept": ("new_cycle", [("    w.span[:] = SPAN0\n", "")]),
+    "cycle, item stability kept": ("new_cycle", [("    w.stab[:] = 0\n", "")]),
+    "cycle, review days kept": ("new_cycle", [("    w.rev_day[:] = 0\n", "")]),
+    "cycle, discovery kept": ("new_cycle", [("(w.chunked, w.disc, w.last_fail)", "(w.chunked, w.last_fail)")]),
+    "cycle, last failure kept": ("new_cycle", [("(w.chunked, w.disc, w.last_fail)", "(w.chunked, w.disc)")]),
+    "cycle, joint practice kept": ("new_cycle", [("(w.together, w.pK, w.prof)", "(w.pK, w.prof)")]),
+    "cycle, takeover kept": ("new_cycle", [("(w.together, w.pK, w.prof)", "(w.together, w.prof)")]),
+    "cycle, proficiency kept": ("new_cycle", [("(w.together, w.pK, w.prof)", "(w.together, w.pK)")]),
+    "cycle, chunk days kept": ("new_cycle", [("    w.chunk_day[:] = -1\n    w.disc_n[:] = -1\n", "")]),
+    "cycle, the decay clock runs on": ("new_cycle", [("w.day, w.decay_cal = 0, 0", "w.day = 0")]),
+    "cycle, the memory stores kept": ("new_cycle", [("    init_stores(w)\n", "")]),
+    "cycle, help and engagement lists kept": ("new_cycle", [("    w.help_edges = []\n    w.weekly_ae = []\n", "")]),
+    "cycle, familiarity on the old limit": ("new_cycle", [("    w.fam = np.clip(w.theta / w.limit(), 0, 1)\n", "    w.fam = np.clip(w.theta / L, 0, 1)\n")]),
+    "school, friends made before the classes": ("to_middle_school", [("    make_friends(w, r)\n", ""), ("    noise = r.normal", "    make_friends(w, r)\n    noise = r.normal")]),
+    "school, the taught components only": ("to_middle_school", [("lvl = (w.theta / L).mean(1)", "lvl = (w.theta / L)[:, :32].mean(1)")]),
     "optimism, grows with age": ("weekly_beliefs", [(OPT, OPT.replace("- OPT_SLOPE", "+ OPT_SLOPE"))]),
     "optimism, no age in it": ("weekly_beliefs", [(OPT, "            own = own + OPT0\n")]),
     "optimism, from age 0": ("weekly_beliefs", [(OPT, OPT.replace("(age(w) - 8.5)", "age(w)"))]),
@@ -378,7 +489,7 @@ FAULTS = {
 
 
 def holds(check, M):
-    saved = {k: getattr(M, k) for k in (*SETTINGS, "make_friends")}
+    saved = {k: getattr(M, k) for k in (*SETTINGS, *STUBBED)}
     try:
         for k, v in SETTINGS.items():
             if v is not None:

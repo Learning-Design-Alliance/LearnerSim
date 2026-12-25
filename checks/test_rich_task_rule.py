@@ -19,6 +19,8 @@ TURN      draws on either side of each learner's own chance of a wrong turn; no 
 SUPPORT   2 elements off, never below 0, after the task-class factor; SUPPORT added.
 OCCASION  the per-sitting term is OCC_PT_SD x a standard normal from the stream [seed, 9977, calendar day, setting], one per learner
           number; another day or setting gives other draws, another task in the same setting the same ones.
+ALSO      task class 0 is a class; the per-sitting term is in the score that sets the wrong turn's chance, and is whole with support; the
+          stream's first number is the world's seed; the second chunk of the list; scoring leaves the learner's levels alone.
 WEEKLY    in week 7 class 7 alone moves, by G_TASK x each learner's rate; at G_TASK 0 nothing moves.
 ABLATED   ABL_TASK_CLASS 1: the elements are not scaled; the wrong turn is still drawn and still costs CASCADE.
 OFF RUN   a short whole run (40 learners, 6 school days, then six rated tasks) with ABL_TASK_CLASS 1 equals, byte for byte, one on
@@ -186,6 +188,29 @@ def occasion(M):
         assert near(on - off, 4.79 * z(*key))
 
 
+def also(M):
+    w = world(M)
+    w.psi[:, 0], w.psi[:, 5] = w.psi[:, 5].copy(), 9.0
+    was = w.theta.copy()
+    got, asked = score(M, turn=[.999] * 5, w=w, task_class=0)
+    assert near(got, BEFORE + np.array(RATER)) and asked == ["day", "turn", "rater"] and near(w.theta, was, 0)
+    w = world(M)
+    w.hyper = [w.hyper[1], w.hyper[0]] + w.hyper[2:]
+    w.chunked[20], w.chunked[13] = w.chunked[20][[1, 0, *range(2, w.chunked.shape[1])]], w.chunked[13][[1, 0, *range(2, w.chunked.shape[1])]]
+    assert near(score(M, w=w)[0], score(M)[0])
+    M.OCC_PT_SD = 4.79
+    z = np.random.default_rng([3, 9977, 50, 7]).standard_normal(N)[WHO]
+    w = world(M)
+    w.seed = 3
+    before = BEFORE + 4.79 * z
+    assert ((before < 0) != (BEFORE < 0)).any()  # at a draw of .5 a turn is wrong where the score before it is below 0
+    assert near(score(M, turn=[.5] * 5, w=w, task_class=5)[0], before - (before < 0) + np.array(RATER))
+    w = world(M)
+    w.seed = 3
+    got, _ = score(M, turn=[1.0] * 5, w=w, support=True, task_class=5)
+    assert near(got, REST + .8 - .7 * np.array([1.6, 0, 3.875, .25, 0]) + 4.79 * z)
+
+
 def weekly(M):
     rate = np.linspace(.5, 2.05, N)  # .5, .55, ... : learner i learns at .5 + .05 i
     M.rate = lambda w, idx=None: rate.copy()
@@ -197,6 +222,11 @@ def weekly(M):
         want = was.copy()
         want[:, 7] += step
         assert near(w.psi, want, 1e-12)
+    w = world(M)
+    M.G_TASK, w.day, w.psi[:, 7] = .1, 39, np.arange(N) / 10  # the week's last day, on which the weekly update runs; levels that differ
+    M.weekly_task(w)
+    assert near(w.psi[:, 7], np.arange(N) / 10 + .05 + .005 * np.arange(N), 1e-12)
+    w = world(M)
     w.day = 62  # week 12: the classes start again at 0
     M.G_TASK = .1
     M.weekly_task(w)
@@ -212,7 +242,7 @@ def ablated(M):
     assert near(got, REST - .7 * np.array([3.6, 1.65, 3.0, .25, 2.65]) - np.array([1, 0, 1, 1, 0]))
 
 
-CHECKS = (plain, with_class, turn, support, occasion, weekly, ablated)
+CHECKS = (plain, with_class, turn, support, occasion, also, weekly, ablated)
 
 
 # ------------------------------------------------------------------------------------------------------------- faults
@@ -230,6 +260,8 @@ def planted(fn, *edits):
 
 SCALE = "            n_un = n_un * 2 / (1 + np.exp(w.psi[idx, task_class]))\n"
 OCC = "[int(w.seed), 9977, int(calendar(w.day)), int(context)]).standard_normal(N_LEARNERS)[idx]"
+SITTING = SRC[SRC.index("    if OCC_PT_SD:  # row 263: this sitting"):SRC.index("    if task_class is not None:\n        wrong_turn")]
+COST = "        eta = eta - CASCADE * wrong_turn\n"
 RICH = {
     "the lowest component alone sets the level": [("level = 0.5 * th.min(1) + 0.5 * th.mean(1)\n        frac", "level = th.min(1)\n        frac")],
     "the mean alone sets the level": [("level = 0.5 * th.min(1) + 0.5 * th.mean(1)\n        frac", "level = th.mean(1)\n        frac")],
@@ -285,9 +317,20 @@ RICH = {
     "a wrong turn on any task": [("    if task_class is not None:\n        wrong_turn", "    if True:\n        wrong_turn")],
     "the rater's error before the wrong turn": [("    if task_class is not None:\n        wrong_turn", "    eta = eta + w.rng.normal(scale=0.3, size=len(idx))\n    if task_class is not None:\n        wrong_turn"),
                                                 ("    return eta + w.rng.normal(scale=0.3, size=len(idx))", "    return eta")],
+    "class 0 read as no class": [("    if task_class is not None:\n        # Knowing", "    if task_class:\n        # Knowing")],
+    "no wrong turn in class 0": [("    if task_class is not None:\n        wrong_turn", "    if task_class:\n        wrong_turn")],
+    "the sitting's term after the wrong turn": [(SITTING, ""), (COST, COST + SITTING)],
+    "the sitting's term only without a class": [("    if OCC_PT_SD:", "    if OCC_PT_SD and task_class is None:")],
+    "the sitting's term halved by support": [("eta = eta + OCC_PT_SD *", "eta = eta + (0.5 if support else 1) * OCC_PT_SD *")],
+    "the sitting's draw without the seed": [(OCC, OCC.replace("[int(w.seed), ", "[0, "))],
+    "the first chunk of the list only": [("in enumerate(w.hyper):", "in enumerate(w.hyper[:1]):")],
+    "every chunk read as the first": [("ch = w.chunked[idx, e]", "ch = w.chunked[idx, 0]")],
+    "scoring changes the levels": [("        n_auto = automated.sum(1)\n", "        n_auto = automated.sum(1)\n        w.theta[np.ix_(idx, task_comps)] = th\n")],
     "no rater error": [("    return eta + w.rng.normal(scale=0.3, size=len(idx))", "    return eta + 0 * w.rng.normal(scale=0.3, size=len(idx))")],
 }
-TASKS = {"every class moves": [("w.psi[:, r] += G_TASK * rate(w)", "w.psi += (G_TASK * rate(w))[:, None]")],
+TASKS = {"the week starts a day early": [("(w.day // 5)", "((w.day + 1) // 5)")],
+         "everyone set to the class's mean": [("w.psi[:, r] += G_TASK * rate(w)", "w.psi[:, r] = w.psi[:, r].mean() + G_TASK * rate(w)")],
+         "every class moves": [("w.psi[:, r] += G_TASK * rate(w)", "w.psi += (G_TASK * rate(w))[:, None]")],
          "the class of the day, not the week": [("r = (w.day // 5) % N_TASK_CLASSES", "r = w.day % N_TASK_CLASSES")],
          "the same step for everyone": [("w.psi[:, r] += G_TASK * rate(w)", "w.psi[:, r] += G_TASK")],
          "class knowledge falls": [("w.psi[:, r] += G_TASK * rate(w)", "w.psi[:, r] -= G_TASK * rate(w)")]}

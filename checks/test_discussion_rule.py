@@ -22,6 +22,8 @@ PAIRS     four pairs on a plain question, draws on either side of each pair's ow
 TRAP      two pairs on a trap question worded the second way: a strong misconception (.8) is a reason worth .4 against .6; one
           confident wrong answer against a better reason (chance .6177479). Taking the wrong answer strengthens the misconception.
 BARE      a bare answer: chances .1406381, .7407749 and .5324543 (a trap); an answer that agrees changes nothing.
+EDGES     a component's first and last question; two wrong answers on a trap; a level above its limit gains nothing; the three shared
+          constants (ROLE_GAIN_SOCIAL, REFUTE_DISC, MIS_PASS_DISC) each at another value; nothing but levels and misconceptions moves.
 NO NULL   with SWITCH_K 0 and ARG 0 a pair that disagrees still ends on one answer, a's or b's at even odds: no setting of the
           constants gives "discussion changes no answer".
 OFF RUN   a short whole run (40 learners, half of them fluent; 6 school days; two questions discussed in pairs and one bare answer met by all; 3 more
@@ -209,6 +211,42 @@ def bare(M):
         assert changed(w, k, j, {22: .832} if new[0] else {}, {22: (.2904, .768), 12: (.327, .19)} if new[0] else {})
 
 
+def edges(M):
+    w, k, plain, trap_q, c, j = world(M)
+    for q in (k * 20, k * 20 + 19):
+        w.item_trap[q] = F
+        assert near(M.reason(w, np.array([20, 10]), q, np.array([T, T])), [.4, .8])
+        w.item_ctx[q] = 0
+        w.rng = Draws([0], [0], [0])
+        M.discuss_pairs(w, np.array([11]), np.array([21]), q, answers({11: F, 21: T}), c)  # 11 takes 21's right answer
+        M.revise(w, np.array([20]), q, np.array([F]), c[[20]], np.array([T]), np.array([.85]))
+        assert changed(w, k, j, {11: 1.02, 20: 1.624}, {11: (.27, .191), 20: (.276, .4928)})
+        w, k, plain, trap_q, c, j = world(M)
+    # 13 and 23 both wrong on the trap: mean share .6, chance .09; 13's misconception x .82, 23's x .94, in the second wording
+    a, b, y = np.array([13]), np.array([23]), answers({13: F, 23: F})
+    for draw, right in ((.0899, T), (.0901, F)):
+        w, k, plain, trap_q, c, j = world(M)
+        was = state(w)
+        w.rng = Draws([0], [draw])
+        na, nb = M.discuss_pairs(w, a, b, trap_q, y, c)
+        assert na.tolist() == nb.tolist() == [right]
+        assert changed(w, k, j, {13: 1.804, 23: 1.228} if right else {}, {13: (.2892, .164), 23: (.2964, .188)} if right else {})
+        now = state(w)
+        assert {q for q in now if now[q] != was.get(q)} <= {"theta", "prim"}
+    w, k, plain, trap_q, c, j = world(M)
+    w.theta[11, k] = 2.2  # 1.1 of the limit: no gain and no loss; the misconception x (1 - .2 x 1.1)
+    w.rng = Draws([0])
+    M.revise(w, np.array([11]), plain, np.array([F]), c[[11]], np.array([T]), np.array([.85]))
+    assert changed(w, k, j, {11: 2.2}, {11: (.234, .1802)})
+    M.ROLE_GAIN_SOCIAL, M.REFUTE_DISC, M.MIS_PASS_DISC = .5, .5, .3
+    w, k, plain, trap_q, c, j = world(M)
+    w.rng = Draws([0], [0])
+    M.revise(w, np.array([11]), plain, np.array([F]), c[[11]], np.array([T]), np.array([.85]))
+    M.revise(w, np.array([12]), trap_q, np.array([T]), c[[12]], np.array([F]), np.array([.85]))
+    # 11: 1 + .04 x .5 x .5, .3 x (1 - .2 x .5 x .5); 12: .1 + .3 x .9, and .3 + .3 x .27
+    assert changed(w, k, j, {11: 1.01}, {11: (.285, .1955), 12: (.381, .37)})
+
+
 def no_null(M):
     M.SWITCH_K, M.ARG, M.CO_CONSTRUCT = 0.0, 0.0, 0.0
     a, b = np.array([10, 11]), np.array([20, 21])
@@ -222,7 +260,7 @@ def no_null(M):
     assert na.tolist() == nb.tolist() == [T, T]
 
 
-CHECKS = (reason, pairs, trap, bare, no_null)
+CHECKS = (reason, pairs, trap, bare, edges, no_null)
 
 
 # ------------------------------------------------------------------------------------------------------------- faults
@@ -293,6 +331,15 @@ FAULTS = {
     "pairs, b learns nothing": ("discuss_pairs", [(LEARN_B, "")]),
     "pairs, b learns from a's change": ("discuss_pairs", [(LEARN_B, "    _discussion_learning(w, b, k, item, ya, na)\n")]),
     "pairs, learning before the joint answer": ("discuss_pairs", [(LEARN_A + LEARN_B, ""), (TOGETHER, LEARN_A + LEARN_B + TOGETHER)]),
+    "pairs, no joint answer on a trap": ("discuss_pairs", [("both_wrong = ~ya & ~yb", "both_wrong = ~ya & ~yb & (not w.item_trap[item])")]),
+    "pairs, a component's last question counted with the next": ("discuss_pairs", [("k = item // ITEMS_PER_COMP", "k = (item + 1) // ITEMS_PER_COMP")]),
+    "reason, a component's first question counted with the one before": ("reason", [("k = item // ITEMS_PER_COMP", "k = (item - 1) // ITEMS_PER_COMP")]),
+    "learning, a level above its limit falls": ("_discussion_learning", [(GAIN, GAIN.replace("np.maximum(0, 1 - frac)", "(1 - frac)"))]),
+    "learning, ROLE_GAIN_SOCIAL not read": ("_discussion_learning", [(GAIN, GAIN.replace(" * ROLE_GAIN_SOCIAL", ""))]),
+    "learning, REFUTE_DISC not read": ("_discussion_learning", [(WEAKEN, WEAKEN.replace(" * REFUTE_DISC", ""))]),
+    "learning, MIS_PASS_DISC not read": ("_discussion_learning", [(PASS, PASS.replace("_part(MIS_PASS_DISC, MIS_PASS)", "MIS_PASS"))]),
+    "learning, counted as practice": ("_discussion_learning", [(GAIN, GAIN + "    w.prac_n[up, k] += 1\n")]),
+    "learning, the peak raised": ("_discussion_learning", [(GAIN, GAIN + "    w.peak[up, k] = w.theta[up, k]\n")]),
     "bare, the less sure answer is taken": ("revise", [(RPULL, RPULL.replace("(other_c - c)", "(c - other_c)"))]),
     "bare, a good reason gives way": ("revise", [(RPULL, RPULL.replace("- ARG * own", "+ ARG * own"))]),
     "bare, own reason not read": ("revise", [(RPULL, RPULL.replace(" - ARG * own * reason(w, idx, item, y)", ""))]),
