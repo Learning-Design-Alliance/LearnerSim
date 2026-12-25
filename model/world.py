@@ -170,8 +170,8 @@ Parameters are set by judgement before the first run (v0) and are not tuned to t
 - Parents. A learner's parent helps with optional homework with probability rising with home
   resources; help is intrusive (gives answers) more often for learners with low prior level, otherwise
   supportive (hints).
-- Discussion. Partners who disagree end on one answer: each takes the other's with probability
-  sigmoid(SWITCH_K (own judged chance - partner's)). Partners who are both wrong reach the right answer
+- Discussion. Partners who disagree end on one answer: the first takes the second's with probability
+  sigmoid(SWITCH_K (the second's judged chance - the first's)), and otherwise the second takes the first's. Partners who are both wrong reach the right answer
   together with probability CO_CONSTRUCT times their mean share of limit. Reaching the right answer
   through discussion teaches like a hint and weakens the misconception; adopting a wrong answer on a
   trap item strengthens it, as a misconception passed on in help does.
@@ -298,7 +298,9 @@ L1; patterns registered first):
   (FIT_G) each week while positive.
 - Teacher support feeds value (TV_W), more for learners below their class (LOW_W).
 - Self-concept tracks standing plus an optimism that fades with age (OPT0 - OPT_SLOPE x (age - 8.5)),
-  so value drifts down (a calibration on Scherrer & Preckel 2019).
+  so value drifts down (a calibration on Scherrer & Preckel 2019). The optimism is added to the learner's own
+  standing in a subject and not to their standing in the other subjects, so it also enters both comparisons:
+  it adds (far weight - near weight) x optimism to each week's change in self-concept, beside the pull to standing.
 - Entering a middle school (to_middle_school): classes re-formed by level (at random when
   MS_CLASSES=random, v7b2), friendships re-formed,
   teachers less warm (WARM_DROP) and offering less autonomy, climate moved from mastery toward
@@ -1100,6 +1102,10 @@ V8_ADOL = 0
 # cycles; the curriculum, carry, school move and every other cycle effect are unchanged. 0: byte-identical. Within
 # cycle 0, so at AGE_CYCLES 0 and in an age run's first cycle, 1 changes nothing.
 NO_AGE_INPUT = 0
+# CAP_GROWTH (25 Dec 2026): how much capacity grows in 180 school days (World.capacity), until now the literal .25 there
+# (a judgement: the sources give the direction, none the rate in the world's units). At .25 byte-identical. At 0 capacity
+# is 3 + .8 b at every age, and a run equals one of the code without the growth term (checks/test_age_rule.py OFF RUN).
+CAP_GROWTH = 0.25
 # v7b: adolescence (off unless w.adol; set before any v7b run)
 ONSET_MEAN, ONSET_SD, P_WIDTH, RESIST_SLOPE = 12.0, 1.0, 0.5, 0.15
 AUT_NEED0, AUT_P, AUT_ELEM, AUT_MS, FIT_V, FIT_G = 0.0, 1.0, 0.5, -0.5, 0.004, 0.01
@@ -1522,6 +1528,12 @@ ABL_GOALS = 0
 # sequential attention's term (IL_D2, d2_dissim) is what it was: SIM_MAX 0, the older arm, sets that dissimilarity to 1 as well.
 # Default off and byte-identical when off; checked against the code without confusion in checks/test_off_states.py.
 ABL_CONFUSE = 0
+# ABL_DISCUSS (25 Dec 2026): discussion's off state, the registry's null (discussion changes no answer and teaches nothing).
+# 1: discuss_pairs and revise make their draws and return the first answers; _discussion_learning, however it is called,
+# changes no level and no misconception. No constant setting gives this: at SWITCH_K, ARG and CO_CONSTRUCT 0 a pair that
+# disagrees still ends on one answer. Default off and byte-identical when off; checked against the code without discussion
+# in checks/test_discussion_rule.py (OFF RUN).
+ABL_DISCUSS = 0
 # Row 222 (19 Nov 2026; pre-registration and sources: diag/_row222.py; reviews/2026-11-19-row222-briefing.md):
 # agentic engagement and who explains as rival explanations, each a default-off switch with a prior weight (the centre
 # of a sourced interval, mechanisms.yaml) and a scale of 1. Every switch off and every scale 1: byte-identical.
@@ -1801,8 +1813,8 @@ class World:
 
     def capacity(self):
         if COND_LEVEL or CARRY_KAPPA:  # D0036
-            return 0.8 * _cond_eff(self) + (3.0 + 0.8 * self.b + 0.25 * (self.day + 360 * self.cycle) / 180)
-        return 3.0 + 0.8 * self.b + 0.25 * (self.day + 360 * self.cycle) / 180
+            return 0.8 * _cond_eff(self) + (3.0 + 0.8 * self.b + CAP_GROWTH * (self.day + 360 * self.cycle) / 180)
+        return 3.0 + 0.8 * self.b + CAP_GROWTH * (self.day + 360 * self.cycle) / 180
 
 
 def _cond_eff(w):
@@ -4504,6 +4516,8 @@ def revise(w: World, idx, item, y, c, other_y, other_c):
         own = w.theta[idx, k] / known_ref(w, w.limit())[idx, k]
     pull = SWITCH_K * (other_c - c) - ARG * own * reason(w, idx, item, y)
     take = differ & (w.rng.random(len(idx)) < 1 / (1 + np.exp(-pull)))
+    if ABL_DISCUSS:  # ablation: no discussion (the draw above is still made)
+        return np.array(y)
     new = np.where(take, other_y, y)
     _discussion_learning(w, idx, k, item, y, new)
     return new
@@ -4530,12 +4544,16 @@ def discuss_pairs(w: World, a, b, item, y, c):
         share = 0.5 * (w.theta[a, k] / Lkn[a, k] + w.theta[b, k] / Lkn[b, k])
     together = both_wrong & (w.rng.random(len(a)) < CO_CONSTRUCT * share)
     na, nb = na | together, nb | together
+    if ABL_DISCUSS:  # ablation: no discussion (both draws above are still made)
+        return np.array(ya), np.array(yb)
     _discussion_learning(w, a, k, item, ya, na)
     _discussion_learning(w, b, k, item, yb, nb)
     return na, nb
 
 
 def _discussion_learning(w: World, idx, k, item, before, after):
+    if ABL_DISCUSS:  # ablation: nothing is learned from a discussion, whoever calls this
+        return
     L = w.limit()
     up, down = idx[~before & after], idx[before & ~after]
     known_frac = w.theta[up, k] / known_ref(w, L)[up, k]  # KNOWN_REF: before the gain, as frac is

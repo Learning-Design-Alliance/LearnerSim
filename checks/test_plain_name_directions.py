@@ -1668,6 +1668,16 @@ D("CARRY_TAU", -1, lambda: cond("hist"), on={"CARRY_KAPPA": .5})
 D("COND_LEVEL", +1, lambda: (lambda w: float(W.rate(w).mean() + w.capacity().mean()))(fresh()), lo=-.5, hi=.5)
 
 
+
+def room_later():
+    w = world()
+    w.day = 180  # a school year on
+    return float(w.capacity().mean())
+
+
+D("CAP_GROWTH", +1, room_later)
+
+
 def teen(years=0, **kw):
     w = world()
     W.start_adolescence(w, 3)

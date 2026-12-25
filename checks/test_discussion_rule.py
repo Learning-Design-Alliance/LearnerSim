@@ -25,14 +25,21 @@ BARE      a bare answer: chances .1406381, .7407749 and .5324543 (a trap); an an
 EDGES     a component's first and last question; two wrong answers on a trap; a level above its limit gains nothing; the three shared
           constants (ROLE_GAIN_SOCIAL, REFUTE_DISC, MIS_PASS_DISC) each at another value; nothing but levels and misconceptions moves.
 NO NULL   with SWITCH_K 0 and ARG 0 a pair that disagrees still ends on one answer, a's or b's at even odds: no setting of the
-          constants gives "discussion changes no answer".
-OFF RUN   a short whole run (40 learners, half of them fluent; 6 school days; two questions discussed in pairs and one bare answer met by all; 3 more
-          days). ARG 0, the confidence-only rival, equals, byte for byte, the code with the reason terms cut. CO_CONSTRUCT 0 equals
+          constants gives "discussion changes no answer". The switch ABL_DISCUSS does.
+OFF       ABL_DISCUSS 1: with draws that would move every answer, pairs and a learner who meets a bare answer keep their first
+          answers; every planned draw is still made; no level and no misconception changes, also when the learning step is
+          called by itself. A bare answer's reply is a copy of the first answers.
+OFF RUN   a short whole run (40 learners, half of them fluent; 6 school days; two questions discussed in pairs, one bare answer met
+          by all, and the learning step called by itself for twenty learners; 3 more days). ABL_DISCUSS 1 (clean_switches
+          no_discussion) equals, byte for byte, the code without discussion: its three draws kept, the first answers returned,
+          the learning step empty. Without the draws it does not. At ABL_DISCUSS 0 the run is that of the code before the switch.
+          ARG 0, the confidence-only rival, equals the code with the reason terms cut. CO_CONSTRUCT 0 equals
           the code without the joint answer only if its draw is still made. REFUTE_DISC 0 with MIS_PASS_DISC 0 equals the code with
           the misconception lines cut. What a right answer taken adds to the component has no constant of its own.
 FAULTS    each fault planted in world.py's source fails at least one of the above; an unchanged copy passes them all.
 
-Not covered: KNOWN_REF; the size of any constant (all four are judgement); how first answers and confidence arise (answer_short,
+Not covered: KNOWN_REF; the switch inside the harnesses (patterns.py m1_m2_discussion and m3_central, pair_keep.py: they call
+discuss_pairs and revise and keep no copy of the rule, but no harness was run with the switch on); other seeds and cohort sizes; the size of any constant (all four are judgement); how first answers and confidence arise (answer_short,
 judged); the harnesses' pairings (patterns.py, pair_keep.py); the isolation rig; whether children argue like this.
 
     python3 checks/test_discussion_rule.py
@@ -54,7 +61,7 @@ from checks import source_variant  # noqa: E402  (model/checks.py)
 SRC = (MODEL / "world.py").read_text()
 N = 32
 DEFAULTS = dict(SWITCH_K=3.0, ARG=4.0, MIS_ARG=.5, CO_CONSTRUCT=.15, ROLE_GAIN_SOCIAL=1.0, REFUTE=.2, REFUTE_DISC=1.0, MIS_PASS=.10,
-                MIS_PASS_DISC=-1.0, SPILL=.3, KNOWN_REF=0, ABL_MIS=0, ABL_GROWTH_COUP=0, ITEMS_PER_COMP=20)
+                MIS_PASS_DISC=-1.0, SPILL=.3, KNOWN_REF=0, ABL_DISCUSS=0, ABL_MIS=0, ABL_GROWTH_COUP=0, ITEMS_PER_COMP=20)
 SETTINGS = DEFAULTS | dict(N_LEARNERS=N, G_PRACTICE=.04)
 T, F = True, False
 KEEP = {}
@@ -260,7 +267,34 @@ def no_null(M):
     assert na.tolist() == nb.tolist() == [T, T]
 
 
-CHECKS = (reason, pairs, trap, bare, edges, no_null)
+def off(M):
+    M.ABL_DISCUSS = 1
+    a, b = np.array([10, 11, 13, 14]), np.array([20, 21, 23, 24])
+    y = answers({10: T, 20: F, 11: F, 21: T, 13: T, 23: T, 14: F, 24: F})
+    for item in ("plain", "trap"):
+        w, k, plain, trap_q, c, j = world(M)
+        was = state(w)
+        w.rng = Draws([0, 0, 0, 0], [0, 0, 0, 0])  # at these draws a takes b's answer in every pair, and 14 and 24 get it right together
+        na, nb = M.discuss_pairs(w, a, b, plain if item == "plain" else trap_q, y, c)
+        assert na.tolist() == y[a].tolist() and nb.tolist() == y[b].tolist() and na.dtype == nb.dtype == bool
+        assert not w.rng.left, "a draw was not made"
+        now = state(w)
+        assert not [q for q in now if q != "rng" and now[q] != was.get(q)]
+    who, first = np.array([10, 11, 22, 12]), np.array([T, F, F, T])
+    for item in ("plain", "trap"):
+        w, k, plain, trap_q, c, j = world(M)
+        w.rng = Draws([0, 0, 0, 0])  # at these draws each would take the other answer
+        got = M.revise(w, who, plain if item == "plain" else trap_q, first, c[who], ~first, np.full(4, .85))
+        assert got.tolist() == first.tolist() and got.dtype == bool and got is not first and not w.rng.left
+        assert changed(w, k, j, {}, {})
+        M._discussion_learning(w, who, k, trap_q, first, ~first)  # called by itself, as two diagnostic scripts do
+        assert changed(w, k, j, {}, {})
+    M.ABL_DISCUSS = 0
+    M._discussion_learning(w, who, k, trap_q, first, ~first)
+    assert not changed(w, k, j, {}, {}), "the learning step called by itself does nothing with the switch off either"
+
+
+CHECKS = (reason, pairs, trap, bare, edges, no_null, off)
 
 
 # ------------------------------------------------------------------------------------------------------------- faults
@@ -290,7 +324,21 @@ GAIN = "    w.theta[up, k] += G_PRACTICE * ROLE_GAIN_SOCIAL * np.maximum(0, 1 - 
 WEAKEN = "    mis_set(w, up, k, c, mis_get(w, up, k, c) * (1 - REFUTE * REFUTE_DISC * frac))\n"
 PASS = "        mis_set(w, down, k, c, cur + _part(MIS_PASS_DISC, MIS_PASS) * (1 - cur))\n"
 UPDOWN = "    up, down = idx[~before & after], idx[before & ~after]\n"
+OFF_P = "    if ABL_DISCUSS:  # ablation: no discussion (both draws above are still made)\n        return np.array(ya), np.array(yb)\n"
+OFF_R = "    if ABL_DISCUSS:  # ablation: no discussion (the draw above is still made)\n        return np.array(y)\n"
+OFF_L = "    if ABL_DISCUSS:  # ablation: nothing is learned from a discussion, whoever calls this\n        return\n"
+TAKE = "    take = differ & (w.rng.random(len(idx)) < 1 / (1 + np.exp(-pull)))\n"
 FAULTS = {
+    "off, pairs go round the switch": ("discuss_pairs", [(OFF_P, "")]),
+    "off, a bare answer goes round the switch": ("revise", [(OFF_R, "")]),
+    "off, the learning step goes round the switch": ("_discussion_learning", [(OFF_L, "")]),
+    "off, pairs do not make the joint answer's draw": ("discuss_pairs", [(OFF_P, ""), (TOGETHER, OFF_P + TOGETHER)]),
+    "off, a bare answer's draw not made": ("revise", [(OFF_R, ""), (TAKE, OFF_R + TAKE)]),
+    "off, pairs return the answers after discussion": ("discuss_pairs", [(OFF_P, ""), (BOTH, BOTH + OFF_P.replace("np.array(ya), np.array(yb)", "na, nb"))]),
+    "off, b gets a's first answer": ("discuss_pairs", [(OFF_P, OFF_P.replace("np.array(ya), np.array(yb)", "np.array(ya), np.array(ya)"))]),
+    "off, a bare answer returns the answer met": ("revise", [(OFF_R, OFF_R.replace("np.array(y)", "np.array(other_y)"))]),
+    "off, a bare answer returns the first answers themselves": ("revise", [(OFF_R, OFF_R.replace("np.array(y)", "y"))]),
+    "off, on when the switch is 0": ("discuss_pairs", [(OFF_P, OFF_P.replace("if ABL_DISCUSS:", "if not ABL_DISCUSS:"))]),
     "reason, amount known, not share": ("reason", [("    frac = w.theta[idx, k] / w.limit()[idx, k]\n", "    frac = w.theta[idx, k]\n")]),
     "reason, own limit without the links": ("reason", [("    frac = w.theta[idx, k] / w.limit()[idx, k]\n", "    frac = w.theta[idx, k] / w.k_tilde[idx, k]\n")]),
     "reason, the first learners' shares": ("reason", [("    frac = w.theta[idx, k] / w.limit()[idx, k]\n", "    frac = (w.theta[:, k] / w.limit()[:, k])[:len(idx)]\n")]),
@@ -406,6 +454,16 @@ ALONE_DRAW = ((TOGETHER + BOTH, "    w.rng.random(len(a))\n"),)
 ALONE = ((TOGETHER + BOTH, ""),)
 NO_MIS = ((WEAKEN, ""), ("    if w.item_trap[item]:\n        cur = mis_get(w, down, k, c)\n" + PASS, ""))
 NO_GAIN = ((GAIN, ""),)
+# the code without discussion: the pull, the choice, the joint answer and the learning cut; the first answers returned
+P_BODY = SRC[SRC.index(PULL):SRC.index("    return na, nb\n") + len("    return na, nb\n")]
+R_BODY = SRC[SRC.index(RPULL):SRC.index("    return new\n", SRC.index(RPULL)) + len("    return new\n")]
+L_BODY = SRC[SRC.index(OFF_L):SRC.index("\n\n\ndef ", SRC.index(OFF_L)) + 1]
+assert PULL in P_BODY and LEARN_B in P_BODY and TAKE in R_BODY and GAIN in L_BODY and PASS in L_BODY and "\ndef " not in P_BODY + R_BODY + L_BODY
+P_FIRST, R_FIRST = "    return np.array(ya), np.array(yb)\n", "    return np.array(y)\n"
+NO_DISC = ((P_BODY, "    w.rng.random(len(a))\n    w.rng.random(len(a))\n" + P_FIRST), (R_BODY, "    w.rng.random(len(idx))\n" + R_FIRST),
+           (L_BODY, "    return\n"))
+NO_DISC_NO_DRAWS = ((P_BODY, P_FIRST), (R_BODY, R_FIRST), (L_BODY, "    return\n"))
+BEFORE = ((OFF_P, ""), (OFF_R, ""), (OFF_L, ""))  # the code before the switch: its three branches taken out
 
 
 def state(w):
@@ -448,6 +506,9 @@ def run(edits=(), **const):
         reads += [y, c, *M.discuss_pairs(w, a, b, item, y, c)]
     y, c = M.answer_short(w, every, M.MATHS, trap)
     reads += [y, c, M.revise(w, every, trap, y, c, np.ones(40, bool), np.full(40, .85)), M.revise(w, every, trap, y, c, np.zeros(40, bool), np.full(40, .85))]
+    k = trap // M.ITEMS_PER_COMP  # the learning step called by itself (as diag/h1_memory.py and diag/h4_ablation_arms.py do)
+    M._discussion_learning(w, every[:10], k, trap, np.zeros(10, bool), np.ones(10, bool))
+    M._discussion_learning(w, every[10:20], k, trap, np.ones(10, bool), np.zeros(10, bool))
     for _ in range(3):
         M.school_day(w)
     out = state(w)
@@ -461,8 +522,27 @@ def differ(a, b):
 
 def test_off_run():
     import clean_switches as CS
-    assert not [k for k, v in CS.SWITCHES.items() if v["mechanism"] == "discussion-persuasion"], "an off state now has a name: compare it here"
+    named = {k: v["set"] for k, v in CS.SWITCHES.items() if v["mechanism"] == "discussion-persuasion"}
+    assert named == {"no_discussion": {"ABL_DISCUSS": 1}}, "another off state has a name: compare it here"
     base = run()
+    assert not differ(run(BEFORE), base), "ABL_DISCUSS 0 is not the code before the switch"
+    off = run(ABL_DISCUSS=1)
+    gap = differ(off, run(NO_DISC))
+    assert not gap, f"ABL_DISCUSS 1 is not the code without discussion; they differ in {gap}"
+    gap = differ(off, base)
+    assert "theta" in gap, "switching discussion off changed no level in this run: the comparison is empty"
+    for i, j in ((0, 2), (0, 3), (4, 6), (4, 7)):  # first answers y, then what a and b end on (y[a], y[b]: learner i with 39 - i)
+        y = np.frombuffer(off[f"read {i}"], bool)
+        assert off[f"read {j}"] == (y[:20] if j in (2, 6) else y[39:19:-1]).tobytes() != base[f"read {j}"]
+    assert off["read 10"] == off["read 11"] == off["read 8"] and base["read 10"] != base["read 8"] != base["read 11"]
+    print(f"  ABL_DISCUSS 1: equal to the code without discussion, its draws kept; every answer is the first answer; against the default "
+          f"{len(gap)} of {len(base)} entries differ. ABL_DISCUSS 0: equal to the code before the switch")
+    gap = differ(off, run(NO_DISC_NO_DRAWS))
+    assert "rng" in gap, "the run is the same without discussion's draws"
+    print(f"  ABL_DISCUSS 1 keeps the three draws: without them {len(gap)} entries differ")
+    for what, edits in (("pairs go round the switch", ((OFF_P, ""),)), ("a bare answer goes round it", ((OFF_R, ""),)),
+                        ("the learning step goes round it", ((OFF_L, ""),))):
+        assert differ(run(edits, ABL_DISCUSS=1), off), f"not caught in the run: {what}"
     for what, const, cut in (("ARG 0 (confidence only)", dict(ARG=0.0), NO_ARG), ("CO_CONSTRUCT 0, its draw kept", dict(CO_CONSTRUCT=0.0), ALONE_DRAW),
                              ("REFUTE_DISC 0 and MIS_PASS_DISC 0 (no change to a misconception)", dict(REFUTE_DISC=0.0, MIS_PASS_DISC=0.0), NO_MIS)):
         off = run(**const)

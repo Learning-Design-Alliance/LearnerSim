@@ -64,6 +64,13 @@ Discrimination's own arm (24 Dec 2026; world.py switch ABL_CONFUSE, default off 
                         (SIM_MAX 0) also sets the dissimilarity sequential attention reads (IL_D2) to 1; this one does not. A run
                         with it equals the code without confusion, the draw kept (checks/test_off_states.py).
 
+Two more off states (25 Dec 2026):
+  no_discussion         ABL_DISCUSS 1 (world.py switch, default off and byte-identical when off): discuss_pairs and revise make their
+                        draws and return the first answers; nothing is learned. The registry's null for discussion-persuasion. A run
+                        with it equals the code without discussion, the draws kept (checks/test_discussion_rule.py).
+  no_capacity_growth    CAP_GROWTH 0: capacity is 3 + .8 b at every age. A run with it equals the code without the growth term
+                        (checks/test_age_rule.py). The rest of age-development acts only once adolescence is started.
+
 The coupling arms are in discrimination_v2.SWITCHES, now the landed constants: no_growth_coupling ABL_GROWTH_COUP 1,
 no_anchor_encoding ABL_ANCHOR 1 (mechanism_map.yaml: a partial lesson-attachment arm, its anchor-dependence path).
 
@@ -133,6 +140,12 @@ SWITCHES = {
                      "what": "confusion between neighbouring components off (ABL_CONFUSE 1: nobody mistakes an uncued question for a "
                              "neighbour's, in practice or in a test; the draw is still made, discrimination still kept, similarity "
                              "and so sequential attention's term untouched)"},
+    # 25 Dec 2026: discussion's null (no constant setting gives it) and capacity's growth, until then a literal
+    "no_discussion": {"mechanism": "discussion-persuasion", "set": {"ABL_DISCUSS": 1},
+                      "what": "discussion off (ABL_DISCUSS 1: pairs and a learner who meets a bare answer keep their first answers and "
+                              "learn nothing; the draws are still made)"},
+    "no_capacity_growth": {"mechanism": "age-development", "set": {"CAP_GROWTH": 0.0},
+                           "what": "capacity's growth with age off (CAP_GROWTH 0: capacity is 3 + .8 b at every age)"},
     "no_board": {"mechanism": "peer-help-networks", "set": {"VIS_COST": 0.0, "VIS_PAP": 0.0},
                  "what": "the leaderboard's effect off (VIS_COST, VIS_PAP 0: optional practice ignores the board)"},
 }

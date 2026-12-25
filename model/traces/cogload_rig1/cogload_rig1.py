@@ -61,7 +61,7 @@ MIRROR_ANCHORS = [
     "gain = (G_PRACTICE * rate(w, idx) * (1 / (1 + np.exp(-(1.5 + tau)))) * np.exp(-GAMMA_L * overload)",
     "mult = np.where(assist[m][:, None] & automated, 0.5, 1.0)",
     "w.theta[np.ix_(i, comps)] = th + 0.7 * gain[m][:, None] * mult * np.maximum(0, 1 - th / Lm)",
-    "return 3.0 + 0.8 * self.b + 0.25 * (self.day + 360 * self.cycle) / 180",
+    "return 3.0 + 0.8 * self.b + CAP_GROWTH * (self.day + 360 * self.cycle) / 180",
     "inner = np.where(auto, 0, 1 + E_INNER * np.maximum(0, 1 - frac)).sum(1)",
 ]
 

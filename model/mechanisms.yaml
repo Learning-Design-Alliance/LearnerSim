@@ -6164,7 +6164,8 @@ mechanisms:
       - term: confidence and reasons
         source: K6 (Laughlin & Ellis 1986; Tudge 1992)
         read_level: unspecified
-      null_model: 'no discussion effect: discussion changes no answer and teaches nothing'
+      null_model: 'no discussion effect: discussion changes no answer and teaches nothing (ABL_DISCUSS 1, clean_switches
+          no_discussion)'
       null_signature: 'C1 draft 3.4 (out/audit/c1-drafts-2026-11-06/discussion-persuasion.md): sinks the null if partner minus alone >= .3 rule levels with CI excluding 0,
         no feedback (Tudge & Winterhoff 1993, ages 6-8: partner +.70 / +.57 against alone +.20 / -.50, n 23 and 10;
         Tudge 1990), with M1_neither_gain (Smith et al. 2009, sign only) beside it; sinks the form if the world''s
@@ -6216,13 +6217,17 @@ mechanisms:
         evidence:
         - out/audit/c1-drafts-2026-11-06/discussion-persuasion.md
         - 'an earlier decision'
-      rung_blockers: 'C2: no off state. The null (discussion changes no answer and teaches nothing) cannot be reached
-          by any setting: with SWITCH_K, ARG and CO_CONSTRUCT at 0 a pair that disagrees still ends on one answer at
-          even odds, and the gain from a right answer taken uses constants shared with practice (G_PRACTICE,
-          ROLE_GAIN_SOCIAL). The hand-worked cases are done for every line of the equation
-          (checks/test_discussion_rule.py). ARG 0, the confidence-only rival, equals, byte for byte, the code without
-          the reason terms; CO_CONSTRUCT 0 does so only with its draw left in. No school day calls discussion, only
-          the harnesses do. Signatures 3.2 and 3.3 wait on an item-stratified M1 and the re-specified M2 (Tudge 1986)
+      rung_blockers: 'C2: for a reviewer to decide. What was missing is now there: the switch ABL_DISCUSS, off by
+          default. With it a pair and a learner who meets a bare answer make their draws and keep their first answers,
+          and nothing is learned, also where a script calls the learning step by itself. A run with it equals, byte
+          for byte, the code without discussion (the three draws kept, the first answers returned, the learning step
+          empty), and differs from that code without the draws; with it off the run is that of the code before the
+          switch (checks/test_discussion_rule.py, one seed, 40 learners; 84 planted faults caught). No constant
+          setting gives the null: with SWITCH_K, ARG and CO_CONSTRUCT at 0 a pair that disagrees still ends on one
+          answer at even odds. ARG 0, the confidence-only rival, equals the code without the reason terms;
+          CO_CONSTRUCT 0 does so only with its draw left in. No school day calls discussion, only the harnesses do
+          (patterns.py, pair_keep.py): they call these functions and keep no copy of the rule, and none was run with
+          the switch on. Signatures 3.2 and 3.3 wait on an item-stratified M1 and the re-specified M2 (Tudge 1986)
           being registered'
       performance:
         held_out_targets: []
@@ -6239,10 +6244,9 @@ mechanisms:
         level: target
         rival: mis-specified against Tudge (STATUS)
       next_step:
-        action: 'a switch, off by default and byte-identical off, under which discuss_pairs and revise make their
-            draws and return the first answers with nothing learned; compare a run with it with the code without
-            discussion. Then register the stratified M1 and the Tudge 1986 M2; read Trouche et al. 2014 Exp. 4''s
-            rates (sizes 3.1 at school age)'
+        action: 'a reviewer reads the off-state evidence (checks/test_discussion_rule.py OFF, OFF RUN) and decides C2;
+            run the M1, M2 and M3 harness reads with ABL_DISCUSS 1 beside the default. Then register the stratified
+            M1 and the Tudge 1986 M2; read Trouche et al. 2014 Exp. 4''s rates (sizes 3.1 at school age)'
         rung_it_reaches: C2
         horizon: now
         needs_people: none
@@ -6730,8 +6734,8 @@ mechanisms:
         the sleep window's age table and the V8F_AF 4 / 1 age terms read the cycle-0 ages at every cycle; capacity
         keeps its own clock. Within cycle 0 it changes nothing (checks/test_no_age_input.py).
     certainty:
-      equation: 'age = 8.5 + 2 cycle + day/180 (NO_AGE_INPUT 1 drops the cycle); capacity = 3 + .8 b + .25 (day + 360
-          cycle)/180. Only once adolescence is started (w.adol): P = sigmoid((age - onset)/P_WIDTH), onset ~
+      equation: 'age = 8.5 + 2 cycle + day/180 (NO_AGE_INPUT 1 drops the cycle); capacity = 3 + .8 b + CAP_GROWTH (day + 360
+          cycle)/180 (CAP_GROWTH .25; 0 switches the growth off). Only once adolescence is started (w.adol): P = sigmoid((age - onset)/P_WIDTH), onset ~
           N(ONSET_MEAN, ONSET_SD); peer weight = (1 + P) max(0, 1 - RESIST_SLOPE max(0, age - 14)); each week, in
           taught subjects, gap = max(0, AUT_NEED0 + AUT_P P - the class''s offer), value -= FIT_V gap, mastery goal -=
           FIT_G gap, value += TV_W support (1 + LOW_W max(0, -z_class)); then, in every subject, value += FRIEND_V
@@ -6748,7 +6752,7 @@ mechanisms:
                   in working-memory capacity "may be primary rather than derived from another process" (held with slow
                   presentation and rehearsal suppressed); Kail 1991 (general developmental change, fast in childhood,
                   slower in adolescence) (a literature note 2.1, 2.2). The direction and the form (capacity rising with
-                  age) are sourced; the rate .25 per half-year is a judgement (no source sizes it in the world''s units)'
+                  age) are sourced; the rate, CAP_GROWTH .25 per 180 school days, is a judgement (no source sizes it in the world''s units)'
         read_level: 'FULL (Cowan 2014, PMC4207727); ABSTRACT (Kail 1991)'
       - term: capacity base 3 and individual differences .8 b
         source: 'short-term storage capacity of two to four units (Demetriou, Spanoudis & Mouyi 2011, FULL, F5 1.6; quoted passages
@@ -6760,7 +6764,11 @@ mechanisms:
           abstract); Mendle, Turkheimer & Emery 2007 (early pubertal timing, K5 4.3). The between-learner onset is sourced as
           variation in timing; ONSET_MEAN 12, ONSET_SD 1 and P_WIDTH .5 are judgement'
         read_level: ABSTRACT
-      null_model: no age dependence
+      null_model: 'no age dependence. In a run of one cycle, which every release run is: CAP_GROWTH 0 (clean_switches
+          no_capacity_growth) and adolescence not started; such a run equals, byte for byte, the code with the growth
+          term and the adolescence lines cut and everyone 8.5 years old throughout (checks/test_age_rule.py). Across
+          cycles NO_AGE_INPUT 1 is needed as well, and the new cycle itself (CARRY, the next curriculum) has no off
+          state'
       conditions:
         assessment_support: 'motivation: value and self-concept surveys across Grades 5-9 with a pubertal-status rating and
           school type recorded (K5: Simmons & Blyth''s school-structure contrast; Eccles et al.). Capacity: working-memory
@@ -6800,13 +6808,14 @@ mechanisms:
         - WARM_DROP
         - CLIM_SHIFT
         - CARRY
+        - CAP_GROWTH
         constants:
           sourced: 0
           fitted: 0
-          judgement: 18
+          judgement: 19
           structural: 0
         tier: insufficient
-        basis: 'C0 on literature only (Cowan 2014, Demetriou 2011, K5); 18 of 18 constants judgement; no data test or held-out
+        basis: 'C0 on literature only (Cowan 2014, Demetriou 2011, K5); 19 of 19 constants judgement; no data test or held-out
           mapped target, and no target reads it (influence 0)'
       rung: C1
       rung_evidence:
@@ -6818,19 +6827,23 @@ mechanisms:
       - rung: C1
         evidence:
         - 'out/audit/c1-drafts-2026-11-24/age-development.md'
-      rung_blockers: 'C2: capacity growth, the only part of this mechanism that acts in a release run, has no off
-          state: .25 is written into World.capacity, so no setting gives the registry''s null (no age dependence). The
-          rest is ready: the hand-worked cases are done for every line of the equation (checks/test_age_rule.py); a
-          run with NO_AGE_INPUT 1 equals, byte for byte, the code with the cycle cut out of age(), and a run that
-          never starts adolescence equals the code without the adolescence lines. At the release settings a run that
-          starts adolescence stops with an error by design (the value stack would count teacher support twice) unless
-          V8_ADOL is 1; adolescence.py does not set it. C3: 18 of 18 constants judgement, no target reads the
-          mechanism (influence 0). C4: S1 needs surveys with a pubertal rating by school type, S2 self-concept at
-          fixed standing across ages, S3 accuracy on overloaded items at matched knowledge across ages
-          (out/audit/c1-drafts-2026-11-24/age-development.md); none registered. Their sizes need working out again on
-          the shipped base: S2''s slope is -.032 a year under V8E2, not -.08; S3''s is .175 at GAMMA_R .7, not .125;
-          S1''s -.144 is the sum of the weekly pushes, of which about -.067 is left after 36 weeks because value
-          relaxes by RHO_VALUE a week'
+      rung_blockers: 'C2: for a reviewer to decide. What was missing is now there: capacity''s growth is the constant
+          CAP_GROWTH (.25, byte-identical to the literal it replaces), and a run at 0 equals, byte for byte, the code
+          with the growth term cut from World.capacity. In a run of one cycle, CAP_GROWTH 0 without adolescence
+          equals the code with the growth term and every adolescence line cut and everyone 8.5 years old throughout:
+          the registry''s null. Across cycles the null is not reached: NO_AGE_INPUT 1 is needed as well (the bedtime
+          table reads the new year''s age), and a new cycle still starts each learner by last cycle''s attainment
+          (CARRY), with no off state. The hand-worked cases cover every line of the equation; a run with
+          NO_AGE_INPUT 1 equals the code with the cycle cut out of age(), and a run that never starts adolescence
+          equals the code without the adolescence lines (all in checks/test_age_rule.py, 116 planted faults caught).
+          The comparisons are one seed, 40 learners, 12 school days. adolescence.py now sets V8_ADOL 1, so it runs at
+          the release settings (support counted once); its first weekly update is tested, its three cycles are not
+          run. C3: 19 of 19 constants judgement, no target reads the mechanism (influence 0). C4: S1 needs surveys
+          with a pubertal rating by school type, S2 self-concept at fixed standing across ages, S3 accuracy on
+          overloaded items at matched knowledge across ages (out/audit/c1-drafts-2026-11-24/age-development.md);
+          none registered. Their sizes need working out again on the shipped base: S2''s slope is -.032 a year under
+          V8E2, not -.08; S3''s is .175 at GAMMA_R .7, not .125; S1''s -.144 is the sum of the weekly pushes, of
+          which about -.067 is left after 36 weeks because value relaxes by RHO_VALUE a week'
       performance:
         held_out_targets: []
         passing: 0
@@ -6843,8 +6856,8 @@ mechanisms:
         from: harness reads (no ablation)
       suspected_causes: []
       next_step:
-        action: 'make the .25 in World.capacity a constant (byte-identical at .25) and compare a run at 0 with the
-            code without the growth term; then restate the sizes of S1, S2 and S3 on the shipped base'
+        action: 'a reviewer reads the off-state evidence (checks/test_age_rule.py OFF RUN) and decides C2; then restate
+            the sizes of S1, S2 and S3 on the shipped base'
         rung_it_reaches: C2
         horizon: now
         needs_people: none

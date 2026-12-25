@@ -15335,6 +15335,50 @@ entries:
   audit: []
   notes: 'ablation switch added 24 Dec 2026 (boundary in mechanism_map.yaml); at this value a run is byte-identical to one of the
            code before it, and at 1 to one of the code without confusion, the draw kept (checks/test_off_states.py)'
+- name: ABL_DISCUSS
+  value: 0
+  role: structural
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (an ablation switch, not a model quantity)
+  quantity_used: "1: discussion changes no answer and teaches nothing (discuss_pairs and revise return the first answers)"
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'ablation switch added 25 Dec 2026 (boundary in mechanism_map.yaml); at this value a run is byte-identical to one of the
+           code before it, and at 1 to one of the code without discussion, its three draws kept (checks/test_discussion_rule.py)'
+- name: CAP_GROWTH
+  value: 0.25
+  role: judgement
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: no source sizes the growth of capacity in the world''s units'
+  quantity_used: 'how much the number of elements a learner can hold grows in 180 school days (World.capacity: 3 + .8 b + CAP_GROWTH
+                   x (day + 360 cycle) / 180)'
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'until 25 Dec 2026 the literal .25 in World.capacity; named so that capacity''s growth has an off state. At .25 a run is
+           byte-identical to one of the code before; at 0 to one of the code without the growth term (checks/test_age_rule.py).
+           That capacity rises with age is sourced in the age-development record (mechanisms.yaml); the rate is a judgement'
 - name: EXT_ALL_ROUTES
   value: 0
   role: structural

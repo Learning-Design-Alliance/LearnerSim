@@ -45,7 +45,7 @@ UNDO = {
     ), ("START_RHO", "LESSON_PREP")),
     "v1": ("world.py", (
         ("""        if COND_LEVEL or CARRY_KAPPA:  # D0036
-            return 0.8 * _cond_eff(self) + (3.0 + 0.8 * self.b + 0.25 * (self.day + 360 * self.cycle) / 180)
+            return 0.8 * _cond_eff(self) + (3.0 + 0.8 * self.b + CAP_GROWTH * (self.day + 360 * self.cycle) / 180)
 """, "", 1),
         ("""    w.cond = w.cond_hist = float(COND_LEVEL)  # D0036: read only when COND_LEVEL or CARRY_KAPPA
     if ABSENT_DAYS:  # D0037
