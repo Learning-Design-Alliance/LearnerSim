@@ -1041,7 +1041,10 @@ For a law on three binary skills, adding any multiple of the parity direction (+
 every pairwise marginal unchanged. So a law with at least ε > 0 on each even-parity cell (an OR clause, for one) is
 matched on all pairs by a law that puts positive mass on the dependant alone; while a law that never shows the
 dependant without the first prerequisite pins that zero in one pairwise marginal, so every nonnegative law with the
-same pairs keeps it. A pairwise structure read can certify an AND clause and cannot certify an OR clause.
+same pairs keeps it. A pairwise structure read always certifies an AND clause. It cannot certify an OR clause when all
+four even-parity cells have mass. When one of them is empty it does: any other law with the same pairs that shows the
+dependant alone would need negative mass in that cell. This last case rests on that hand argument and on a count over
+every way to place six learners in the eight cells; it is not proved in Lean.
 
 **Serial and parallel stores** (`serial_eq_parallel`, `transfer_eq`, `impulse_eq`, `disruption_separates`,
 `twin_weight_mem_iff`). In discrete time a fast store (retention `α`) consolidating at `γ` into a slow store (retention
@@ -1063,7 +1066,9 @@ help share strictly between 0 and 1), and the twin's effect is the naive differe
 **Covariance and susceptibility** (`snapshot_twin`, `var_twin_lag0`, `var_twin_lag1`, `influence_spillover`,
 `factor_twin_lag0`, `factor_twin_lag1`, `factor_twin_lag2_separates`, `factor_twin_spillover`,
 `factor_twin_noise_posdef`). Every stationary covariance is that of a world with no influence. Any invertible lag-0
-covariance and any lag-1 covariance are matched by the autoregression `A = S1 S0⁻¹`. A common factor (loadings
+covariance and any lag-1 covariance are matched by the autoregression `A = S1 S0⁻¹`. The lemmas do not show that the
+implied shock matrix `S0 - A S0 Aᵀ` is a covariance. It is one when `S0` and `S1` come from the same stationary process
+(a standard fact, not proved here); `factor_twin_noise_posdef` shows it for the example. A common factor (loadings
 (1, 1), autocorrelation 1/2, unique variance 1/2) with no spillover is matched at lags 0 and 1 by an autoregression
 with a positive definite shock covariance and spillover 4/11; lag 2 separates them. The influence world
 `A = [[1/2, 0], [1/4, 1/2]]` has spillover 1 where its snapshot twin has 0. (`RivalPairs` §A1 gives the two-variable
@@ -1106,9 +1111,10 @@ unaided), both potential outcomes for one task; `zpdShare` is the share that suc
   reading "a learner on that route could not have done the task" is exactly the lower end (`correct_route_cannot_do`).
 - If `Y_I` has the same rate on both routes, independent success is the independent route's success rate
   (`indep_of_route`).
-- `max(0, s − u) ≤ zpdShare ≤ min(s, 1 − u)` from the two marginals (`zpd_bounds`), both ends attained
-  (`zpd_lower_attained`, `zpd_upper_attained`; at s = 9/10, u = 3/5: [3/10, 2/5], `example_zpd`), and
-  `zpdShare = s − u` when nobody succeeds unaided and fails with the scaffold (`zpd_monotone`).
+- `max(0, s − u) ≤ zpdShare ≤ min(s, 1 − u)` from the two marginals (`zpd_bounds`), the lower end attained when
+  `u ≤ s` (`zpd_lower_attained`) and the upper when also `s + u ≥ 1` (`zpd_upper_attained`); at s = 9/10, u = 3/5:
+  [3/10, 2/5] (`example_zpd`). `zpdShare = s − u` when nobody succeeds unaided and fails with the scaffold
+  (`zpd_monotone`).
 
 **Does not establish** that any corpus has a known external share, which routes count as external for a given claim
 (set by the claim's attribution: accessibility support is not solution assistance, and AI collaboration can be the
