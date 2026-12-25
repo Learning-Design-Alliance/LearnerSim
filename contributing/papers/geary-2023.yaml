@@ -1,0 +1,24 @@
+reference: >-
+  Geary, D. C., Hoard, M. K., Nugent, L., Unal, Z. E., & Greene, N. R. (2023). Sex differences and similarities in
+  relations between mathematics achievement, attitudes, and anxiety: A seventh-to-ninth grade longitudinal study.
+  Journal of Educational Psychology, 115(5), 767-782.
+doi: 10.1037/edu0000793
+no_doi_reason: null
+free_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC10624155/
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    Pupils' attitudes to mathematics (how useful they think it is and how well they think they can do it, in one
+    score) fell each year from Grade 7 to Grade 9, by a little over a fifth of the spread between pupils a year.
+  number: "mean (SD) 5.13 (0.89), 4.92 (1.01), 4.69 (0.98) in Grades 7, 8, 9"
+  where: Table 2, overall columns
+  who: >-
+    342 pupils in one school district in Missouri, United States, about 13 to 15 years old; they scored a little
+    above the other pupils in their year in Grade 6
+  how: seven questionnaire items on a 1-to-7 scale, asked once a year; the same pupils; no comparison group
+  quote: null
+bears_on: >-
+  The yearly fall in value and in confidence in mathematics during early adolescence (FIT_V, OPT_SLOPE). It mixes the
+  two in one score, covers one district, and starts after the move to a middle school, so it gives the order of size
+  (about .2 of the spread between pupils a year) and no more.

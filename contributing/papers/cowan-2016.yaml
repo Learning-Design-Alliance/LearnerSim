@@ -1,0 +1,30 @@
+reference: >-
+  Cowan, N. (2016). Working memory maturation: Can we get at the essence of cognitive growth? Perspectives on
+  Psychological Science, 11(2), 239-264.
+doi: 10.1177/1745691615621279
+no_doi_reason: null
+free_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC4800832/
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    A review by the author of his own studies. It reports that in lists of eight unrelated short sentences, children
+    aged 7 to 8 recalled about 2.5 sentences and adults about 3.5, with sentences held equally whole at each age.
+    This is the review's summary of Gilchrist, Cowan and Naveh-Benjamin (2009); see gilchrist-2009.yaml.
+  number: "about 2.5 chunks in first grade, about 3.5 in adults"
+  where: the section "Working memory development in childhood with knowledge controlled", first paragraph
+  who: children in Grades 1 and 6 (7 to 8 and 12 to 13 years) and adults; group sizes are not given in the review
+  how: spoken sentences repeated word for word; a sentence counts if at least one content word of it is recalled
+  quote: null
+- says: >-
+    For arrays of objects seen briefly, the review puts young children's capacity at about 2 to 2.5 items and adults'
+    at 3 to 4. It cites several studies for this and prints no table.
+  number: "about 2 to 2.5 items in preschool and early elementary years"
+  where: the section "Development of the number or size of chunks?"
+  who: several studies of children and adults, cited and not described
+  how: arrays shown briefly, then one item probed; capacity worked out with a correction for guessing
+  quote: null
+bears_on: >-
+  The size of capacity growth counted in items (CAP_GROWTH). Second-hand for the original studies: a gain of about
+  one item between age 7 or 8 and adulthood for sentences, and of one to two items for arrays. The model adds 1.5
+  from age 8.5 to 14.5 and has no adult level at which growth stops.

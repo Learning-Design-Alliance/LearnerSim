@@ -1,0 +1,30 @@
+reference: >-
+  Hughes, J. N., & Cao, Q. (2018). Trajectories of teacher-student warmth and conflict at the transition to middle
+  school: Effects on academic engagement and achievement. Journal of School Psychology, 67, 148-162.
+doi: 10.1016/j.jsp.2017.10.003
+no_doi_reason: null
+free_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC5868433/
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    Teachers' ratings of how warm their relationship with a pupil was dropped at the move to a middle school, by more
+    than three times the usual yearly decline. The drop is about a fifth of the spread between pupils.
+  number: "drop at the move -0.18 (SE 0.05) on a 5-point scale; yearly slope -0.05 (SE 0.02) before and -0.12 (SE 0.03) after; SD of the ratings 0.82 to 0.98"
+  where: Results, Warmth (the growth model; also Figure 2); the SDs are in Table 3
+  who: >-
+    550 pupils in three school districts in Texas, United States, followed from Grade 1; all had scored below the
+    median on an early literacy test; 56% from low-income families
+  how: >-
+    Each year one teacher (in middle school the language arts teacher) rated the relationship on 13 items. A growth
+    model in two pieces, four years before the move and three after. The drop did not depend on the grade at which
+    pupils moved. No group without a move.
+  quote: "The drop in warmth at the transition was more than 3 times the annual rate of pre-transition decline."
+bears_on: >-
+  How much less warm teachers are after the move to a middle school (WARM_DROP). The sign agrees. The model's drop
+  is .6 where classes differ by .5, that is 1.2 of the spread between classes; the paper's is .2 of the spread
+  between pupils' ratings. To compare them one needs the share of that spread that lies between teachers. The paper
+  prints an intraclass correlation of .01 to .07 for warmth and conflict but does not say for which grouping (its
+  analysis clusters by first-grade school). If about a fifth lies between classes, the drop is near .45 of the
+  spread between classes. Teachers rated one pupil at a time, where the model's warmth is one value for a class. The
+  sample was chosen for low early literacy.
