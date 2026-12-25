@@ -186,9 +186,11 @@ DIAGRAM_STEPS = [
                  "self-concept-comparison", "attribution-persistence", "discussion-persuasion"]},
     {"title": "Claims are made",
      "parts": ["estimate", "claims", "f-claim"], "flows": ["f-claim"],
-     "body": "A claim is a probability about a domain level under stated conditions: with or without support, typical "
-             "or best performance. No process model covers claims yet, and whether such claims predict later "
-             "courses or work is not known.",
+     "body": "A claim is a statement of knowledge: the probability that the learner would succeed, with probability at "
+             "least c, on a fresh task from the competency's task domain, done independently and scored correctly, at "
+             "the stated horizon. Next-answer correctness is a check of the claim, not its definition; claims are also "
+             "checked on unseen items, after a delay and on transfer tasks. No process model covers claims yet, and "
+             "whether such claims predict later courses or work is not known.",
      "eq": "Pr(&theta;&#772;<sub>iD</sub> &ge; c | Y, conditions)",
      "records": []},
 ]
