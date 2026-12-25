@@ -122,7 +122,9 @@ Twenty targets move by 3.5 SE or more (`out/targets.json`, `moved`); 16 of them 
 band. Under `KNOWN_REF 2` on other fast seeds the first two left by nearly the same amounts (-.136 and +.045) and
 `M1_switch_rw` moved -.006 and stayed in; under `KNOWN_REF 1` nine left. `C4S_bottom` and `M1_switch_rw` sit at an edge
 of their band in the release itself (.438 against .44; .056 against .05), so a small shift takes them out;
-`P6_support` moves by a quarter of its value.
+`P6_support` moves by a quarter of its value. `C4S_bottom` is also on the fast tier's list of targets kept as
+confirmed out on the release base while `C4S_gap` is (`checks/fast-targets.yaml`, D0061 and D0064), so its leaving
+here is the weakest of the three as a finding against this reference; the rule counts it and so does the verdict.
 
 Calls made beforehand: at least one leaves (.75): right. `P6_support` leaves (.6): right. `C4S_bottom` leaves (.5):
 right. More than four leave (.25): three did.
