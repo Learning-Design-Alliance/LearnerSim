@@ -347,6 +347,10 @@ jobs:
           # the code before the fix is read from git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 checks/test_cue_cap.py
+      - name: "What changes a misconception: a refutation lesson, a correction and a weekly reminder, worked by hand, and the lesson's invariants (checks/test_refutation_rule.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_refutation_rule.py
       - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
         run: python3 checks/test_disc_v2_sealing.py
   # The state estimator's own tests, apart from `spec` so that the two run at once.

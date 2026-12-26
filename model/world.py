@@ -313,8 +313,8 @@ L1; patterns registered first):
   Correction after a trap error raises it in the error's framing (SC_ERR, SPILL to the other; up to
   SC_MAX, and a cue already above SC_MAX is left alone) and weakens the fragment; both scale with
   confidence before the error, 0.5 + confidence (hypercorrection; Butterfield & Metcalfe 2001).
-- A refutation lesson (experiments) raises the cue in both framings by RF_SC and weakens the fragment by
-  RF_PRIM, beside the ordinary lesson gain.
+- A refutation lesson (experiments) raises the cue in both framings by RF_SC (SC_MAX - cue), a share of the
+  way to the cap, and weakens the fragment by the share RF_PRIM, beside the ordinary lesson gain.
 
 **v7d: a known state with a small slip** (PREREGISTRATION.md v7d): the response to a short item mixes a
 known state, kappa = sigmoid(KN_K (share of limit - AUTOMATED)), answered right but for a slip SLIP,
