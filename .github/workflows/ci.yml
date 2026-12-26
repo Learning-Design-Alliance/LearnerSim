@@ -686,6 +686,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_start_worlds.py
+      - name: "Two designs with the same result for every learner get a sentence and no number (checks/test_ties.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_ties.py
       - name: "The quit log (checks/test_quit_log.py)"
         env:
           OMP_NUM_THREADS: "1"
