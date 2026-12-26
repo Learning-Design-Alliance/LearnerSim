@@ -1192,7 +1192,11 @@ FB_S = 1.0  # v7k
 # 'correct_answer' (KCR) is that default. 'none' and 'kr' (knowledge of result: right or wrong only) show no answer: a
 # failed attempt then teaches nothing (no FAIL_LEARN gain, no familiarity from seeing the answer, no correct_error on a
 # trap error, no feedback restudy of item memory). A success is unchanged by type.
-#   kr = none: Pashler, Cepeda, Wixted & Rohrer (2005), JEP:LMC 31(1), 3-8, doi 10.1037/0278-7393.31.1.3, Fig. 2 panels
+#   kr = none is what the code does, not a finding for skills. The source below is on recalled facts (word pairs). For
+#     skills no size is known: published experiments on new problems disagree (Rouinfar 2014 and Agra 2015, theses, Kansas
+#     State University; Fyfe & Brown 2020, doi 10.1007/s11251-019-09501-5; all college students). So a comparison of kr
+#     with none on a skill is unknown here, and their equal result is not evidence of no difference.
+#   Source for facts: Pashler, Cepeda, Wixted & Rohrer (2005), JEP:LMC 31(1), 3-8, doi 10.1037/0278-7393.31.1.3, Fig. 2 panels
 #     B-C and the text beside it (p. 5): after an omission or an error, correct-answer feedback beat every other condition
 #     at one week ("increased 1-week retention by 494% as compared with the no-feedback condition"); correct/incorrect
 #     did not differ from the blank-screen (no feedback) conditions (all other ps > .05; Test 1 to 2, t(44) = 2.6, a small
@@ -3829,7 +3833,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         else:  # rows 50, 134: a failure and a recognition-only success apart
             not_recalled = np.where(y, _part(REC_LEARN, FAIL_LEARN), _part(KT_FAIL_CREDIT, FAIL_LEARN))
         retrieved = np.where(is_short, np.where(via_recall, effort_bonus, not_recalled), 1.0)
-        if not shown:  # feedback lever: a failure with no answer shown teaches nothing (Pashler et al. 2005)
+        if not shown:  # feedback lever: no answer shown, no gain (recalled facts, Pashler 2005; kr on skills: size unknown)
             retrieved = np.where(is_short & ~y, 0.0, retrieved)
         if R55_WE >= 2:  # row 55: a worked example is studied: the gain of seeing the answer, no retrieval bonus
             retrieved = np.where(is_short & assist, _part(RESTUDY_LEARN, FAIL_LEARN), retrieved)

@@ -1120,6 +1120,13 @@
    "from": "0a85c09dd2fc72e0d9c383434a1506b2323d0f35f204af568c84815c90b89cdb",
    "to": "43d85c4907f65b598cca65570de28de4b9c8f1d0099daa4e3656976365af408e",
    "reason": "Speed only. Where evidence fades at a component's next update (decay_read off), the law's retention is read for the answered components alone (Law.r_at) and no longer for every component first: the same cells of the same function, read before the law's state moves as before. Byte-identical (checks/test_e3_speed.py WHOLE)"
+  },
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "a10995e12c822eb06cf78ccf09d7b4ceeaa763a45d479ccdd073ff6b0704cb90",
+   "to": "2e0e7f263d639df71894d4488a8a87ed8407b2b801226e83746a3874263def80",
+   "reason": "One comment is reworded, on the failed attempt with no answer shown (its source is on recalled facts). No code changed: the parsed program is identical, so every line the spec covers runs as before"
   }
  ]
 }

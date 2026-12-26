@@ -10,6 +10,14 @@ BOUND    it never falls, and never passes (STUDY + GUESS) / (1 - RATIO), with on
 FLAT     one more study moves recall's log-odds by FACT_ADD_STUDY at every delay from minutes to a year.
 ORDER    for the day's first graded event on a fact, at any later time: a recall leaves at least the recall that a failure with the
          answer shown leaves, and that at least a restudy's, which is at least no event's.
+SAMEDAY  the same day, minutes after any other events, a recall leaves at least a restudy's log-odds plus FACT_ADD_GUESS x RATIO^n
+         (n earlier times in mind), at every later delay, and a restudy leaves FACT_ADD_STUDY x RATIO^(n-1) more than no event.
+         So a restudy never passes a recall. This is weaker than "a restudy stays below a recall": with FACT_ADD_GUESS 0 the
+         two are equal (TIE) once the fact has been tried that day, because the engine's same-day rule (R401_SD) then leaves
+         a stability above about 2 days as it was. Not claimed: that a failure with the answer shown beats a restudy that
+         day. After an earlier try the same day the engine's rule for failures (R401_SDF) can leave less.
+SIX      six more studies after six add at most .20 log-odds (.05 in recall at most) while FACT_ADD_RATIO is at most .58, for
+         every FACT_ADD_STUDY in its range; at the defaults they add .16. At the top of both ranges (1.13, .9) they add 3.1.
 GUESS    a wrong guess and then the answer beats reading the answer by exactly FACT_ADD_GUESS log-odds; with GUESS 0, by nothing.
 ALONE    an event on one learner's fact moves no other learner or fact.
 CONFIG   unbuilt settings are refused when the world is built; a new curriculum starts with no added recall.
@@ -202,6 +210,47 @@ def p_order(b, r, g, ev, gap, lag):
     assert out["recall"] >= out["shown"] - tol and out["shown"] >= out["study"] - tol and out["study"] >= out[None] - tol, out
 
 
+def p_sameday(b, r, g, days, ev, gaps, lag):
+    with on(b, r, g):
+        out, n = {}, 0.
+        for kind in ("recall", "study", None):
+            w, t = run([("study", 0)] + [(k, x + 1) for k, x in days])
+            t += 1
+            for k, mins in zip([(k, False) for k in ev] + ([(kind, True)] if kind else []), gaps):
+                w.wd_t += 60. * mins
+                if k == ("study", True):
+                    n = w.fact_n[0, 0]
+                do(w, k[0], t)
+            w.wd_t[:] = 77400. if lag == 0 else 54000.  # the test: 21:30 the same day, or 15:00 on a later one
+            out[kind] = logit(recall(w, t + lag))[0]
+    tol = 1e-9  # weaker than exact: the log-odds are recovered from a rounded probability
+    assert out["recall"] >= out["study"] + g * r ** n - tol and out["study"] >= out[None] + b * r ** (n - 1) - tol, (out, n)
+
+
+def six_after_six(b, r):
+    """What the 7th to 12th study of a fact add to recall's log-odds, through the engine."""
+    with on(b, r, 0.):
+        six, twelve = run([("study", 0)] * 6)[0], run([("study", 0)] * 12)[0]
+        return float(logit(recall(twelve, 7))[0] - logit(recall(six, 7))[0])
+
+
+def p_six(b, r):
+    assert six_after_six(b, r) <= .20
+
+
+def test_six():
+    for (b, r), want in {(.86, .6): .16, (1.13, .9): 3.13}.items():
+        assert abs(six_after_six(b, r) - want) < .005, (b, r)
+
+
+def test_tie():
+    """With no guess gain, a second recall the same day leaves exactly what a restudy leaves; with one, more."""
+    for g, more in ((0., 0.), (.45, .45 * .6 ** 2)):
+        with on(g=g):
+            d = [logit(recall(run([("study", 0), ("recall", 1), (k, 0)])[0], 8))[0] for k in ("recall", "study")]
+        assert abs(d[0] - d[1] - more) < 1e-9, (g, d)
+
+
 def p_guess(b, r, g, lag):
     with on(b, r, g):
         d = logit(recall(run([("shown", 0)])[0], lag)) - logit(recall(run([("study", 0)])[0], lag))
@@ -223,6 +272,9 @@ PROPS = {
     "BOUND": (p_bound, dict(CONST, ev=EVENTS)),
     "FLAT": (p_flat, dict(CONST, lag=LAG)),
     "ORDER": (p_order, dict(CONST, ev=st.lists(st.tuples(st.sampled_from(KINDS), st.integers(0, 20)), max_size=5), gap=st.integers(0, 60), lag=LAG)),
+    "SAMEDAY": (p_sameday, dict(CONST, days=st.lists(st.tuples(st.sampled_from(KINDS), st.integers(0, 20)), max_size=3),
+                                ev=st.lists(st.sampled_from(KINDS), max_size=5), gaps=st.lists(st.integers(0, 60), min_size=6, max_size=6), lag=LAG)),
+    "SIX": (p_six, dict(b=st.floats(.63, 1.13), r=st.floats(0, .58))),
     "GUESS": (p_guess, dict(CONST, lag=LAG)),
     "ALONE": (p_alone, dict(CONST, ev=EVENTS)),
 }
@@ -314,6 +366,10 @@ if __name__ == "__main__":
     for name_ in PROPS:
         check(name_)
         print("PASS", name_)
+    test_tie()
+    print("PASS TIE")
+    test_six()
+    print("PASS SIX AT THE DEFAULTS AND THE TOP")
     test_config()
     print("PASS CONFIG")
     test_mutants()
