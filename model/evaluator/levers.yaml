@@ -105,7 +105,7 @@ levers:
   feedback.kr:
     status: maps
     mechanisms: [misconceptions]
-    how: "knowledge of result (right or wrong only) runs as feedback.none: Pashler et al. (2005) found correct/incorrect no better than no feedback at one week (Fig. 2, p. 5)"
+    how: "knowledge of result (right or wrong only) runs as feedback.none. For recalled facts the source is Pashler et al. (2005): correct/incorrect no better than no feedback at one week (Fig. 2, p. 5). For skills no size is known, so the two get the same result by construction: read a comparison of them as unknown, not as a finding of no difference"
     where: "world.py feedback_shows_answer"
     approximation: *fb-same-day
     worlds: [no_misconceptions]
