@@ -3,8 +3,9 @@
 Stated before the tests (formal screen, Build rule), each a property of the closed-form updates:
   I1 default identity: feedback=None, 'correct_answer' and 'elaborated' leave every world array byte-identical, and so
      does the world.py from before the lever (git show of the commit before FEEDBACK_TYPES was added).
-  I2 kr = none: knowledge of result runs exactly as no feedback (Pashler et al. 2005, Fig. 2: correct/incorrect no
-     better than no feedback at one week).
+  I2 kr = none: knowledge of result runs exactly as no feedback. This checks what the code does. Its source is on
+     recalled facts (Pashler et al. 2005, Fig. 2: correct/incorrect no better than no feedback at one week); for skills
+     no size is known, so the equality is not a finding of no difference there.
   I3 draws aligned: every type gives the same correctness vector from the same branch (no type draws differently).
   I4 successes untouched: for learners whose attempt succeeded, theta, familiarity and the misconception state of the
      attempted component are the same under every type (Pashler et al. 2005, Fig. 2 panel A).
