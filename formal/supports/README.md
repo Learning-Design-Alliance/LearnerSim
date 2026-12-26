@@ -1149,14 +1149,56 @@ chains*, 1960, ch. 6). `stepLaw`, `push` and `coarseStep` step a law, take its i
 menu other than the one checked, anything about the simulator's continuous state beyond the discretised toy, or that a
 lumpable grain is the coarsest one.
 
+## 30. Coarse grains that keep probabilities, answers and histories — `JointAbstraction.lean`
+
+**Setting.** `exists_coarse_kernel` (§29) returns some matrix on the coarse labels. When `φ` misses a coarse label that
+matrix has a row of zeros there, so it need not be a table of probabilities. A step here is a kernel `J a s (o, s')` on
+what is seen and the next state together. `Certified f q J` says that states and actions sharing a label under `q` and
+`f` give the same law of (seen, next label); `CertifiedVia f q J K` names the coarse kernel `K`.
+
+**Statement.**
+- A stochastic fine kernel whose grain is lumpable has a **stochastic** coarse kernel (`exists_stochastic_coarse_kernel`,
+  with actions and observations `exists_stochastic_certificate`). Its rows are fixed on labels some fine state has
+  (`coarse_kernel_unique_on_image`); a row on an unused label is a choice, not a finding.
+- The joint condition is §29's lumpability of an ordinary kernel on (seen, state) pairs (`certified_iff_augmented`).
+- Two certificates compose when the middle states, actions and observations are the same types (`certified_comp`).
+- For any policy that reads the past actions, the past answers and the current coarse label (not the fine state, nor
+  past labels unless the answer records them), histories have the same law under both kernels (`push_fineW`), and every
+  quantity computed from the history and the last label has the same mean (`expect_eq`).
+- If each step is within `ε` in summed absolute difference, `n`-step history laws are within `n ε` (`history_error`).
+- `factor_not_stochastic`: a lumpable grain with an unused label and a coarse matrix that is not stochastic.
+  `claim_kept_and_lost`: one claim the grain keeps and one it does not.
+- `marginals_agree`, `not_certified`: a grain that keeps the law of the answer and the law of the next label and loses
+  their joint law; `certified_with_mode`: adding the hidden mode restores it.
+
+**Does not establish** that any grain of the simulator is certified, anything about a policy that reads the fine state,
+anything about one learner from a bound on a law, or that a claim calibrated on everyone stays calibrated on learners
+picked by their results.
+
+## 31. Four results in their wider form — `FullStatements.lean`
+
+- **Gate ties for curricula that remember.** §27's curriculum reads the step and the current state;
+  `design_cannot_remember` gives one it cannot express. For any curriculum that reads the start and the whole history:
+  offered only after both prerequisites, AND, OR, additive and no gate tie (`adaptive_both_gated`); offered only after
+  the first, OR and no gate tie (`adaptive_first_gated`) and AND and OR do not (`wrong_one_prereq`).
+- **One-lag twins.** §27's twin needs `S0` and `S1` to be covariances of a real pair of successive observations: for two
+  arbitrary matrices its shock variance can be negative (`shock_can_be_negative`). For such a pair it is a covariance
+  (`one_lag_twin`).
+- **Every value of §28's bounds is attained** (`every_value_attained`, `every_scaffold_share`), not the two ends alone.
+- **Calibration on the learners a claim is issued to.** A reader stricter than the mass rule can be wrong although the
+  mass rule is calibrated (`stricter_reader_can_fail`). The scoped claim holds for every reader that never issues below
+  the threshold when calibration is checked on the learners it issues to (`scoped_claim_any_reader`).
+
+**Does not establish** that any curriculum, corpus or reader meets these conditions.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the thirty-two files above |
+| `LearnerSimSupports/*.lean` | the thirty-four files above |
 | `fingerprints_check.py` | checks the assumptions of §20 against `model/world.py` (run from the repository root) |
 | `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21); `arm_check.py`, `ld_gain_check.py` (§23); `sc_value_goal_run.py SPEC SEED [N]` (§24); `attribution_run.py`, `population_run.py` (`SPEC SEED N OUTDIR`, `summary OUTDIR`; §25) |
 | `tests/` | Hypothesis and code tests: `test_open_proofs_*.py` and `z3_constant_ranges.py` (§22), `test_fingerprints5.py` (§25), `test_fingerprints6.py` (§26) |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over every theorem of both libraries (716 on 18 Dec 2026), and its checker (the base project's, reading this `Audit.lean`) |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over every theorem of both libraries (766 on 26 Dec 2026), and its checker (the base project's, reading this `Audit.lean`) |
 | `LearnerSimSpec.lean`, `LearnerSimSpec/*.lean`, `LearnerSimSpec/SPEC.json`, `LearnerSimSpec/README.md` | the spec of the code at version 1.1.0: five files, the manifest the drift guard reads (`tools/check_spec_drift.py`), and what it covers |
