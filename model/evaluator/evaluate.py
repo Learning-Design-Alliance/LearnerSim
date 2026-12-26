@@ -64,6 +64,7 @@ sys.path.insert(0, str(MODEL))
 sys.path.insert(0, str(HERE))
 import compile as C  # noqa: E402
 import start_worlds as SW  # noqa: E402
+import ties as TI  # noqa: E402
 import workarounds as WA  # noqa: E402
 
 SPENT_SEEDS = set(range(0, 32)) - {12}  # a working note not in this repository: 0-31 spent; 12 avoided (patterns.py es1_answers fault at small N)
@@ -145,11 +146,12 @@ def run_component(plan, world_name, seed, levers) -> dict:
             for a in ("theta", "peak"):
                 getattr(w, a)[:, k] = np.minimum(getattr(w, a)[:, k] * ps["below_factor"], 0.95 * L[:, k])
     masks = group_masks(W, w, ps["subset"])
-    res = {}
+    res, state = {}, {}
     for arm in plan["arms"]:
         b = W.branch(w)
         res[arm["name"]] = run_arm(W, b, arm, plan, targets, seed)
-    return {"masks": {k: v.tolist() for k, v in masks.items()}, "arms": res}
+        state[arm["name"]] = TI.end_state(b)
+    return {"masks": {k: v.tolist() for k, v in masks.items()}, "arms": res, "state": state}
 
 
 def run_arm(W, b, arm, plan, targets, seed) -> dict:
@@ -351,7 +353,7 @@ def run_facts(plan, world_name, seed, levers) -> dict:
     import patterns as P
     w = W.build(seed)
     n = W.N_LEARNERS
-    res = {}
+    res, state = {}, {}
     for arm in plan["arms"]:
         b = W.branch(w)
         k = W.comp(W.TYPING, 3)
@@ -398,7 +400,8 @@ def run_facts(plan, world_name, seed, levers) -> dict:
             out[f"delayed_{lag}"] = recall_p(cal_end + lag).reshape(n, n_f).mean(1)
         out["practice_accuracy"] = np.where(att > 0, corr / np.maximum(att, 1), np.nan)
         res[arm["name"]] = {k: np.asarray(v, float).tolist() for k, v in out.items()}
-    return {"masks": {"subset": [True] * n}, "arms": res}
+        state[arm["name"]] = TI.end_state(b)
+    return {"masks": {"subset": [True] * n}, "arms": res, "state": state}
 
 
 def job(spec_path, world_name, seed):
@@ -526,6 +529,9 @@ def aggregate_design(spec_path, levers=None) -> dict:
                 "share_worlds_agreeing": agree, "share_worlds_positive": positive, "per_world": per_world_d,
                 "level": plan["outputs"][o]["comparison"][a]["level"],
                 "excluded_worlds": {w: per_world_d[w] for w in plan["worlds"] if w not in counted}}
+            tie = TI.find([r for w in plan["worlds"] for r in recs[w].values()], a, ref, o)
+            if tie:  # the same for every learner in every world: no size and no winner (ties.py)
+                table[o]["comparisons"][a].update(direction=TI.CANT_TELL, tie={"kind": tie, "says": TI.SAYS[tie]})
             if plan["engine"] == "component" and o in ("immediate", "delayed_7", "delayed_30"):
                 table[o]["by_prior_tercile"][a] = {
                     g: {"base_diff": wmean("base", a, o, g, diff=True)[0],

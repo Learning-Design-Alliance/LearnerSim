@@ -23,6 +23,9 @@ BANNER = ("**Descriptive simulation on spent development seeds, not a validated 
           "ablations, parameter settings), not confidence intervals.")
 
 
+TIED = "same for every learner"
+
+
 def f(x, nd=3):
     if x is None or (isinstance(x, float) and math.isnan(x)):
         return "n/a"
@@ -82,10 +85,21 @@ def render_design(agg: dict) -> str:
     for o, row in agg["outputs"].items():
         nd = nd_for(o)
         for a, c in row["comparisons"].items():
+            if c.get("tie"):  # the same for every learner: no size, no winner (ties.py)
+                L.append(f"| {o} | {a} vs {c['vs']} | | {c['direction']} (note below) | | | {c['level']} |")
+                continue
             ag = "n/a" if isinstance(c["share_worlds_agreeing"], float) and math.isnan(c["share_worlds_agreeing"]) \
                 else f"{c['share_worlds_agreeing']:.0%}"
             L.append(f"| {o} | {a} vs {c['vs']} | {sf(c['base_diff'], nd)} | {c['direction']} | {sf(c['range'][0], nd)} to "
                      f"{sf(c['range'][1], nd)} | {ag} | {c['level']} |")
+    notes = {}
+    for o, row in agg["outputs"].items():
+        for a, c in row["comparisons"].items():
+            if c.get("tie"):
+                notes.setdefault((a, c["vs"], c["tie"]["says"]), []).append(o)
+    if notes:
+        L += [""] + [f"**{a} vs {ref}** ({', '.join(os_)}): {says}" for (a, ref, says), os_ in notes.items()]
+    tied = {(o, a) for o, row in agg["outputs"].items() for a, c in row["comparisons"].items() if c.get("tie")}
     terc = {o: row["by_prior_tercile"] for o, row in agg["outputs"].items() if row.get("by_prior_tercile")}
     if terc:
         L += ["", "### By prior attainment third (general maths level at the start)", "",
@@ -94,12 +108,12 @@ def render_design(agg: dict) -> str:
               "| output | arm | bottom third | middle third | top third |", "|---|---|---|---|---|"]
         for o, by in terc.items():
             for a, g in by.items():
-                cells = [f"{sf(g[t]['base_diff'])} ({sf(g[t]['range'][0])} to {sf(g[t]['range'][1])})" for t in ("t1", "t2", "t3")]
+                cells = [TIED] * 3 if (o, a) in tied else [f"{sf(g[t]['base_diff'])} ({sf(g[t]['range'][0])} to {sf(g[t]['range'][1])})" for t in ("t1", "t2", "t3")]
                 L.append(f"| {o} | {a} | " + " | ".join(cells) + " |")
     L += ["", "## Worlds", "", "| world | status | counted | per-world difference on the decision check | note |", "|---|---|:-:|---|---|"]
     dc = agg["decision_check"] if agg["decision_check"] in agg["outputs"] else next(iter(agg["outputs"]))
     for w, ws in agg["worlds"].items():
-        diffs = "; ".join(f"{a}: {sf(c['per_world'][w])}" for a, c in agg["outputs"][dc]["comparisons"].items())
+        diffs = "; ".join(f"{a}: {TIED if (dc, a) in tied else sf(c['per_world'][w])}" for a, c in agg["outputs"][dc]["comparisons"].items())
         L.append(f"| {w} | {ws['status']} | {'yes' if ws['counted'] else 'NO'} | {diffs} | {ws['note']} |")
     L += ["", "## Alignment checker (principles/check_alignment.py), per arm", "",
           "One AI coder, no second coder: flags are prompts for a designer, not predictions. The checker's per-principle "
