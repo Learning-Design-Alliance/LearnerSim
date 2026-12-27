@@ -161,8 +161,13 @@ An answer without that word is one that every world this design was run in agree
 fifth of one question on a test of 40, too little to choose a design for. Without it an answer could be clear because a difference near nothing happened to fall on the right side in every world. The other outputs have no
 least size, because half a point doesn't mean the same on them; there the sign alone decides.
 
-**How often a clear answer comes again.** We made the report ten times, three fresh seeds each, for each of 48 pairs of designs in school maths at ages 8 to 11, read on the check after 30 days. When one report called a
-design clearly better, another called the same one clearly better 96% of the time, against 90% without the least size, and none called the other one better. The price was one clear answer in five (221 left of 280), nearly all on
-worked examples. The 95% interval is 91% to 99% if the pairs are taken as separate, and 86% to 98% if pairs with a design in common are kept together; the report prints the wider one. By kind it is uneven: every clear answer on when to
-practise, and on recall against rereading, came again, but on worked examples 82% did, and on hints and feedback 84%, which was 91% without the least size. It says how steady the report is on the designs we tried, not
-whether it is right about learners.
+**How often a clear answer comes again.** We made the report ten times, three fresh seeds each with 400 learners, for each of 48 pairs of designs in school maths at ages 8 to 11, read on the check after 30 days. When one report
+called a design clearly better, another called the same one clearly better 96% of the time, against 90% without the least size, and none called the other one better. The price was one clear answer in five (221 left of 280), most of
+them (50 of 59) on worked examples.
+
+- **The interval.** 91% to 99% if the pairs are taken as separate; 86% to 98% if pairs with a design in common are kept together; 85% to 98% if the ten reports are drawn again as well, because every pair ran on the same ten sets of
+  classrooms. The report prints the widest.
+- **The gain.** With those pairs kept together, the gain over 90% could be nothing. Nearly all of it is on worked examples; elsewhere about 96% came again with or without the least size.
+- **By kind it is uneven.** Every clear answer on when to practise, and on recall against rereading, came again. On worked examples 82% did, and on hints and feedback 84%, which was 91% without the least size.
+- **What it doesn't cover.** We tried it on the test 30 days later only, with 400 learners and three seeds a report. No pair set blocked against mixed practice. We changed the random draws and not the simulator's rules, so an answer
+  can come again every time and still depend on a rule that nobody has settled. It says how steady the report is, not whether it is right about learners.
