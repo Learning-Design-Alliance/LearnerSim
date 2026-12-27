@@ -1252,5 +1252,71 @@
    "importance": 2,
    "scope": "output"
   }
+ ],
+ "not_simulated": [
+  {
+   "arm": "game_based_mastery",
+   "vs": "one_session_drill",
+   "simulated_difference_covers": [
+    "the days on which learners practise",
+    "how much they practise in a session"
+   ],
+   "not_simulated": [
+    {
+     "choice": "points",
+     "title": "points for finishing",
+     "values": {
+      "game_based_mastery": [
+       "yes"
+      ],
+      "one_session_drill": [
+       "no"
+      ]
+     },
+     "in_words": {
+      "game_based_mastery": "`game_based_mastery` gives points",
+      "one_session_drill": "`one_session_drill` gives none"
+     },
+     "in_part_of_the_practice": false,
+     "kind": "not_looked_up",
+     "heading": "Not looked up",
+     "says": "Nobody here has looked.",
+     "what_you_can_do": "Don't read anything into it.",
+     "about_your_learners": null,
+     "for_whom": null,
+     "option": null,
+     "simulated_by_assumption": false,
+     "research": null,
+     "figures": null
+    },
+    {
+     "choice": "leaderboard",
+     "title": "a public leaderboard",
+     "values": {
+      "game_based_mastery": [
+       "yes"
+      ],
+      "one_session_drill": [
+       "no"
+      ]
+     },
+     "in_words": {
+      "game_based_mastery": "`game_based_mastery` has one",
+      "one_session_drill": "`one_session_drill` has none"
+     },
+     "in_part_of_the_practice": false,
+     "kind": "not_looked_up",
+     "heading": "Not looked up",
+     "says": "Nobody here has looked.",
+     "what_you_can_do": "Don't read anything into it.",
+     "about_your_learners": null,
+     "for_whom": null,
+     "option": null,
+     "simulated_by_assumption": false,
+     "research": null,
+     "figures": null
+    }
+   ]
+  }
  ]
 }

@@ -2782,5 +2782,43 @@
    "importance": 2,
    "scope": "world"
   }
+ ],
+ "not_simulated": [
+  {
+   "arm": "leaderboard",
+   "vs": "no_leaderboard",
+   "simulated_difference_covers": [
+    "a public leaderboard"
+   ],
+   "not_simulated": [
+    {
+     "choice": "points",
+     "title": "points for finishing",
+     "values": {
+      "leaderboard": [
+       "yes"
+      ],
+      "no_leaderboard": [
+       "no"
+      ]
+     },
+     "in_words": {
+      "leaderboard": "`leaderboard` gives points",
+      "no_leaderboard": "`no_leaderboard` gives none"
+     },
+     "in_part_of_the_practice": false,
+     "kind": "not_looked_up",
+     "heading": "Not looked up",
+     "says": "Nobody here has looked.",
+     "what_you_can_do": "Don't read anything into it.",
+     "about_your_learners": null,
+     "for_whom": null,
+     "option": null,
+     "simulated_by_assumption": false,
+     "research": null,
+     "figures": null
+    }
+   ]
+  }
  ]
 }

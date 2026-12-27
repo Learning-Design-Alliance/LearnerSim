@@ -167,6 +167,22 @@ levers:
     hole: {id: no-self-explanation, type: UNMAPPED LEVER, remedy_class: study, importance: 2,
            remedy: "a mechanism for generation of links from explanations (principles.yaml self-explanation: L1 row 38 MISSING), calibrated on a self-explanation trial at this age"}
     where: "no code"
+  # Three things a design can say and the simulator has no rule for (compile.compile_arm). They change no run; `research` below says what is known.
+  difficulty_order:
+    status: hole
+    hole: {id: no-difficulty-order, type: UNMAPPED LEVER, remedy_class: study, importance: 2,
+           remedy: "experiments that set easy tasks first against a mix, with the same tasks and a later test; then a setting that sorts the items of a practice block"}
+    where: "no code (practice draws its items without regard to difficulty)"
+  gap_minutes:
+    status: hole
+    hole: {id: no-gap-within-day, type: UNMAPPED LEVER, remedy_class: study, importance: 1,
+           remedy: "experiments on gaps of minutes between tries on a skill, tested on new questions a day or more later; then a rule for time within a day"}
+    where: "no code (the spacing of a skill counts whole days)"
+  learner_choice:
+    status: hole
+    hole: {id: learner-sequencing-not-represented, type: UNMAPPED LEVER, remedy_class: code fix, importance: 2,
+           remedy: "learner-chosen order (choice.py, v7q5) registered as a mechanism"}
+    where: "no code (practice draws its items by a fixed policy; choice.py is a side model)"
   session_length:
     status: approximates
     mechanisms: [effort-state]
@@ -246,15 +262,18 @@ levers:
 #   learners     how many of the papers had each kind of learner (a paper can have both)
 #   same_time    same | in_part | different | not_stated: time on task on the two sides
 #   sources      one for each paper; or review: one published review
+#   spread       how much results differ between studies, in standard deviations, where the source gives it
+#   note, so_far, left_open   plain sentences: beside the figures; what single papers found when there are too few; what the numbers leave open. `also` holds further sources for them
 research:
   self_explanation:
-    # Without one more paper that could not be opened again (Aleven & Koedinger 2002, 10.1207/s15516709cog2602_1); with it +.241 (-.061 to .544). Spread between results .422. Without the two papers
-    # by Williams & Lombrozo, in which adults look for a hidden rule: +.072 (-.194 to .337). School pupils alone: +.068 (-.606 to .742). Known and not read: Hänze & Leiß 2022 (10.1007/s11251-022-09583-8).
+    # Without one more paper that could not be opened again (Aleven & Koedinger 2002, 10.1207/s15516709cog2602_1); with it +.241 (-.061 to .544). School pupils alone: +.068 (-.606 to .742).
+    # Known and not read: Hänze & Leiß 2022, 314 pupils (10.1007/s11251-022-09583-8).
     - values: ["yes", "no"]
       kind: no_difference_shown
       about: skills
       size: 0.226
       interval: [-0.093, 0.546]
+      spread: 0.422
       papers: 10
       experiments: 14
       groups: 8
@@ -263,9 +282,138 @@ research:
       measured: new questions
       searched: 2026
       pooled_by: one AI reader, not yet checked by a second
+      note: "Two papers in which adults look for a hidden rule carry much of the lead: without them it is +0.07 SD (-0.19 to +0.34)."
       left_open: "what it does for school pupils (with their four papers alone the range is about twice as wide), and whether anything lasts, since only two papers tested a day or more later."
       sources: [10.3389/feduc.2018.00100, 10.1016/j.jecp.2008.08.004, "10.1207/s1532690xci1602_2", 10.1037/0022-0663.95.4.774, 10.48550/arxiv.2604.00142, 10.1016/j.learninstruc.2020.101438,
                 10.1111/j.1551-6709.2010.01113.x, "https://cognition.princeton.edu/sites/default/files/cognition/files/explaining_constrains_learning.pdf", 10.1186/s12909-015-0308-3, 10.22492/ije.5.si.03]
+  learner_choice:
+    # The three papers with the same time (ERIC ED201531, Carvalho et al. 2016, Corbalan et al. 2009) are too few by the rule above, so the six at any time lead. The largest: 2,043 students, the same problems in the
+    # same order, 84% right in both groups (Carvalho et al. 2016, Table 3).
+    - values: ["yes", "no"]
+      kind: no_difference_shown
+      about: skills
+      size: 0.156
+      interval: [-0.190, 0.502]
+      spread: 0.289
+      papers: 6
+      experiments: 6
+      groups: 6
+      learners: {adults: 5, school_pupils: 1}
+      same_time: in_part
+      measured: new questions
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      note: "In the three papers with the same time on both sides the average is -0.03 SD (-0.55 to +0.49)."
+      left_open: "whether the lead is only extra time. Any lead comes from one paper in which adults look for a hidden rule; without it the average is +0.04 SD (-0.18 to +0.26)."
+      sources: [ERIC ED201531, 10.1371/journal.pone.0152115, 10.1037/a0032108, ERIC ED571418, 10.1037/a0019545, 10.1016/j.learninstruc.2008.07.002]
+  feedback_timing:
+    # Kandemir et al. 2026: section 3.3 and Table 2 for the size, the spread and the interval; section 3.1 and Table B1 for the counts (51 papers; 66 numbered experiments and 9 papers with primary or secondary pupils,
+    # counted from the table; its groups are at least the 13 that wrote more than one of the papers or were left out in turn).
+    - values: [immediate, delayed]
+      kind: no_difference_shown
+      about: both
+      size: 0.03
+      interval: [-0.08, 0.13]
+      spread: 0.35
+      papers: 51
+      experiments: 66
+      groups: 13
+      learners: {adults: 43, school_pupils: 9}
+      same_time: not_stated
+      measured: practised and new questions together
+      searched: 2024
+      pooled_by: a published review
+      note: "The two sides differed only in when the feedback came. On questions other than the practised ones: +0.04 SD (-0.10 to +0.18)."
+      left_open: "delays of a day or more (seven studies, leaning to later feedback, -0.78 to +0.07 SD), and school pupils. For remembering a text, later feedback did better (18 results, -0.30 SD)."
+      review: 10.1007/s10648-026-10117-8
+  feedback_type:
+    # The papers, with page or table: the comment above levers.feedback.explanation.
+    - values: [explanation, immediate_correct]
+      kind: difference_shown
+      about: skills
+      size: 0.32689
+      interval: [0.12556, 0.52822]
+      spread: 0.20600
+      papers: 4
+      experiments: 10
+      groups: 4
+      learners: {adults: 4}
+      same_time: same
+      measured: new questions
+      searched: 2026
+      pooled_by: one AI reader; a second AI reader's sizes for two of the papers agree
+      left_open: "how many explanations it takes, and whether it lasts. Six of the ten experiments are one paper's; without that paper the range holds zero (-0.44 to +1.03 SD)."
+      sources: [10.1037/a0031026, 10.1186/s41235-024-00608-z, 10.1007/s10648-025-10103-6, 10.1016/j.cedpsych.2020.101844]
+    - values: [explanation, immediate_correct]
+      kind: too_little_research
+      about: skills
+      papers: 5
+      experiments: 6
+      groups: 2
+      learners: {school_pupils: 5}
+      same_time: not_stated
+      measured: new maths questions
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "in three large trials by one group, one explanation made the next maths problem 1 to 4 percentage points more likely to be right; two smaller studies found no gain."
+      sources: [10.1016/j.chb.2016.05.082, 10.1145/3386527.3405912, 10.1145/3430895.3460130, 10.5281/zenodo.6853041, 10.1145/3698205.3729546]
+    - values: [kr, none]
+      kind: too_little_research
+      about: skills
+      papers: 3
+      experiments: 3
+      groups: 2
+      learners: {adults: 3}
+      same_time: not_stated
+      measured: new problems
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "one experiment found a clear gain from being told right or wrong; in the other two no difference is shown."
+      sources: ["https://hdl.handle.net/2097/18725", 10.1119/perc.2015.pr.002, 10.1007/s11251-019-09501-5]
+  difficulty_order:
+    - values: [easy_first, mixed]
+      kind: too_little_research
+      about: skills
+      papers: 1
+      experiments: 2
+      groups: 1
+      learners: {adults: 1}
+      same_time: not_stated
+      measured: new tasks
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "in one thesis on speaking a second language, easy first was ahead in the laboratory, where the groups already differed before practice, and not in the classroom."
+      sources: ["https://hdl.handle.net/10803/135002"]
+    # Roads et al. 2018 print no size (62 students). Allaw 2016 has one class on each side, so the order and the class can't be told apart.
+    - values: [easy_first, hard_first]
+      kind: too_little_research
+      about: skills
+      papers: 2
+      experiments: 2
+      groups: 2
+      learners: {school_pupils: 1, adults: 1}
+      same_time: same
+      measured: new questions
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "sorting pictures of skin marks, 62 students showed no clear difference between the orders; in French lessons one class with easy tasks first did better than one other class."
+      sources: ["https://spectrum.library.concordia.ca/id/eprint/982096/", 10.1186/s41235-018-0131-6]
+  gap_minutes:
+    # Suzuki & Hanzawa 2021, Table 4: 43 students, whole classes, 45 minutes. Donovan & Radosevich 1999, pp. 799-801.
+    - values: [minutes, none]
+      kind: too_little_research
+      about: skills
+      papers: 1
+      experiments: 1
+      groups: 1
+      learners: {adults: 1}
+      same_time: same
+      measured: a new task
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "in one experiment, students who told a story with a 45-minute break in the middle told a new one more slowly at once, and a week later no difference was shown. An older review of adults, tested mostly straight away and with facts and movements counted in, has breaks of 1 to 10 minutes ahead."
+      sources: [10.1017/s0272263121000358]
+      also: [10.1037/0021-9010.84.5.795]
 
 # ---------------------------------------------------------------- population fields (intake, roadmap section 3)
 # kind: the intake kind (required, calibration, narrative, estimate). status as above. `default` by age band: the

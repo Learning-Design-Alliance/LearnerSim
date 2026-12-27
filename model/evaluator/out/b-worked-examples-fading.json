@@ -2397,5 +2397,110 @@
    "importance": 3,
    "scope": "output"
   }
+ ],
+ "not_simulated": [
+  {
+   "arm": "worked_then_faded",
+   "vs": "problem_solving",
+   "simulated_difference_covers": [
+    "what learners do in each session",
+    "steps worked out for the learner"
+   ],
+   "not_simulated": [
+    {
+     "choice": "self_explanation",
+     "title": "asking learners to explain",
+     "values": {
+      "worked_then_faded": [
+       "yes",
+       "no"
+      ],
+      "problem_solving": [
+       "no"
+      ]
+     },
+     "in_words": {
+      "worked_then_faded": "`worked_then_faded` asks learners to explain in part of the practice",
+      "problem_solving": "`problem_solving` doesn't ask"
+     },
+     "in_part_of_the_practice": true,
+     "kind": "no_difference_shown",
+     "heading": "The research can't tell them apart",
+     "says": "14 experiments, no difference shown. That doesn't mean they work equally well. On average, asking learners to explain could still be anywhere from 4 places behind to 21 places ahead in a line of 100: it may help by an amount that matters, and is unlikely to hurt by one. Studies differ a lot, so a single course could come out quite differently.",
+     "what_you_can_do": "Choose on time, cost or what suits your learners.",
+     "about_your_learners": true,
+     "for_whom": null,
+     "option": null,
+     "simulated_by_assumption": false,
+     "research": {
+      "values": [
+       "yes",
+       "no"
+      ],
+      "kind": "no_difference_shown",
+      "about": "skills",
+      "size": 0.226,
+      "interval": [
+       -0.093,
+       0.546
+      ],
+      "spread": 0.422,
+      "papers": 10,
+      "experiments": 14,
+      "groups": 8,
+      "learners": {
+       "school_pupils": 4,
+       "adults": 7
+      },
+      "same_time": "same",
+      "measured": "new questions",
+      "searched": 2026,
+      "pooled_by": "one AI reader, not yet checked by a second",
+      "note": "Two papers in which adults look for a hidden rule carry much of the lead: without them it is +0.07 SD (-0.19 to +0.34).",
+      "left_open": "what it does for school pupils (with their four papers alone the range is about twice as wide), and whether anything lasts, since only two papers tested a day or more later.",
+      "sources": [
+       "10.3389/feduc.2018.00100",
+       "10.1016/j.jecp.2008.08.004",
+       "10.1207/s1532690xci1602_2",
+       "10.1037/0022-0663.95.4.774",
+       "10.48550/arxiv.2604.00142",
+       "10.1016/j.learninstruc.2020.101438",
+       "10.1111/j.1551-6709.2010.01113.x",
+       "https://cognition.princeton.edu/sites/default/files/cognition/files/explaining_constrains_learning.pdf",
+       "10.1186/s12909-015-0308-3",
+       "10.22492/ije.5.si.03"
+      ]
+     },
+     "figures": "+0.23 SD for asking learners to explain, likely range -0.09 to +0.55, spread between studies 0.42; 10 papers (4 with school pupils, 7 with adults), 14 experiments; the same time on both sides; tested on new questions; searched in 2026; put together by one AI reader, not yet checked by a second. Two papers in which adults look for a hidden rule carry much of the lead: without them it is +0.07 SD (-0.19 to +0.34). Still open: what it does for school pupils (with their four papers alone the range is about twice as wide), and whether anything lasts, since only two papers tested a day or more later. Sources: 10.3389/feduc.2018.00100, 10.1016/j.jecp.2008.08.004, 10.1207/s1532690xci1602_2, 10.1037/0022-0663.95.4.774, 10.48550/arxiv.2604.00142, 10.1016/j.learninstruc.2020.101438, 10.1111/j.1551-6709.2010.01113.x, https://cognition.princeton.edu/sites/default/files/cognition/files/explaining_constrains_learning.pdf, 10.1186/s12909-015-0308-3, 10.22492/ije.5.si.03."
+    },
+    {
+     "choice": "pack_gate",
+     "title": "waiting until learners are ready for the next part",
+     "values": {
+      "worked_then_faded": [
+       "yes"
+      ],
+      "problem_solving": [
+       "no"
+      ]
+     },
+     "in_words": {
+      "worked_then_faded": "`worked_then_faded` waits",
+      "problem_solving": "`problem_solving` goes on at a fixed day"
+     },
+     "in_part_of_the_practice": false,
+     "kind": "not_looked_up",
+     "heading": "Not looked up",
+     "says": "Nobody here has looked.",
+     "what_you_can_do": "Don't read anything into it.",
+     "about_your_learners": null,
+     "for_whom": null,
+     "option": null,
+     "simulated_by_assumption": false,
+     "research": null,
+     "figures": null
+    }
+   ]
+  }
  ]
 }

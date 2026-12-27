@@ -12,9 +12,15 @@ calls it, so nothing runs on a bad entry):
 
   no_difference_shown   an interval with zero in it, at least LEAST experiments from at least LEAST research groups, and what is left open
   difference_shown      an interval without zero in it, and the same least numbers
-  too_little_research   counts below LEAST, and no size or interval: a size that nobody should lean on isn't printed
+  too_little_research   counts below LEAST, and no size or interval: a size that nobody should lean on isn't printed. What single papers found can stand in `so_far`
   not_looked_up         nothing but the pair
-LEAST (four experiments, three groups that share no author) was fixed before any entry was written. It asks for an amount of research, not for good research: what is weak goes in `left_open`.
+LEAST (four experiments, three groups that share no author) asks for an amount of research, not for good research: what is weak goes in `left_open`.
+
+ONE KIND, TWO MESSAGES. With no_difference_shown the numbers choose the sentence. A likely range within SMALL (.20 standard deviations, about 8 places in a line of 100) on both sides: if there is a difference, it is
+small. A wider one: a difference that matters is still possible, on one side or on both. SMALL is .20 because that is what the report's own gloss calls small.
+
+THESE NUMBERS WERE NOT CHOSEN BLIND. LEAST and SMALL were fixed before the entries were written, but by somebody who had already read the sizes. LEAST was taken from a rule written down before the search for
+them. Neither was changed afterwards to move an entry from one kind or sentence to another.
 
 HOW TWO DESIGNS ARE COMPARED. By the values of their fields in the specification (read), never by a name, a title or any other free text. A field this module doesn't know is reported as not looked up. A
 choice is listed when the values differ and LearnerSim runs at least one of them as something else (RUNS_AS). What the simulated difference does cover is read off the compiled sessions (covered).
@@ -33,14 +39,15 @@ KINDS = {"no_difference_shown": "The research can't tell them apart", "too_littl
          "difference_shown": "The research shows a difference, but LearnerSim has no rule for it", "not_looked_up": "Not looked up"}
 LEAST = {"experiments": 4, "groups": 3}
 COVERS = 3          # papers with a kind of learner before the research counts as being about them
-LARGE, SMALL = .5, .2          # standard deviations: what the report calls a large and a small average difference
+SMALL = .2          # standard deviations: an average difference up to this is called small, and a spread between studies of at least this is worth a sentence
 LEARNERS = {"school_pupils": "school pupils", "adults": "adults", "under_6": "children under 6"}
-TIMES = {"same": "Both sides had the same time.", "in_part": "In some of them one side had more time, or the time isn't stated.", "different": "One side had more time, so part of this may be time.",
-         "not_stated": "They don't say whether both sides had the same time."}
+TIMES = {"same": "the same time on both sides", "in_part": "the same time on both sides in some papers only", "different": "more time on one side", "not_stated": "time on the two sides not stated"}
 ABOUT = {"skills": ("component",), "facts": ("facts",), "both": ("component", "facts")}
-TEXTS = ("left_open", "note", "pooled_by", "measured")
+TEXTS = ("left_open", "note", "so_far", "pooled_by", "measured")
 # What an entry's own words may not say: that the two are equal, or that nothing is there. The report says it can't tell.
 NEVER = re.compile(r"equally|equivalent|just as (?:good|well)|as good as|as well as|the same (?:effect|result|gain)|(?:makes?|is|are|was|were|has|have|there's) no (?:difference|effect)|doesn't matter|does not matter|—|–", re.I)
+
+SOURCE = re.compile(r"10\.\d{4,9}/\S+|ERIC ED\d+|https://\S+")
 
 
 class Refused(ValueError):
@@ -85,7 +92,7 @@ def _problem(choice, e):
         return f"kind {kind!r} is not one of {list(KINDS)}"
     if kind == "not_looked_up":
         return "not_looked_up carries nothing but the pair" if set(e) - {"values", "kind"} else None
-    unknown = set(e) - {"values", "kind", "about", "learners", "papers", "experiments", "groups", "same_time", "searched", "sources", "review", "size", "interval", *TEXTS}
+    unknown = set(e) - {"values", "kind", "about", "learners", "papers", "experiments", "groups", "same_time", "searched", "sources", "review", "size", "interval", "spread", "also", *TEXTS}
     if unknown:
         return f"unknown fields {sorted(unknown)}"
     for k in ("papers", "experiments", "groups"):
@@ -105,10 +112,13 @@ def _problem(choice, e):
     if bool(e.get("sources")) == bool(e.get("review")):
         return "give either sources (one for each paper) or review (one published review)"
     src = e.get("sources") or [e["review"]]
-    if not all(isinstance(s, str) and re.fullmatch(r"10\.\d{4,9}/\S+|ERIC ED\d+|https://\S+", s) for s in src) or len(set(src)) != len(src):
+    if not all(isinstance(s, str) and SOURCE.fullmatch(s) for s in src) or len(set(src)) != len(src):
         return "each source is a DOI, an ERIC number or a link, once"
     if e.get("sources") and len(src) != e["papers"]:
         return f"{e['papers']} papers and {len(src)} sources"
+    also = e.get("also", [])
+    if not (isinstance(also, list) and all(isinstance(x, str) and SOURCE.fullmatch(x) and x not in src for x in also)):
+        return "also lists further sources (for note or so_far) that aren't counted as papers"
     for k in TEXTS:
         if k in e and not (isinstance(e[k], str) and e[k].strip()):
             return f"{k} must be text"
@@ -120,12 +130,16 @@ def _problem(choice, e):
     if kind == "too_little_research":
         if enough:
             return f"{e['experiments']} experiments from {e['groups']} groups are not too few (the least is {LEAST})"
-        return "too_little_research prints no size: say in note what single papers found" if "size" in e or "interval" in e else None
+        return "too_little_research prints no size: say in so_far what single papers found" if {"size", "interval", "spread"} & set(e) else None
     if not enough:
         return f"{kind} needs at least {LEAST['experiments']} experiments from {LEAST['groups']} groups"
     size, iv = e.get("size"), e.get("interval")
     if not (_number(size) and isinstance(iv, list) and len(iv) == 2 and all(map(_number, iv)) and iv[0] < iv[1] and iv[0] <= size <= iv[1]):
         return "size and interval [low, high] are required, with the size inside the interval"
+    if "so_far" in e:
+        return "so_far is for too_little_research only"
+    if "spread" in e and not (_number(e["spread"]) and e["spread"] >= 0):
+        return "spread must be 0 or more"
     holds_zero = iv[0] <= 0 <= iv[1]
     if kind == "no_difference_shown" and not holds_zero:
         return "no_difference_shown, but the interval leaves out zero"
@@ -136,33 +150,32 @@ def _problem(choice, e):
 
 # ------------------------------------------------------------------------------------------------ the choices, in everyday words
 
-def _choice(title, say, who=None, runs_as=None, **more):
-    """say: what a design does. who: the learners it happens to. runs_as: value -> what LearnerSim runs in its place, in every engine or by engine."""
-    return {"title": title, "say": say, "who": who or say, "runs_as": runs_as or {}, **more}
+def _choice(title, say, side=None, runs_as=None):
+    """say: what a design does. side: a short name for each side, for a choice that has entries. runs_as: by engine, value -> what LearnerSim runs in its place."""
+    return {"title": title, "say": say, "side": side or say, "runs_as": runs_as or {}}
 
 
-def _onoff(title, on, off, engines=("component", "facts"), who=None):
-    return _choice(title, {"yes": on, "no": off}, who, {eng: {"yes": "no"} for eng in engines})
+def _onoff(title, on, off, engines=("component", "facts"), side=None):
+    return _choice(title, {"yes": on, "no": off}, side, {eng: {"yes": "no"} for eng in engines})
 
 
 BOTH = ("component", "facts")
 CHOICES = {
     "feedback_type": _choice("what learners are told after a try",
                              {"explanation": "says why the answer is right", "immediate_correct": "shows the right answer only", "refutation": "takes the wrong idea apart", "kr": "says only right or wrong", "none": "says nothing"},
-                             {"explanation": "learners who read why the answer was right", "immediate_correct": "learners who saw only the right answer", "refutation": "learners whose wrong idea was taken apart",
-                              "kr": "learners who were told only right or wrong", "none": "learners who were told nothing"},
+                             {"explanation": "an explained answer", "immediate_correct": "the bare answer", "refutation": "taking the wrong idea apart", "kr": "right or wrong only", "none": "saying nothing"},
                              # word lists: right or wrong against nothing is a rule with a source there (levers.yaml, feedback.kr), so it isn't listed
                              {"component": {"explanation": "immediate_correct", "kr": "none"}, "facts": {"explanation": "immediate_correct", "refutation": "immediate_correct"}}),
-    "feedback_timing": _choice("when learners are told", {"immediate": "gives feedback at once", "delayed": "gives feedback later"},
-                               {"immediate": "learners who got feedback at once", "delayed": "learners who got feedback later"}, {eng: {"delayed": "immediate"} for eng in BOTH}),
-    "self_explanation": _onoff("asking learners to explain", "asks learners to explain", "doesn't ask", who={"yes": "learners who were asked to explain", "no": "learners who were not asked"}),
+    "feedback_timing": _choice("feedback at once or later", {"immediate": "gives feedback at once", "delayed": "gives feedback later"},
+                               {"immediate": "feedback at once", "delayed": "later feedback"}, {eng: {"delayed": "immediate"} for eng in BOTH}),
+    "self_explanation": _onoff("asking learners to explain", "asks learners to explain", "doesn't ask", side={"yes": "asking learners to explain", "no": "not asking"}),
     "learner_choice": _onoff("who chooses the practice", "lets learners choose what or how to practise", "sets the practice for them",
-                             who={"yes": "learners who chose", "no": "learners who were given the practice"}),
+                             side={"yes": "letting learners choose", "no": "choosing for them"}),
     "difficulty_order": _choice("the order of easy and hard tasks", {"mixed": "mixes easy and hard tasks", "easy_first": "puts easy tasks first", "hard_first": "puts hard tasks first"},
-                                {"mixed": "learners who got them mixed", "easy_first": "learners who got easy tasks first", "hard_first": "learners who got hard tasks first"},
+                                {"mixed": "a mix", "easy_first": "easy tasks first", "hard_first": "hard tasks first"},
                                 {eng: {"easy_first": "mixed", "hard_first": "mixed"} for eng in BOTH}),
-    "gap_minutes": _choice("short breaks between tries on the same day", {"minutes": "leaves some minutes between tries", "none": "leaves no gap between tries"},
-                           {"minutes": "learners who had a break of some minutes", "none": "learners who practised without a break"}, {eng: {"minutes": "none"} for eng in BOTH}),
+    "gap_minutes": _choice("short breaks between tries on the same day", {"minutes": "leaves a gap of some minutes between tries", "none": "leaves no gap between tries"},
+                           {"minutes": "a short break", "none": "no break"}, {eng: {"minutes": "none"} for eng in BOTH}),
     "timed": _onoff("a time limit on each try", "sets a time limit", "sets none"),
     "points": _onoff("points for finishing", "gives points", "gives none"),
     "peer_discussion": _onoff("talking it over with other learners", "has learners talk it over", "doesn't"),
@@ -313,63 +326,67 @@ def find(research: dict, diff: dict, engine: str, groups: list):
 
 
 def _whom(e, groups):
-    """(does the research cover the design's learners, the sentence about it)"""
-    has = e["learners"]
-    names = " and ".join(LEARNERS[g] for g in has)
-    need = 1 if e["kind"] == "too_little_research" else COVERS
+    """(does the research cover the design's learners, a sentence where it doesn't)"""
+    has, need = e["learners"], 1 if e["kind"] == "too_little_research" else COVERS
     if all(has.get(g, 0) >= need for g in groups):
-        return True, f"The experiments were with {names}."
-    few = [f"only {has[g]} of the {e['papers']} papers had {LEARNERS[g]}" for g in groups if 0 < has.get(g, 0) < need]
+        return True, None
     none = [LEARNERS[g] for g in groups if not has.get(g)]
     if none:
-        return False, f"**This research is on others:** {names}, and your learners include {' and '.join(none)}. Whether it holds for them is not known."
-    return False, f"**This research is mostly on others:** {', and '.join(few)}. Whether it holds for your learners is not known."
+        return False, f"**This research is on others:** {' and '.join(LEARNERS[g] for g in has)}. Yours include {' and '.join(none)}, and whether it holds for them is not known."
+    few = ", and ".join(f"only {has[g]} of the {e['papers']} papers had {LEARNERS[g]}" for g in groups if has[g] < need)
+    return False, f"**This research is mostly on others:** {few}. Whether it holds for your learners is not known."
 
 
-def _average(e, who):
-    ahead, behind = (who[e["values"][0]], who[e["values"][1]]) if e["size"] >= 0 else (who[e["values"][1]], who[e["values"][0]])
-    lo, hi = e["interval"] if e["size"] >= 0 else (-e["interval"][1], -e["interval"][0])
-    return ahead, behind, lo, hi
-
-
-def _ruled_out(ahead, lo, hi):
-    if max(-lo, hi) < SMALL:
-        return " So a large or middling average difference, either way, is unlikely; a small one isn't."
-    if max(-lo, hi) < LARGE:
-        return " So a large average difference, either way, is unlikely; a smaller one isn't."
-    if -lo < LARGE:
-        return f" So it is unlikely that {ahead} do much worse on average. That they do much better is still possible."
-    return " So even a large average difference, either way, is still possible."
+def _still(e, side):
+    """How big a difference could still be. The likely range chooses the sentence."""
+    lo, hi = e["interval"]
+    if max(-lo, hi) <= SMALL:
+        return f"If there is a difference, it is small: on average, {side} is likely between {_places(lo)} behind and {_places(hi)} ahead in a line of 100."
+    could = f"On average, {side} could still be anywhere from {_places(lo)} behind to {_places(hi)} ahead in a line of 100"
+    if -lo <= SMALL:
+        return f"{could}: it may help by an amount that matters, and is unlikely to hurt by one."
+    if hi <= SMALL:
+        return f"{could}: it may hurt by an amount that matters, and is unlikely to help by one."
+    return f"{could}, so it may matter either way."
 
 
 def says(e: dict | None, choice: str) -> str:
-    """The sentences for one entry, before its figures. Text of ours only, but for what the entry leaves open."""
+    """The finding, in a few sentences. The figures stand apart."""
     if e is None or e["kind"] == "not_looked_up":
-        return "We have not searched the research on this properly for LearnerSim. There may be some. So this says nothing about which is better."
-    who, note = CHOICES[choice]["who"], f" {e['note']}" if e.get("note") else ""
+        return "Nobody here has looked."
+    side, n = CHOICES[choice]["side"], _plural(e["experiments"], "experiment")
     if e["kind"] == "too_little_research":
-        return (f"We looked, and found only {_plural(e['experiments'], 'experiment')} ({_plural(e['papers'], 'paper')}, {_plural(e['groups'], 'research group')}) that we could use. "
-                f"That is too little to say which is better.{note}")
-    ahead, behind, lo, hi = _average(e, who)
-    n = _places(e["size"])
+        groups = _plural(e["groups"], "research group")
+        few = f"We found only {n}, by {groups}: too few" if e["experiments"] < LEAST["experiments"] else f"We found {n}, but by only {groups}: too little"
+        return f"{few} to say which is better." + (f" So far, and not enough to go by: {e['so_far']}" if e.get("so_far") else "")
     if e["kind"] == "no_difference_shown":
-        lead = (f"On average, {ahead} came out {n} ahead of {behind} in a line of 100. That is too uncertain to count on: the real average could be anywhere from {_places(lo)} behind to {_places(hi)} ahead."
-                if places(e["size"]) else f"The average was close to level, and uncertain: for {ahead} it could be anywhere from {_places(lo)} behind to {_places(hi)} ahead.")
-        return (f"{_plural(e['experiments'], 'experiment')} compared the two, and no difference is shown. That does not mean they work equally well: we can't tell. {lead}{_ruled_out(ahead, lo, hi)} "
-                f"{TIMES[e['same_time']]}{note}")
-    return (f"In {_plural(e['experiments'], 'experiment')}, {ahead} came out about {n} ahead of {behind} in a line of 100, on average (likely between {places(lo)} and {places(hi)}). LearnerSim has no rule for this, so "
-            f"it is in none of the numbers below. {TIMES[e['same_time']]}{note}")
+        out = f"{n}, no difference shown. That doesn't mean they work equally well. {_still(e, side[e['values'][0]])}"
+    else:
+        up = e["size"] > 0
+        near, far = sorted(places(x) for x in e["interval"])
+        out = (f"{n}: {side[e['values'][0 if up else 1]]} did better than {side[e['values'][1 if up else 0]]}, by about {_places(e['size'])} in a line of 100 on average (likely {near} to {far}). "
+               "It is in none of the numbers below.")
+    if e.get("spread", 0) >= SMALL:
+        out += " Studies differ a lot, so a single course could come out quite differently."
+    return out
 
 
+DO = {"no_difference_shown": "Choose on time, cost or what suits your learners.", "too_little_research": "Treat it as open. If it matters to you, try both and compare.",
+      "difference_shown": "Go by the research, for learners like those studied.", "not_looked_up": "Don't read anything into it."}
 NUMBER = {2: "two", 3: "three", 4: "four", 5: "five"}
-DO = {"no_difference_shown": "Choose on other grounds, such as time, cost or what suits your learners, or try both.", "too_little_research": "Treat it as an open question. If it matters to you, try both with your own learners.",
-      "difference_shown": "Weigh this yourself, beside the numbers below.", "not_looked_up": "Look for research yourself, or ask for a search in an issue on LearnerSim's GitHub page."}
 
 
-def figures(e: dict) -> str:
-    size = "" if "size" not in e else f"{e['size']:+.2f} SD, likely range {e['interval'][0]:+.2f} to {e['interval'][1]:+.2f}; "
+def figures(e: dict, choice: str) -> str:
+    size = "" if "size" not in e else f"{e['size']:+.2f} SD for {CHOICES[choice]['side'][e['values'][0]]}, likely range {e['interval'][0]:+.2f} to {e['interval'][1]:+.2f}" + (f", spread between studies {e['spread']:.2f}" if "spread" in e else "") + "; "
     papers = ", ".join(f"{n} with {LEARNERS[g]}" for g, n in e["learners"].items())
-    return f"{size}{_plural(e['papers'], 'paper')} ({papers}), {_plural(e['experiments'], 'experiment')}; tested on {e['measured']}; searched in {e['searched']}; put together by {e['pooled_by']}."
+    out = f"{size}{_plural(e['papers'], 'paper')} ({papers}), {_plural(e['experiments'], 'experiment')}; {TIMES[e['same_time']]}; tested on {e['measured']}; searched in {e['searched']}; put together by {e['pooled_by']}."
+    out += f" {e['note']}" if e.get("note") else ""
+    out += f" Still open: {e['left_open']}" if e.get("left_open") else ""
+    return out + f" Sources: {', '.join((e.get('sources') or [e['review']]) + e.get('also', []))}."
+
+
+OPTION = {False: "LearnerSim has an option, off by default, that counts an explanation as a short worked example (`EVALUATOR_EXPLAINED_AS_STUDY=1`). What it gives is an assumption, not a finding.",
+          True: "The option that counts an explanation as a short worked example is on. The number LearnerSim gives for it below is an assumption, not a finding."}
 
 
 def _does(arm, values, compared, say):
@@ -391,41 +408,35 @@ def for_pair(plan: dict, choices: dict, research: dict, a: str, b: str, ages) ->
         kind = e["kind"] if e else "not_looked_up"
         say = (lambda v: c["say"].get(_reduce(d["choice"], v), v)) if c else (lambda v: {"yes": "has it", "no": "doesn't"}.get(v, v))
         covers, whom = _whom(e, groups) if e and kind != "not_looked_up" else (None, None)
-        by_assumption = d["choice"] == "feedback_type" and bool(plan.get("explained_as_study")) and "explanation" in d["a"] + d["b"]
+        on = bool(plan.get("explained_as_study"))          # the option exists for ages 8 to 11 in school maths only
+        option = d["choice"] == "feedback_type" and "explanation" in d["a"] + d["b"] and plan["engine"] == "component" and plan["range_uncertainty"]["in_range"] and not plan["out_of_range"]
         items.append({"choice": d["choice"], "title": c["title"] if c else d["choice"].split(":", 1)[1].replace("-", " ").replace("_", " "), "values": {a: d["a"], b: d["b"]},
                       "in_words": {a: _does(a, d["a"], d["pair"] and d["pair"][0], say), b: _does(b, d["b"], d["pair"] and d["pair"][1], say)}, "in_part_of_the_practice": d["part"], "kind": kind,
-                      "heading": KINDS[kind], "says": says(e, d["choice"]), "what_you_can_do": DO[kind], "about_your_learners": covers, "for_whom": whom, "simulated_by_assumption": by_assumption,
-                      "research": e, "figures": figures(e) if e and kind != "not_looked_up" else None})
+                      "heading": KINDS[kind], "says": says(e, d["choice"]), "what_you_can_do": DO[kind], "about_your_learners": covers, "for_whom": whom, "option": OPTION[on] if option else None, "simulated_by_assumption": option and on,
+                      "research": e, "figures": figures(e, d["choice"]) if e and kind != "not_looked_up" else None})
     return {"arm": a, "vs": b, "simulated_difference_covers": covered(plan, a, b), "not_simulated": items}
 
 
-GLOSS = ("*A line of 100:* picture 100 learners in order of their score. A lead of 9 places means that the learner in the middle moves up past 9 others. *SD* (standard deviation) is the same lead on the scale researchers use: "
-         "0.2 is often called small, 0.5 middling and 0.8 large. *Likely range:* where the real average probably lies (a 95% interval). One group of learners can fall outside it.")
+GLOSS = ("*How to read the figures.* A line of 100: picture 100 learners in order of their score; 9 places ahead means that the learner in the middle moves up past 9 others. This is worked out from SD (standard deviation), the "
+         "scale researchers use, and assumes bell-shaped scores. 0.2 SD is often called small, 0.5 middling, 0.8 large. Likely range: where the real average probably lies (a 95% interval).")
+TITLE = "What LearnerSim can't tell you here, and what the research says"
 
 
 def render(blocks: list) -> list:
     """Lines of markdown for the top of the report. Nothing when there is nothing to say."""
     if not blocks:
         return []
-    L = ["## What LearnerSim can't tell you about these designs, and what research says", ""]
+    L = [f"## {TITLE}", ""]
     for b in blocks:
-        a, ref, covers = b["arm"], b["vs"], b["simulated_difference_covers"]
+        a, ref, covers, n = b["arm"], b["vs"], b["simulated_difference_covers"], len(b["not_simulated"])
         L += [f"### {a} against {ref}", ""]
-        n = len(b["not_simulated"])
-        what = f"{'one thing' if n == 1 else f'{NUMBER.get(n, n)} things'} that LearnerSim has no rule for"
         if covers:
-            L += [f"These designs differ in {what}. The simulated differences further down cover only the rest: {'; '.join(covers)}.", ""]
+            L += [f"LearnerSim has no rule for {'one thing' if n == 1 else f'{NUMBER.get(n, n)} things'} in which these designs differ. The simulated differences further down cover only the rest: {'; '.join(covers)}.", ""]
         else:
-            L += [f"These designs differ only in {'something' if n == 1 else 'things'} that LearnerSim has no rule for. It runs them as the same design, so there is no simulated difference to read.", ""]
+            L += [f"LearnerSim has no rule for {'the one thing' if n == 1 else 'any of the things'} in which these designs differ. It runs them as the same design, so there is no simulated difference to read.", ""]
         for i in [x for x in b["not_simulated"] if x["kind"] != "not_looked_up"]:
-            L += [f"**{i['heading']}: {i['title']}.** {i['in_words'][a]}; {i['in_words'][ref]}.", "", i["says"], "", i["for_whom"]]
-            if i["in_part_of_the_practice"]:
-                L[-1] += " Your designs differ in this in part of the practice only."
-            if i["research"].get("left_open"):
-                L[-1] += f" Still open: {i['research']['left_open']}"
-            if i["simulated_by_assumption"]:
-                L[-1] += " **An option is switched on that gives LearnerSim a number for this anyway. That number is an assumption, not what the research says.**"
-            L += ["", f"*What you can do:* {i['what_you_can_do']}", "", f"*Figures:* {i['figures']} Sources: {', '.join(i['research'].get('sources') or [i['research']['review']])}.", ""]
+            L += [f"**{i['heading']}: {i['title']}.** {i['in_words'][a]}; {i['in_words'][ref]}.", "", " ".join(x for x in (i["says"], i["for_whom"], i["option"]) if x), "",
+                  f"*What you can do:* {i['what_you_can_do']}", "", f"*Figures:* {i['figures']}", ""]
         rest = [x for x in b["not_simulated"] if x["kind"] == "not_looked_up"]
         if rest:
             L += [f"**{KINDS['not_looked_up']}:** {'; '.join(x['title'] for x in rest)}. {rest[0]['says']} {rest[0]['what_you_can_do']}", ""]

@@ -61,9 +61,20 @@ arms:
         mastery: {criterion: 0.8, window: 4, max_attempts: 10}
         time_budget_min: 10
         social: {leaderboard: true, peer_discussion: false}
+        difficulty_order: easy_first       # mixed (default) | easy_first | hard_first
+        gap_minutes: 10                    # minutes left between tries on the same day; default 0
+        sequencing_control: learner        # who chooses the practice, for this phase only; default: the population's
   - name: pattern_arm
     catalogue: "Game-Based Mastery Learning (e.g., Duolingo Pattern)"   # a catalogue pattern by name
 ```
+
+The last three change no run: the simulator has no rule for them, and each is logged as a hole. They let a design say what it does, so that the report can say what the research knows about it.
+
+### What the simulator has no rule for
+
+Where two arms differ in something the simulator can't feel, the report opens with what research says about it: the research can't tell them apart, there is too little of it, it shows a difference that the simulator has no
+rule for, or nobody here has looked. The arms are compared by the values of the fields above, never by their names or any other free text. The entries are in `levers.yaml`, `research`; the rules they must pass are in
+`dont_know.py`. The same content is in `out/<design>.json`, `not_simulated`.
 
 ### Packs and patterns (the base unit is one pack)
 
