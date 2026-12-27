@@ -156,3 +156,13 @@ mental load and the likeness of skills fully off for some designs, and don't try
 A direction is named from the default (base) world, when the difference is beyond two seed standard errors. Where another counted world doesn't share it, the report prints "higher, unsure" or "lower, unsure", and
 a line below the table says what the answer depends on: the other design comes out ahead if ..., neither is shown to be ahead if .... Each world's plain words are `plain` in `levers.yaml` `worlds` (`unsure.py`).
 An answer without that word is one that every world this design was run in agrees on. It isn't a proof: the worlds are few, and chosen by hand.
+
+**A least size for the three test scores** (`immediate`, `delayed_7`, `delayed_30`; `LEAST` in `unsure.py`). A world agrees only when it puts the named side ahead by at least half a percentage point, the base world included. That is a
+fifth of one question on a test of 40, too little to choose a design for. Without it an answer could be clear because a difference near nothing happened to fall on the right side in every world. The other outputs have no
+least size, because half a point doesn't mean the same on them; there the sign alone decides.
+
+**How often a clear answer comes again.** We made the report ten times, three fresh seeds each, for each of 48 pairs of designs in school maths at ages 8 to 11, read on the check after 30 days. When one report called a
+design clearly better, another called the same one clearly better 96% of the time, against 90% without the least size, and none called the other one better. The price was one clear answer in five (221 left of 280), nearly all on
+worked examples. The 95% interval is 91% to 99% if the pairs are taken as separate, and 86% to 98% if pairs with a design in common are kept together; the report prints the wider one. By kind it is uneven: every clear answer on when to
+practise, and on recall against rereading, came again, but on worked examples 82% did, and on hints and feedback 84%, which was 91% without the least size. It says how steady the report is on the designs we tried, not
+whether it is right about learners.

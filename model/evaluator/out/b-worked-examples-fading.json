@@ -297,7 +297,7 @@
       -0.009312500000000048,
       0.023770833333333314
      ],
-     "share_worlds_agreeing": 0.7857142857142857,
+     "share_worlds_agreeing": 0.7142857142857143,
      "share_worlds_positive": 0.7857142857142857,
      "per_world": {
       "base": 0.02041666666666664,
@@ -325,6 +325,10 @@
      "unsure": {
       "depends_on": [
        {
+        "world": "space_v7f",
+        "says": "too small"
+       },
+       {
         "world": "kc_half_short",
         "says": "no answer"
        },
@@ -337,7 +341,7 @@
         "says": "no answer"
        }
       ],
-      "says": "Neither is shown to be ahead if learners forget twice as fast; or if mental load plays no part; or if knowing a skill well doesn't make its answers more reliable."
+      "says": "Neither is shown to be ahead if learners forget twice as fast; or if mental load plays no part; or if knowing a skill well doesn't make its answers more reliable. The difference is under half a percentage point if spreading practice over days helps by a different rule."
      }
     }
    },
@@ -435,7 +439,7 @@
       -0.008187500000000023,
       0.023187499999999982
      ],
-     "share_worlds_agreeing": 0.9285714285714286,
+     "share_worlds_agreeing": 0.7142857142857143,
      "share_worlds_positive": 0.9285714285714286,
      "per_world": {
       "base": 0.019999999999999952,
@@ -463,11 +467,23 @@
      "unsure": {
       "depends_on": [
        {
+        "world": "space_v7f",
+        "says": "too small"
+       },
+       {
+        "world": "kc_half_short",
+        "says": "too small"
+       },
+       {
+        "world": "no_load",
+        "says": "too small"
+       },
+       {
         "world": "no_known",
         "says": "no answer"
        }
       ],
-      "says": "Neither is shown to be ahead if knowing a skill well doesn't make its answers more reliable."
+      "says": "Neither is shown to be ahead if knowing a skill well doesn't make its answers more reliable. The difference is under half a percentage point if spreading practice over days helps by a different rule; or if learners forget twice as fast; or if mental load plays no part."
      }
     }
    },
@@ -565,7 +581,7 @@
       -0.003395833333333311,
       0.02025
      ],
-     "share_worlds_agreeing": 0.9285714285714286,
+     "share_worlds_agreeing": 0.7142857142857143,
      "share_worlds_positive": 0.9285714285714286,
      "per_world": {
       "base": 0.01697916666666664,
@@ -593,11 +609,23 @@
      "unsure": {
       "depends_on": [
        {
+        "world": "space_v7f",
+        "says": "too small"
+       },
+       {
+        "world": "kc_half_short",
+        "says": "too small"
+       },
+       {
+        "world": "no_load",
+        "says": "too small"
+       },
+       {
         "world": "no_known",
         "says": "no answer"
        }
       ],
-      "says": "Neither is shown to be ahead if knowing a skill well doesn't make its answers more reliable."
+      "says": "Neither is shown to be ahead if knowing a skill well doesn't make its answers more reliable. The difference is under half a percentage point if spreading practice over days helps by a different rule; or if learners forget twice as fast; or if mental load plays no part."
      }
     }
    },

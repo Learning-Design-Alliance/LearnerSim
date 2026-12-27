@@ -71,25 +71,27 @@ Base world mean (seed SD) and range across counted worlds. Level: evidence level
 
 ## Comparisons with the reference arm
 
-Difference arm minus reference (paired, same learners). Direction is called only when the base difference exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign. "Unsure" beside a direction: the base world names it, and at least one other counted world doesn't share it. Level: rows the difference rests on (the levers that differ, plus the output's own rows).
+Difference arm minus reference (paired, same learners). Direction is called only when the base difference exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign and, on the three test scores, is at least half a percentage point (0.005). "Unsure" beside a direction: the base world names it, and at least one counted world doesn't share it by that rule. Level: rows the difference rests on (the levers that differ, plus the output's own rows).
 
 | output | arm vs ref | base diff | direction | range | worlds agreeing | level |
 |---|---|---:|---|---|---:|:-:|
-| immediate | worked_then_faded vs problem_solving | +0.020 | higher, unsure (see below) | -0.009 to +0.024 | 79% | 1 |
-| delayed_7 | worked_then_faded vs problem_solving | +0.020 | higher, unsure (see below) | -0.008 to +0.023 | 93% | 1 |
-| delayed_30 | worked_then_faded vs problem_solving | +0.017 | higher, unsure (see below) | -0.003 to +0.020 | 93% | 1 |
+| immediate | worked_then_faded vs problem_solving | +0.020 | higher, unsure (see below) | -0.009 to +0.024 | 71% | 1 |
+| delayed_7 | worked_then_faded vs problem_solving | +0.020 | higher, unsure (see below) | -0.008 to +0.023 | 71% | 1 |
+| delayed_30 | worked_then_faded vs problem_solving | +0.017 | higher, unsure (see below) | -0.003 to +0.020 | 71% | 1 |
 | practice_accuracy | worked_then_faded vs problem_solving | +0.037 | higher | +0.009 to +0.043 | 100% | 1 |
 | time_on_task_min | worked_then_faded vs problem_solving | -0.1 | unclear (within 2 seed SE) | -0.2 to +0.0 | 93% | 1 |
 | completion | worked_then_faded vs problem_solving | +0.022 | higher | +0.008 to +0.025 | 100% | 1 |
 | disengaged_share | worked_then_faded vs problem_solving | -0.004 | unclear (within 2 seed SE) | -0.009 to +0.002 | 86% | 1 |
 | misconception_errors | worked_then_faded vs problem_solving | -0.017 | lower | -0.022 to -0.004 | 100% | 2 |
 
-**What the unsure answers depend on.** Each holds in the simulator's default version and not in every other plausible one:
+**What the unsure answers depend on.** The simulator's default version names each direction, and not every version that we ran bears it out:
 
-- worked_then_faded vs problem_solving (immediate): higher by default. Neither is shown to be ahead if learners forget twice as fast; or if mental load plays no part; or if knowing a skill well doesn't make its answers more reliable.
-- worked_then_faded vs problem_solving (delayed_7, delayed_30): higher by default. Neither is shown to be ahead if knowing a skill well doesn't make its answers more reliable.
+- worked_then_faded vs problem_solving (immediate): higher by default. Neither is shown to be ahead if learners forget twice as fast; or if mental load plays no part; or if knowing a skill well doesn't make its answers more reliable. The difference is under half a percentage point if spreading practice over days helps by a different rule.
+- worked_then_faded vs problem_solving (delayed_7, delayed_30): higher by default. Neither is shown to be ahead if knowing a skill well doesn't make its answers more reliable. The difference is under half a percentage point if spreading practice over days helps by a different rule; or if learners forget twice as fast; or if mental load plays no part.
 
 **How to read a range.** We ran the comparison in several versions of the simulator, because nobody knows every setting for sure. The range runs from the smallest difference to the largest that any of them gave. It is not a confidence interval, and it is **likely to be too narrow**: there are few versions, chosen by hand, and settings we didn't try could give a smaller or a larger difference. For example, we don't try mental load at half or at twice its usual weight, skills that are less alike, or rereading that teaches more. When we did, on many designs like these, most ranges came out wider. So use a range as a rough guide to how big a difference is, not as its limits.
+
+**When a test score isn't marked unsure.** Every version that we ran then puts the same design ahead by at least half a percentage point. That is a fifth of one question on a test of 40; a smaller difference is no reason to choose a design. The other numbers have no such least size: there every version only has to point the same way. **Would the same answer come again?** We made this report ten times, with other random draws, for each of 48 pairs of designs in school maths at ages 8 to 11, scored 30 days later. When one report gave a clear answer, another gave the same one 96% of the time (95% interval 86% to 98%), and none gave a clear answer the other way. On worked examples it was 82%, from few clear answers. This tells you how steady the report is, not whether it is right about real learners.
 
 ### By prior attainment third (general maths level at the start)
 

@@ -340,7 +340,7 @@
       -0.002562500000000023,
       0.00693749999999993
      ],
-     "share_worlds_agreeing": 0.5,
+     "share_worlds_agreeing": 0.0,
      "share_worlds_positive": 0.4444444444444444,
      "per_world": {
       "base": -0.0025416666666666643,
@@ -473,7 +473,7 @@
       -0.004083333333333328,
       0.0061875000000001235
      ],
-     "share_worlds_agreeing": 0.5555555555555556,
+     "share_worlds_agreeing": 0.0,
      "share_worlds_positive": 0.3888888888888889,
      "per_world": {
       "base": -0.0033541666666666394,
@@ -505,12 +505,36 @@
      "unsure": {
       "depends_on": [
        {
+        "world": "base",
+        "says": "too small"
+       },
+       {
         "world": "space_off",
         "says": "other way"
        },
        {
+        "world": "space_v7f",
+        "says": "too small"
+       },
+       {
+        "world": "kc_half_short",
+        "says": "too small"
+       },
+       {
+        "world": "kc_half_long",
+        "says": "too small"
+       },
+       {
         "world": "sp_g2_low",
         "says": "no answer"
+       },
+       {
+        "world": "sp_g2_high",
+        "says": "too small"
+       },
+       {
+        "world": "no_retrieval_bonus",
+        "says": "too small"
        },
        {
         "world": "no_item_memory",
@@ -533,11 +557,27 @@
         "says": "no answer"
        },
        {
+        "world": "no_goals",
+        "says": "too small"
+       },
+       {
+        "world": "no_self_concept_comparison",
+        "says": "too small"
+       },
+       {
         "world": "no_board_norm",
         "says": "no answer"
+       },
+       {
+        "world": "above_mild",
+        "says": "too small"
+       },
+       {
+        "world": "above_severe",
+        "says": "too small"
        }
       ],
-      "says": "8 of the 17 other versions don't share it, so don't rely on it."
+      "says": "Even by default the difference is under half a percentage point, too small to choose a design for."
      }
     }
    },
@@ -643,7 +683,7 @@
       -0.004062499999999951,
       0.005104166666666595
      ],
-     "share_worlds_agreeing": 0.5,
+     "share_worlds_agreeing": 0.0,
      "share_worlds_positive": 0.4444444444444444,
      "per_world": {
       "base": -0.0029583333333333406,
