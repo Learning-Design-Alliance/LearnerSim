@@ -978,9 +978,9 @@ IL_D2, D2_G, D2_B = 1, 0.1, 0.5  # IL_D2: release base (D0063); 0 = off
 # it. The value and the form are judgement: no source found gives either. Draws no random number (half_known_share).
 HALF_KNOWN = 0.0
 # KIND_KNOWN, a rival (off): a learner sees which kind of question it is, named or not, but half-knows which method goes with
-# that kind, and learns that link only by fetching the method afresh (Rohrer, Dedrick & Burgess 2014, p. 1328, propose it;
-# Taylor & Rohrer 2010, p. 845). In a run of one kind the method is still in view from the last question, so nothing is
-# fetched and the link does not grow; a switch forces a fetch. Each learner has a link in [0, 1] per component, from 0.
+# that kind. Rohrer, Dedrick & Burgess (2014, p. 1328) propose that mixing strengthens this link, since in a block pupils can
+# ignore the kind. That it grows only by fetching the method afresh is LearnerSim's addition: in a run of one kind the method
+# is still in view, so nothing is fetched; a switch forces a fetch. Each learner has a link in [0, 1] per component, from 0.
 # When the method must be fetched, the chance of a right answer is multiplied by 1 - KIND_KNOWN (1 - link): 0 = off, 1 = no
 # right answer without the link. A fetch whose answer is shown, or right, closes KIND_G of what is left; so does a lesson.
 # It does not depend on how alike the skills are. Draws no random number. KIND_KNOWN has no source. KIND_G .22 is the middle
