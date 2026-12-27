@@ -291,6 +291,7 @@ levers:
 #   kind         no_difference_shown: the interval holds zero. difference_shown: it doesn't. Both need at least 4 experiments from at least 3 research groups. too_little_research: fewer than that, no size
 #   size, interval   standard deviations of the test, as in the source; the report rounds them once. The interval is the 95% interval of the average
 #   learners     how many of the papers had each kind of learner (a paper can have both)
+#   papers, groups, learners   not_given, all three, where a published review of at least 20 experiments doesn't print them. Never a guess, never left out
 #   same_time    same | in_part | different | not_stated: time on task on the two sides
 #   sources      one for each paper; or review: one published review
 #   spread       how much results differ between studies, in standard deviations, where the source gives it
@@ -626,6 +627,197 @@ research:
       so_far: "if anything, mixing two subjects came out ahead, clearly in only one experiment, where half of the other group's words had waited two days longer. Where learners must find a rule in words, such as how a spelling is pronounced, a review has one kind at a time ahead; a word list doesn't ask for that."
       sources: [10.1016/j.jarmac.2014.03.003]
       also: [10.1037/bul0000209]
+  # Chen et al. 2018: Table 5, p. 828, knowledge, learners assigned by chance (25 of the 73 studies): the size and its interval. It leads because it is the review that gives the size for learners assigned by chance. p. 818 for all 73, Table 5 for those
+  # not assigned by chance (+.54, +.38 to +.70), Table 1 (p. 808) for the test, p. 820 for levels of education and standardized tests. It doesn't print how many papers, groups or learners the 25 have, or the learners' ages; its list of studies
+  # is in a supplement that could not be opened.
+  # Tenenbaum et al. 2020, accepted manuscript: Table 3 (p. 49) for the size against children working alone (68 comparisons), being asked to agree and the time of the test; p. 20 for missing small studies (none shown) and for what is left without any
+  # one study (at the least +.37, +.25 to +.50). Put together again from the rows of its Table 2 with children alone, the same task and a test taken afterwards: +.42 (+.23 to +.62), 26 papers.
+  peer_discussion:
+    - values: ["yes", "no"]
+      kind: difference_shown
+      about: skills
+      size: 0.27
+      interval: [0.10, 0.44]
+      without_one_paper: not_given
+      papers: not_given
+      experiments: 25
+      groups: not_given
+      learners: not_given
+      same_time: not_stated
+      measured: "what was taught, each learner alone, at once afterwards or in the course's final exam"
+      searched: 2016
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      finding: "Everybody was at a computer, together or alone. Another review, of children and teenagers of 4 to 18, has a larger lead, +0.45 SD, but doesn't say if they were assigned by chance. Told to agree on an answer, they were further ahead (+0.61) than when not told (+0.17)."
+      note: "These are the studies that assigned learners by chance; all 73 together have +0.42 SD (+0.32 to +0.53), and the review found no difference between levels of education. Where a study had several tests, the review averaged them. The other review: +0.45 (+0.32 to +0.58), 68 comparisons with children working alone, some tested while still together, many on puzzles. Tested at once afterwards it has +0.10 (-0.26 to +0.46), and half an hour or more later +0.41 (+0.25 to +0.58); both also count some comparisons with an adult as the partner."
+      left_open: "whether the lead lasts, since the review of learners at computers gives nothing apart for later tests; how much of it is extra time; and whether children of 8 to 11 were in it at all."
+      review: 10.3102/0034654318791584
+      also: [10.1037/edu0000436]
+  # Guo et al. 2020: Table 3 (p. 14) for the sizes by level of schooling, which lead over the size for all ages (p. 10: +.39, +.26 to +.51, 36 papers), and its spread (tau squared .06); Table 1 (pp. 7-8) for the learners; Table 2 (p. 11) for the 39
+  # studies; p. 10 for missing small studies. Pupils: elementary school, grades 1 to 6, 11 studies from 10 papers. Without one paper, worked out from Table 2 with the review's spread, which gives its own sizes back (+.28, +.05 to +.50; +.51, +.34 to
+  # +.68): Holmes 1987 left out for pupils, McCrudden et al. 2009 for adults. Groups: at least 9 and 15 that share no author.
+  # Lei et al. 2025, +.232 (+.166 to +.298), 63 studies of science texts, 7,621 students: from its abstract; it could not be opened. It is later and larger, so it may change these entries.
+  "principle:dual-coding":
+    - values: ["yes", "no"]
+      outcome: "understanding a text just read"
+      kind: difference_shown
+      about: skills
+      size: 0.27
+      interval: [0.05, 0.50]
+      spread: 0.24
+      without_one_paper: [-0.06, 0.42]
+      rests_on_one_paper: true
+      papers: 10
+      experiments: 11
+      groups: 9
+      learners: {school_pupils: 10}
+      same_time: not_stated
+      measured: understanding a text just read
+      searched: 2018
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      finding: "This is grades 1 to 6; in secondary school no difference is shown (+0.23 SD, -0.03 to +0.49). Allowing for missing small studies, the lead for all ages falls from +0.39 to +0.28. It says nothing about pictures in the practice of a skill. Not all learners were assigned by chance."
+      note: "The review doesn't say how many learners were assigned by chance. Another review, of science texts and known here from its abstract only, has +0.23 SD. The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
+      left_open: "whether the lead lasts: the review doesn't say when learners were tested."
+      review: 10.1177/2332858420901696
+      also: [10.1007/s10648-025-10053-z]
+    - values: ["yes", "no"]
+      outcome: "understanding a text just read"
+      kind: difference_shown
+      about: skills
+      size: 0.52
+      interval: [0.34, 0.69]
+      spread: 0.24
+      without_one_paper: [0.29, 0.65]
+      rests_on_one_paper: false
+      papers: 20
+      experiments: 21
+      groups: 15
+      learners: {adults: 20}
+      same_time: not_stated
+      measured: understanding a text just read
+      searched: 2018
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      finding: "Allowing for missing small studies, the lead for all ages falls from +0.39 to +0.28 SD; the review doesn't give that for adults alone. It says nothing about pictures in the practice of a skill. Not all learners were assigned by chance."
+      note: "The review doesn't say how many learners were assigned by chance. Another review, of science texts and known here from its abstract only, has +0.23 SD. The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
+      left_open: "whether the lead lasts: the review doesn't say when learners were tested."
+      review: 10.1177/2332858420901696
+      also: [10.1007/s10648-025-10053-z]
+  # Ginns 2006, accepted manuscript: Table 2 (p. 32) for the size of spatial contiguity (37 results) and for simple material; p. 11 for assignment by chance and the end of the search; pp. 13-14 for how one result was picked for each study; Table 1
+  # (pp. 28-31) for the counts. Learners: pupils of technical colleges (mostly 16 to 18) are counted as school pupils, as the review does. Groups: 7 that share no author. Put together again with every result counted alike: +.85 (+.68 to +1.03), and at
+  # the least +.82 (+.63 to +1.00) without one paper; each of the 7 groups counted once: +.72 (+.38 to +1.05). The review prints no error for
+  # each study, so the range in its own weights isn't known; its size for everything (+.85) lies above both of its parts (+.72 and +.78), which one set of weights can't give.
+  # Schroeder & Cenkci 2018, +.63, 58 comparisons: from its abstract; it could not be opened. Cammeraat et al. 2020, Experiment 2, Table 5: 140 adults in three groups, new problems, together against apart +.15 (-.26 to +.55).
+  presentation:
+    - &together
+      values: [integrated, split]
+      kind: difference_shown
+      about: skills
+      size: 0.72
+      interval: [0.61, 0.82]
+      without_one_paper: not_given
+      papers: 24
+      experiments: 37
+      groups: 7
+      learners: {school_pupils: 15, adults: 10}
+      same_time: not_stated
+      measured: new problems, or problems like those studied
+      searched: 2004
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      finding: "The real lead is probably smaller: two groups who developed this idea ran 28 of the 37 experiments, and where one had several results, the review mostly took a clear one. For simple material no lead is shown."
+      note: "Learners were assigned by chance. The printed range looks too narrow: with each of the seven research groups counted once, it is +0.38 to +1.05. Simple material: +0.28 SD (-0.03 to +0.58), 7 results; complex material: +0.78 (+0.69 to +0.87). Both figures also count words and pictures shown at the same time or one after the other. A later review of 58 comparisons, known here from its abstract only, has +0.63. A repeat in 2020 of an earlier experiment, with adults, showed no clear lead."
+      left_open: "how large the lead is where nobody picked the result, whether it lasts, and what it is for children under 12, who were in two of the papers. All learners were new to the subject; those who know it already may not need the help."
+      review: 10.1016/j.learninstruc.2006.10.001
+      also: [10.1007/s10648-018-9435-9, 10.1016/j.chb.2019.106203]
+  "principle:split-attention":
+    - <<: *together
+      values: ["yes", "no"]
+  # Kulik, Kulik & Bangert-Drowns 1990, Table 2 (p. 278) for the size, the error and the count by kind of test, and for assignment by chance (+.52 with it, 28 studies, and +.52 without it, 75); Table 1 (pp. 272-276) for the counts and for what is left
+  # without one paper; it gives the printed averages back. The intervals are worked out from the errors (t). p. 281 for time, p. 277 for later tests (its text says about 8 weeks; its Table 1 has 4 to 48), p. 285 for dropping out. The review doesn't say when its search ended; its newest studies are from 1985 and 1986.
+  # Slavin 1987: Table 1 (p. 188) for the seven comparisons with a standardized test and the same time on both sides, 0, 0, +.02, +.04, +.09, +.12 and +.25, each counted alike here; p. 192 for the middle result on tests made for the study; p. 202 for
+  # later tests. The four assigned by chance: +.04 (-.06 to +.13). The five school studies in Kulik et al. give +.08 (+.01 to +.15).
+  # Kulik et al. (pp. 288-289) dispute Gutkin 1985 and Chance 1980.
+  # Fleming et al. 2018, pp. 180-183: 914 students in four groups, 24 units, 90% right needed to move on. Exam (F(3, 572) = 21.38): level and support messages 66.9, level only 59.2, messages only 55.3, ordinary classes 58.4.
+  # Pupils and the course's own test: Slavin 1987, Table 2 (pp. 194-195), the eight studies with a test at the end: +.64, +.18, +.24, +.20, +.27, +.39, +.90, and one printed only as "not clear, favoring the other side", whose -.19 is from Kulik et al.
+  # (p. 277). Each counted alike here; without Anderson et al. 1976 +.28 (-.02 to +.58). Kulik et al. have +.63 (+.42 to +.83) for 12 school studies, not all with the same time.
+  # Adults and the course's own exam: the 76 college studies of Kulik et al., Table 1, each counted alike, as the review does. It prints the size for pupils and students together only: +.57 (error .03), 88 studies.
+  pack_gate:
+    - values: ["yes", "no"]
+      outcome: "a test made for what was taught"
+      kind: difference_shown
+      about: skills
+      size: 0.33
+      interval: [0.06, 0.60]
+      without_one_paper: [-0.02, 0.58]
+      rests_on_one_paper: true
+      papers: 8
+      experiments: 8
+      groups: 8
+      learners: {school_pupils: 8}
+      same_time: same
+      measured: tests made for the study
+      searched: 2026
+      pooled_by: one AI reader from a published review's table, each study counted alike, and no person has checked it
+      finding: "The middle study has +0.26 SD. In the middle one of six later tests, 4 to 12 weeks on, nothing was left."
+      note: "In five of the eight studies, pupils, classes or teachers were assigned by chance. Another review has a larger lead in 12 school studies, +0.63 SD, but not all of them gave both sides the same time."
+      left_open: "whether the other side was taught the same things: where both sides aimed at the same test, the lead may be smaller. The studies are from 1970 to 1986, and a search in 2026 found no later one that fits."
+      review: 10.3102/00346543057002175
+      also: [10.3102/00346543060002265]
+    - values: ["yes", "no"]
+      outcome: "a test made for what was taught"
+      kind: difference_shown
+      about: skills
+      size: 0.56
+      interval: [0.49, 0.64]
+      without_one_paper: [0.48, 0.62]
+      rests_on_one_paper: false
+      papers: 75
+      experiments: 76
+      groups: 50
+      learners: {adults: 75}
+      same_time: in_part
+      measured: the course's own exam
+      searched: 1990
+      pooled_by: one AI reader from a published review's table, each study counted alike, and no person has checked it
+      finding: "Slightly more students dropped out of college courses with this rule."
+      note: "The review itself prints one size for college and school together: +0.57 SD (+0.51 to +0.63), 88 studies, 76 of them in college. Eleven studies, two of them in schools, tested again 4 to 48 weeks later: +0.71. In a trial of 2018 with 914 college students, those who had to get 90% right before moving on and got a supporting message each week were well ahead of those with the messages alone; without the messages, they had no clear lead over ordinary classes."
+      left_open: "how much is extra time: in the middle one of eight studies that measured it, the side that waited took 4% more. Nearly all of these studies are from 1969 to 1986."
+      review: 10.3102/00346543060002265
+      also: [10.24059/olj.v22i3.1317]
+    - values: ["yes", "no"]
+      outcome: "a standardized test of the whole subject"
+      kind: no_difference_shown
+      about: skills
+      size: 0.07
+      interval: [-0.01, 0.16]
+      papers: 7
+      experiments: 7
+      groups: 6
+      learners: {school_pupils: 7}
+      same_time: same
+      measured: standardized tests of maths or reading
+      searched: 2026
+      pooled_by: two AI readers from a published review's table, each study counted alike, and no person has checked it
+      note: "The four studies that assigned classes, schools or pupils by chance: +0.04 SD (-0.06 to +0.13). The authors of the other review say that two of the seven don't compare this kind of teaching with ordinary teaching; without them it is +0.08 (-0.05 to +0.21)."
+      left_open: "whether it would show after more than a year, since such a test asks much that the classes weren't taught. The studies are from 1970 to 1985, and a search in 2026 found no later one that fits."
+      review: 10.3102/00346543057002175
+    - values: ["yes", "no"]
+      outcome: "a standardized test of the whole subject"
+      kind: difference_shown
+      about: skills
+      size: 0.33
+      interval: [0.08, 0.59]
+      without_one_paper: [0.02, 0.53]
+      rests_on_one_paper: false
+      papers: 9
+      experiments: 9
+      groups: 9
+      learners: {adults: 9}
+      same_time: not_stated
+      measured: standardized tests in college courses
+      searched: 1990
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      note: "All nine are college courses in which students worked at their own pace and had to pass a test on each unit."
+      left_open: "whether it holds today: the studies are from 1971 to 1976. The results run from -0.22 to +0.82 SD."
+      review: 10.3102/00346543060002265
   difficulty_order:
     - values: [easy_first, mixed]
       kind: too_little_research

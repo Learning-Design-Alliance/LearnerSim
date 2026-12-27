@@ -18,6 +18,9 @@ calls it, so nothing runs on a bad entry):
                         came nearest, and `also` holds the papers it speaks of
   not_looked_up         nothing but the pair
                         A review of at least MANY papers that prints no result for each paper may say `without_one_paper: not_given` instead. Not knowing costs it the firm advice: the report says so, and only leans
+A COUNT THE REVIEW DOESN'T PRINT is written `not_given`, never guessed and never left out. Only for a published review of at least MANY experiments whose papers can't be counted: then papers, groups and learners are all not_given, the number
+of experiments stands as the review prints it, and the report says what the review doesn't say. LEAST can't be checked for groups there; MANY experiments stand in for it.
+
 LEAST (four experiments, three groups that share no author) asks for an amount of research, not for good research: what is weak goes in `left_open`.
 
 TWO OUTCOMES. `outcome` names what was tested ("carrying out procedures"), so that one pair can have an entry for each where they come out differently. Either every entry for a pair and its learners names one, or none does.
@@ -145,10 +148,13 @@ def _problem(choice, e):
         return f"unknown fields {sorted(unknown)}"
     if kind == "too_little_research" and all(_count(e.get(k), 0) and e[k] == 0 for k in LEAST_AND_PAPERS):
         return _none_found(e)
-    for k in LEAST_AND_PAPERS:
+    unprinted = e.get("papers") == "not_given"
+    if unprinted and not (e.get("groups") == e.get("learners") == "not_given" and e.get("review") and _count(e.get("experiments"), MANY) and "results" not in e and kind != "too_little_research"):
+        return f"papers: not_given is only for a published review of at least {MANY} experiments, and then groups and learners are not_given too"
+    for k in ("experiments",) if unprinted else LEAST_AND_PAPERS:
         if not _count(e.get(k)):
-            return f"{k} must be a count of 1 or more"
-    if e["experiments"] < e["papers"] or e["groups"] > e["papers"]:
+            return f"{k} must be a count of 1 or more" + ("" if k == "experiments" else ", or all three of papers, groups and learners not_given where a review doesn't print them")
+    if not unprinted and (e["experiments"] < e["papers"] or e["groups"] > e["papers"]):
         return "there can't be fewer experiments than papers, or more groups than papers"
     if e.get("about") not in ABOUT:
         return f"about must be one of {list(ABOUT)}"
@@ -161,12 +167,12 @@ def _problem(choice, e):
     if "results" in e and not (_count(e["results"], e["papers"]) and e.get("review")):
         return "results is for a review, and there can't be fewer of them than papers"
     who, counted = e.get("learners"), e.get("results", e["papers"])
-    if who == "not_given":
+    if who == "not_given" and not unprinted:
         if "results" not in e:
             return "learners: not_given is only for a published review with results"
-    elif not (isinstance(who, dict) and who and set(who) <= set(LEARNERS) and all(_count(n) and n <= counted for n in who.values()) and sum(who.values()) >= counted):
+    elif not unprinted and not (isinstance(who, dict) and who and set(who) <= set(LEARNERS) and all(_count(n) and n <= counted for n in who.values()) and sum(who.values()) >= counted):
         return f"learners must count the {'results' if 'results' in e else 'papers'} with each of {list(LEARNERS)}, and every one must be in it"
-    elif "results" in e and sum(who.values()) != counted:
+    elif not unprinted and "results" in e and sum(who.values()) != counted:
         return "learners add up to more than the results"
     if bool(e.get("sources")) == bool(e.get("review")):
         return "give either sources (one for each paper) or review (one published review)"
@@ -185,7 +191,7 @@ def _problem(choice, e):
             return f"{k} says {m.group(0)!r}: no entry may say that two choices are equal, or use a long dash"
     if not e.get("pooled_by") or not e.get("measured"):
         return "pooled_by and measured are required"
-    enough = all(e[k] >= n for k, n in LEAST.items())
+    enough = unprinted or all(e[k] >= n for k, n in LEAST.items())
     if kind == "too_little_research":
         if enough:
             return f"{e['experiments']} experiments from {e['groups']} groups are not too few (the least is {LEAST})"
@@ -207,7 +213,7 @@ def _problem(choice, e):
     if kind == "difference_shown":
         out = e.get("without_one_paper")
         if out == "not_given":
-            if not (e.get("review") and e["papers"] >= MANY and "rests_on_one_paper" not in e):
+            if not (e.get("review") and (unprinted or e["papers"] >= MANY) and "rests_on_one_paper" not in e):
                 return f"without_one_paper: not_given is only for a published review of at least {MANY} papers, and then rests_on_one_paper stays away"
             return None if e.get("left_open") else "left_open is required: what the numbers leave open"
         if not (isinstance(out, list) and len(out) == 2 and all(map(_number, out)) and out[0] < out[1]):
@@ -221,13 +227,13 @@ def _problem(choice, e):
 
 # ------------------------------------------------------------------------------------------------ the choices, in everyday words
 
-def _choice(title, say, side=None, runs_as=None, gap=None):
-    """gap: value -> what LearnerSim has no rule for there, where it runs the value as something that means something else. say: what a design does. side: a short name for each side, for a choice that has entries. runs_as: by engine, value -> what LearnerSim runs in its place."""
-    return {"title": title, "say": say, "side": side or say, "runs_as": runs_as or {}, "gap": gap or {}}
+def _choice(title, say, side=None, runs_as=None, gap=None, applies=None):
+    """applies: for a choice whose research is about one version of it only, and the design's own version can't be read: a sentence that opens the finding. The advice then leans at most. gap: value -> what LearnerSim has no rule for there, where it runs the value as something that means something else. say: what a design does. side: a short name for each side, for a choice that has entries. runs_as: by engine, value -> what LearnerSim runs in its place."""
+    return {"title": title, "say": say, "side": side or say, "runs_as": runs_as or {}, "gap": gap or {}, "applies": applies}
 
 
-def _onoff(title, on, off, engines=("component", "facts"), side=None):
-    return _choice(title, {"yes": on, "no": off}, side, {eng: {"yes": "no"} for eng in engines})
+def _onoff(title, on, off, engines=("component", "facts"), side=None, applies=None):
+    return _choice(title, {"yes": on, "no": off}, side, {eng: {"yes": "no"} for eng in engines}, applies=applies)
 
 
 BOTH = ("component", "facts")
@@ -256,12 +262,17 @@ CHOICES = {
                            {"minutes": "a short break", "none": "no break"}, {eng: {"minutes": "none"} for eng in BOTH}),
     "timed": _onoff("a time limit on each try", "sets a time limit", "sets none"),
     "points": _onoff("points for finishing", "gives points", "gives none"),
-    "peer_discussion": _onoff("talking it over with other learners", "has learners talk it over", "doesn't"),
-    "pack_gate": _onoff("waiting until learners are ready for the next part", "waits", "goes on at a fixed day"),
+    "peer_discussion": _onoff("talking it over with other learners", "has learners talk it over", "doesn't", side={"yes": "talking it over with others", "no": "working alone"}),
+    "pack_gate": _onoff("waiting until learners are ready for the next part", "waits", "goes on at a fixed day", side={"yes": "waiting until learners are ready", "no": "going on at a fixed day"},
+                        # what a design waits for is free text (advance_when), and free text is never read here: "mastery of pack 1" and "the class has finished" look the same
+                        applies="This is about waiting until learners reach a set level on a test. If your design waits for something else, it doesn't apply."),
     # principles a design names (compile.py gives them no lever)
     "principle:productive-failure": _onoff("trying a problem before being taught", "has learners try a problem before they are taught", "doesn't ask for that", side={"yes": "a problem first", "no": "teaching first"}),
     "principle:growth-mindset-messaging": _onoff("a growth-mindset message", "tells learners that ability can grow", "doesn't", side={"yes": "a growth-mindset message", "no": "none"}),
+    "principle:dual-coding": _onoff("pictures or diagrams with the words", "shows pictures or diagrams with the words", "doesn't ask for that", side={"yes": "words with pictures", "no": "words alone"}),
+    "principle:split-attention": _onoff("keeping the parts of a task together", "keeps together what learners must read together", "doesn't ask for that", side={"yes": "parts laid out together", "no": "parts laid out apart"}),
     "presentation": _choice("how the parts of a task are laid out", {"integrated": "puts them together", "split": "sets them apart", "split-1": "sets some of them apart", "unset": "doesn't say"},
+                            {"integrated": "parts laid out together", "split": "parts laid out apart", "split-1": "some parts apart", "unset": "a layout that isn't said"},
                             runs_as={eng: {v: "unset" for v in ("integrated", "split", "split-1")} for eng in BOTH}),
     # word lists only: the engine for skills has a rule for these
     "leaderboard": _onoff("a public leaderboard", "has one", "has none", ("facts",)),
@@ -420,6 +431,8 @@ def _whom(e, groups):
     """(does the research cover the design's learners, a sentence where it doesn't)"""
     if not e["papers"]:
         return None, None
+    if e["papers"] == "not_given":
+        return None, "The review doesn't say how many papers these studies are from, how many learners they had, or how old those were."
     if e["learners"] == "not_given":
         return None, "The review doesn't say which learners these results are from."
     has, need = e["learners"], 1 if e["kind"] == "too_little_research" else COVERS
@@ -449,7 +462,7 @@ def says(e: dict | None, choice: str) -> str:
     """The finding, in a few sentences. The figures stand apart."""
     if e is None or e["kind"] == "not_looked_up":
         return "Nobody here has looked."
-    side, n = CHOICES[choice]["side"], f"{e['results']} results from a review of {e['papers']} papers" if "results" in e else _plural(e["experiments"], "experiment")
+    side, n = CHOICES[choice]["side"], f"{e['results']} results from a review of {e['papers']} papers" if "results" in e else _plural(e["experiments"], "study", "studies") if e["papers"] == "not_given" else _plural(e["experiments"], "experiment")
     if e["kind"] == "too_little_research" and not e["papers"]:
         return f"We looked and found no experiment on these two that we could read and count. Nearest, and not enough to go by: {e['so_far']}"
     if e["kind"] == "too_little_research":
@@ -461,7 +474,8 @@ def says(e: dict | None, choice: str) -> str:
     else:
         up = e["size"] > 0
         one = (" The review doesn't say how much rests on any one paper." if e["without_one_paper"] == "not_given" else
-               " Most of this comes from one paper; without it, the others can't settle it." if e["rests_on_one_paper"] else "")
+               ("" if not e["rests_on_one_paper"] else " Most of this comes from one paper; without it, the others can't settle it." if 2 * (e["experiments"] - e["papers"] + 1) > e["experiments"] else
+                " Without one of the papers, the others can't settle it."))
         near, far = sorted(places(x) for x in e["interval"])
         out = (f"{n}: {side[e['values'][0 if up else 1]]} did better than {side[e['values'][1 if up else 0]]}, by about {_places(e['size'])} in a line of 100 on average (likely {near} to {far}). "
                f"It is in none of the numbers below.{one}")
@@ -481,7 +495,7 @@ def advice(e: dict | None, choice: str) -> str:
         return "The difference is small. Choose on time, cost or what suits your learners."
     if e["kind"] == "difference_shown":
         side = CHOICES[choice]["side"][e["values"][0 if e["size"] > 0 else 1]]
-        return f"{f'Lean towards {side}' if e.get('rests_on_one_paper', True) else 'Go by the research'}{'' if e.get('learners') == 'not_given' else ', for learners like those studied'}."
+        return f"{f'Lean towards {side}' if e.get('rests_on_one_paper', True) or CHOICES[choice]['applies'] else 'Go by the research'}{'' if e.get('learners') == 'not_given' else ', for learners like those studied'}."
     if small:
         return "Choose on time, cost or what suits your learners."
     return "If it matters to you, try both and compare. Otherwise choose on time, cost or what suits your learners."
@@ -495,7 +509,7 @@ def figures(e: dict, choice: str) -> str:
         return f"none; searched in {e['searched']} by {e['pooled_by']}." + (f" Named above: {', '.join(e['also'])}." if e.get("also") else "")
     size = "" if "size" not in e else f"{e['size']:+.2f} SD for {CHOICES[choice]['side'][e['values'][0]]}, likely range {e['interval'][0]:+.2f} to {e['interval'][1]:+.2f}" + (f", spread between studies {e['spread']:.2f}" if "spread" in e else "") + "; "
     whom = "learners not given" if e["learners"] == "not_given" else ", ".join(f"{n} with {LEARNERS[g]}" for g, n in e["learners"].items())
-    count = f"{e['results']} results ({whom}) from {e['papers']} papers; several results can come from the same study" if "results" in e else f"{_plural(e['papers'], 'paper')} ({whom}), {_plural(e['experiments'], 'experiment')}"
+    count = f"{_plural(e['experiments'], 'study', 'studies')} (papers, research groups and learners not given)" if e["papers"] == "not_given" else f"{e['results']} results ({whom}) from {e['papers']} papers; several results can come from the same study" if "results" in e else f"{_plural(e['papers'], 'paper')} ({whom}), {_plural(e['experiments'], 'experiment')}"
     out = f"{size}{count}; {TIMES[e['same_time']]}; tested on {e['measured']}; searched in {e['searched']}; put together by {e['pooled_by']}."
     out += f" Without the paper that matters most: {e['without_one_paper'][0]:+.2f} to {e['without_one_paper'][1]:+.2f} SD." if isinstance(e.get("without_one_paper"), list) else ""
     out += f" {e['note']}" if e.get("note") else ""
@@ -558,6 +572,8 @@ def for_pair(plan: dict, choices: dict, research: dict, a: str, b: str, ages) ->
             by_outcome = [{"outcome": f["research"]["outcome"], "heading": KINDS[f["kind"]], **f} for f in found]
             apart = len({(f["kind"], f["kind"] == "difference_shown" and f["research"]["size"] > 0) for f in found}) > 1
             one = {"kind": "depends" if apart else one["kind"], "says": f"{DEPENDS}." if apart else None, "what_you_can_do": None, "about_your_learners": None, "for_whom": None, "research": None, "figures": None}
+        if c and c["applies"] and found[0]["research"]:
+            one["says"] = " ".join(x for x in (c["applies"], one["says"]) if x)
         say = (lambda v: c["say"].get(_reduce(d["choice"], v), v)) if c else (lambda v: {"yes": "has it", "no": "doesn't"}.get(v, v))
         on = bool(plan.get("explained_as_study"))          # the option exists for ages 8 to 11 in school maths only
         option = d["choice"] == "feedback_type" and "explanation" in d["a"] + d["b"] and plan["engine"] == "component" and plan["range_uncertainty"]["in_range"] and not plan["out_of_range"]

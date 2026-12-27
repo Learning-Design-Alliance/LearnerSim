@@ -14,6 +14,7 @@
   K6 what the simulated difference is said to cover is empty exactly when the simulator gives every learner the same result; the sentence for a tie stands beside it, and points to it
   K7 the option that counts an explanation as study: named for ages 8 to 11 in school maths, marked as an assumption when on
   W1 no report says that two designs work equally well, but for "That doesn't mean"; no long dash
+  K10 the entries on working together, pictures, layout and waiting until ready say what their numbers bear out, for pupils and for adults
   P1 the plan and the records of a run are the same with the entries as with every entry taken out, for the example designs and this file's, word lists too
   P2 the committed example reports hold this module's part as it is worked out today, and render from their own numbers
   N1 the three new fields change nothing in a plan but where they are listed (holes, mapping, levers), and nothing in the records, word lists too; a wrong value is refused
@@ -139,6 +140,13 @@ def main():
         check(f"R1 refused: {name}", refused(**change))
 
     nothing = dict(kind="too_little_research", papers=0, experiments=0, groups=0, learners=None, sources=None, same_time=None, measured=None, size=None, interval=None, spread=None, left_open=None, note=None, so_far="Two studies of motivation.")
+    unprinted = {**blind, "papers": "not_given", "groups": "not_given", "learners": "not_given", "experiments": 25}
+    check("R1 a review of 25 experiments that doesn't print its papers, groups or learners passes, and the report says so", not refused(**unprinted)
+          and "doesn't say how many papers" in DK._found({**good, **unprinted}, "self_explanation", ["school_pupils"])["for_whom"] and "not given" in DK.figures({**good, **unprinted}, "self_explanation"))
+    for name, change in {"no count of papers, and not said": {"papers": None}, "no count of groups, and not said": {"groups": None}, "no learners, and not said": {"learners": None}, "a guess in words": {"papers": "about 20"}, "a review of 19 experiments": {"experiments": 19},
+                         "no count of experiments": {"experiments": "not_given"}, "papers put together here": {"review": None, "sources": good["sources"]}, "learners counted all the same": {"learners": {"adults": 25}}, "too few to say": {"kind": "too_little_research"}}.items():
+        check(f"R1 refused: a count not printed, with {name}", refused(**{**unprinted, **change}))
+    check("R1 refused: papers counted and groups not_given", refused(**{**big, "groups": "not_given"}))
     check("R1 a search that found no experiment passes, with what came nearest", not refused(**nothing) and not refused(**{**nothing, "also": good["sources"][:2]}))
     for name, change in {"counts": dict(experiments=1), "learners": dict(learners={"adults": 1}), "sources": dict(sources=good["sources"][:1]), "a size": dict(size=.2), "nothing that came nearest": dict(so_far=None), "no year": dict(searched=None),
                          "nobody who looked": dict(pooled_by=None), "'equally well'": dict(so_far="They work equally well."), "a paper that isn't a source": dict(also=["a book"]), "another kind": dict(kind="no_difference_shown")}.items():
@@ -204,7 +212,7 @@ def main():
     check("K3 children under 6: on others", items(spec({}, EXPLAIN, {"age_years": [4, 5]}))["self_explanation"]["about_your_learners"] is False)
 
     # ---- K4
-    unsaid = {"an unknown field": ({}, {"background_music": True}), "a principle without a rule": ({}, {"principles": ["split-attention"]}), "a feature without a rule": ({}, {"features": ["streaks"]}),
+    unsaid = {"an unknown field": ({}, {"background_music": True}), "a principle without a rule": ({}, {"principles": ["goal-setting"]}), "a feature without a rule": ({}, {"features": ["streaks"]}),
               "two gaps of minutes, one longer": ({"gap_minutes": 5}, {"gap_minutes": 45}), "a pair nobody compared": (fb("explanation"), fb("kr"))}
     for name, (x, y) in unsaid.items():
         i = items(spec(x, y))
@@ -359,6 +367,33 @@ def main():
         check(f"K6 {what}: the part stands above the numbers, and the sentence for a tie points to it", (DK.TITLE in md) == bool(block) and (not block or md.index(DK.TITLE) < md.index("## Outputs by arm"))
               and ("at the top of this report" in md) == (bool(block) and kinds != {None}))
 
+    # ---- K10: the entries on working together, pictures, layout and waiting until learners are ready
+    def one(choice, pair, who):
+        return [DK._found(e, choice, [who]) for e in DK.find(research, {"choice": choice, "pair": pair}, "component", [who])]
+    yes = ["yes", "no"]
+    gate = {w: one("pack_gate", yes, w) for w in ("school_pupils", "adults")}
+    check("K10 waiting until ready, pupils: ahead on the course's own test, and at most a small difference on a standardized one", [f["kind"] for f in gate["school_pupils"]] == ["difference_shown", "no_difference_shown"]
+          and "it is small" in gate["school_pupils"][1]["says"])
+    check("K10 waiting until ready, adults: ahead on both tests", [f["kind"] for f in gate["adults"]] == ["difference_shown"] * 2)
+    check("K10 waiting until ready: leans at most, for pupils and for adults", not any(f["what_you_can_do"].startswith("Go by") for w in gate for f in gate[w]) and gate["adults"][0]["what_you_can_do"].startswith("Lean"))
+    check("K10 waiting until ready: each entry is about one kind of learner, and later college tests stand in the adults' only", all(f["about_your_learners"] for w in gate for f in gate[w])
+          and "+0.71" in gate["adults"][0]["figures"] and "+0.71" not in "".join(f["figures"] for f in gate["school_pupils"]))
+    waits = C.load_spec(EV / "designs" / "b-worked-examples-fading.yaml")
+    for what in ("mastery of pack 1", "the class has finished mixed practice"):
+        gates = [u for x in waits["arms"] for u in x.get("pattern") or [] if u.get("advance_when")]
+        for u in gates:
+            u["advance_when"] = what
+        got = items(waits)["pack_gate"]
+        check(f"K10 a gate worded '{what}' opens with what the research is about", bool(gates) and got["says"].startswith("This is about waiting until learners reach a set level on a test. If your design waits for something else, it doesn't apply."))
+    together = one("peer_discussion", yes, "school_pupils")[0]
+    check("K10 working together: the size for learners assigned by chance leads, only leans, and never counts as covering the design's learners", together["research"]["size"] == .27 and together["what_you_can_do"] == "Lean towards talking it over with others." and together["about_your_learners"] is None)
+    check("K10 pictures: about understanding a text, named before anything else", one("principle:dual-coding", yes, "adults")[0]["research"]["outcome"] == "understanding a text just read")
+    pics = {w: one("principle:dual-coding", yes, w) for w in ("school_pupils", "adults")}
+    check("K10 pictures: pupils get the size for elementary school, adults their own", [len(v) for v in pics.values()] == [1, 1] and pics["school_pupils"][0]["research"]["size"] == .27 and pics["adults"][0]["research"]["size"] == .52)
+    check("K10 a lead that needs one of many papers isn't said to come mostly from it", "Without one of the papers" in pics["school_pupils"][0]["says"] and "Most of this comes" in one("feedback_type", ["explanation", "immediate_correct"], "adults")[0]["says"])
+    check("K10 layout: only leans, and the principle by name says the same as the field", one("presentation", ["split", "integrated"], "adults")[0]["what_you_can_do"].startswith("Lean towards")
+          and one("presentation", ["integrated", "split"], "adults")[0]["says"] == one("principle:split-attention", yes, "adults")[0]["says"])
+    check("K10 a layout with only some parts apart has no entry", not one("presentation", ["integrated", "split-1"], "adults"))
     # ---- P2
     for name in examples:
         agg = json.loads((EV / "out" / f"{name}.json").read_text())
