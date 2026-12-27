@@ -1357,16 +1357,38 @@
       "one_session_drill": "`one_session_drill` has none"
      },
      "in_part_of_the_practice": false,
-     "kind": "not_looked_up",
-     "heading": "Not looked up",
-     "says": "Nobody here has looked.",
-     "what_you_can_do": "Don't read anything into it.",
+     "kind": "too_little_research",
+     "heading": "Too little research to say",
+     "says": "We looked and found no experiment on these two that we could read and count. Nearest, and not enough to go by: three experiments with college students scored the very quizzes that made the ranking, and gave no test of their own. In four others, college students were told their own rank in private, which is no leaderboard; no clear lead or loss is shown on their exams or marks. The one experiment that gave a test of its own is with third graders.",
+     "what_you_can_do": "Treat it as open. If it matters to you, try both and compare.",
      "about_your_learners": null,
      "for_whom": null,
      "option": null,
      "simulated_by_assumption": false,
-     "research": null,
-     "figures": null
+     "research": {
+      "values": [
+       "yes",
+       "no"
+      ],
+      "kind": "too_little_research",
+      "about": "both",
+      "papers": 0,
+      "experiments": 0,
+      "groups": 0,
+      "searched": 2026,
+      "pooled_by": "one AI reader, not yet checked by a second",
+      "so_far": "three experiments with college students scored the very quizzes that made the ranking, and gave no test of their own. In four others, college students were told their own rank in private, which is no leaderboard; no clear lead or loss is shown on their exams or marks. The one experiment that gave a test of its own is with third graders.",
+      "also": [
+       "10.1007/s10639-022-10983-z",
+       "10.4018/jgim.350465",
+       "10.1093/ej/ueab043",
+       "10.26300/za71-7x46",
+       "10.1371/journal.pone.0231548",
+       "10.1287/mnsc.2018.3131",
+       "10.1016/j.jebo.2021.04.004"
+      ]
+     },
+     "figures": "none; searched in 2026 by one AI reader, not yet checked by a second. Named above: 10.1007/s10639-022-10983-z, 10.4018/jgim.350465, 10.1093/ej/ueab043, 10.26300/za71-7x46, 10.1371/journal.pone.0231548, 10.1287/mnsc.2018.3131, 10.1016/j.jebo.2021.04.004."
     }
    ]
   }
