@@ -84,6 +84,14 @@ PRESENTATION_EXT = {"integrated": 0, "split": 2, "split-1": 1}
 # restudy arm does (fact_update_stability(study=True) and the seen stamp; no grade, no draw, so no practice accuracy).
 # False is the code before the fix (checks/test_fact_engine_levers.py).
 FACT_ACTIVITY = True
+# An explained answer counted as a short worked example: OFF by default, and an ASSUMPTION when on. After each try whose answer came with an explanation, the learners who read it also get one
+# W.restudy of that skill: the gain LearnerSim already gives for studying without trying, and its study time (WD_RESTUDY_S). No new number. Not for a rapid guess, a gamed or copied answer, nor for a
+# try that was itself a worked example (the same text would count twice). Only inside the calibrated range, ages 8 to 11 in school maths. For anybody else, and for word lists, the switch does nothing
+# and the two kinds of answer stay a comparison LearnerSim can't make. What it rests on, why a stricter reading would not build it yet, and the rival: levers.yaml, feedback.explanation.
+#     EVALUATOR_EXPLAINED_AS_STUDY=1 python3 evaluate.py run designs/x.yaml      (and the same for aggregate)
+EXPLAINED_AS_STUDY = {"0": False, "1": True}[os.environ.get("EVALUATOR_EXPLAINED_AS_STUDY", "0")]
+EXPLAINED_SAYS = ("ASSUMPTION, NOT A FINDING: an explained answer is counted here as a short worked example (EVALUATOR_EXPLAINED_AS_STUDY). Every difference below that involves explained answers follows from that "
+                  "choice. It fits three large trials with school pupils on the next problem; for a whole set of explanations, or a later test, nothing was measured.")
 OUTPUT_KEYS = ("immediate", "delayed_7", "delayed_30", "practice_accuracy", "time_on_task_min", "completion",
                "disengaged_share", "misconception_errors", "self_concept_change", "belonging_change", "curriculum_attempts")
 
@@ -262,6 +270,27 @@ def practice(W, b, op, targets, tau, acc, hrng, hi, gslot) -> np.ndarray:
     return _practice_body(W, b, op, targets, tau, acc, hrng, hi, gslot, n, every, stopped, quit_, used_s, budget, hints)
 
 
+def with_options(plan) -> dict:
+    """The plan, marked where the switch EXPLAINED_AS_STUDY applies: component engine, inside the calibrated range, a practice phase with explained answers. Otherwise the same plan, untouched. A marked
+    plan has a run id of its own, so its runs and reports never mix with the default ones."""
+    ops = [op for arm in plan["arms"] for s in arm["sessions"] for op in s["ops"] if op.get("feedback") == "explanation"]
+    if not (EXPLAINED_AS_STUDY and ops and plan["engine"] == "component" and plan["range_uncertainty"]["in_range"] and not plan["out_of_range"]):
+        return plan
+    for op in ops:
+        op["explained_as_study"] = True
+    plan["explained_as_study"] = True
+    plan["run_id"] += "-explained-as-study"
+    return plan
+
+
+def read_explanation(W, b, idx, k, guess, assist) -> np.ndarray:
+    """EXPLAINED_AS_STUDY: the learners in idx who read the explanation (not guess, not assist) study skill k once. Returns them. No draw."""
+    who = idx[~np.asarray(guess, bool) & ~np.asarray(assist, bool)]
+    if len(who):
+        W.restudy(b, who, k)
+    return who
+
+
 def _practice_body(W, b, op, targets, tau, acc, hrng, hi, gslot, n, every, stopped, quit_, used_s, budget, hints):
     m = op.get("mastery")
     if m:
@@ -296,6 +325,10 @@ def _practice_body(W, b, op, targets, tau, acc, hrng, hi, gslot, n, every, stopp
             acc["mis"][idx] += mis & trap
             acc["design_logged"][idx] += 1
             used_s[idx] += rt
+            if op.get("explained_as_study"):
+                who = read_explanation(W, b, idx, k, guess, assist)
+                acc["rt"][who] += W.WD_RESTUDY_S
+                used_s[who] += W.WD_RESTUDY_S
             failed = idx[~y]
             if len(failed) and not R30_NO_QUIT:  # row 30 candidate E1 skips the quit rule
                 q = failed[b.rng.random(len(failed)) < (
@@ -409,14 +442,15 @@ def job(spec_path, world_name, seed):
     assert seed in SPENT_SEEDS, f"seed {seed} is not a spent development seed"
     spec = C.load_spec(spec_path)
     levers = C.load_levers()
-    plan = C.compile_design(spec, levers)
+    plan = with_options(C.compile_design(spec, levers))
     assert world_name in plan["worlds"], world_name
     t0 = time.time()
     r = (run_facts if plan["engine"] == "facts" else run_component)(plan, world_name, seed, levers)
     path = RUNS / plan["run_id"] / f"{world_name}-seed{seed}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     rec = {"design": plan["design"], "world": world_name, "seed": seed, "n_learners": plan["run"]["n_learners"],
-           "product_safe": plan["product_safe"], "harness": WA.HARNESS, "seconds": round(time.time() - t0, 1), **r}
+           "product_safe": plan["product_safe"], "harness": WA.HARNESS, "seconds": round(time.time() - t0, 1),
+           **({"explained_as_study": True} if plan.get("explained_as_study") else {}), **r}
     path.write_text(json.dumps(rec) + "\n")
     print(f"{plan['design']} {world_name} seed {seed}: {rec['seconds']} s", flush=True)
 
@@ -435,7 +469,7 @@ def run_all(specs, workers=2):
 def _run_all(specs, workers, env=None):
     todo = []
     for sp in specs:
-        plan = C.compile_design(C.load_spec(sp))
+        plan = with_options(C.compile_design(C.load_spec(sp)))
         for wn in plan["worlds"]:
             for s in plan["run"]["seeds"]:
                 if not (RUNS / plan["run_id"] / f"{wn}-seed{s}.json").exists():
@@ -469,13 +503,14 @@ def _mean(v, m):
 
 def aggregate_design(spec_path, levers=None) -> dict:
     levers = levers or C.load_levers()
-    plan = C.compile_design(C.load_spec(spec_path), levers)
+    plan = with_options(C.compile_design(C.load_spec(spec_path), levers))
     design = plan["design"]
     W_ = levers["worlds"]
     recs = {}
     for f in sorted((RUNS / plan["run_id"]).glob("*-seed*.json")):
         r = json.loads(f.read_text())
         assert r.get("harness") == WA.HARNESS, f"{f}: run from another harness version; re-run it"
+        assert bool(r.get("explained_as_study")) == bool(plan.get("explained_as_study")), f"{f}: run with the other setting of EXPLAINED_AS_STUDY"
         recs.setdefault(r["world"], {})[r["seed"]] = r
     missing = [(w, s) for w in plan["worlds"] for s in plan["run"]["seeds"] if s not in recs.get(w, {})]
     if missing:
@@ -543,6 +578,11 @@ def aggregate_design(spec_path, levers=None) -> dict:
     label = "DESCRIPTIVE SIMULATION ON SPENT DEVELOPMENT SEEDS; NOT A VALIDATED PREDICTION"
     if plan["product_safe"]:
         label += "; " + plan["product_safe_label"]
+    if plan.get("explained_as_study"):  # no difference in this design may read as a finding
+        for row in table.values():
+            for c in row["comparisons"].values():
+                if not c.get("tie"):
+                    c.update(direction=f"{c['direction']} (by assumption)", level=0, by_assumption=True)
     agg = {"design": plan["run_id"], "title": plan["title"] + (" [product-safe]" if plan["product_safe"] else ""),
            "label": label, "product_safe": plan["product_safe"], "harness": WA.HARNESS,
            "engine": plan["engine"], "reference": ref, "start": plan["start"],
@@ -555,6 +595,8 @@ def aggregate_design(spec_path, levers=None) -> dict:
            "outputs": table, "levels": plan["outputs"], "mapping": plan["mapping"], "alignment": checker,
            "levers_used": plan["levers_used"], "levers_differing": plan["levers_differing"],
            "holes": plan["holes"] + runtime_holes}
+    if plan.get("explained_as_study"):
+        agg["assumption"] = EXPLAINED_SAYS
     return agg
 
 

@@ -58,6 +58,8 @@ def render_design(agg: dict) -> str:
                  "fix belongs in world.py).")
     if agg.get("product_safe"):
         L += ["", f"**{agg['label'].split('; ', 1)[1]}**"]
+    if agg.get("assumption"):  # evaluate.EXPLAINED_AS_STUDY
+        L += ["", f"**{agg['assumption']}**"]
     if agg["out_of_range"]:
         L += ["", f"**OUT OF RANGE ({', '.join(agg['out_of_range'])}): every output below is an extrapolation at level 0. "
               "It shows what the machinery does, not what these learners would do.**"]
@@ -221,6 +223,9 @@ def write_all(specs):
         names.append(agg["design"])
         index[agg["design"]] = {"title": agg["title"], "run": agg["run"]}
         print(f"wrote out/{agg['design']}.json and .md ({len(agg['holes'])} holes)")
+    if E.EXPLAINED_AS_STUDY:  # the hole log describes the default evaluator
+        print("the hole log is left as it was: an assumption is switched on")
+        return
     holes = merge_holes(per)
     (OUT / "holes.json").write_text(json.dumps({"label": "hole log v0 (descriptive)", "designs": index, "holes": holes},
                                                indent=1) + "\n")
