@@ -21923,3 +21923,27 @@ entries:
   audit: []
   notes: 'Registered 23 Dec 2026 from world.py''s comment on G9_M1_FB and pull request #506. A rival form. No range is on
     record; G9_M1_FB equal to G9_M1_M makes the gain the size of a success''s. Not fitted; no band.'
+- name: HALF_KNOWN
+  value: 0.0
+  role: judgement
+  quantity_measured: none; no source found measures how a learner who half-knows two methods chooses between them
+  quantity_used: >-
+    the weight of a similar skill's method beside the right one when the learner is not sure of the right one; 0 = off,
+    1 = an identical, equally known method is used as often as the right one
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  match:
+    verdict: n/a
+    reason: a judged value of a rival that is off by default
+  range:
+    low: 0.0
+    high: 1.0
+    scale: linear
+    kind: judgement
+    basis: from no effect to an even choice between two equal, identical methods
+  flags: []
+  drives: []
+  verified_by: checks/test_half_known.py

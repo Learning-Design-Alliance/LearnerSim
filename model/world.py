@@ -971,6 +971,12 @@ IL_D1, D1_C0, D1_SIM_MAX, D1_G = 1, 0.0, 1.0, 0.092  # IL_D1: release base (D006
 # to the component's execution, s its larger neighbour similarity on [0, 1] (blocking helps most for dissimilar kinds).
 # On in the release base (D0063). D2_G and D2_B are not sourced (no source gives them); the values are stated, not fitted.
 IL_D2, D2_G, D2_B = 1, 0.1, 0.5  # IL_D2: release base (D0063); 0 = off
+# HALF_KNOWN, a rival (off): a learner who is not sure of a skill's method uses a similar skill's method instead, or blends
+# the two (one record, right or wrong, serves both), in proportion to how well each is known. The value is the weight of a
+# neighbour's method: 0 = off, 1 = an identical, equally known method is used as often as the right one. Unlike IL_D1's
+# confusion it acts whether or not the question names its skill, and practice that switches between skills does not cure
+# it. The value and the form are judgement: no source found gives either. Draws no random number (half_known_share).
+HALF_KNOWN = 0.0
 NOTICE_K, NOTICE_0, RE_C = 8.0, 2.0, 1.0  # v6a2
 # v6b: attribution and persistence (set before any v6b run)
 STYLE_GEN, STYLE_DOM, AB0, EF0, EX0, SSB = 0.3, 0.8, -1.0, 0.0, -0.5, 0.5
@@ -2527,6 +2533,27 @@ def respond(q, kn):
     return kn * (1 - SLIP) + (1 - kn) * q
 
 
+def half_known_share(own, near):
+    """HALF_KNOWN: of the answers a learner gives when not sure of the method, the share given by a similar skill's method.
+    own: the skill's level over its limit; near: the neighbours' levels over theirs, each times its similarity, summed.
+    W / (own + W) with W = HALF_KNOWN near, and 0 where W is 0 (also where own is 0 too)."""
+    own, W_ = np.clip(own, 0.0, 1.0), HALF_KNOWN * np.asarray(near, float)
+    return np.divide(W_, own + W_, out=np.zeros(np.broadcast(own, W_).shape), where=W_ > 0)
+
+
+def half_known(w, idx, k, L):
+    """HALF_KNOWN: half_known_share for learners idx on components k (any shapes that broadcast); L = w.limit()."""
+    if not (np.isfinite(HALF_KNOWN) and HALF_KNOWN >= 0):
+        raise ValueError(f"HALF_KNOWN must be finite and at least 0, not {HALF_KNOWN}")
+    k = np.asarray(k)
+    pos, kl, kr = k % PER_DOMAIN, np.maximum(k - 1, 0), np.minimum(k + 1, K - 1)
+
+    def lev(j):
+        return np.clip(w.theta[idx, j] / L[idx, j], 0.0, 1.0)
+    near = np.where(pos > 0, w.sim[kl] * lev(kl), 0.0) + np.where(pos < PER_DOMAIN - 1, w.sim[k] * lev(kr), 0.0)
+    return half_known_share(lev(k), near)
+
+
 def frag_share(frac):
     """c4e: chance an effortful trap attempt is fragmentary; coherent in the known state."""
     return FRAG_H * (1 - known(frac))
@@ -3563,6 +3590,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     # what p_of's calls share: the terms that neither help nor load moves (nothing between the calls changes them)
     eta0 = (item_eta_v(w, ability(level), item, var) - drop + mem + w.idio[idx, item] + ZETA * tau + v8e4_es(w, idx, d))
     eta_d2 = np.where(is_short, d2_eta(w, idx, k_c), 0.0) if IL_D2 else None
+    hk_b = np.where(is_short, half_known(w, idx, k_c, L), 0.0) if HALF_KNOWN else None
 
     def p_of(un, boost=0.0):
         load = np.where(assist, np.maximum(0, un - ASSIST_STEPS), un) + 0.3 * n_auto
@@ -3575,6 +3603,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         if IL_D2:
             eta = eta + eta_d2
         q = notice * respond(logistic_resp(eta), kn)
+        if HALF_KNOWN:  # the part of an unsure learner's answers that the neighbour's method takes is wrong
+            q = notice * respond((1 - hk_b) * logistic_resp(eta), kn)
         return RSP.observed(q, mc, fam_f), over, q
 
     p0, _, _ = p_of(n_un)
@@ -4251,6 +4281,8 @@ def answer_short(w: World, idx, d, item, inst=None, var=None):
     tau = effort(w, idx, d)
     eta = item_eta_v(w, ability(w.theta[idx, k]), item, var) + w.idio[idx, item] + ZETA * tau + v8e4_es(w, idx, d)
     q = respond(logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
+    if HALF_KNOWN:
+        q = respond((1 - half_known(w, idx, k, L)) * logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
     mc, opt = (w.item_mc[item], {}) if inst is None else (inst.mc, dict(options=inst.options, keyed=inst.keyed))
     if RESP_RECOG_SHORT:  # recognition as in practice and tests (response model, step 2)
         p = RSP.observed(q, mc, FAM_REC, w.fam[idx, k], 1 - w.lure[item], **opt)
@@ -4286,6 +4318,8 @@ def answer_kind(w: World, idx, d, item, inst=None, with_option=False):
     L = w.limit()
     eta = item_eta(w, ability(w.theta[idx, k]), item) + w.idio[idx, item] + ZETA * effort(w, idx, d) + v8e4_es(w, idx, d)
     q = respond(logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
+    if HALF_KNOWN:
+        q = respond((1 - half_known(w, idx, k, L)) * logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
     mc, opt = (w.item_mc[item], {}) if inst is None else (inst.mc, dict(options=inst.options, keyed=inst.keyed))
     if RESP_RECOG_KIND:  # recognition and guessing as in every other answer (response model, step 3)
         q = RSP.observed(q, mc, FAM_REC, w.fam[idx, k], 1 - w.lure[item], **opt)
@@ -5041,6 +5075,9 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
         eta = eta + V8E4_ES * (w.beta[:, d] / w.beta[:, d].std())[:, None]
     Lk = np.take_along_axis(w.limit(), k, 1)
     q = respond(logistic_resp(eta), known(th / Lk)) / (1 + np.exp(-(NOTICE_K * (span - dist) + NOTICE_0)))
+    if HALF_KNOWN:  # as in attempt, on every question, named or not
+        q = respond((1 - half_known(w, np.arange(n)[:, None], k, w.limit())) * logistic_resp(eta),
+                    known(th / Lk)) / (1 + np.exp(-(NOTICE_K * (span - dist) + NOTICE_0)))
     lure = (np.random.default_rng(form) if form is not None else w.rng).random(n_items)
     p = RSP.observed(q, fmt == "mc", FAM_REC, np.take_along_axis(w.fam, k, 1), (1 - lure), options=options)
     if ANX_DEMAND:  # anxiety x item demand, the answer channel, on the observed credit logit (draw-free; the trait is
