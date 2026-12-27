@@ -4281,13 +4281,14 @@ def answer_short(w: World, idx, d, item, inst=None, var=None):
     tau = effort(w, idx, d)
     eta = item_eta_v(w, ability(w.theta[idx, k]), item, var) + w.idio[idx, item] + ZETA * tau + v8e4_es(w, idx, d)
     q = respond(logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
-    if HALF_KNOWN:
-        q = respond((1 - half_known(w, idx, k, L)) * logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
     mc, opt = (w.item_mc[item], {}) if inst is None else (inst.mc, dict(options=inst.options, keyed=inst.keyed))
     if RESP_RECOG_SHORT:  # recognition as in practice and tests (response model, step 2)
         p = RSP.observed(q, mc, FAM_REC, w.fam[idx, k], 1 - w.lure[item], **opt)
     else:
         p = RSP.observed(q, mc, **opt)
+    if HALF_KNOWN:
+        q = respond((1 - half_known(w, idx, k, L)) * logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
+        p = RSP.observed(q, mc, *((FAM_REC, w.fam[idx, k], 1 - w.lure[item]) if RESP_RECOG_SHORT else ()), **opt)
     y = probe_u(w, idx, k) < p
     y = y & ~intuitive_fires(w, idx, item, L)
     return y, judged(w, idx, d, p)
@@ -4318,11 +4319,12 @@ def answer_kind(w: World, idx, d, item, inst=None, with_option=False):
     L = w.limit()
     eta = item_eta(w, ability(w.theta[idx, k]), item) + w.idio[idx, item] + ZETA * effort(w, idx, d) + v8e4_es(w, idx, d)
     q = respond(logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
-    if HALF_KNOWN:
-        q = respond((1 - half_known(w, idx, k, L)) * logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
     mc, opt = (w.item_mc[item], {}) if inst is None else (inst.mc, dict(options=inst.options, keyed=inst.keyed))
     if RESP_RECOG_KIND:  # recognition and guessing as in every other answer (response model, step 3)
         q = RSP.observed(q, mc, FAM_REC, w.fam[idx, k], 1 - w.lure[item], **opt)
+    if HALF_KNOWN:
+        q = respond((1 - half_known(w, idx, k, L)) * logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
+        q = RSP.observed(q, mc, FAM_REC, w.fam[idx, k], 1 - w.lure[item], **opt) if RESP_RECOG_KIND else q
     right = probe_u(w, idx, k) < q
     fired, frag = intuitive_fires(w, idx, item, L, with_frag=True)
     own = fired.copy()  # c4m: the fragment's own answers, before elimination joins them
