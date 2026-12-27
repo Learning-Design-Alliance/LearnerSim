@@ -68,13 +68,14 @@ PRODUCT_SAFE_LABEL = ("PRODUCT-SAFE RUN: item memory off in every world (clean_s
                       "MEM_DUR 0), because MEM_FAST and MEM_FAST_DAYS are dataset-derived from an unpublished study "
                       "(out/audit/constant-provenance-2026-11-12.md, rank 1); outputs omit the item-memory mechanism")
 WORKED_AROUND = "worked around in evaluator, fix belongs in world.py (main session)"  # = workarounds.WORKED_AROUND
+FEEDBACK_TYPES = ("immediate_correct", "refutation", "explanation", "corrective", "epistemic", "feed_forward", "kr", "none")
 # principle id (principles.yaml) -> evaluator lever keys that carry it; [] = no lever in the evaluator
 PRINCIPLE_LEVERS = {
     "spacing": ["schedule"], "retrieval-practice": ["activity.retrieval"], "interleaving": ["order"],
     "worked-examples": ["activity.worked_example"], "fading": ["activity.fading"],
     "scaffolding": ["activity.worked_example", "hints"], "mastery-learning": ["mastery"],
     "feedback-type": ["feedback.none", "feedback.kr", "feedback.immediate_correct", "feedback.refutation",
-                      "feedback.explanation"],
+                      "feedback.explanation", "feedback.corrective", "feedback.epistemic", "feedback.feed_forward"],
     "feedback-timing": ["feedback.immediate_correct", "feedback.delayed"], "competition-leaderboards": ["social.leaderboard"],
     "self-explanation": ["self_explanation"], "element-interactivity": ["content.element_interactivity"],
     "split-attention": [], "redundancy": [], "generation": [], "desirable-difficulties": [], "productive-failure": [],
@@ -794,16 +795,12 @@ def compile_arm(arm, engine, fmt, LV, holes: HoleLog, mapping, n_skills=2) -> tu
         ftype, ftime = fb.get("type", "immediate_correct"), fb.get("timing", "immediate")
         if ftime == "delayed":
             use("feedback.delayed", ftime, field + ".feedback.timing")
-        if ftype not in ("immediate_correct", "refutation", "explanation", "kr", "none"):
-            raise ValueError(f"{field}.feedback.type {ftype!r} not in (immediate_correct, refutation, explanation, kr, none)")
+        if ftype not in FEEDBACK_TYPES:
+            raise ValueError(f"{field}.feedback.type {ftype!r} not in ({', '.join(FEEDBACK_TYPES)})")
         if ftype == "none" or ftime == "none":
             use("feedback.none", "none", field + ".feedback")
-        elif ftype == "kr":
-            use("feedback.kr", ftype, field + ".feedback.type")
-        elif ftype == "explanation":
-            use("feedback.explanation", ftype, field + ".feedback.type")
-        elif ftype == "refutation":
-            use("feedback.refutation", ftype, field + ".feedback.type")
+        elif ftype != "immediate_correct":
+            use(f"feedback.{ftype}", ftype, field + ".feedback.type")
         slots = int(ph.get("attempts_per_skill", 6)) * n_skills
         if engine == "component" and kind != "restudy" and (slots > 8 or ph.get("mastery")):
             use("session_length", f"up to {int(ph['mastery']['max_attempts']) * n_skills if ph.get('mastery') else slots} "

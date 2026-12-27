@@ -352,8 +352,11 @@ def _practice_body(W, b, op, targets, tau, acc, hrng, hi, gslot, n, every, stopp
 # The design spec's feedback types (SPEC.md) -> world.py's feedback-type lever (world.FEEDBACK_TYPES). The default
 # (immediate_correct) and refutation pass nothing, so attempt() runs as before the lever (byte-identical); refutation's
 # end-of-session lesson is applied separately. explanation maps to elaborated, which the world runs as correct_answer
-# (its transfer gain is the levers.yaml hole no-elaborated-feedback).
+# (its transfer gain is the levers.yaml hole no-elaborated-feedback). corrective, epistemic and feed_forward have no rule:
+# each runs as the nearest kind there is (levers.yaml, feedback.<kind>), corrective as the right answer, the others, which
+# need not give it, as right or wrong only. What runs is therefore not about them, and the report says so (dont_know.py).
 SPEC_TO_WORLD_FEEDBACK = {"immediate_correct": None, "refutation": None, "explanation": "elaborated", "kr": "kr",
+                          "corrective": None, "epistemic": "kr", "feed_forward": "kr",
                           "none": "none"}
 
 

@@ -7,6 +7,8 @@
   K3 learners the research isn't about; pupils and adults get different kinds for an explained answer
   K8 two outcomes: side by side, each with its own advice, and first that it depends; a review that doesn't say what rests on one paper, or which learners, never gets the firm advice, nor counts as covering
      the design's learners; results are never called experiments. A shown difference within .20 is called small. Told right or wrong: never called no feedback, and what LearnerSim lacks for it is said beside every pair
+  K9 corrective, epistemic and feed-forward feedback: on every such side the report says that there is no rule and what runs in its place, and each is logged as a hole. The learners of a design that names one end exactly
+     where those of its stand-in do, skills and word lists. An entry for a search that found nothing says so, and carries no counts, learners or sizes
   K4 no entry, an unknown field, a pair nobody compared, a word list where the entries are on skills: not looked up. Take every entry away and nothing else is ever said
   K5 names, titles and other free text change nothing
   K6 what the simulated difference is said to cover is empty exactly when the simulator gives every learner the same result; the sentence for a tie stands beside it, and points to it
@@ -60,6 +62,8 @@ LISTED = {"holes", "mapping", "levers_used", "levers_differing", "levers_active"
 EXPLAIN = {"self_explanation": True}
 RUNS = {"explain": spec({}, EXPLAIN, name="t-dk-explain"), "explain, and more practice": spec({}, {**EXPLAIN, "attempts_per_skill": 5}, name="t-dk-mixed"), "hints": spec({}, {"hints": "off"}, name="t-dk-hints"),
         "words, later": spec(fb(), fb(timing="delayed"), WORDS, True, "t-dk-words"), "words, no answer": spec(fb(), fb("none"), WORDS, True, "t-dk-words-none")}
+STANDS_IN = {"corrective": "immediate_correct", "epistemic": "kr", "feed_forward": "kr"}          # what each runs as
+UNRULED = {f"{'words' if words else 'skills'}, {kind}": spec(fb(stand_in), fb(kind), WORDS if words else None, words, f"t-dk-{kind.replace('_', '-')}{'-words' if words else ''}") for kind, stand_in in STANDS_IN.items() for words in (False, True)}
 
 
 def child(what, how):
@@ -67,7 +71,7 @@ def child(what, how):
     import compile as C
     import evaluate as E
     levers = C.load_levers()
-    sp = copy.deepcopy(RUNS[what]) if what in RUNS else C.load_spec(EV / "designs" / f"{what}.yaml")
+    sp = copy.deepcopy({**RUNS, **UNRULED}[what]) if what in RUNS or what in UNRULED else C.load_spec(EV / "designs" / f"{what}.yaml")
     sp["run"] = {"n_learners": 50, "seeds": [0]}
     if how == "emptied":
         levers["research"] = {}
@@ -133,6 +137,12 @@ def main():
                          "learners not given, without results": {**big, "learners": "not_given"}, "learners not given, without a review": dict(learners="not_given"), "a finding longer than two sentences": dict(finding="x" * (DK.LONGEST + 1)),
                          "'equally well' in the finding": dict(finding="They work equally well."), "an empty outcome": dict(outcome=" ")}.items():
         check(f"R1 refused: {name}", refused(**change))
+
+    nothing = dict(kind="too_little_research", papers=0, experiments=0, groups=0, learners=None, sources=None, same_time=None, measured=None, size=None, interval=None, spread=None, left_open=None, note=None, so_far="Two studies of motivation.")
+    check("R1 a search that found no experiment passes, with what came nearest", not refused(**nothing) and not refused(**{**nothing, "also": good["sources"][:2]}))
+    for name, change in {"counts": dict(experiments=1), "learners": dict(learners={"adults": 1}), "sources": dict(sources=good["sources"][:1]), "a size": dict(size=.2), "nothing that came nearest": dict(so_far=None), "no year": dict(searched=None),
+                         "nobody who looked": dict(pooled_by=None), "'equally well'": dict(so_far="They work equally well."), "a paper that isn't a source": dict(also=["a book"]), "another kind": dict(kind="no_difference_shown")}.items():
+        check(f"R1 refused: a search that found nothing, with {name}", refused(**{**nothing, **change}))
 
     def refused_all(*entries):
         try:
@@ -233,6 +243,27 @@ def main():
     wl = items(spec({"order": "blocked"}, {"order": "interleaved"}, {**WORDS, **ADULT}, True))["order"]
     check("K8 a word list, kinds mixed or apart: too little research, by one group", wl["kind"] == "too_little_research" and "by only 1 research group" in wl["says"] and " SD, likely" not in wl["figures"])
 
+    # ---- K9
+    says_what = {"corrective": ("what went wrong and how to fix it. It runs that side as the bare answer", None), "epistemic": ("asked for their reasons. It runs that side as", "saying nothing"), "feed_forward": ("told what to do next. It runs that side as", "saying nothing")}
+    for kind, (words, stand_in) in says_what.items():
+        against = {o: items(spec(fb(o), fb(kind)))["feedback_type"] for o in ("immediate_correct", "kr", "none", "explanation")}
+        check(f"K9 {kind}: against every other kind, no rule is said, and what runs in its place", all("LearnerSim has no rule yet for what learners gain from being" in i["no_rule_for"] and "It runs" in i["no_rule_for"] for i in against.values())
+              and words in against["immediate_correct"]["no_rule_for"] and (stand_in or "bare answer") in against["immediate_correct"]["no_rule_for"])
+        check(f"K9 {kind}: too little research against the right answer and against right or wrong, no size", all(against[o]["kind"] == "too_little_research" and " SD" not in against[o]["figures"] for o in ("immediate_correct", "kr")))
+        check(f"K9 {kind}: against right or wrong, both gaps are said", "nor for" in against["kr"]["no_rule_for"])
+        plan = C.compile_design(spec(fb(), fb(kind)), levers)
+        check(f"K9 {kind}: logged as a hole, for that arm alone", [h["id"] for h in plan["holes"] if h["id"].endswith("-feedback")] == [f"no-{kind.replace('_', '-')}-feedback"])
+    ff = blocks(spec(fb(), fb("feed_forward")))[0]
+    check("K9 a number is printed only where the stand-ins differ, and is said not to be about the feedback", ff["simulated_difference_covers"] == ["what learners are told after a try"] and "doesn't show what this feedback does" in ff["not_simulated"][0]["no_rule_for"]
+          and all(blocks(s)[0]["simulated_difference_covers"] == [] for s in UNRULED.values()) and blocks(spec(fb("none"), fb("feed_forward"), WORDS, True))[0]["simulated_difference_covers"] == [])
+    ep = items(spec(fb(), fb("epistemic")))["feedback_type"]
+    check("K9 a search that found nothing is said as that, and never as learners studied", ep["says"].startswith("We looked and found no experiment that sets these two against each other") and ep["figures"].startswith("none; searched in 2026") and ep["about_your_learners"] is None and ep["for_whom"] is None)
+    try:
+        C.compile_design(spec(fb(), fb("feed-forward")), levers)
+        check("K9 refused: a kind that doesn't exist", False)
+    except ValueError:
+        check("K9 refused: a kind that doesn't exist", True)
+
     # ---- K5
     s1 = spec({}, EXPLAIN)
     s2 = copy.deepcopy(s1)
@@ -255,7 +286,7 @@ def main():
 
     # ---- W1
     text = "\n".join("\n".join(DK.render(blocks(s))) for s in [*every, *RUNS.values(), spec(fb(), fb("explanation"), ADULT), spec(fb("none"), fb("kr")), spec({"difficulty_order": "hard_first"}, {"difficulty_order": "easy_first"}),
-                                                          *(spec(fb(x), fb("kr")) for x in ("immediate_correct", "explanation")), *(spec({}, {"principles": [x]}) for x in ("productive-failure", "growth-mindset-messaging")),
+                                                          *(spec(fb(x), fb("kr")) for x in ("immediate_correct", "explanation")), *(spec(fb(x), fb(y)) for y in STANDS_IN for x in ("immediate_correct", "kr", "corrective") if x != y), *UNRULED.values(), *(spec({}, {"principles": [x]}) for x in ("productive-failure", "growth-mindset-messaging")),
                                                           spec({"order": "blocked"}, {"order": "interleaved"}, WORDS, True)])
     left = text.replace("That doesn't mean they work equally well.", "")
     check("W1 nothing is called equal, and no long dash", "work equally well" in text and not re.search(DK.NEVER, left) and not re.search("[\u2013\u2014]", text))
@@ -276,7 +307,7 @@ def main():
 
     # ---- P1, K6
     examples = sorted(p.stem for p in (EV / "designs").glob("*.yaml"))
-    jobs = [(w, how) for w in [*examples, *RUNS] for how in ("all", "emptied")] + [(w, "said") for w in RUNS]
+    jobs = [(w, how) for w in [*examples, *RUNS] for how in ("all", "emptied")] + [(w, "said") for w in RUNS] + [(w, "all") for w in UNRULED]
 
     def launch(job):
         p = subprocess.run([sys.executable, __file__, "--child", *job], capture_output=True, text=True)
@@ -292,6 +323,12 @@ def main():
         x, y = got[w, "all"], got[w, "said"]
         ok = isinstance(x, dict) and isinstance(y, dict)
         check(f"N1 {w}: the new fields move nothing but where they are listed", ok and x["run"] == y["run"] and x["plan"].keys() == y["plan"].keys() and "holes" in (d := {k for k in x["plan"] if x["plan"][k] != y["plan"][k]}) and d <= LISTED)
+
+    for w in UNRULED:
+        arms = got[w, "all"]["run"].get("arms") if isinstance(got[w, "all"], dict) else None
+        if not arms:
+            print(got[w, "all"] if isinstance(got[w, "all"], str) else sorted(got[w, "all"]["run"]))
+        check(f"K9 {w}: every learner ends exactly where the stand-in leaves them", bool(arms) and arms["one"] == arms["two"])
 
     def aggregate(what):
         with tempfile.TemporaryDirectory() as folder:

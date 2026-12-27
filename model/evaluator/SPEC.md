@@ -57,7 +57,7 @@ arms:
         assist_share: [1.0, 0.5, 0.0]      # worked steps per session (fading); default 0, or 1 for worked_example
         order: blocked         # blocked | interleaved
         hints: on              # on | off
-        feedback: {type: immediate_correct, timing: immediate}   # type: immediate_correct | refutation | explanation | none
+        feedback: {type: immediate_correct, timing: immediate}   # type: see "Kinds of feedback" below
         mastery: {criterion: 0.8, window: 4, max_attempts: 10}
         time_budget_min: 10
         social: {leaderboard: true, peer_discussion: false}
@@ -70,10 +70,36 @@ arms:
 
 The last three change no run: the simulator has no rule for them, and each is logged as a hole. They let a design say what it does, so that the report can say what the research knows about it.
 
+### Kinds of feedback
+
+`feedback.type` says what a learner is told after a try. All but `none` are feedback. The example is 1/2 + 1/3, where a pupil writes 2/5.
+
+| `type` | what the learner gets | example | runs as |
+|---|---|---|---|
+| `kr` | right or wrong, no more | "Not right." | skills: nothing said. Word lists: its own rule |
+| `immediate_correct` | the right answer | "The answer is 5/6." | its own rule |
+| `explanation` | the answer and why it is right, the same for everybody | "5/6. Halves and thirds are pieces of different sizes, so change both to sixths." | the right answer |
+| `corrective` | what went wrong in this answer, and how to fix it | "You added the bottom numbers too. Make the pieces the same size first, then add the tops." | the right answer |
+| `refutation` | the wrong idea named, shown to fail, and replaced | "2/5 is less than 1/2, and you added something to 1/2. So that way can't work." | its own rule; word lists: the right answer |
+| `epistemic` | a question about the reasons for the learner's own answer | "Why did you add the bottom numbers?" | right or wrong only, so for skills nothing said |
+| `feed_forward` | what to do next | "Before you add the next pair, check whether the bottom numbers match." | right or wrong only, so for skills nothing said |
+| `none` | nothing | | its own rule |
+
+- **Four of these have no rule for skills:** `kr`, `corrective`, `epistemic` and `feed_forward`. `explanation` runs as the bare answer too, with an option described in `levers.yaml`. A number for one of them is about what runs in its place. The report says so on every such side.
+- **Choose by what the learner sees, not by the name.** In print, "corrective feedback" can also mean right or wrong, or the right answer. Where feedback does two things, name the one that matters most to the comparison.
+- **Hints** (`hints`) help before the try is finished, and **worked steps** (`assist_share`) don't depend on what the learner wrote. Trying the same question again can't be set.
+
+**Two comparisons, and how to read them.**
+
+1. *Corrective against the right answer.* LearnerSim runs both the same way, so there is no simulated difference to read. That is not a finding that they work alike. The report says that two experiments with adults are too few to say which is better. So treat it as open: choose on what the messages
+   cost to write, or try both.
+2. *Feed forward against the right answer.* Here the report does print a difference. **If the right answer is ahead, don't read it as a loss from feed forward.** It is the right answer against nothing said, because that is what runs. The report says this beside the pair, and that no
+   experiment was found.
+
 ### What the simulator has no rule for
 
 Where two arms differ in something the simulator can't feel, the report opens with what research says about it: the research can't tell them apart, there is too little of it, it shows a difference that the simulator has no
-rule for, or nobody here has looked. The arms are compared by the values of the fields above, never by their names or any other free text. The entries are in `levers.yaml`, `research`; the rules they must pass are in
+rule for, or nobody here has looked. "Too little" includes a search that found no experiment at all, which the report says. The arms are compared by the values of the fields above, never by their names or any other free text. The entries are in `levers.yaml`, `research`; the rules they must pass are in
 `dont_know.py`. Where the research comes out differently for two outcomes, such as understanding an idea and carrying out a procedure, the report prints both, each with its own advice. The same content is in `out/<design>.json`, `not_simulated`.
 
 ### Packs and patterns (the base unit is one pack)

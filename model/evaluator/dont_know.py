@@ -14,6 +14,8 @@ calls it, so nothing runs on a bad entry):
   difference_shown      an interval without zero in it, and the same least numbers. Also the interval with the paper left out that matters most, and rests_on_one_paper: true exactly when that one holds zero.
                         The report then says so in the finding, and advises to lean that way instead of going by it
   too_little_research   counts below LEAST, and no size or interval: a size that nobody should lean on isn't printed. What single papers found can stand in `so_far`
+                        Somebody looked and found no experiment that sets the two against each other: papers, experiments and groups are all 0. Then there are no learners, no times and no sources to give, `so_far` says what
+                        came nearest, and `also` holds the papers it speaks of
   not_looked_up         nothing but the pair
                         A review of at least MANY papers that prints no result for each paper may say `without_one_paper: not_given` instead. Not knowing costs it the firm advice: the report says so, and only leans
 LEAST (four experiments, three groups that share no author) asks for an amount of research, not for good research: what is weak goes in `left_open`.
@@ -37,6 +39,9 @@ place, the entry on learners choosing (-.19 to +.50) called a loss "unlikely" by
 
 HOW TWO DESIGNS ARE COMPARED. By the values of their fields in the specification (read), never by a name, a title or any other free text. A field this module doesn't know is reported as not looked up. A
 choice is listed when the values differ and LearnerSim runs at least one of them as something else (RUNS_AS). What the simulated difference does cover is read off the compiled sessions (covered).
+
+A KIND WITHOUT A RULE. Being told right or wrong, corrective, epistemic and feed-forward feedback are all feedback, and LearnerSim has no rule for them (the last three in word lists either). It runs each as the nearest kind it
+has. The report names that kind on every such side (_gap), so that a number about the stand-in is never read as one about the feedback.
 
 WHAT IT DOESN'T SEE. Whether an experiment's version of a choice is the designer's version; the subject taught; and a choice that LearnerSim has a rule for, however weak the rule.
 
@@ -103,6 +108,29 @@ def _number(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
 
+LEAST_AND_PAPERS = ("papers", "experiments", "groups")
+
+
+def _none_found(e):
+    """An entry for a pair that somebody searched for and found no experiment on."""
+    if e.get("about") not in ABOUT:
+        return f"about must be one of {list(ABOUT)}"
+    if not _count(e.get("searched"), 1990):
+        return "searched must be the year of the search"
+    more = set(e) - {"values", "kind", "about", *LEAST_AND_PAPERS, "searched", "pooled_by", "so_far", "also"}
+    if more:
+        return f"no experiment was found, so there is nothing to say in {sorted(more)}"
+    also = e.get("also", [])
+    if not (isinstance(also, list) and all(isinstance(x, str) and re.fullmatch(SOURCE, x) for x in also) and len(set(also)) == len(also)):
+        return "also lists the sources so_far speaks of: a DOI, an ERIC number or a link, once"
+    for k in ("pooled_by", "so_far"):
+        if not (isinstance(e.get(k), str) and e[k].strip()):
+            return f"{k} is required where no experiment was found: who looked, and what came nearest"
+        if m := re.search(NEVER, e[k]):
+            return f"{k} says {m.group(0)!r}: no entry may say that two choices are equal, or use a long dash"
+    return None
+
+
 def _problem(choice, e):
     values, kind = e.get("values"), e.get("kind")
     if not (isinstance(values, list) and len(values) == 2 and values[0] != values[1] and all(v in CHOICES[choice]["say"] for v in values)):
@@ -114,7 +142,9 @@ def _problem(choice, e):
     unknown = set(e) - {"values", "kind", "about", "learners", "papers", "experiments", "groups", "same_time", "searched", "sources", "review", "size", "interval", "spread", "also", "without_one_paper", "rests_on_one_paper", "results", *TEXTS}
     if unknown:
         return f"unknown fields {sorted(unknown)}"
-    for k in ("papers", "experiments", "groups"):
+    if kind == "too_little_research" and all(_count(e.get(k), 0) and e[k] == 0 for k in LEAST_AND_PAPERS):
+        return _none_found(e)
+    for k in LEAST_AND_PAPERS:
         if not _count(e.get(k)):
             return f"{k} must be a count of 1 or more"
     if e["experiments"] < e["papers"] or e["groups"] > e["papers"]:
@@ -202,11 +232,17 @@ def _onoff(title, on, off, engines=("component", "facts"), side=None):
 BOTH = ("component", "facts")
 CHOICES = {
     "feedback_type": _choice("what learners are told after a try",
-                             {"explanation": "says why the answer is right", "immediate_correct": "shows the right answer only", "refutation": "takes the wrong idea apart", "kr": "says only right or wrong", "none": "says nothing"},
-                             {"explanation": "an explained answer", "immediate_correct": "the bare answer", "refutation": "taking the wrong idea apart", "kr": "right or wrong only", "none": "saying nothing"},
+                             {"explanation": "says why the answer is right", "immediate_correct": "shows the right answer only", "refutation": "takes the wrong idea apart",
+                              "corrective": "says what went wrong and how to fix it", "epistemic": "asks for the reasons behind the learner's own answer", "feed_forward": "says what to do next",
+                              "kr": "says only right or wrong", "none": "says nothing"},
+                             {"explanation": "an explained answer", "immediate_correct": "the bare answer", "refutation": "taking the wrong idea apart",
+                              "corrective": "saying what went wrong", "epistemic": "asking for reasons", "feed_forward": "saying what to do next", "kr": "right or wrong only", "none": "saying nothing"},
                              # being told right or wrong is feedback: "none" is only what runs in its place for skills. Word lists have a rule with a source for it (levers.yaml, feedback.kr), so it isn't listed there
-                             {"component": {"explanation": "immediate_correct", "kr": "none"}, "facts": {"explanation": "immediate_correct", "refutation": "immediate_correct"}},
-                             {"kr": "what learners gain from being told right or wrong"}),
+                             # corrective, epistemic and feed_forward: the nearest kind there is (levers.yaml, feedback.<kind>). For skills right or wrong itself runs as nothing said, and so do the two that run as it
+                             {"component": {"explanation": "immediate_correct", "corrective": "immediate_correct", "epistemic": "none", "feed_forward": "none", "kr": "none"},
+                              "facts": {"explanation": "immediate_correct", "refutation": "immediate_correct", "corrective": "immediate_correct", "epistemic": "kr", "feed_forward": "kr"}},
+                             {"kr": "what learners gain from being told right or wrong", "corrective": "what learners gain from being told what went wrong and how to fix it",
+                              "epistemic": "what learners gain from being asked for their reasons", "feed_forward": "what learners gain from being told what to do next"}),
     "feedback_timing": _choice("feedback at once or later", {"immediate": "gives feedback at once", "delayed": "gives feedback later"},
                                {"immediate": "feedback at once", "delayed": "later feedback"}, {eng: {"delayed": "immediate"} for eng in BOTH}),
     "self_explanation": _onoff("asking learners to explain", "asks learners to explain", "doesn't ask", side={"yes": "asking learners to explain", "no": "not asking"}),
@@ -314,7 +350,10 @@ def differences(a: dict, b: dict, engine: str) -> list:
 def covered(plan: dict, a: str, b: str) -> list:
     """What the two arms differ in and LearnerSim runs differently, in everyday words. Empty: the two arms are the same run."""
     facts = plan["engine"] == "facts"
-    as_run = CHOICES["feedback_type"]["runs_as"]["facts" if facts else "component"]
+    as_run = {**CHOICES["feedback_type"]["runs_as"]["facts" if facts else "component"], "kr": "none"}
+
+    def told(kind):          # what it ends up as: in a word list a kind can run as right or wrong only, which itself runs as nothing said
+        return told(as_run[kind]) if kind in as_run else kind
 
     def form(name):
         ses = next(x for x in plan["arms"] if x["name"] == name)["sessions"]
@@ -325,7 +364,7 @@ def covered(plan: dict, a: str, b: str) -> list:
         d = {"the days on which learners practise": [s["day"] for s in ses],
              "what learners do in each session": [["lesson" if o["op"] == "lesson" else "restudy" if o["activity"] == "restudy" else "retrieval" if facts else o["activity"] for o in s] for s in ops],
              "how much they practise in a session": each(lambda o: (o["attempts_per_skill"] if not o["mastery"] else None, o["mastery"])),
-             "what learners are told after a try": each(lambda o: {**as_run, "kr": "none"}.get(o["feedback"], o["feedback"]), True),
+             "what learners are told after a try": each(lambda o: told(o["feedback"]), True),
              "reading why an answer is right (by assumption)": each(lambda o: bool(o.get("explained_as_study")), True)}
         if not facts:
             d |= {"steps worked out for the learner": each(lambda o: o["assist"]), "mixing skills or doing one at a time": each(lambda o: o["order"]), "hints": each(lambda o: o["hints"]),
@@ -378,6 +417,8 @@ def find(research: dict, diff: dict, engine: str, groups: list) -> list:
 
 def _whom(e, groups):
     """(does the research cover the design's learners, a sentence where it doesn't)"""
+    if not e["papers"]:
+        return None, None
     if e["learners"] == "not_given":
         return None, "The review doesn't say which learners these results are from."
     has, need = e["learners"], 1 if e["kind"] == "too_little_research" else COVERS
@@ -408,6 +449,8 @@ def says(e: dict | None, choice: str) -> str:
     if e is None or e["kind"] == "not_looked_up":
         return "Nobody here has looked."
     side, n = CHOICES[choice]["side"], f"{e['results']} results from a review of {e['papers']} papers" if "results" in e else _plural(e["experiments"], "experiment")
+    if e["kind"] == "too_little_research" and not e["papers"]:
+        return f"We looked and found no experiment that sets these two against each other. Nearest, and not enough to go by: {e['so_far']}"
     if e["kind"] == "too_little_research":
         groups = _plural(e["groups"], "research group")
         few = f"We found only {n}, by {groups}: too few" if e["experiments"] < LEAST["experiments"] else f"We found {n}, but by only {groups}: too little"
@@ -447,6 +490,8 @@ NUMBER = {2: "two", 3: "three", 4: "four", 5: "five"}
 
 
 def figures(e: dict, choice: str) -> str:
+    if not e["papers"]:
+        return f"none; searched in {e['searched']} by {e['pooled_by']}." + (f" Named above: {', '.join(e['also'])}." if e.get("also") else "")
     size = "" if "size" not in e else f"{e['size']:+.2f} SD for {CHOICES[choice]['side'][e['values'][0]]}, likely range {e['interval'][0]:+.2f} to {e['interval'][1]:+.2f}" + (f", spread between studies {e['spread']:.2f}" if "spread" in e else "") + "; "
     whom = "learners not given" if e["learners"] == "not_given" else ", ".join(f"{n} with {LEARNERS[g]}" for g, n in e["learners"].items())
     count = f"{e['results']} results ({whom}) from {e['papers']} papers; several results can come from the same study" if "results" in e else f"{_plural(e['papers'], 'paper')} ({whom}), {_plural(e['experiments'], 'experiment')}"
@@ -475,11 +520,20 @@ def _gap(d, choice, engine, covers):
     """What LearnerSim has no rule for on one side, and what its number below is therefore not about. None where the research and the number are about the same two things."""
     if not choice or not d["pair"] or engine not in choice["runs_as"]:
         return None
-    for v, w in (d["pair"], d["pair"][::-1]):
-        what, stand_in = choice["gap"].get(v), choice["runs_as"][engine].get(v)
-        if what and stand_in:
-            return f"LearnerSim has no rule yet for {what}." + (f" It runs that side as {choice['side'][stand_in]}, so the simulated difference below doesn't show what this feedback does." if covers and w != stand_in else "")
-    return None
+    runs = choice["runs_as"][engine]
+    without = [v for v in d["pair"] if v in choice["gap"] and v in runs]
+    if not without:
+        return None
+    if len(without) == 2:
+        a, b = without
+        tail = " The simulated difference below is about those two, and shows what neither kind of feedback does." if covers and runs[a] != runs[b] else ""
+        how = f"both as {choice['side'][runs[a]]}" if runs[a] == runs[b] else f"the first as {choice['side'][runs[a]]} and the second as {choice['side'][runs[b]]}"
+        return f"LearnerSim has no rule yet for {choice['gap'][a]}, nor for {choice['gap'][b]}. It runs {how}.{tail}"
+    v = without[0]
+    w = next(x for x in d["pair"] if x != v)
+    if covers and w != runs[v]:
+        return f"LearnerSim has no rule yet for {choice['gap'][v]}. It runs that side as {choice['side'][runs[v]]}, so the simulated difference below doesn't show what this feedback does."
+    return f"LearnerSim has no rule yet for {choice['gap'][v]}." + ("" if v == "kr" else f" It runs that side as {choice['side'][runs[v]]}.")
 
 
 def _found(e, choice, groups):
