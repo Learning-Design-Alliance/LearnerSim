@@ -260,8 +260,10 @@ CHOICES = {
                                 {eng: {"easy_first": "mixed", "hard_first": "mixed"} for eng in BOTH}),
     "gap_minutes": _choice("short breaks between tries on the same day", {"minutes": "leaves a gap of some minutes between tries", "none": "leaves no gap between tries"},
                            {"minutes": "a short break", "none": "no break"}, {eng: {"minutes": "none"} for eng in BOTH}),
-    "timed": _onoff("a time limit on each try", "sets a time limit", "sets none"),
-    "points": _onoff("points for finishing", "gives points", "gives none"),
+    "timed": _onoff("a time limit on each try", "sets a time limit", "sets none", side={"yes": "a time limit", "no": "no time limit"}, applies="This is about a time limit while practising, not in a test."),
+    "points": _onoff("points for finishing", "gives points", "gives none", side={"yes": "points, badges and other game elements", "no": "none of them"},
+                     # the research mixes points, badges, ranking lists and stories, given for finishing or for doing well; a design here gives points for finishing only
+                     applies="This is about points, badges, ranking lists and other game elements together. No review was found on points for finishing alone."),
     "peer_discussion": _onoff("talking it over with other learners", "has learners talk it over", "doesn't", side={"yes": "talking it over with others", "no": "working alone"}),
     "pack_gate": _onoff("waiting until learners are ready for the next part", "waits", "goes on at a fixed day", side={"yes": "waiting until learners are ready", "no": "going on at a fixed day"},
                         # what a design waits for is free text (advance_when), and free text is never read here: "mastery of pack 1" and "the class has finished" look the same
@@ -269,6 +271,11 @@ CHOICES = {
     # principles a design names (compile.py gives them no lever)
     "principle:productive-failure": _onoff("trying a problem before being taught", "has learners try a problem before they are taught", "doesn't ask for that", side={"yes": "a problem first", "no": "teaching first"}),
     "principle:growth-mindset-messaging": _onoff("a growth-mindset message", "tells learners that ability can grow", "doesn't", side={"yes": "a growth-mindset message", "no": "none"}),
+    # a principle by name: what the design does first, or what its goal is for, isn't said
+    "principle:concrete-to-abstract": _onoff("starting concrete and moving to the abstract", "starts with concrete things or examples", "doesn't ask for that", side={"yes": "starting concrete", "no": "starting abstract"},
+                                             applies="This is about meeting an idea first in things, pictures or an everyday case and then in symbols or a rule, against meeting it in symbols or the rule first."),
+    "principle:goal-setting": _onoff("setting a goal", "sets a goal, or has learners set one", "doesn't ask for that", side={"yes": "having a goal", "no": "having none"},
+                                     applies="This is about a goal for marks or for work to be done, set by the learner or for them."),
     "principle:dual-coding": _onoff("pictures or diagrams with the words", "shows pictures or diagrams with the words", "doesn't ask for that", side={"yes": "words with pictures", "no": "words alone"}),
     "principle:split-attention": _onoff("keeping the parts of a task together", "keeps together what learners must read together", "doesn't ask for that", side={"yes": "parts laid out together", "no": "parts laid out apart"}),
     "presentation": _choice("how the parts of a task are laid out", {"integrated": "puts them together", "split": "sets them apart", "split-1": "sets some of them apart", "unset": "doesn't say"},

@@ -8,7 +8,17 @@
 
 LearnerSim has no rule for two things in which these designs differ. The simulated differences further down cover only the rest: the days on which learners practise; how much they practise in a session.
 
-**Not looked up:** points for finishing; a public leaderboard. Nobody here has looked. Don't read anything into it.
+**The research shows a difference, but LearnerSim has no rule for it: points for finishing.** `game_based_mastery` gives points; `one_session_drill` gives none.
+
+This is about points, badges, ranking lists and other game elements together. No review was found on points for finishing alone. 13 experiments: points, badges and other game elements did better than none of them, by about 16 places in a line of 100 on average (likely 10 to 22). It is in none of the numbers below. Studies differ a lot, so a single course could come out quite differently. Where learners were assigned by chance, the lead is +0.29 SD (+0.07 to +0.51; six studies, all ages). Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies).
+
+*What you can do:* Lean towards points, badges and other game elements, for learners like those studied.
+
+*Figures:* +0.41 SD for points, badges and other game elements, likely range +0.25 to +0.57, spread between studies 0.22; 13 papers (13 with adults), 13 experiments; time on the two sides not stated; tested on tests of knowledge; searched in 2017; put together by a published review, whose numbers two AI readers read here and no person has checked. Without the paper that matters most: +0.19 to +0.58 SD. Another review has badges alone ahead by +0.33 SD (+0.04 to +0.62), but doesn't say how learners were assigned. In a trial with 82 students, all the game elements together were clearly ahead; by its own tests, neither points alone nor badges alone were. On motivation: the likely range is -0.50 to -0.22; what learners said of their interest hardly differed (-0.03, -0.18 to +0.13). Most of those rewards were money or things, and other researchers find no such harm for tasks that learners don't care for to begin with. Still open: what points for finishing do by themselves, and whether the lead lasts once the game elements are familiar. Sources: 10.1007/s10648-019-09498-w, 10.23095/ETI.2022.23.2.207, 10.1007/s40692-025-00366-x, 10.1037/0033-2909.125.6.627, 10.1007/BF03392017.
+
+**Not looked up:** a public leaderboard. Nobody here has looked. Don't read anything into it.
+
+*How to read the figures.* A line of 100: picture 100 learners in order of their score; 9 places ahead means that the learner in the middle moves up past 9 others. This is worked out from SD (standard deviation), the scale researchers use, and assumes bell-shaped scores. 0.2 SD is often called small, 0.5 middling, 0.8 large. Likely range: where the real average probably lies (a 95% interval).
 
 Design `d-catalogue-adult-italian`; engine facts; reference arm `one_session_drill`. Run: N 400 learners, spent seeds [0, 1, 2], 4 worlds, 12 jobs, 2 CPU seconds.
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).

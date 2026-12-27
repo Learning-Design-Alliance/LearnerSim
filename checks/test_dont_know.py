@@ -15,6 +15,7 @@
   K7 the option that counts an explanation as study: named for ages 8 to 11 in school maths, marked as an assumption when on
   W1 no report says that two designs work equally well, but for "That doesn't mean"; no long dash
   K10 the entries on working together, pictures, layout and waiting until ready say what their numbers bear out, for pupils and for adults
+  K11 the same for concrete first, goals, points, time limits, a growth-mindset message and when feedback comes: pupils and adults apart
   P1 the plan and the records of a run are the same with the entries as with every entry taken out, for the example designs and this file's, word lists too
   P2 the committed example reports hold this module's part as it is worked out today, and render from their own numbers
   N1 the three new fields change nothing in a plan but where they are listed (holes, mapping, levers), and nothing in the records, word lists too; a wrong value is refused
@@ -176,15 +177,15 @@ def main():
     check("K1 too little research: says how few, and prints no size", b["kind"] == "too_little_research" and "only 1 experiment, by 1 research group" in b["says"] and " SD, likely" not in b["figures"])
     c = items(spec(fb(), fb("explanation"), ADULT))["feedback_type"]
     check("K1 a difference without a rule: which side, how large, and in none of the numbers", c["kind"] == "difference_shown" and "an explained answer did better than the bare answer" in c["says"] and "none of the numbers" in c["says"])
-    d = items(spec({}, {"features": ["timed"]}))["timed"]
+    d = items(spec({}, {"principles": ["belonging"]}))["principle:belonging"]
     check("K1 not looked up: no figures, no research", d["kind"] == "not_looked_up" and d["figures"] is None and d["research"] is None)
 
     def sentence(lo, hi):
         return DK.says({**good, "size": (lo + hi) / 2, "interval": [lo, hi]}, "self_explanation")
     check("K1 a range within .20 on both sides: small. Past it: may matter, and unlikely on a side only where that end is within .10", "it is small" in sentence(-.2, .2) and "is unlikely to hurt" in sentence(-.1, .21) and "is unlikely to help" in sentence(-.21, .1)
           and all("either way" in sentence(*x) for x in ((-.21, .21), (-.11, .21), (-.21, .11))) and all("doesn't mean they work equally well" in sentence(*x) for x in ((-.01, .01), (-.2, .2), (-.9, .9))))
-    t = items(spec(fb(), fb(timing="delayed")))["feedback_timing"]
-    check("K1 feedback at once or later: the narrow one, and studies that differ a lot", "it is small" in t["says"] and "Studies differ a lot" in t["says"])
+    t, tp = (items(spec(fb(), fb(timing="delayed"), who))["feedback_timing"] for who in (ADULT, None))
+    check("K1 feedback at once or later: a narrow range for adults; for pupils a wide one, and studies that differ a lot", "it is small" in t["says"] and "either way" in tp["says"] and "Studies differ a lot" in tp["says"])
     up, down = (DK.says({**good, **shown, "size": s, "interval": iv}, "self_explanation") for s, iv in ((.3, [.1, .5]), (-.3, [-.5, -.1])))
     check("K1 the direction follows the sign", "asking learners to explain did better than not asking" in up and "not asking did better than asking learners to explain" in down)
     firm = {**good, **shown}
@@ -212,7 +213,7 @@ def main():
     check("K3 children under 6: on others", items(spec({}, EXPLAIN, {"age_years": [4, 5]}))["self_explanation"]["about_your_learners"] is False)
 
     # ---- K4
-    unsaid = {"an unknown field": ({}, {"background_music": True}), "a principle without a rule": ({}, {"principles": ["goal-setting"]}), "a feature without a rule": ({}, {"features": ["streaks"]}),
+    unsaid = {"an unknown field": ({}, {"background_music": True}), "a principle without a rule": ({}, {"principles": ["elaboration"]}), "a feature without a rule": ({}, {"features": ["streaks"]}),
               "two gaps of minutes, one longer": ({"gap_minutes": 5}, {"gap_minutes": 45}), "a pair nobody compared": (fb("explanation"), fb("kr"))}
     for name, (x, y) in unsaid.items():
         i = items(spec(x, y))
@@ -394,6 +395,22 @@ def main():
     check("K10 layout: only leans, and the principle by name says the same as the field", one("presentation", ["split", "integrated"], "adults")[0]["what_you_can_do"].startswith("Lean towards")
           and one("presentation", ["integrated", "split"], "adults")[0]["says"] == one("principle:split-attention", yes, "adults")[0]["says"])
     check("K10 a layout with only some parts apart has no entry", not one("presentation", ["integrated", "split-1"], "adults"))
+    # ---- K11: concrete first, goals, points, a time limit, a growth-mindset message, when feedback comes
+    pupils, adults = "school_pupils", "adults"
+    two = {c: {w: one(c, pair, w) for w in (pupils, adults)} for c, pair in {"principle:concrete-to-abstract": yes, "principle:goal-setting": yes, "points": yes, "timed": yes, "principle:growth-mindset-messaging": yes, "feedback_timing": ["immediate", "delayed"]}.items()}
+    check("K11 one answer for pupils and one for adults", all(len(v) == 1 for c in two.values() for v in c.values()))
+    kinds = {c: [v[w][0]["kind"] for w in (pupils, adults)] for c, v in two.items()}
+    none, few, ahead = "no_difference_shown", "too_little_research", "difference_shown"
+    check("K11 can't tell apart, too little research and a difference shown are kept apart", kinds == {"principle:concrete-to-abstract": [none, few], "principle:goal-setting": [none, none], "points": [few, ahead], "timed": [few, few],
+          "principle:growth-mindset-messaging": [ahead, none], "feedback_timing": [none, none]})
+    check("K11 where there is too little research, no size is given", all(f["research"].get("size") is None for c in two.values() for v in c.values() for f in v if f["kind"] == few))
+    check("K11 what the research is about comes first", all(items(spec({}, more, who))[c]["says"].startswith("This is about " + about) for who in (None, ADULT) for c, more, about in [
+        ("principle:concrete-to-abstract", {"principles": ["concrete-to-abstract"]}, "meeting an idea first in things"), ("principle:goal-setting", {"principles": ["goal-setting"]}, "a goal for marks or for work"),
+        ("points", {"features": ["points_for_completion"]}, "points, badges, ranking lists and other game elements together"), ("timed", {"features": ["timed"]}, "a time limit while practising")]))
+    check("K11 none of them says to go by the research", not any(f["what_you_can_do"].startswith("Go by") for c in two.values() for v in c.values() for f in v))
+    check("K11 points: only leans, for adults, and says what happens to motivation once a reward stops", two["points"][adults][0]["what_you_can_do"].startswith("Lean towards") and all("once a reward for finishing was no longer on offer" in two["points"][w][0]["says"] for w in (pupils, adults)))
+    check("K11 a goal: at most small for adults, open for pupils", "it is small" in two["principle:goal-setting"][adults][0]["says"] and "either way" in two["principle:goal-setting"][pupils][0]["says"])
+    check("K11 a time limit: a pupils' design is told that the one experiment is with adults", two["timed"][pupils][0]["about_your_learners"] is False)
     # ---- P2
     for name in examples:
         agg = json.loads((EV / "out" / f"{name}.json").read_text())

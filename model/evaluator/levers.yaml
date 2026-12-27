@@ -314,7 +314,7 @@ research:
       same_time: same
       measured: new questions
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
+      pooled_by: "one AI reader; a second one read eight of the ten papers, and no person has checked it"
       note: "Two papers in which adults look for a hidden rule carry much of the lead: without them it is +0.07 SD (-0.19 to +0.34)."
       left_open: "what it does for school pupils (with their four papers alone the range is about twice as wide), and whether anything lasts, since only two papers tested a day or more later."
       sources: [10.3389/feduc.2018.00100, 10.1016/j.jecp.2008.08.004, "10.1207/s1532690xci1602_2", 10.1037/0022-0663.95.4.774, 10.48550/arxiv.2604.00142, 10.1016/j.learninstruc.2020.101438,
@@ -335,29 +335,48 @@ research:
       same_time: in_part
       measured: new questions
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
+      pooled_by: "one AI reader; a second one read five of the six papers, and no person has checked it"
       note: "In the three papers with the same time on both sides the average is -0.03 SD (-0.55 to +0.49)."
       left_open: "whether the lead is only extra time. Any lead comes from one paper in which adults look for a hidden rule; without it the average is +0.04 SD (-0.18 to +0.26)."
       sources: [ERIC ED201531, 10.1371/journal.pone.0152115, 10.1037/a0032108, ERIC ED571418, 10.1037/a0019545, 10.1016/j.learninstruc.2008.07.002]
   feedback_timing:
-    # Kandemir et al. 2026: section 3.3 and Table 2 for the size, the spread and the interval; section 3.1 and Table B1 for the counts (51 papers; 66 numbered experiments and 9 papers with primary or secondary pupils,
-    # counted from the table; its groups are at least the 13 that wrote more than one of the papers or were left out in turn).
+    # Kandemir et al. 2026, authors' copy. The sizes by level of schooling lead over the one for everybody (+.03, -.08 to +.13, 51 papers, 66 experiments, spread .35; section 3.3 and Table 2). Table 3, p. 26: students and other adults +.01
+    # (-.08 to +.10), 133 results. For primary and secondary pupils it prints only the difference from them, -.23 (-.46 to -.01), 27 results. The pupils' own size is put together here from those 27 results (Table B1, nine papers), nested in papers,
+    # with a t interval for nine papers; from the printed difference and its error it would be -.22 (-.42 to -.02). Papers: section 3.1. Groups: at least the 13 of all papers that wrote more than one or were left out in turn; 8 for pupils.
     - values: [immediate, delayed]
       kind: no_difference_shown
       about: both
-      size: 0.03
-      interval: [-0.08, 0.13]
-      spread: 0.35
+      size: 0.01
+      interval: [-0.08, 0.10]
       papers: 51
       experiments: 66
+      results: 133
       groups: 13
-      learners: {adults: 43, school_pupils: 9}
+      learners: {adults: 133}
       same_time: not_stated
       measured: practised and new questions together
       searched: 2024
       pooled_by: a published review
-      note: "The two sides differed only in when the feedback came. On questions other than the practised ones: +0.04 SD (-0.10 to +0.18)."
-      left_open: "delays of a day or more (seven studies, leaning to later feedback, -0.78 to +0.07 SD), and school pupils. For remembering a text, later feedback did better (18 results, -0.30 SD)."
+      note: "The two sides differed only in when the feedback came. All ages together: +0.03 SD (-0.08 to +0.13), and +0.04 (-0.10 to +0.18) on questions other than the practised ones; single results differ a lot (0.35 SD)."
+      left_open: "delays of a day or more (seven studies, leaning to later feedback, -0.78 to +0.07 SD). For remembering a text, later feedback did better (18 results, -0.30 SD)."
+      review: 10.1007/s10648-026-10117-8
+    - values: [immediate, delayed]
+      kind: no_difference_shown
+      about: both
+      size: -0.189
+      interval: [-0.578, 0.201]
+      spread: 0.502
+      papers: 9
+      experiments: 9
+      groups: 8
+      learners: {school_pupils: 9}
+      same_time: not_stated
+      measured: practised and new questions together
+      searched: 2024
+      pooled_by: "two AI readers here, from a published review's table, and no person has checked it"
+      finding: "The review itself finds that pupils gain more from later feedback than adults do, by 0.23 SD (0.01 to 0.46). More than half of the pupils' results are about texts, where later feedback did better over all ages together."
+      note: "The two sides differed only in when the feedback came. The review prints no range for pupils by themselves, so their size was put together here from its 27 results with pupils."
+      left_open: "whether it is the age or the texts: once both are looked at together, the review shows no clear difference for either. Only three of the nine papers are about primary school."
       review: 10.1007/s10648-026-10117-8
   feedback_type:
     # The papers, with page or table: the comment above levers.feedback.explanation.
@@ -585,31 +604,51 @@ research:
       pooled_by: a published review
       left_open: "whether it differs by age or by subject: the review gives this result for all learners together."
       review: 10.3102/00346543211019105
-  # Macnamara & Burgoyne 2023: p. 152 for the size, p. 153 (Figure 5) for the 79 samples of 61 reports, Table 8 (p. 155) for missing small studies, pp. 158-160 for the best studies. Without Peterson 2018, worked out from Figure 5, which gives the
-  # review's own average back (+.049, +.017 to +.082). Learners: 27 reports with college students, matching the review's Table 4; the other 34 are with school pupils, but for up to four whose learners are mixed or not clear.
-  # Groups: 25 reports by one author each, no author twice. Burnette et al. 2023 could not be opened: it can't lead.
+  # Macnamara & Burgoyne 2023: the sizes by age (moderator results of the first meta-analysis, "Developmental Stage"), which lead over the size for everybody (p. 152: +.05, +.02 to +.09): adults +.07 (-.01 to +.14), 34 results; teenagers +.04 (+.002 to
+  # +.09), 47; children in primary school +.09 (-.06 to +.23), 11; no difference between them shown, p = .79. p. 153 (Figure 5) for the 79 samples of 61 reports, Table 8 (p. 155) for missing small studies, pp. 158-160 for the best studies. Without
+  # Peterson 2018, worked out from Figure 5's samples with school pupils: +.03 (-.01 to +.07); all of them give +.04 (+.001 to +.08), and those with college students +.07 (-.01 to +.14), as printed. Counts: reports
+  # and samples in Figure 5 with school pupils (28 and 43, primary school among them) and with college students (27 and 30); six reports whose learners are mixed or not clear are in neither. Groups: at least the 7 and 13 reports by one author each. Burnette et al. 2023 could not be opened: it can't lead.
   "principle:growth-mindset-messaging":
     - values: ["yes", "no"]
       kind: difference_shown
       about: both
-      size: 0.05
-      interval: [0.02, 0.09]
-      spread: 0.07
-      without_one_paper: [0.01, 0.07]
-      rests_on_one_paper: false
-      papers: 61
-      experiments: 63
-      groups: 25
-      learners: {school_pupils: 34, adults: 27}
+      size: 0.04
+      interval: [0.002, 0.09]
+      without_one_paper: [-0.007, 0.067]
+      rests_on_one_paper: true
+      papers: 28
+      experiments: 43
+      results: 47
+      groups: 7
+      learners: {school_pupils: 47}
       same_time: in_part
       measured: grades and test scores
       searched: 2019
       pooled_by: a published review
-      finding: "In the review's best studies no difference is shown, and it may be nothing once missing small studies are allowed for. In about half of the samples, learners weren't assigned by chance one by one."
-      note: "The six best studies: +0.02 SD (-0.06 to +0.10). Allowing for missing small studies: +0.01 to +0.03. Another review, known here from its abstract only, is more hopeful: +0.14 (+0.06 to +0.22) for the learners expected to gain most, where the message was given as planned."
+      finding: "This is for teenagers; in primary school none is shown (+0.09 SD, -0.06 to +0.23). In the review's best studies no difference is shown, and it may be nothing once missing small studies are allowed for. In half of the samples, learners weren't assigned by chance one by one."
+      note: "All ages: +0.05 SD (+0.02 to +0.09); the six best studies +0.02 (-0.06 to +0.10); allowing for missing small studies +0.01 to +0.03. Another review, known here from its abstract only, is more hopeful: +0.14 (+0.06 to +0.22) for the learners expected to gain most, where the message was given as planned."
       left_open: "whether learners who are behind gain more. The largest trial since, 108,345 pupils in Brazil who got text messages (not yet reviewed by other researchers), found +0.05 to +0.09 while the messages ran, and no clear lead once they had stopped."
       review: 10.1037/bul0000352
       also: [10.1037/bul0000368, 10.21203/rs.3.rs-6683253/v1]
+    - values: ["yes", "no"]
+      kind: no_difference_shown
+      about: both
+      size: 0.07
+      interval: [-0.01, 0.14]
+      papers: 27
+      experiments: 30
+      results: 34
+      groups: 13
+      learners: {adults: 34}
+      same_time: in_part
+      measured: grades and test scores
+      searched: 2019
+      pooled_by: a published review
+      finding: "All ages together there is a small lead, which may be nothing once missing small studies are allowed for."
+      note: "All ages: +0.05 SD (+0.02 to +0.09); the six best studies +0.02 (-0.06 to +0.10); allowing for missing small studies +0.01 to +0.03. In about half of the samples, learners weren't assigned by chance one by one. Another review, known here from its abstract only, is more hopeful: +0.14 (+0.06 to +0.22) for the learners expected to gain most, where the message was given as planned."
+      left_open: "whether learners who are behind gain more."
+      review: 10.1037/bul0000352
+      also: [10.1037/bul0000368]
   # Hausman & Kornell 2014, sections 3.2, 4.2, 5 and 6.2. Brunmair & Richter 2019, p. 1041: words, one kind at a time ahead by +.39 SD (+.14 to +.64); without one of its three papers +.27 (-.19 to +.73). In two of the three, learners look for a
   # rule or a category in words, which is not what a word list asks, so that size isn't used.
   order:
@@ -862,6 +901,142 @@ research:
       so_far: "in one experiment, students who told a story with a 45-minute break in the middle told a new one more slowly at once, and a week later no difference was shown. An older review of adults, tested mostly straight away and with facts and movements counted in, has breaks of 1 to 10 minutes ahead."
       sources: [10.1017/s0272263121000358]
       also: [10.1037/0021-9010.84.5.795]
+  # Put together here, because no review gives an average. Pupils: Johnson et al. 2014, Table 2, p. 256 (343 pupils, -.41 and -.32 against abstract then concrete, -.26 and -.17 against abstract only); Osana et al. 2017, Tables 2 to 4, pp. 14-15 (59 second
+  # graders, ten results from -.80 to +.52 against symbols first); Witzel 2005, Table 2, p. 56 (231 pupils, 12 classes assigned, +.49 and +.41 against abstract only); Peterson et al. 1987, Tables 3 and 4, pp. 9-10 (24 pupils, +1.17 and +.51 against
+  # abstract only). Adults: McNeil & Fyfe 2012, pp. 444-445 (+.60); Kaminski et al. 2008, Experiment 4, p. 455 (-.84); Markova 2021, Table 6.1, p. 69 (-.28 and -.12), all against abstract only.
+  # Known and not opened: Fyfe et al. 2015, three experiments with children (10.1016/j.learninstruc.2014.10.004); Goldstone & Son 2005 (10.1207/s15327809jls1401_4); Kokkonen & Schalk 2021 (10.1016/j.learninstruc.2021.101524).
+  "principle:concrete-to-abstract":
+    - values: ["yes", "no"]
+      kind: no_difference_shown
+      about: skills
+      size: 0.163
+      interval: [-0.568, 0.895]
+      spread: 0.407
+      papers: 4
+      experiments: 4
+      groups: 4
+      learners: {school_pupils: 4}
+      same_time: in_part
+      measured: problems not practised before
+      searched: 2026
+      pooled_by: two AI readers here, and no person has checked it
+      finding: "Two of the four changed only the order. In the larger, with 12-year-olds, starting abstract was ahead; in the other, no clear lead. The other two set it against abstract teaching all the way, and there starting concrete was ahead."
+      note: "No one paper changes this answer. One of the four had only pupils with learning disabilities; without it the average is +0.02 SD (-0.90 to +0.94)."
+      left_open: "whether it depends on what comes after, on the subject or on the age. Three experiments with children by researchers who developed this idea could not be opened here, and may change this."
+      sources: [10.1016/j.compedu.2013.11.010, 10.3390/educsci7020052, "https://files.eric.ed.gov/fulltext/EJ797683.pdf", ERIC ED353744]
+      also: [10.1016/j.learninstruc.2014.10.004]
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: skills
+      papers: 3
+      experiments: 3
+      groups: 3
+      learners: {adults: 3}
+      same_time: not_stated
+      measured: problems of a new kind
+      searched: 2026
+      pooled_by: two AI readers here, and no person has checked it
+      so_far: "one was ahead for starting concrete and one for starting abstract, both with the same made-up kind of algebra, and the third, on programming, shows no clear lead. All three set it against abstract teaching all the way."
+      sources: [10.1016/j.learninstruc.2012.05.001, 10.1126/science.1154659, 10.22215/etd/2021-14782]
+  # Put together here, because no review takes goals alone with test scores or grades. Adults, college students: Clark et al. 2016, IZA discussion paper 10283, Tables 3 and 6 (goals for marks +.028, error .037; goals for practice exams to do +.068, .040);
+  # van Lent & Souverijn 2020, Table 2, p. 8 (+.095, .048; raised by the mentor -.087, .055); van Lent 2019, Table 4, p. 10 (-.05, .04); Dobronyi et al. 2019, Table 4, p. 50 (writing about goals, -.050, .055). Pupils: Islam et al. 2020, Table 5, p. 38
+  # (+.056, .071); Sides & Cuevas 2020, Table 5, p. 10 (+.74, .46, 4 classes assigned); Schunk 1984, Table 1, p. 24 (+1.24 and +.16); Schunk 1982, Table 1, p. 19 (-.73 and +1.83); Schunk & Rice 1988, Table 1, p. 23 (+1.26 and +1.01).
+  "principle:goal-setting":
+    - values: ["yes", "no"]
+      kind: no_difference_shown
+      about: both
+      size: 0.004
+      interval: [-0.102, 0.111]
+      spread: 0.065
+      papers: 4
+      experiments: 5
+      groups: 3
+      learners: {adults: 4}
+      same_time: not_stated
+      measured: course points and grades
+      searched: 2026
+      pooled_by: two AI readers here, and no person has checked it
+      finding: "These are large trials with college students, who set goals for their marks, for practice exams to do, or wrote about their goals. Goals for practice exams got more of them done."
+      note: "Goals for marks alone: -0.00 SD (-0.20 to +0.19). An older trial with 85 struggling students had a large lead, and could not be opened here; with it the average is +0.01 (-0.07 to +0.08). A trial with 1,134 students who also planned how to reach their goals found slightly more course credits."
+      left_open: "whether goals for small pieces of work do more than goals for marks: only one experiment tried them (+0.07 SD, -0.01 to +0.15)."
+      sources: [10.1162/rest_a_00864, 10.1016/j.socec.2020.101570, 10.1111/geer.12199, 10.1080/19345747.2018.1517849]
+      also: [10.1037/a0018478, 10.1080/19345747.2023.2231440]
+    - values: ["yes", "no"]
+      kind: no_difference_shown
+      about: both
+      size: 0.626
+      interval: [-0.186, 1.438]
+      spread: 0.674
+      papers: 5
+      experiments: 5
+      groups: 3
+      learners: {school_pupils: 5}
+      same_time: in_part
+      measured: tests of what was practised, and a maths test months later
+      searched: 2026
+      pooled_by: two AI readers here, and no person has checked it
+      finding: "By far the largest, with thousands of pupils of around 16 who set a goal for maths, found almost nothing months later (+0.06 SD, -0.08 to +0.20). The large leads are in small studies, three of the five by one researcher."
+      note: "Those three gave 30 to 40 pupils a number of pages or problems to finish, or a strategy to learn, and tested them within a day or two."
+      left_open: "whether a goal for today's work helps younger pupils: the small studies lean that way, and nothing larger has tested it. A trial with a maths contest, known here second-hand only, also had goals ahead."
+      sources: ["https://docs.iza.org/dp13188.pdf", "https://files.eric.ed.gov/fulltext/EJ1270832.pdf", ERIC ED246569, ERIC ED222279, ERIC ED296294]
+      also: [10.1016/j.lindif.2015.12.014]
+  # Sailer & Homner 2020: Table 2, p. 95, for the size in higher education (13 studies) and in school (3), and for assignment by chance (+.29, +.07 to +.51, 6 studies; +.56, +.26 to +.88, 11 without; difference not shown, p = .28). It leads because it is the
+  # review that gives a size for learners assigned by chance. Put together again from its Figure 2a (p. 88): the 13 give +.41 (+.23 to +.58), spread .22, and without Krause et al. 2015 +.38 (+.19 to +.58). No review was found on rewards for finishing alone.
+  # Kim & Lee 2022, badges alone, +.33 (+.04 to +.62), 14 studies (Table 3, p. 219): it doesn't say how learners were assigned, and its tables contradict each other. Deci, Koestner & Ryan 1999, "Completion-Contingent Rewards", for motivation.
+  points:
+    - values: ["yes", "no"]
+      kind: difference_shown
+      about: both
+      size: 0.41
+      interval: [0.25, 0.57]
+      spread: 0.222
+      without_one_paper: [0.19, 0.58]
+      rests_on_one_paper: false
+      papers: 13
+      experiments: 13
+      groups: 11
+      learners: {adults: 13}
+      same_time: not_stated
+      measured: tests of knowledge
+      searched: 2017
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      finding: "Where learners were assigned by chance, the lead is +0.29 SD (+0.07 to +0.51; six studies, all ages). Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies)."
+      note: "Another review has badges alone ahead by +0.33 SD (+0.04 to +0.62), but doesn't say how learners were assigned. In a trial with 82 students, all the game elements together were clearly ahead; by its own tests, neither points alone nor badges alone were. On motivation: the likely range is -0.50 to -0.22; what learners said of their interest hardly differed (-0.03, -0.18 to +0.13). Most of those rewards were money or things, and other researchers find no such harm for tasks that learners don't care for to begin with."
+      left_open: "what points for finishing do by themselves, and whether the lead lasts once the game elements are familiar."
+      review: 10.1007/s10648-019-09498-w
+      also: [10.23095/ETI.2022.23.2.207, 10.1007/s40692-025-00366-x, 10.1037/0033-2909.125.6.627, 10.1007/BF03392017]
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 3
+      experiments: 3
+      groups: 3
+      learners: {school_pupils: 3}
+      same_time: not_stated
+      measured: tests of knowledge
+      searched: 2017
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      so_far: "in all three, classes with game elements were ahead. A later review counts nine studies with pupils, also ahead, but the range it prints for them can't be right, and it doesn't say how they were assigned. Second graders who were paid for each book they read showed no clear lead in reading. Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies, adults among them)."
+      review: 10.1007/s10648-019-09498-w
+      also: [10.23095/ETI.2022.23.2.207, 10.1093/qje/qjr045, 10.1037/0033-2909.125.6.627]
+  # Jazbutis et al. 2023, pp. 314-315: sets of 20 questions in 30 seconds, or no word of time. Right answers on later tests, F(1, 186) = 1.98, the direction against the limit; on another kind of question, F(1, 207) = 4.12, for it.
+  # Not counted: Evans & Culp 2015 (ERIC EJ1167369), 30 minutes for a whole open-book quiz, no difference shown; Iwata 2025 (10.58304/ijts.251021), 3 seconds for each word, two whole classes and not by chance.
+  # Known and not opened: Fuchs et al. 2013, by its summary only; Brothen & Wambach 2004 (10.1207/s15328023top3101_12).
+  timed:
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 1
+      experiments: 1
+      groups: 1
+      learners: {adults: 1}
+      same_time: not_stated
+      measured: times tables, right afterwards, ten days later and at the end of the term
+      searched: 2026
+      pooled_by: two AI readers here, and no person has checked it
+      so_far: "adults who practised a times table against the clock felt more stress and showed no lead in right answers on later tests of it, but did better on another kind of question. With first graders who were behind in maths, five minutes of quick practice in each lesson were ahead of unhurried practice on sums, and not on understanding numbers, by the summary of a trial that could not be opened here. In two classes learning words, the one with three seconds for each word remembered more two weeks later, but it got through more words, and the classes weren't assigned by chance."
+      sources: [10.5964/jnc.7721]
+      also: [10.1037/a0030127, 10.58304/ijts.251021]
 
 # ---------------------------------------------------------------- population fields (intake, roadmap section 3)
 # kind: the intake kind (required, calibration, narrative, estimate). status as above. `default` by age band: the
