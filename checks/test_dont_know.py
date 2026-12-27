@@ -5,6 +5,8 @@
   K1 each kind once, from two designs that differ in one thing, with the sentence it needs. A narrow and a wide range get different sentences, at .20 on either side
   K2 two at once; mixed with a difference the simulator can feel, which is then named as all the simulated difference covers
   K3 learners the research isn't about; pupils and adults get different kinds for an explained answer
+  K8 two outcomes: side by side, each with its own advice, and first that it depends; a review that doesn't say what rests on one paper, or which learners, never gets the firm advice, nor counts as covering
+     the design's learners; results are never called experiments. A shown difference within .20 is called small. Told right or wrong: never called no feedback, and what LearnerSim lacks for it is said beside every pair
   K4 no entry, an unknown field, a pair nobody compared, a word list where the entries are on skills: not looked up. Take every entry away and nothing else is ever said
   K5 names, titles and other free text change nothing
   K6 what the simulated difference is said to cover is empty exactly when the simulator gives every learner the same result; the sentence for a tie stands beside it, and points to it
@@ -121,6 +123,26 @@ def main():
                          "learners who don't add up": dict(learners={"adults": 3}), "no year": dict(searched=None), "'equally well'": dict(left_open="They work equally well."), "'no difference'": dict(note="There is no difference."),
                          "'just as good'": dict(note="One is just as good."), "a long dash": dict(note="More time \u2014 more gain.")}.items():
         check(f"R1 refused: {name}", refused(**change))
+    big = {**shown, "sources": None, "review": good["sources"][0], "papers": 20, "experiments": 20, "learners": {"adults": 20}}
+    counted = {**big, "results": 50, "learners": {"adults": 50}}
+    blind = {**big, "without_one_paper": "not_given", "rests_on_one_paper": None}
+    check("R1 the made-up reviews the next faults start from pass", not refused(**big) and not refused(**counted) and not refused(**blind) and not refused(**{**counted, "learners": "not_given"}) and not refused(finding="x" * DK.LONGEST))
+    for name, change in {"a review of 19 papers that doesn't say what rests on one": {**blind, "papers": 19, "learners": {"adults": 19}}, "papers pooled here that don't say it": {**shown, "without_one_paper": "not_given", "rests_on_one_paper": None},
+                         "one that doesn't say it, and says whether": {**blind, "rests_on_one_paper": False}, "one that doesn't say it, and nothing left open": {**blind, "left_open": None}, "results without a review": dict(results=50, learners={"adults": 50}),
+                         "fewer results than papers": {**counted, "results": 19, "learners": {"adults": 19}}, "learners who add up to more than the results": {**counted, "learners": {"adults": 30, "school_pupils": 30}},
+                         "learners not given, without results": {**big, "learners": "not_given"}, "learners not given, without a review": dict(learners="not_given"), "a finding longer than two sentences": dict(finding="x" * (DK.LONGEST + 1)),
+                         "'equally well' in the finding": dict(finding="They work equally well."), "an empty outcome": dict(outcome=" ")}.items():
+        check(f"R1 refused: {name}", refused(**change))
+
+    def refused_all(*entries):
+        try:
+            DK.check({"self_explanation": list(entries)})
+        except DK.Refused:
+            return True
+        return False
+    named = {**good, "outcome": "understanding"}
+    check("R1 two outcomes for one pair pass; the same outcome twice, or one that names none beside one that does, is refused", not refused_all(named, {**good, "outcome": "procedures"}) and refused_all(named, dict(named)) and refused_all(named, good)
+          and refused_all({**named, "learners": {"adults": 10}}, {**good, **counted, "learners": "not_given"}))
     twice = [good, copy.deepcopy(good)]
     try:
         DK.check({"self_explanation": twice})
@@ -173,7 +195,7 @@ def main():
 
     # ---- K4
     unsaid = {"an unknown field": ({}, {"background_music": True}), "a principle without a rule": ({}, {"principles": ["split-attention"]}), "a feature without a rule": ({}, {"features": ["streaks"]}),
-              "two gaps of minutes, one longer": ({"gap_minutes": 5}, {"gap_minutes": 45}), "a pair nobody compared": (fb("immediate_correct"), fb("kr"))}
+              "two gaps of minutes, one longer": ({"gap_minutes": 5}, {"gap_minutes": 45}), "a pair nobody compared": (fb("explanation"), fb("kr"))}
     for name, (x, y) in unsaid.items():
         i = items(spec(x, y))
         check(f"K4 not looked up: {name}", len(i) == 1 and {v["kind"] for v in i.values()} == {"not_looked_up"})
@@ -181,6 +203,35 @@ def main():
     check("K4 not looked up: a word list, where the entries are on skills", w["self_explanation"]["kind"] == "not_looked_up")
     every = [spec({}, EXPLAIN), spec(fb(), fb("explanation")), spec(fb(), fb(timing="delayed")), spec({}, {"sequencing_control": "learner"}), spec({}, {"difficulty_order": "easy_first"}), spec({}, {"gap_minutes": 9})]
     check("K4 without entries, everything is not looked up", all(i["kind"] == "not_looked_up" for r in ({}, None) for s in every for i in items(s, research=r).values()) and all(items(s, research={}) for s in every))
+
+    # ---- K8
+    first = items(spec({}, {"principles": ["productive-failure"]}))["principle:productive-failure"]
+    u, pr = first["by_outcome"]
+    check("K8 a problem first: it depends, with understanding and procedures side by side", first["kind"] == "depends" and first["says"].startswith("It depends on what you want learners to be able to do") and first["what_you_can_do"] is None
+          and (u["kind"], pr["kind"]) == ("difference_shown", "no_difference_shown"))
+    check("K8 not knowing what rests on one paper costs the firm advice, and is said; so is what holds for grades 2 to 5", u["what_you_can_do"].startswith("Lean towards a problem first") and "doesn't say how much rests on any one paper" in u["says"] and "grades 2 to 5" in u["says"])
+    check("K8 learners not given: not known, never covered", pr["about_your_learners"] is None and pr["for_whom"] == "The review doesn't say which learners these results are from." and "like those studied" not in pr["what_you_can_do"]
+          and DK.advice({**good, **counted, "learners": "not_given"}, "self_explanation") == "Go by the research.")
+    check("K8 results are called results, and that one study can have several is said", u["says"].startswith("166 results from a review of 45 papers") and pr["says"].startswith("51 results") and "experiment" not in u["says"] + pr["says"]
+          and "several results can come from the same study" in u["figures"])
+    md = "\n".join(DK.render(blocks(spec({}, {"principles": ["productive-failure"]}))))
+    check("K8 the report has one heading and both outcomes under it", md.count("trying a problem before being taught.") == 1 and md.index("It depends on what") < md.index("**Understanding the idea") < md.index("**Carrying out procedures") and md.count("*What you can do:*") == 2)
+    alike = [{**good, "outcome": "one"}, {**good, "outcome": "other"}]
+    same = items(spec({}, EXPLAIN), research={"self_explanation": alike})["self_explanation"]
+    check("K8 two outcomes that agree: no \"it depends\"", same["kind"] == "no_difference_shown" and same["says"] is None and len(same["by_outcome"]) == 2)
+    opposite = [{**good, **shown, "outcome": "one"}, {**good, **shown, "outcome": "other", "size": -.3, "interval": [-.5, -.1], "without_one_paper": [-.6, -.05]}]
+    check("K8 two differences that point different ways: it depends", items(spec({}, EXPLAIN), research={"self_explanation": opposite})["self_explanation"]["kind"] == "depends")
+    gm = items(spec({}, {"principles": ["growth-mindset-messaging"]}))["principle:growth-mindset-messaging"]
+    check("K8 a growth-mindset message: a small difference is called small, its doubts stand in the finding, and nobody is told to go by it", gm["kind"] == "difference_shown" and gm["what_you_can_do"].startswith("The difference is small") and "best studies" in gm["says"]
+          and "weren't assigned by chance" in gm["says"])
+    lean = {**good, **shown, "without_one_paper": [.01, .4], "size": .1}
+    check("K8 small means the whole likely range within .20, on either side", DK.advice({**lean, "interval": [.05, .2]}, "self_explanation").startswith("The difference is small") and DK.advice({**lean, "interval": [.05, .21]}, "self_explanation").startswith("Go by")
+          and DK.advice({**lean, "size": -.1, "interval": [-.2, -.05]}, "self_explanation").startswith("The difference is small"))
+    told = {n: items(spec(fb(x), fb("kr"), ADULT))["feedback_type"] for n, x in (("nothing", "none"), ("the answer", "immediate_correct"), ("why", "explanation"))}
+    check("K8 told right or wrong: what LearnerSim has no rule for is said against every other kind", all("no rule yet for what learners gain from being told right or wrong" in i["no_rule_for"] for i in told.values()))
+    check("K8 and the simulated difference is said to be about something else, but not where there is none", "doesn't show what this feedback does" in told["the answer"]["no_rule_for"] and "doesn't show" in told["why"]["no_rule_for"] and "below" not in told["nothing"]["no_rule_for"])
+    wl = items(spec({"order": "blocked"}, {"order": "interleaved"}, {**WORDS, **ADULT}, True))["order"]
+    check("K8 a word list, kinds mixed or apart: too little research, by one group", wl["kind"] == "too_little_research" and "by only 1 research group" in wl["says"] and " SD, likely" not in wl["figures"])
 
     # ---- K5
     s1 = spec({}, EXPLAIN)
@@ -203,9 +254,13 @@ def main():
           and "by assumption" in " ".join(blocks(RUNS_EXPLAINED, on=True)[0]["simulated_difference_covers"]))
 
     # ---- W1
-    text = "\n".join("\n".join(DK.render(blocks(s))) for s in [*every, *RUNS.values(), spec(fb(), fb("explanation"), ADULT), spec(fb("none"), fb("kr")), spec({"difficulty_order": "hard_first"}, {"difficulty_order": "easy_first"})])
+    text = "\n".join("\n".join(DK.render(blocks(s))) for s in [*every, *RUNS.values(), spec(fb(), fb("explanation"), ADULT), spec(fb("none"), fb("kr")), spec({"difficulty_order": "hard_first"}, {"difficulty_order": "easy_first"}),
+                                                          *(spec(fb(x), fb("kr")) for x in ("immediate_correct", "explanation")), *(spec({}, {"principles": [x]}) for x in ("productive-failure", "growth-mindset-messaging")),
+                                                          spec({"order": "blocked"}, {"order": "interleaved"}, WORDS, True)])
     left = text.replace("That doesn't mean they work equally well.", "")
     check("W1 nothing is called equal, and no long dash", "work equally well" in text and not re.search(DK.NEVER, left) and not re.search("[\u2013\u2014]", text))
+
+    check("W1 being told right or wrong is never called no feedback", not re.search(r"(?i)no feedback", text))
 
     # ---- N1
     ids = {"no-difficulty-order", "no-gap-within-day", "learner-sequencing-not-represented"}

@@ -105,7 +105,7 @@ levers:
   feedback.kr:
     status: maps
     mechanisms: [misconceptions]
-    how: "knowledge of result (right or wrong only) runs as feedback.none. For recalled facts the source is Pashler et al. (2005): correct/incorrect no better than no feedback at one week (Fig. 2, p. 5). For skills no size is known, so the two get the same result by construction: read a comparison of them as unknown, not as a finding of no difference"
+    how: "being told right or wrong (knowledge of results, or verification) is feedback, and for skills LearnerSim has no rule yet for what learners gain from it: it runs as feedback.none, so the two get the same result by construction. Read a comparison of them as unknown, not as a finding of no difference. For recalled facts the rule has a source, Pashler et al. (2005): correct/incorrect no better than a blank screen at one week (Fig. 2, p. 5)"
     where: "world.py feedback_shows_answer"
     approximation: *fb-same-day
     worlds: [no_misconceptions]
@@ -373,6 +373,107 @@ research:
       pooled_by: one AI reader, not yet checked by a second
       so_far: "one experiment found a clear gain from being told right or wrong; in the other two no difference is shown."
       sources: ["https://hdl.handle.net/2097/18725", 10.1119/perc.2015.pr.002, 10.1007/s11251-019-09501-5]
+    # Told right or wrong (knowledge of results, verification) against shown the right answer (knowledge of the correct response), one try. Lee et al. 1991, Table 2, p. 429: +.56 (+.01 to +1.10) at once, +.40 (-.20 to +1.00) a week later.
+    # Feng & Reigeluth 1983, Table 1, p. 11: +.46 (-.34 to +1.26). With a second try at the same question, which is another kind of feedback, Lee et al. found no lead (-.04 and -.23).
+    # Known and not read, and the best fit: Mertens et al. 2022, a review of 77 experiments (10.1037/edu0000764).
+    - values: [immediate_correct, kr]
+      kind: too_little_research
+      about: skills
+      papers: 2
+      experiments: 2
+      groups: 2
+      learners: {adults: 1, school_pupils: 1}
+      same_time: not_stated
+      measured: new questions of the same kind
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "in both, one with students learning to program and one with first graders, those shown the right answer were ahead. A review of 77 experiments on kinds of feedback compares these two as well and could not be opened here, so this may change."
+      note: "One try at each question. Where learners could try the same question again, one of the two found no lead for the right answer."
+      sources: [ERIC ED334969, ERIC ED288521]
+      also: [10.1037/edu0000764]
+  # Sinha & Kapur 2021: pp. 776-777 and 783 for the sizes, Table 1 (p. 769) for the counts, Table 5 (p. 779) for the results where learners were assigned by chance, p. 782 for missing small studies. Its Tables 3 to 5 print intervals that
+  # don't hold the sizes beside them, so none is quoted. Groups: at least one in each of the four parts of the world it names. What is left without one paper would need its online Table S1, which could not be opened.
+  "principle:productive-failure":
+    - values: ["yes", "no"]
+      outcome: "understanding the idea, and new kinds of problem"
+      kind: difference_shown
+      about: skills
+      size: 0.36
+      interval: [0.20, 0.51]
+      without_one_paper: not_given
+      papers: 45
+      experiments: 53
+      results: 166
+      groups: 4
+      learners: {school_pupils: 100, adults: 66}
+      same_time: not_stated
+      measured: understanding and transfer
+      searched: 2019
+      pooled_by: a published review
+      finding: "In grades 2 to 5 the review found no such lead, and its printed figures for them don't agree with each other."
+      note: "Where learners were assigned by chance: +0.25 SD (+0.04 to +0.47). The review found no sign that small studies are missing. Its authors lead the research on this design."
+      left_open: "what it does for children of 7 to 11. A study with 228 fifth graders found no gain in understanding; its classes weren't assigned by chance."
+      review: 10.3102/00346543211019105
+      also: [10.1038/s41539-019-0041-5]
+    - values: ["yes", "no"]
+      outcome: "carrying out procedures"
+      kind: no_difference_shown
+      about: skills
+      size: -0.03
+      interval: [-0.20, 0.15]
+      papers: 45
+      experiments: 53
+      results: 51
+      groups: 4
+      learners: not_given
+      same_time: not_stated
+      measured: carrying out what was taught
+      searched: 2019
+      pooled_by: a published review
+      left_open: "whether it differs by age or by subject: the review gives this result for all learners together."
+      review: 10.3102/00346543211019105
+  # Macnamara & Burgoyne 2023: p. 152 for the size, p. 153 (Figure 5) for the 79 samples of 61 reports, Table 8 (p. 155) for missing small studies, pp. 158-160 for the best studies. Without Peterson 2018, worked out from Figure 5, which gives the
+  # review's own average back (+.049, +.017 to +.082). Learners: 27 reports with college students, matching the review's Table 4; the other 34 are with school pupils, but for up to four whose learners are mixed or not clear.
+  # Groups: 25 reports by one author each, no author twice. Burnette et al. 2023 could not be opened: it can't lead.
+  "principle:growth-mindset-messaging":
+    - values: ["yes", "no"]
+      kind: difference_shown
+      about: both
+      size: 0.05
+      interval: [0.02, 0.09]
+      spread: 0.07
+      without_one_paper: [0.01, 0.07]
+      rests_on_one_paper: false
+      papers: 61
+      experiments: 63
+      groups: 25
+      learners: {school_pupils: 34, adults: 27}
+      same_time: in_part
+      measured: grades and test scores
+      searched: 2019
+      pooled_by: a published review
+      finding: "In the review's best studies no difference is shown, and it may be nothing once missing small studies are allowed for. In about half of the samples, learners weren't assigned by chance one by one."
+      note: "The six best studies: +0.02 SD (-0.06 to +0.10). Allowing for missing small studies: +0.01 to +0.03. Another review, known here from its abstract only, is more hopeful: +0.14 (+0.06 to +0.22) for the learners expected to gain most, where the message was given as planned."
+      left_open: "whether learners who are behind gain more. The largest trial since, 108,345 pupils in Brazil who got text messages (not yet reviewed by other researchers), found +0.05 to +0.09 while the messages ran, and no clear lead once they had stopped."
+      review: 10.1037/bul0000352
+      also: [10.1037/bul0000368, 10.21203/rs.3.rs-6683253/v1]
+  # Hausman & Kornell 2014, sections 3.2, 4.2, 5 and 6.2. Brunmair & Richter 2019, p. 1041: words, one kind at a time ahead by +.39 SD (+.14 to +.64); without one of its three papers +.27 (-.19 to +.73). In two of the three, learners look for a
+  # rule or a category in words, which is not what a word list asks, so that size isn't used.
+  order:
+    - values: [blocked, interleaved]
+      kind: too_little_research
+      about: facts
+      papers: 1
+      experiments: 4
+      groups: 1
+      learners: {adults: 1}
+      same_time: same
+      measured: the practised word pairs, two days to a week later
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "if anything, mixing two subjects came out ahead, clearly in only one experiment, where half of the other group's words had waited two days longer. Where learners must find a rule in words, such as how a spelling is pronounced, a review has one kind at a time ahead; a word list doesn't ask for that."
+      sources: [10.1016/j.jarmac.2014.03.003]
+      also: [10.1037/bul0000209]
   difficulty_order:
     - values: [easy_first, mixed]
       kind: too_little_research
