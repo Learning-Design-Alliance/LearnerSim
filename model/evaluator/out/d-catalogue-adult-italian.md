@@ -2,6 +2,14 @@
 
 **Descriptive simulation on spent development seeds, not a validated prediction.** Mechanisms were tuned largely to the literature the principles come from, so agreement with a principle is not independent evidence (roadmap section 9, circularity warning). Ranges are across plausible worlds (base, relevant ablations, parameter settings), not confidence intervals.
 
+## What LearnerSim can't tell you here, and what the research says
+
+### game_based_mastery against one_session_drill
+
+LearnerSim has no rule for two things in which these designs differ. The simulated differences further down cover only the rest: the days on which learners practise; how much they practise in a session.
+
+**Not looked up:** points for finishing; a public leaderboard. Nobody here has looked. Don't read anything into it.
+
 Design `d-catalogue-adult-italian`; engine facts; reference arm `one_session_drill`. Run: N 400 learners, spent seeds [0, 1, 2], 4 worlds, 12 jobs, 2 CPU seconds.
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).
 

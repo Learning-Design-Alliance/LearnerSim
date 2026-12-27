@@ -14,6 +14,7 @@ import math
 from pathlib import Path
 
 import compile as C
+import dont_know as DK
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
@@ -43,7 +44,7 @@ def nd_for(o):
 
 
 def render_design(agg: dict) -> str:
-    L = [f"# {agg['title']}", "", BANNER, ""]
+    L = [f"# {agg['title']}", "", BANNER, "", *DK.render(agg.get("not_simulated") or [])]
     r = agg["run"]
     L.append(f"Design `{agg['design']}`; engine {agg['engine']}; reference arm `{agg['reference']}`. "
              f"Run: N {r['n_learners']} learners, spent seeds {r['seeds']}, {len(agg['worlds'])} worlds, {r['jobs']} jobs, "
@@ -101,6 +102,8 @@ def render_design(agg: dict) -> str:
                 notes.setdefault((a, c["vs"], c["tie"]["says"]), []).append(o)
     if notes:
         L += [""] + [f"**{a} vs {ref}** ({', '.join(os_)}): {says}" for (a, ref, says), os_ in notes.items()]
+        if agg.get("not_simulated"):
+            L += ["", "What research says about these designs is at the top of this report."]
     tied = {(o, a) for o, row in agg["outputs"].items() for a, c in row["comparisons"].items() if c.get("tie")}
     terc = {o: row["by_prior_tercile"] for o, row in agg["outputs"].items() if row.get("by_prior_tercile")}
     if terc:

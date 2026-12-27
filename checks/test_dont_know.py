@@ -1,0 +1,279 @@
+"""Which kind of "don't know" it is, when two designs differ in something the simulator has no rule for (model/evaluator/dont_know.py; levers.yaml, `research`).
+
+  R1 every entry passes the loader, and planted faults are refused: a wide interval called a difference, an interval off zero called none shown, no papers, too few experiments or groups, many experiments
+     called too few, a size where there are too few, words such as "equally well", a long dash
+  K1 each kind once, from two designs that differ in one thing, with the sentence it needs. A narrow and a wide range get different sentences, at .20 on either side
+  K2 two at once; mixed with a difference the simulator can feel, which is then named as all the simulated difference covers
+  K3 learners the research isn't about; pupils and adults get different kinds for an explained answer
+  K4 no entry, an unknown field, a pair nobody compared, a word list where the entries are on skills: not looked up. Take every entry away and nothing else is ever said
+  K5 names, titles and other free text change nothing
+  K6 what the simulated difference is said to cover is empty exactly when the simulator gives every learner the same result; the sentence for a tie stands beside it, and points to it
+  K7 the option that counts an explanation as study: named for ages 8 to 11 in school maths, marked as an assumption when on
+  W1 no report says that two designs work equally well, but for "That doesn't mean"; no long dash
+  P1 the plan and the records of a run are the same with the entries as with every entry taken out, for the example designs and this file's, word lists too
+  P2 the committed example reports hold this module's part as it is worked out today, and render from their own numbers
+  N1 the three new fields change nothing in a plan but where they are listed (holes, mapping, levers), and nothing in the records, word lists too; a wrong value is refused
+
+Simulated learners on a spent seed only; results are compared, never printed.
+    python3 checks/test_dont_know.py          # about a minute; exit 1 if any check fails
+"""
+import copy
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import types
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+EV = ROOT / "model" / "evaluator"
+sys.path[:0] = [str(EV), str(ROOT / "model")]
+FAILED = []
+POP = {"age_years": [8, 9], "subject": "mathematics", "setting": "class_led", "language_of_instruction": "English", "prior_attainment": "mixed", "content_vs_grade": "at", "delayed_checks_planned": "yes",
+       "sequencing_control": "system", "feedback_available": "immediate", "stakes": "low", "goal_horizon": "weeks"}
+ADULT, WORDS = {"age_years": [20, 25]}, {"subject": "second-language vocabulary"}
+
+
+def check(name, ok):
+    print(f"{'passed' if ok else 'FAILED'}  {name}", flush=True)
+    if not ok:
+        FAILED.append(name)
+
+
+def spec(one, two, pop=None, words=False, name="t-dont-know"):
+    """Two arms, one and two: what each says about its practice. The first is the reference."""
+    arms = [{"name": a, "phases": [{"name": "Teach", "activity": "lesson", "sessions": [0]}, {"name": "Practice", "activity": "retrieval", "sessions": [0], "attempts_per_skill": 3, **more}]} for a, more in (("one", one), ("two", two))]
+    return {"name": name, "title": name, "population": {**POP, **(pop or {})}, "arms": arms, "checks": {"end_day": 0, "delayed_days": [7]}, "outputs": ["immediate", "delayed_7", "practice_accuracy"],
+            "content": {"skills": 1 if words else 2, "items_per_skill": 20, "content_type": "word_lists" if words else "procedures", "content_confusable": "no", "format": "cr"}, "run": {"n_learners": 50, "seeds": [0]}}
+
+
+def fb(kind="immediate_correct", timing="immediate"):
+    return {"feedback": {"type": kind, "timing": timing}}
+
+
+NEW = {"difficulty_order": "easy_first", "gap_minutes": 10, "sequencing_control": "learner"}
+LISTED = {"holes", "mapping", "levers_used", "levers_differing", "levers_active"}          # where a plan lists what a design says and the simulator can't do
+EXPLAIN = {"self_explanation": True}
+RUNS = {"explain": spec({}, EXPLAIN, name="t-dk-explain"), "explain, and more practice": spec({}, {**EXPLAIN, "attempts_per_skill": 5}, name="t-dk-mixed"), "hints": spec({}, {"hints": "off"}, name="t-dk-hints"),
+        "words, later": spec(fb(), fb(timing="delayed"), WORDS, True, "t-dk-words"), "words, no answer": spec(fb(), fb("none"), WORDS, True, "t-dk-words-none")}
+
+
+def child(what, how):
+    """One design in the base world. how: "all", with the entries; "emptied", without them; "said", with the three new fields in the second arm."""
+    import compile as C
+    import evaluate as E
+    levers = C.load_levers()
+    sp = copy.deepcopy(RUNS[what]) if what in RUNS else C.load_spec(EV / "designs" / f"{what}.yaml")
+    sp["run"] = {"n_learners": 50, "seeds": [0]}
+    if how == "emptied":
+        levers["research"] = {}
+    if how == "said":
+        sp["arms"][1]["phases"][1].update(NEW)
+    plan = C.compile_design(sp, levers)
+    r = (E.run_facts if plan["engine"] == "facts" else E.run_component)(plan, "base", 0, levers)
+    print(json.dumps({"plan": plan, "run": r}, default=str))
+
+
+def main():
+    import compile as C
+    import dont_know as DK
+    import evaluate as E
+    import report as R
+    levers = C.load_levers()
+    research = levers["research"]
+
+    def blocks(sp, research=research, on=False):
+        lv = {**levers, "research": research}
+        plan = C.compile_design(copy.deepcopy(sp), lv)
+        E.EXPLAINED_AS_STUDY = on
+        try:
+            return E.not_simulated(sp, E.with_options(plan), lv)
+        finally:
+            E.EXPLAINED_AS_STUDY = False
+
+    def items(sp, **k):
+        return {i["choice"]: i for b in blocks(sp, **k) for i in b["not_simulated"]}
+
+    # ---- R1
+    good = research["self_explanation"][0]
+
+    def refused(**change):
+        e = {k: v for k, v in {**copy.deepcopy(good), **change}.items() if v is not None}
+        try:
+            DK.check({"self_explanation": [e]})
+        except DK.Refused:
+            return True
+        return False
+    shown = dict(kind="difference_shown", interval=[.1, .5], without_one_paper=[.05, .6], rests_on_one_paper=False)
+    few = dict(kind="too_little_research", size=None, interval=None, spread=None, left_open=None)
+    two = dict(papers=2, experiments=2, groups=2, sources=good["sources"][:2], learners={"adults": 2})
+    check("R1 every entry passes, and so do the three made-up entries the faults start from", DK.check(research) == research and not refused() and not refused(**shown)
+          and not refused(**few, **two))
+    for name, change in {"a wide interval called a difference": dict(kind="difference_shown"), "an interval off zero called none shown": dict(interval=[.01, .5]), "no papers": dict(papers=None),
+                         "a difference that rests on one paper and doesn't say so": {**shown, "without_one_paper": [-.1, .6]}, "one that says so and doesn't": {**shown, "rests_on_one_paper": True},
+                         "a difference without the range that leaves one paper out": {**shown, "without_one_paper": None}, "the same without saying whether": {**shown, "rests_on_one_paper": None},
+                         "no papers, counted as 0": dict(papers=0), "no sources": dict(sources=None), "fewer sources than papers": dict(sources=good["sources"][:9]), "no size": dict(size=None), "a size outside its interval": dict(size=.9),
+                         "a size that is no number": dict(size=float("nan")), "two experiments": two, "two research groups": dict(groups=2), "nothing left open": dict(left_open=None), "fourteen experiments called too few": few,
+                         "a size where there are too few": {**few, **two, "size": .2}, "a spread where there are too few": {**few, **two, "spread": .2}, "so_far beside a size": dict(so_far="One found a gain."),
+                         "numbers on something not looked up": dict(kind="not_looked_up"), "an unknown kind": dict(kind="tie"), "an unknown field": dict(verdict="same"), "a value the choice doesn't have": dict(values=["yes", "maybe"]),
+                         "learners who don't add up": dict(learners={"adults": 3}), "no year": dict(searched=None), "'equally well'": dict(left_open="They work equally well."), "'no difference'": dict(note="There is no difference."),
+                         "'just as good'": dict(note="One is just as good."), "a long dash": dict(note="More time \u2014 more gain.")}.items():
+        check(f"R1 refused: {name}", refused(**change))
+    twice = [good, copy.deepcopy(good)]
+    try:
+        DK.check({"self_explanation": twice})
+        check("R1 refused: two entries for the same pair and learners", False)
+    except DK.Refused:
+        check("R1 refused: two entries for the same pair and learners", True)
+
+    # ---- K1
+    a = items(spec({}, EXPLAIN))
+    check("K1 the research can't tell them apart: the only item, with the count and the caution first", list(a) == ["self_explanation"] and a["self_explanation"]["kind"] == "no_difference_shown"
+          and a["self_explanation"]["says"].startswith("14 experiments, no difference shown. That doesn't mean they work equally well."))
+    b = items(spec({}, {"gap_minutes": 45}))["gap_minutes"]
+    check("K1 too little research: says how few, and prints no size", b["kind"] == "too_little_research" and "only 1 experiment, by 1 research group" in b["says"] and " SD, likely" not in b["figures"])
+    c = items(spec(fb(), fb("explanation"), ADULT))["feedback_type"]
+    check("K1 a difference without a rule: which side, how large, and in none of the numbers", c["kind"] == "difference_shown" and "an explained answer did better than the bare answer" in c["says"] and "none of the numbers" in c["says"])
+    d = items(spec({}, {"features": ["timed"]}))["timed"]
+    check("K1 not looked up: no figures, no research", d["kind"] == "not_looked_up" and d["figures"] is None and d["research"] is None)
+
+    def sentence(lo, hi):
+        return DK.says({**good, "size": (lo + hi) / 2, "interval": [lo, hi]}, "self_explanation")
+    check("K1 a range within .20 on both sides: small. Past it: may matter, and unlikely on a side only where that end is within .10", "it is small" in sentence(-.2, .2) and "is unlikely to hurt" in sentence(-.1, .21) and "is unlikely to help" in sentence(-.21, .1)
+          and all("either way" in sentence(*x) for x in ((-.21, .21), (-.11, .21), (-.21, .11))) and all("doesn't mean they work equally well" in sentence(*x) for x in ((-.01, .01), (-.2, .2), (-.9, .9))))
+    t = items(spec(fb(), fb(timing="delayed")))["feedback_timing"]
+    check("K1 feedback at once or later: the narrow one, and studies that differ a lot", "it is small" in t["says"] and "Studies differ a lot" in t["says"])
+    up, down = (DK.says({**good, **shown, "size": s, "interval": iv}, "self_explanation") for s, iv in ((.3, [.1, .5]), (-.3, [-.5, -.1])))
+    check("K1 the direction follows the sign", "asking learners to explain did better than not asking" in up and "not asking did better than asking learners to explain" in down)
+    firm = {**good, **shown}
+    check("K1 a difference that rests on one paper says so in the finding, and the advice only leans", "Most of this comes from one paper" in c["says"] and c["what_you_can_do"] == "Lean towards an explained answer, for learners like those studied."
+          and "one paper" not in DK.says(firm, "self_explanation") and DK.advice(firm, "self_explanation").startswith("Go by the research")
+          and "Lean towards not asking" in DK.advice({**firm, "size": -.3, "rests_on_one_paper": True}, "self_explanation"))
+    check("K1 can't tell them apart: a wide range advises to try both, a narrow one doesn't", "try both" in a["self_explanation"]["what_you_can_do"] and "try both" not in t["what_you_can_do"])
+    check("K1 places in a line of 100", [DK.places(x) for x in (0, .2, -.2, .5, 1)] == [0, 8, 8, 19, 34])
+
+    # ---- K2
+    m = items(spec({}, {**EXPLAIN, "sequencing_control": "learner"}))
+    check("K2 two at once: one item for each", set(m) == {"self_explanation", "learner_choice"})
+    m = blocks(RUNS["explain, and more practice"])[0]
+    check("K2 mixed with more practice: the simulated difference covers the practice only", m["simulated_difference_covers"] == ["how much they practise in a session"] and [i["choice"] for i in m["not_simulated"]] == ["self_explanation"])
+    check("K2 only in something the simulator can feel: nothing to say", blocks(spec({}, {"attempts_per_skill": 5})) == [] and DK.render([]) == [])
+
+    # ---- K3
+    p = items(spec(fb(), fb("explanation")))["feedback_type"]
+    check("K3 an explained answer: too little research for pupils, a difference for adults", p["kind"] == "too_little_research" and c["kind"] == "difference_shown" and "So far, and not enough to go by" in p["says"] and "6 experiments, but by only 2 research groups" in p["says"])
+    kr = items(spec(fb("none"), fb("kr")))["feedback_type"]
+    ch = items(spec({}, {"sequencing_control": "learner"}))["learner_choice"]
+    check("K3 pupils, and research on adults: says so", kr["about_your_learners"] is False and "on others" in kr["for_whom"] and "school pupils" in kr["for_whom"])
+    check("K3 pupils, and one paper of six on them: mostly on others", ch["about_your_learners"] is False and "only 1 of the 6 papers had school pupils" in ch["for_whom"])
+    check("K3 adults: about them, and nothing said", all(items(spec(x, y, ADULT))[k]["for_whom"] is None for x, y, k in ((fb("none"), fb("kr"), "feedback_type"), ({}, {"sequencing_control": "learner"}, "learner_choice"))))
+    check("K3 children under 6: on others", items(spec({}, EXPLAIN, {"age_years": [4, 5]}))["self_explanation"]["about_your_learners"] is False)
+
+    # ---- K4
+    unsaid = {"an unknown field": ({}, {"background_music": True}), "a principle without a rule": ({}, {"principles": ["split-attention"]}), "a feature without a rule": ({}, {"features": ["streaks"]}),
+              "two gaps of minutes, one longer": ({"gap_minutes": 5}, {"gap_minutes": 45}), "a pair nobody compared": (fb("immediate_correct"), fb("kr"))}
+    for name, (x, y) in unsaid.items():
+        i = items(spec(x, y))
+        check(f"K4 not looked up: {name}", len(i) == 1 and {v["kind"] for v in i.values()} == {"not_looked_up"})
+    w = items(spec({}, EXPLAIN, WORDS, True))
+    check("K4 not looked up: a word list, where the entries are on skills", w["self_explanation"]["kind"] == "not_looked_up")
+    every = [spec({}, EXPLAIN), spec(fb(), fb("explanation")), spec(fb(), fb(timing="delayed")), spec({}, {"sequencing_control": "learner"}), spec({}, {"difficulty_order": "easy_first"}), spec({}, {"gap_minutes": 9})]
+    check("K4 without entries, everything is not looked up", all(i["kind"] == "not_looked_up" for r in ({}, None) for s in every for i in items(s, research=r).values()) and all(items(s, research={}) for s in every))
+
+    # ---- K5
+    s1 = spec({}, EXPLAIN)
+    s2 = copy.deepcopy(s1)
+    s2.update(title="Explained answers, easy first, equally well", name="t-other")
+    for x in s2["arms"]:
+        x["phases"][1]["name"] = "Learners choose easy tasks first and explain, feedback later"
+    s3 = copy.deepcopy(s1)
+    s3["arms"][0]["phases"][1]["name"] = "Self-explanation"
+
+    def bare(sp):
+        return [(i["choice"], i["kind"], i["values"]) for b in blocks(sp) for i in b["not_simulated"]]
+    check("K5 names and titles change nothing", bare(s1) == bare(s2) == bare(s3))
+
+    # ---- K7
+    off, on = items(RUNS_EXPLAINED)["feedback_type"], items(RUNS_EXPLAINED, on=True)["feedback_type"]
+    check("K7 the option is named where it applies, and only there", "off by default" in off["option"] and not off["simulated_by_assumption"] and c["option"] is None
+          and items(spec(fb(), fb("explanation"), {"subject": "science"}))["feedback_type"]["option"] is None and t["option"] is None)
+    check("K7 on: the research stays as it is, and the number is an assumption", on["simulated_by_assumption"] and "is on" in on["option"] and on["says"] == off["says"]
+          and "by assumption" in " ".join(blocks(RUNS_EXPLAINED, on=True)[0]["simulated_difference_covers"]))
+
+    # ---- W1
+    text = "\n".join("\n".join(DK.render(blocks(s))) for s in [*every, *RUNS.values(), spec(fb(), fb("explanation"), ADULT), spec(fb("none"), fb("kr")), spec({"difficulty_order": "hard_first"}, {"difficulty_order": "easy_first"})])
+    left = text.replace("That doesn't mean they work equally well.", "")
+    check("W1 nothing is called equal, and no long dash", "work equally well" in text and not re.search(DK.NEVER, left) and not re.search("[\u2013\u2014]", text))
+
+    # ---- N1
+    ids = {"no-difficulty-order", "no-gap-within-day", "learner-sequencing-not-represented"}
+    plain, said = (C.compile_design(spec({}, x), levers) for x in ({}, NEW))
+    ops = [[x["sessions"] for x in q["arms"]] for q in (plain, said)]
+    check("N1 the new fields change no run and are logged as holes", ops[0] == ops[1] and plain["worlds"] == said["worlds"] and ids <= {h["id"] for h in said["holes"]} and not ids & {h["id"] for h in plain["holes"]})
+    for k, v in {"difficulty_order": "easiest", "gap_minutes": 1440, "sequencing_control": "parent"}.items():
+        try:
+            C.compile_design(spec({}, {k: v}), levers)
+            check(f"N1 refused: {k} {v}", False)
+        except ValueError:
+            check(f"N1 refused: {k} {v}", True)
+
+    # ---- P1, K6
+    examples = sorted(p.stem for p in (EV / "designs").glob("*.yaml"))
+    jobs = [(w, how) for w in [*examples, *RUNS] for how in ("all", "emptied")] + [(w, "said") for w in RUNS]
+
+    def launch(job):
+        p = subprocess.run([sys.executable, __file__, "--child", *job], capture_output=True, text=True)
+        return job, json.loads(p.stdout.splitlines()[-1]) if p.returncode == 0 else p.stderr[-600:]
+    with ThreadPoolExecutor(4) as ex:
+        got = dict(ex.map(launch, jobs))
+    for w in [*examples, *RUNS]:
+        x, y = got[w, "all"], got[w, "emptied"]
+        if isinstance(x, str) or isinstance(y, str):
+            print(x if isinstance(x, str) else y)
+        check(f"P1 {w}: the same plan and the same records without the entries", isinstance(x, dict) and x == y)
+    for w in RUNS:
+        x, y = got[w, "all"], got[w, "said"]
+        ok = isinstance(x, dict) and isinstance(y, dict)
+        check(f"N1 {w}: the new fields move nothing but where they are listed", ok and x["run"] == y["run"] and x["plan"].keys() == y["plan"].keys() and "holes" in (d := {k for k in x["plan"] if x["plan"][k] != y["plan"][k]}) and d <= LISTED)
+
+    def aggregate(what):
+        with tempfile.TemporaryDirectory() as folder:
+            keep, E.RUNS = E.RUNS, Path(folder)
+            f = Path(folder) / "spec.yaml"
+            f.write_text(json.dumps(RUNS[what]))
+            plan = C.compile_design(copy.deepcopy(RUNS[what]), levers)
+            (E.RUNS / plan["run_id"]).mkdir()
+            for world in plan["worlds"]:          # the base run stands in for every world
+                (E.RUNS / plan["run_id"] / f"{world}-seed0.json").write_text(json.dumps({"world": world, "seed": 0, "seconds": 0.0, "harness": E.WA.HARNESS, **got[what, "all"]["run"]}))
+            agg = E.aggregate_design(f, levers)
+            E.RUNS = keep
+        return agg
+    for what in RUNS:
+        if not isinstance(got[what, "all"], dict):
+            check(f"K6 {what}", False)
+            continue
+        agg = aggregate(what)
+        kinds = {(row["comparisons"]["two"].get("tie") or {}).get("kind") for row in agg["outputs"].values()}
+        block = agg["not_simulated"]
+        same = bool(block) and not block[0]["simulated_difference_covers"]
+        md = R.render_design(agg)
+        check(f"K6 {what}: called the same run only where every learner ends the same", same == (kinds == {"nothing"}) and ("It runs them as the same design" in md) == same)
+        check(f"K6 {what}: the part stands above the numbers, and the sentence for a tie points to it", (DK.TITLE in md) == bool(block) and (not block or md.index(DK.TITLE) < md.index("## Outputs by arm"))
+              and ("at the top of this report" in md) == (bool(block) and kinds != {None}))
+
+    # ---- P2
+    for name in examples:
+        agg = json.loads((EV / "out" / f"{name}.json").read_text())
+        sp = C.load_spec(EV / "designs" / f"{name}.yaml")
+        check(f"P2 {name}: the committed report holds today's part", agg.get("not_simulated") == json.loads(json.dumps(blocks(sp))) and R.render_design(agg) == (EV / "out" / f"{name}.md").read_text())
+    return 1 if FAILED else 0
+
+
+RUNS_EXPLAINED = spec(fb(), fb("explanation"))
+if __name__ == "__main__":
+    if "--child" in sys.argv:
+        child(*sys.argv[-2:])
+    else:
+        sys.exit(main())

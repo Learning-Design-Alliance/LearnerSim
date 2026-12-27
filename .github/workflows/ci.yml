@@ -694,6 +694,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_explained_as_study.py
+      - name: "Which kind of don't know: the entries bear out their kinds, no plan or record moves, word lists too (checks/test_dont_know.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_dont_know.py
       - name: "The quit log (checks/test_quit_log.py)"
         env:
           OMP_NUM_THREADS: "1"

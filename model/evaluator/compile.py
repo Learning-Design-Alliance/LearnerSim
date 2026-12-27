@@ -44,6 +44,8 @@ from pathlib import Path
 
 import yaml
 
+import dont_know as DK
+
 HERE = Path(__file__).resolve().parent
 MODEL = HERE.parent
 LEVELS = HERE / "levels.yaml"
@@ -87,7 +89,9 @@ FEATURE_LEVERS = {"timed": "timed", "public_ranking": "social.leaderboard", "poi
 
 def load_levers(path: Path = HERE / "levers.yaml") -> dict:
     with open(path) as fh:
-        return yaml.safe_load(fh)
+        levers = yaml.safe_load(fh)
+    DK.check(levers.get("research"))  # an entry whose numbers don't bear out its kind stops everything
+    return levers
 
 
 def load_levels(path: Path = LEVELS) -> dict:
@@ -745,6 +749,20 @@ def compile_arm(arm, engine, fmt, LV, holes: HoleLog, mapping, n_skills=2) -> tu
                 use(FEATURE_LEVERS[f], True, field + f".features.{f}")
         if ph.get("self_explanation") or "self-explanation" in (ph.get("principles") or []):
             use("self_explanation", True, field)
+        # said by the design and read by dont_know.py; no run changes
+        easy, gap, chooser = ph.get("difficulty_order", "mixed"), ph.get("gap_minutes", 0), ph.get("sequencing_control")
+        if easy not in ("mixed", "easy_first", "hard_first"):
+            raise ValueError(f"{field}: difficulty_order {easy!r} not in (mixed, easy_first, hard_first)")
+        if isinstance(gap, bool) or not isinstance(gap, (int, float)) or not 0 <= gap < 1440:
+            raise ValueError(f"{field}: gap_minutes {gap!r} is not a number of minutes within a day")
+        if chooser not in (None, "system", "teacher", "learner"):
+            raise ValueError(f"{field}: sequencing_control {chooser!r} not in (system, teacher, learner)")
+        if easy != "mixed":
+            use("difficulty_order", easy, field + ".difficulty_order")
+        if gap:
+            use("gap_minutes", gap, field + ".gap_minutes")
+        if chooser == "learner":
+            use("learner_choice", chooser, field + ".sequencing_control")
         if social.get("leaderboard"):
             use("social.leaderboard", True, field + ".social.leaderboard")
         if social.get("peer_discussion"):

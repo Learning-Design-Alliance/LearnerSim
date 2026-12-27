@@ -2,6 +2,24 @@
 
 **Descriptive simulation on spent development seeds, not a validated prediction.** Mechanisms were tuned largely to the literature the principles come from, so agreement with a principle is not independent evidence (roadmap section 9, circularity warning). Ranges are across plausible worlds (base, relevant ablations, parameter settings), not confidence intervals.
 
+## What LearnerSim can't tell you here, and what the research says
+
+### worked_then_faded against problem_solving
+
+LearnerSim has no rule for two things in which these designs differ. The simulated differences further down cover only the rest: what learners do in each session; steps worked out for the learner.
+
+**The research can't tell them apart: asking learners to explain.** `worked_then_faded` asks learners to explain in part of the practice; `problem_solving` doesn't ask.
+
+14 experiments, no difference shown. That doesn't mean they work equally well. On average, asking learners to explain could still be anywhere from 4 places behind to 21 places ahead in a line of 100: it may help by an amount that matters, and is unlikely to hurt by one. Studies differ a lot, so a single course could come out quite differently.
+
+*What you can do:* If it matters to you, try both and compare. Otherwise choose on time, cost or what suits your learners.
+
+*Figures:* +0.23 SD for asking learners to explain, likely range -0.09 to +0.55, spread between studies 0.42; 10 papers (4 with school pupils, 7 with adults), 14 experiments; the same time on both sides; tested on new questions; searched in 2026; put together by one AI reader, not yet checked by a second. Two papers in which adults look for a hidden rule carry much of the lead: without them it is +0.07 SD (-0.19 to +0.34). Still open: what it does for school pupils (with their four papers alone the range is about twice as wide), and whether anything lasts, since only two papers tested a day or more later. Sources: 10.3389/feduc.2018.00100, 10.1016/j.jecp.2008.08.004, 10.1207/s1532690xci1602_2, 10.1037/0022-0663.95.4.774, 10.48550/arxiv.2604.00142, 10.1016/j.learninstruc.2020.101438, 10.1111/j.1551-6709.2010.01113.x, https://cognition.princeton.edu/sites/default/files/cognition/files/explaining_constrains_learning.pdf, 10.1186/s12909-015-0308-3, 10.22492/ije.5.si.03.
+
+**Not looked up:** waiting until learners are ready for the next part. Nobody here has looked. Don't read anything into it.
+
+*How to read the figures.* A line of 100: picture 100 learners in order of their score; 9 places ahead means that the learner in the middle moves up past 9 others. This is worked out from SD (standard deviation), the scale researchers use, and assumes bell-shaped scores. 0.2 SD is often called small, 0.5 middling, 0.8 large. Likely range: where the real average probably lies (a 95% interval).
+
 Design `b-worked-examples-fading`; engine component; reference arm `problem_solving`. Run: N 400 learners, spent seeds [0, 1, 2], 16 worlds, 48 jobs, 821 CPU seconds.
 Simulated start: year 2, school day 181; target maths components [5, 6].
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).

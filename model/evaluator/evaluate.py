@@ -63,6 +63,7 @@ OUT = HERE / "out"
 sys.path.insert(0, str(MODEL))
 sys.path.insert(0, str(HERE))
 import compile as C  # noqa: E402
+import dont_know as DK  # noqa: E402
 import start_worlds as SW  # noqa: E402
 import ties as TI  # noqa: E402
 import workarounds as WA  # noqa: E402
@@ -501,9 +502,20 @@ def _mean(v, m):
     return float(v.mean()) if len(v) else float("nan")
 
 
+def not_simulated(spec, plan, levers) -> list:
+    """What each arm and the reference differ in that LearnerSim has no rule for, and what research says about it (dont_know.py). Reads the specification only: no run, no number."""
+    pop, _, arms = C.adapt(spec)
+    arms = [C.expand_catalogue(a, levers, None)[0] if "catalogue" in a and not a.get("phases") else a for a in arms]
+    choices = {a["name"]: DK.read(a, pop, C.PRINCIPLE_LEVERS) for a in arms}
+    ref = plan["reference"]
+    blocks = [DK.for_pair(plan, choices, levers.get("research") or {}, a["name"], ref, pop["age_years"]) for a in arms if a["name"] != ref]
+    return [b for b in blocks if b]
+
+
 def aggregate_design(spec_path, levers=None) -> dict:
     levers = levers or C.load_levers()
-    plan = with_options(C.compile_design(C.load_spec(spec_path), levers))
+    spec = C.load_spec(spec_path)
+    plan = with_options(C.compile_design(spec, levers))
     design = plan["design"]
     W_ = levers["worlds"]
     recs = {}
@@ -597,6 +609,7 @@ def aggregate_design(spec_path, levers=None) -> dict:
            "holes": plan["holes"] + runtime_holes}
     if plan.get("explained_as_study"):
         agg["assumption"] = EXPLAINED_SAYS
+    agg["not_simulated"] = not_simulated(spec, plan, levers)
     return agg
 
 
