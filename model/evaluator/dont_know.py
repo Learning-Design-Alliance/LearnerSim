@@ -276,13 +276,18 @@ CHOICES = {
                                              applies="This is about meeting an idea first in things, pictures or an everyday case and then in symbols or a rule, against meeting it in symbols or the rule first."),
     "principle:goal-setting": _onoff("setting a goal", "sets a goal, or has learners set one", "doesn't ask for that", side={"yes": "having a goal", "no": "having none"},
                                      applies="This is about a goal for marks or for work to be done, set by the learner or for them."),
+    "principle:belonging": _onoff("a message that learners belong here", "tells learners that they belong here", "doesn't", side={"yes": "a belonging message", "no": "none"},
+                                  applies="This is about a short exercise which tells learners at a new school or college that most people worry at first about fitting in, and that this passes."),
     "principle:dual-coding": _onoff("pictures or diagrams with the words", "shows pictures or diagrams with the words", "doesn't ask for that", side={"yes": "words with pictures", "no": "words alone"}),
     "principle:split-attention": _onoff("keeping the parts of a task together", "keeps together what learners must read together", "doesn't ask for that", side={"yes": "parts laid out together", "no": "parts laid out apart"}),
+    # a feature by name. A design names it or doesn't, so an arm without it is an arm where practice doesn't count
+    "feature:graded": _onoff("practice that counts toward the grade", "counts it", "doesn't count it", side={"yes": "practice that counts", "no": "practice that doesn't count"},
+                             applies="This is about practice that counts for a small part of a course grade, against the same practice that doesn't count."),
     "presentation": _choice("how the parts of a task are laid out", {"integrated": "puts them together", "split": "sets them apart", "split-1": "sets some of them apart", "unset": "doesn't say"},
                             {"integrated": "parts laid out together", "split": "parts laid out apart", "split-1": "some parts apart", "unset": "a layout that isn't said"},
                             runs_as={eng: {v: "unset" for v in ("integrated", "split", "split-1")} for eng in BOTH}),
     # word lists only: the engine for skills has a rule for these
-    "leaderboard": _onoff("a public leaderboard", "has one", "has none", ("facts",)),
+    "leaderboard": _onoff("a public leaderboard", "has one", "has none", ("facts",), side={"yes": "a leaderboard", "no": "none"}),
     "order": _choice("mixing skills or doing one at a time", {"blocked": "does one at a time", "interleaved": "mixes them"}, side={"blocked": "one kind at a time", "interleaved": "mixing the kinds"}, runs_as={"facts": {"interleaved": "blocked"}}),
     "hints": _choice("hints", {"on": "allows hints", "off": "allows none"}, runs_as={"facts": {"off": "on"}}),
     "worked_steps": _onoff("steps worked out for the learner", "shows worked steps", "shows none", ("facts",)),
@@ -346,7 +351,7 @@ def differences(a: dict, b: dict, engine: str) -> list:
     out = []
     for choice in [c for c in CHOICES if c in a or c in b] + sorted((set(a) | set(b)) - set(CHOICES)):
         free = choice not in CHOICES
-        absent = ("no",) if free or choice.startswith("principle:") else ()
+        absent = ("no",) if free or choice.startswith(("principle:", "feature:")) else ()
         x, y = a.get(choice, absent), b.get(choice, absent)
         if x == y or not x or not y:          # nothing differs, or one side has no such phase, which is another difference
             continue

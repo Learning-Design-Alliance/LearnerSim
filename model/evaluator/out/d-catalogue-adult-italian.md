@@ -16,7 +16,13 @@ This is about points, badges, ranking lists and other game elements together. No
 
 *Figures:* +0.41 SD for points, badges and other game elements, likely range +0.25 to +0.57, spread between studies 0.22; 13 papers (13 with adults), 13 experiments; time on the two sides not stated; tested on tests of knowledge; searched in 2017; put together by a published review, whose numbers two AI readers read here and no person has checked. Without the paper that matters most: +0.19 to +0.58 SD. Another review has badges alone ahead by +0.33 SD (+0.04 to +0.62), but doesn't say how learners were assigned. In a trial with 82 students, all the game elements together were clearly ahead; by its own tests, neither points alone nor badges alone were. On motivation: the likely range is -0.50 to -0.22; what learners said of their interest hardly differed (-0.03, -0.18 to +0.13). Most of those rewards were money or things, and other researchers find no such harm for tasks that learners don't care for to begin with. Still open: what points for finishing do by themselves, and whether the lead lasts once the game elements are familiar. Sources: 10.1007/s10648-019-09498-w, 10.23095/ETI.2022.23.2.207, 10.1007/s40692-025-00366-x, 10.1037/0033-2909.125.6.627, 10.1007/BF03392017.
 
-**Not looked up:** a public leaderboard. Nobody here has looked. Don't read anything into it.
+**Too little research to say: a public leaderboard.** `game_based_mastery` has one; `one_session_drill` has none.
+
+We looked and found no experiment on these two that we could read and count. Nearest, and not enough to go by: three experiments with college students scored the very quizzes that made the ranking, and gave no test of their own. In four others, college students were told their own rank in private, which is no leaderboard; no clear lead or loss is shown on their exams or marks. The one experiment that gave a test of its own is with third graders.
+
+*What you can do:* Treat it as open. If it matters to you, try both and compare.
+
+*Figures:* none; searched in 2026 by one AI reader, not yet checked by a second. Named above: 10.1007/s10639-022-10983-z, 10.4018/jgim.350465, 10.1093/ej/ueab043, 10.26300/za71-7x46, 10.1371/journal.pone.0231548, 10.1287/mnsc.2018.3131, 10.1016/j.jebo.2021.04.004.
 
 *How to read the figures.* A line of 100: picture 100 learners in order of their score; 9 places ahead means that the learner in the middle moves up past 9 others. This is worked out from SD (standard deviation), the scale researchers use, and assumes bell-shaped scores. 0.2 SD is often called small, 0.5 middling, 0.8 large. Likely range: where the real average probably lies (a 95% interval).
 

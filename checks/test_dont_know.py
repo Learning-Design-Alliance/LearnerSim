@@ -16,6 +16,8 @@
   W1 no report says that two designs work equally well, but for "That doesn't mean"; no long dash
   K10 the entries on working together, pictures, layout and waiting until ready say what their numbers bear out, for pupils and for adults
   K11 the same for concrete first, goals, points, time limits, a growth-mindset message and when feedback comes: pupils and adults apart
+  K12 the same for practice that counts toward the grade, a leaderboard, a belonging message and learners choosing. A design that names a feature is compared with one that doesn't, and a leaderboard has an entry
+     in word lists only, because the engine for skills has a rule for it
   P1 the plan and the records of a run are the same with the entries as with every entry taken out, for the example designs and this file's, word lists too
   P2 the committed example reports hold this module's part as it is worked out today, and render from their own numbers
   N1 the three new fields change nothing in a plan but where they are listed (holes, mapping, levers), and nothing in the records, word lists too; a wrong value is refused
@@ -179,7 +181,7 @@ def main():
     check("K1 no experiment that counts: says so, and what came nearest", g["kind"] == "too_little_research" and g["says"].startswith("We looked and found no experiment on these two") and "weren't assigned by chance" in g["says"] and " SD, likely" not in g["figures"])
     c = items(spec(fb(), fb("explanation"), ADULT))["feedback_type"]
     check("K1 a difference without a rule: which side, how large, and in none of the numbers", c["kind"] == "difference_shown" and "an explained answer did better than the bare answer" in c["says"] and "none of the numbers" in c["says"])
-    d = items(spec({}, {"principles": ["belonging"]}))["principle:belonging"]
+    d = items(spec({}, {"principles": ["elaboration"]}))["principle:elaboration"]
     check("K1 not looked up: no figures, no research", d["kind"] == "not_looked_up" and d["figures"] is None and d["research"] is None)
 
     def sentence(lo, hi):
@@ -210,7 +212,10 @@ def main():
     kr = items(spec(fb("none"), fb("kr")))["feedback_type"]
     ch = items(spec({}, {"sequencing_control": "learner"}))["learner_choice"]
     check("K3 pupils, and research on adults: says so", kr["about_your_learners"] is False and "on others" in kr["for_whom"] and "school pupils" in kr["for_whom"])
-    check("K3 pupils, and one paper of six on them: mostly on others", ch["about_your_learners"] is False and "only 1 of the 6 papers had school pupils" in ch["for_whom"])
+    mixed = {"learner_choice": [{**research["learner_choice"][0], "papers": 6, "experiments": 6, "learners": {"adults": 5, "school_pupils": 1}, "sources": [f"10.1000/made-up-{i}" for i in range(6)]}]}
+    few_of_them = items(spec({}, {"sequencing_control": "learner"}), research=mixed)["learner_choice"]
+    check("K3 pupils, and one paper of six on them: mostly on others", few_of_them["about_your_learners"] is False and "only 1 of the 6 papers had school pupils" in few_of_them["for_whom"])
+    check("K3 learners choosing: pupils and adults each get their own papers", ch["about_your_learners"] is True and ch["research"]["learners"] == {"school_pupils": 8} and items(spec({}, {"sequencing_control": "learner"}, ADULT))["learner_choice"]["research"]["learners"] == {"adults": 5})
     check("K3 adults: about them, and nothing said", all(items(spec(x, y, ADULT))[k]["for_whom"] is None for x, y, k in ((fb("none"), fb("kr"), "feedback_type"), ({}, {"sequencing_control": "learner"}, "learner_choice"))))
     check("K3 children under 6: on others", items(spec({}, EXPLAIN, {"age_years": [4, 5]}))["self_explanation"]["about_your_learners"] is False)
 
@@ -414,6 +419,19 @@ def main():
     check("K11 a goal: at most small for adults, open for pupils", "it is small" in two["principle:goal-setting"][adults][0]["says"] and "either way" in two["principle:goal-setting"][pupils][0]["says"])
     check("K11 a time limit: a pupils' design is told that the one experiment is with adults", two["timed"][pupils][0]["about_your_learners"] is False)
     check("K11 feedback timing, pupils: the finding says that another way of adding up has later feedback ahead", "later feedback is ahead for pupils by 0.22 SD (0.02 to 0.42)" in two["feedback_timing"][pupils][0]["says"])
+    # ---- K12: practice that counts, a leaderboard, a belonging message, learners choosing
+    four = {c: {w: one(c, yes, w) for w in (pupils, adults)} for c in ("feature:graded", "leaderboard", "principle:belonging", "learner_choice")}
+    check("K12 one answer for pupils and one for adults", all(len(v) == 1 for c in four.values() for v in c.values()))
+    check("K12 too little research on three of them, for pupils and for adults, and no size given", all(f["kind"] == few and f["research"].get("size") is None for c in ("feature:graded", "leaderboard", "principle:belonging") for v in four[c].values() for f in v))
+    check("K12 no experiment that counts: practice that counts, with pupils; a leaderboard, with adults", [four[c][w][0]["research"]["papers"] for c, w in (("feature:graded", pupils), ("feature:graded", adults), ("leaderboard", pupils), ("leaderboard", adults))] == [0, 3, 1, 0])
+    check("K12 choosing: can't tell apart, a loss that matters unlikely for pupils, open either way for adults", [four["learner_choice"][w][0]["kind"] for w in (pupils, adults)] == [none, none]
+          and "unlikely to hurt" in four["learner_choice"][pupils][0]["says"] and "either way" in four["learner_choice"][adults][0]["says"])
+    named = {"feature:graded": ({"features": ["graded"]}, False, "practice that counts for a small part"), "principle:belonging": ({"principles": ["belonging"]}, False, "a short exercise"), "leaderboard": ({"features": ["public_ranking"]}, True, None)}
+    for c, (more, words, about) in named.items():
+        for who in (None, ADULT):
+            got = items(spec({}, more, {**(who or {}), **(WORDS if words else {})}, words))
+            check(f"K12 a design that names it gets the entry, against one that doesn't: {c}, {'adults' if who else 'pupils'}", got[c]["kind"] == few and (about is None or got[c]["says"].startswith("This is about " + about)))
+    check("K12 a leaderboard in skills practice: LearnerSim has a rule, so it isn't listed", "leaderboard" not in items(spec({"attempts_per_skill": 3}, {"features": ["public_ranking", "graded"]})))
     # ---- P2
     for name in examples:
         agg = json.loads((EV / "out" / f"{name}.json").read_text())
