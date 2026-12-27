@@ -690,6 +690,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_ties.py
+      - name: "An explained answer counted as a short worked example: off, nothing changes; on, one study and marked as an assumption (checks/test_explained_as_study.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_explained_as_study.py
       - name: "The quit log (checks/test_quit_log.py)"
         env:
           OMP_NUM_THREADS: "1"
