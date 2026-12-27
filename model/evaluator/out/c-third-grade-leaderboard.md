@@ -8,7 +8,15 @@
 
 LearnerSim has no rule for one thing in which these designs differ. The simulated differences further down cover only the rest: a public leaderboard.
 
-**Not looked up:** points for finishing. Nobody here has looked. Don't read anything into it.
+**Too little research to say: points for finishing.** `leaderboard` gives points; `no_leaderboard` gives none.
+
+This is about points, badges, ranking lists and other game elements together. No review was found on points for finishing alone. We found only 3 experiments, by 3 research groups: too few to say which is better. So far, and not enough to go by: in all three, classes with game elements were ahead. A later review counts nine studies with pupils, also ahead, but the range it prints for them can't be right, and it doesn't say how they were assigned. Second graders who were paid for each book they read showed no clear lead in reading. Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies, adults among them).
+
+*What you can do:* Treat it as open. If it matters to you, try both and compare.
+
+*Figures:* 3 papers (3 with school pupils), 3 experiments; time on the two sides not stated; tested on tests of knowledge; searched in 2017; put together by a published review, whose numbers two AI readers read here and no person has checked. Sources: 10.1007/s10648-019-09498-w, 10.23095/ETI.2022.23.2.207, 10.1093/qje/qjr045, 10.1037/0033-2909.125.6.627.
+
+*How to read the figures.* A line of 100: picture 100 learners in order of their score; 9 places ahead means that the learner in the middle moves up past 9 others. This is worked out from SD (standard deviation), the scale researchers use, and assumes bell-shaped scores. 0.2 SD is often called small, 0.5 middling, 0.8 large. Likely range: where the real average probably lies (a 95% interval).
 
 Design `c-third-grade-leaderboard`; engine component; reference arm `no_leaderboard`. Run: N 400 learners, spent seeds [0, 1, 2], 19 worlds, 57 jobs, 311 CPU seconds.
 Simulated start: year 1, school day 46; target maths components [2, 3].
