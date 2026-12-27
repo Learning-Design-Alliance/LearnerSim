@@ -148,9 +148,8 @@ development seeds (0-31).
 
 ### What the range is
 
-The range beside each number is the least and the most over the counted worlds that the design was run in. It is not a confidence interval. Every design for skills is also run with a new skill taking half and twice the mental
-load, with neighbouring skills much less alike, and with rereading and seeing the answer after a failed try teaching more (`load_low`, `load_high`, `alike_low`, `reread_high`). The simulated school year before the design uses
-these settings too, so no design for skills is free of them. Designs for word lists use none, and don't run them.
+The range beside each number is the least and the most over the counted worlds that the design was run in. It is not a confidence interval, and it is likely to be too narrow: the worlds are few and chosen by hand. They switch
+mental load and the likeness of skills fully off for some designs, and don't try them at other strengths; what rereading teaches is moved only together with another setting. The report says this in plain words below its comparisons.
 
 ### When an answer is unsure
 

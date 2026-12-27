@@ -18,7 +18,7 @@ This is about points, badges, ranking lists and other game elements together. No
 
 *How to read the figures.* A line of 100: picture 100 learners in order of their score; 9 places ahead means that the learner in the middle moves up past 9 others. This is worked out from SD (standard deviation), the scale researchers use, and assumes bell-shaped scores. 0.2 SD is often called small, 0.5 middling, 0.8 large. Likely range: where the real average probably lies (a 95% interval).
 
-Design `c-third-grade-leaderboard`; engine component; reference arm `no_leaderboard`. Run: N 400 learners, spent seeds [0, 1, 2], 24 worlds, 72 jobs, 332 CPU seconds.
+Design `c-third-grade-leaderboard`; engine component; reference arm `no_leaderboard`. Run: N 400 learners, spent seeds [0, 1, 2], 20 worlds, 60 jobs, 332 CPU seconds.
 Simulated start: year 1, school day 46; target maths components [2, 3].
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).
 
@@ -39,26 +39,26 @@ Base world mean (seed SD) and range across counted worlds. Level: evidence level
 
 | output | arm | base | seed SD | range | level |
 |---|---|---:|---:|---|:-:|
-| immediate | no_leaderboard | 0.569 | 0.057 | 0.493 to 0.663 | 1 |
-| immediate | leaderboard | 0.566 | 0.059 | 0.499 to 0.664 | 1 |
-| delayed_7 | no_leaderboard | 0.557 | 0.055 | 0.481 to 0.647 | 1 |
-| delayed_7 | leaderboard | 0.554 | 0.057 | 0.488 to 0.648 | 1 |
-| delayed_30 | no_leaderboard | 0.526 | 0.049 | 0.455 to 0.604 | 1 |
-| delayed_30 | leaderboard | 0.523 | 0.052 | 0.460 to 0.606 | 1 |
-| practice_accuracy | no_leaderboard | 0.737 | 0.013 | 0.585 to 0.800 | 1 |
-| practice_accuracy | leaderboard | 0.734 | 0.008 | 0.586 to 0.805 | 1 |
-| time_on_task_min | no_leaderboard | 12.8 | 0.1 | 10.1 to 18.1 | 1 |
-| time_on_task_min | leaderboard | 12.7 | 0.1 | 10.1 to 18.1 | 1 |
-| completion | no_leaderboard | 0.887 | 0.007 | 0.826 to 0.912 | 1 |
-| completion | leaderboard | 0.884 | 0.008 | 0.830 to 0.912 | 1 |
-| disengaged_share | no_leaderboard | 0.108 | 0.006 | 0.094 to 0.132 | 1 |
-| disengaged_share | leaderboard | 0.112 | 0.002 | 0.090 to 0.133 | 1 |
+| immediate | no_leaderboard | 0.569 | 0.057 | 0.559 to 0.601 | 1 |
+| immediate | leaderboard | 0.566 | 0.059 | 0.559 to 0.606 | 1 |
+| delayed_7 | no_leaderboard | 0.557 | 0.055 | 0.546 to 0.589 | 1 |
+| delayed_7 | leaderboard | 0.554 | 0.057 | 0.546 to 0.594 | 1 |
+| delayed_30 | no_leaderboard | 0.526 | 0.049 | 0.514 to 0.555 | 1 |
+| delayed_30 | leaderboard | 0.523 | 0.052 | 0.512 to 0.559 | 1 |
+| practice_accuracy | no_leaderboard | 0.737 | 0.013 | 0.719 to 0.800 | 1 |
+| practice_accuracy | leaderboard | 0.734 | 0.008 | 0.721 to 0.805 | 1 |
+| time_on_task_min | no_leaderboard | 12.8 | 0.1 | 12.3 to 13.0 | 1 |
+| time_on_task_min | leaderboard | 12.7 | 0.1 | 12.2 to 13.0 | 1 |
+| completion | no_leaderboard | 0.887 | 0.007 | 0.881 to 0.912 | 1 |
+| completion | leaderboard | 0.884 | 0.008 | 0.880 to 0.912 | 1 |
+| disengaged_share | no_leaderboard | 0.108 | 0.006 | 0.094 to 0.113 | 1 |
+| disengaged_share | leaderboard | 0.112 | 0.002 | 0.090 to 0.112 | 1 |
 | self_concept_change | no_leaderboard | -0.084 | 0.015 | -0.133 to -0.061 | 1 |
 | self_concept_change | leaderboard | -0.085 | 0.009 | -0.133 to -0.061 | 1 |
 | belonging_change | no_leaderboard | -0.001 | 0.001 | -0.001 to -0.000 | 1 |
 | belonging_change | leaderboard | -0.001 | 0.001 | -0.001 to -0.001 | 1 |
-| curriculum_attempts | no_leaderboard | 108.4 | 0.6 | 101.8 to 125.0 | 1 |
-| curriculum_attempts | leaderboard | 107.0 | 0.7 | 100.6 to 123.0 | 1 |
+| curriculum_attempts | no_leaderboard | 108.4 | 0.6 | 101.8 to 109.5 | 1 |
+| curriculum_attempts | leaderboard | 107.0 | 0.7 | 100.6 to 108.4 | 1 |
 
 ## Comparisons with the reference arm
 
@@ -67,24 +67,24 @@ Difference arm minus reference (paired, same learners). Direction is called only
 | output | arm vs ref | base diff | direction | range | worlds agreeing | level |
 |---|---|---:|---|---|---:|:-:|
 | immediate | leaderboard vs no_leaderboard | -0.003 | unclear (within 2 seed SE) | -0.003 to +0.007 | 50% | 2 |
-| delayed_7 | leaderboard vs no_leaderboard | -0.003 | lower, unsure (see below) | -0.004 to +0.007 | 55% | 1 |
-| delayed_30 | leaderboard vs no_leaderboard | -0.003 | unclear (within 2 seed SE) | -0.004 to +0.005 | 45% | 1 |
-| practice_accuracy | leaderboard vs no_leaderboard | -0.003 | unclear (within 2 seed SE) | -0.004 to +0.004 | 36% | 1 |
-| time_on_task_min | leaderboard vs no_leaderboard | -0.1 | unclear (within 2 seed SE) | -0.1 to +0.1 | 41% | 1 |
+| delayed_7 | leaderboard vs no_leaderboard | -0.003 | lower, unsure (see below) | -0.004 to +0.006 | 56% | 1 |
+| delayed_30 | leaderboard vs no_leaderboard | -0.003 | unclear (within 2 seed SE) | -0.004 to +0.005 | 50% | 1 |
+| practice_accuracy | leaderboard vs no_leaderboard | -0.003 | unclear (within 2 seed SE) | -0.003 to +0.004 | 33% | 1 |
+| time_on_task_min | leaderboard vs no_leaderboard | -0.1 | unclear (within 2 seed SE) | -0.1 to +0.1 | 39% | 1 |
 | completion | leaderboard vs no_leaderboard | -0.003 | lower, unsure (see below) | -0.007 to +0.008 | 50% | 1 |
-| disengaged_share | leaderboard vs no_leaderboard | +0.005 | unclear (within 2 seed SE) | -0.004 to +0.005 | 41% | 1 |
-| self_concept_change | leaderboard vs no_leaderboard | -0.001 | unclear (within 2 seed SE) | -0.002 to +0.004 | 59% | 1 |
-| belonging_change | leaderboard vs no_leaderboard | -0.000 | lower, unsure (see below) | -0.000 to +0.000 | 59% | 1 |
-| curriculum_attempts | leaderboard vs no_leaderboard | -1.4 | lower, unsure (see below) | -2.0 to +0.0 | 95% | 1 |
+| disengaged_share | leaderboard vs no_leaderboard | +0.005 | unclear (within 2 seed SE) | -0.004 to +0.005 | 39% | 1 |
+| self_concept_change | leaderboard vs no_leaderboard | -0.001 | unclear (within 2 seed SE) | -0.002 to +0.004 | 67% | 1 |
+| belonging_change | leaderboard vs no_leaderboard | -0.000 | lower, unsure (see below) | -0.000 to +0.000 | 67% | 1 |
+| curriculum_attempts | leaderboard vs no_leaderboard | -1.4 | lower, unsure (see below) | -1.8 to +0.0 | 94% | 1 |
 
 **What the unsure answers depend on.** Each holds in the simulator's default version and not in every other plausible one:
 
-- leaderboard vs no_leaderboard (delayed_7): lower by default. 10 of the 21 other versions don't share it, so don't rely on it.
-- leaderboard vs no_leaderboard (completion): lower by default. 11 of the 21 other versions don't share it, so don't rely on it.
-- leaderboard vs no_leaderboard (belonging_change): lower by default. 9 of the 21 other versions don't share it, so don't rely on it.
+- leaderboard vs no_leaderboard (delayed_7): lower by default. 8 of the 17 other versions don't share it, so don't rely on it.
+- leaderboard vs no_leaderboard (completion): lower by default. 9 of the 17 other versions don't share it, so don't rely on it.
+- leaderboard vs no_leaderboard (belonging_change): lower by default. 6 of the 17 other versions don't share it, so don't rely on it.
 - leaderboard vs no_leaderboard (curriculum_attempts): lower by default. Neither is shown to be ahead if a leaderboard doesn't change how much learners practise by choice.
 
-**How to read a range.** We ran the comparison in several versions of the simulator, because nobody knows every setting for sure. The range runs from the smallest difference to the largest that any of them gave. It is not a confidence interval. There are few versions, chosen by hand. Every design for skills is run with more and with less mental load, with skills that are less alike, and with rereading that teaches more. That is because the simulated school year before your design depends on those settings too, even when the design itself doesn't. For the first two, how far to move the setting is our judgement. For rereading, the figure was measured for something else: what learners gain from seeing the answer after they fail to remember it.
+**How to read a range.** We ran the comparison in several versions of the simulator, because nobody knows every setting for sure. The range runs from the smallest difference to the largest that any of them gave. It is not a confidence interval, and it is **likely to be too narrow**: there are few versions, chosen by hand, and settings we didn't try could give a smaller or a larger difference. For example, we don't try mental load at half or at twice its usual weight, skills that are less alike, or rereading that teaches more. When we did, on many designs like these, most ranges came out wider. So use a range as a rough guide to how big a difference is, not as its limits.
 
 ### By prior attainment third (general maths level at the start)
 
@@ -93,7 +93,7 @@ Base difference arm minus reference, and range across counted worlds. Shown for 
 | output | arm | bottom third | middle third | top third |
 |---|---|---|---|---|
 | immediate | leaderboard | -0.003 (-0.007 to +0.012) | -0.008 (-0.009 to +0.011) | +0.003 (-0.006 to +0.009) |
-| delayed_7 | leaderboard | -0.003 (-0.007 to +0.013) | -0.009 (-0.009 to +0.010) | +0.003 (-0.005 to +0.010) |
+| delayed_7 | leaderboard | -0.003 (-0.007 to +0.013) | -0.009 (-0.009 to +0.009) | +0.003 (-0.005 to +0.010) |
 | delayed_30 | leaderboard | -0.004 (-0.007 to +0.011) | -0.009 (-0.009 to +0.009) | +0.004 (-0.008 to +0.010) |
 
 ## Worlds
@@ -114,10 +114,6 @@ Base difference arm minus reference, and range across counted worlds. Shown for 
 | no_anchor_encoding | incomplete | yes | leaderboard: +0.003 | rival_coupling_cc.install AE 0 (discrimination v2): a PARTIAL lesson-attachment arm (only the between-learner variation in anchoring removed; mean kept), not a coupling ablation |
 | no_growth_coupling | clean | yes | leaderboard: +0.006 | rival_coupling_cc.install GC 0 (discrimination v2): limit() = k_tilde; the clean coupling arm (consolidate's no_coupling .05 also rescales lesson anchoring) |
 | no_load | clean | yes | leaderboard: +0.006 | ablation-specs section 1: the no_load arm |
-| load_low | parameter | yes | leaderboard: -0.000 | E_INNER / 2 (judgement) |
-| load_high | parameter | yes | leaderboard: +0.007 | E_INNER x 2 (judgement) |
-| alike_low | parameter | yes | leaderboard: +0.001 | D1_SIM_MAX .25, from 1 (judgement; the default is the top of its range) |
-| reread_high | parameter | yes | leaderboard: -0.004 | FAIL_LEARN 1.3, from .5 (Kornell, Hays & Bjork 2009 and Rowland 2014, for a failed recall with the answer shown, not for rereading; the default is the bottom of its range) |
 | no_goals | over-broad | yes | leaderboard: -0.002 | shared with help-seeking-gaming; also cuts Q_MAP (quitting) and VIS_PAP (board); incomplete (explain gate, agentic engagement) |
 | no_self_concept_comparison | clean | yes | leaderboard: -0.001 | ablation-specs section 1 (not yet in consolidate.ABLATIONS) |
 | no_board_norm | sensitivity | yes | leaderboard: +0.000 | this evaluator's lever-specific null: the board's two channels off; not an ablation of record |

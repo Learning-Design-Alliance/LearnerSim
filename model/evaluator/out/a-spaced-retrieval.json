@@ -163,26 +163,6 @@
    "note": "rival_coupling_cc.install AE 0 (discrimination v2): a PARTIAL lesson-attachment arm (only the between-learner variation in anchoring removed; mean kept), not a coupling ablation",
    "counted": true
   },
-  "load_low": {
-   "status": "parameter",
-   "note": "E_INNER / 2 (judgement)",
-   "counted": true
-  },
-  "load_high": {
-   "status": "parameter",
-   "note": "E_INNER x 2 (judgement)",
-   "counted": true
-  },
-  "alike_low": {
-   "status": "parameter",
-   "note": "D1_SIM_MAX .25, from 1 (judgement; the default is the top of its range)",
-   "counted": true
-  },
-  "reread_high": {
-   "status": "parameter",
-   "note": "FAIL_LEARN 1.3, from .5 (Kornell, Hays & Bjork 2009 and Rowland 2014, for a failed recall with the answer shown, not for rereading; the default is the bottom of its range)",
-   "counted": true
-  },
   "no_quitting": {
    "status": "sensitivity",
    "note": "this evaluator's dose check: quit chance ~0 everywhere (Q0 -50), so every arm gets its planned practice (not a plausible world: shown, never counted in a range); separates a design's effect from practice lost to quitting (restudy cannot quit at all)",
@@ -196,7 +176,7 @@
    1,
    2
   ],
-  "jobs": 51,
+  "jobs": 39,
   "cpu_seconds": 876.3
  },
  "first_seed": {
@@ -259,8 +239,8 @@
      "base": 0.20533333333333334,
      "base_seed_sd": 0.06993586161321909,
      "range": [
-      0.163625,
-      0.24706250000000005
+      0.19797916666666668,
+      0.2291458333333333
      ],
      "per_world": {
       "base": 0.20533333333333334,
@@ -275,10 +255,6 @@
       "no_item_memory": 0.19929166666666664,
       "no_lesson_attachment": 0.2291458333333333,
       "no_anchor_encoding": 0.20027083333333331,
-      "load_low": 0.2146666666666667,
-      "load_high": 0.163625,
-      "alike_low": 0.24706250000000005,
-      "reread_high": 0.21243749999999997,
       "no_quitting": 0.22341666666666668
      },
      "level": 1
@@ -287,8 +263,8 @@
      "base": 0.2599166666666667,
      "base_seed_sd": 0.08720970446047466,
      "range": [
-      0.193875,
-      0.31075
+      0.2558958333333334,
+      0.2995
      ],
      "per_world": {
       "base": 0.2599166666666667,
@@ -303,10 +279,6 @@
       "no_item_memory": 0.2612083333333333,
       "no_lesson_attachment": 0.2995,
       "no_anchor_encoding": 0.260875,
-      "load_low": 0.28400000000000003,
-      "load_high": 0.193875,
-      "alike_low": 0.31075,
-      "reread_high": 0.280125,
       "no_quitting": 0.27175
      },
      "level": 1
@@ -315,8 +287,8 @@
      "base": 0.11612500000000002,
      "base_seed_sd": 0.03827771667367321,
      "range": [
-      0.11487499999999999,
-      0.13841666666666666
+      0.11499999999999999,
+      0.11981249999999999
      ],
      "per_world": {
       "base": 0.11612500000000002,
@@ -331,10 +303,6 @@
       "no_item_memory": 0.11687499999999999,
       "no_lesson_attachment": 0.11981249999999999,
       "no_anchor_encoding": 0.11499999999999999,
-      "load_low": 0.11602083333333335,
-      "load_high": 0.11487499999999999,
-      "alike_low": 0.13841666666666666,
-      "reread_high": 0.12008333333333332,
       "no_quitting": 0.11458333333333333
      },
      "level": 1
@@ -347,7 +315,7 @@
      "base_diff_seed_se": 0.010130678277445761,
      "direction": "higher",
      "range": [
-      0.030249999999999982,
+      0.05406250000000001,
       0.07139583333333334
      ],
      "share_worlds_agreeing": 1.0,
@@ -365,10 +333,6 @@
       "no_item_memory": 0.061916666666666655,
       "no_lesson_attachment": 0.07035416666666668,
       "no_anchor_encoding": 0.06060416666666668,
-      "load_low": 0.06933333333333332,
-      "load_high": 0.030249999999999982,
-      "alike_low": 0.06368749999999997,
-      "reread_high": 0.0676875,
       "no_quitting": 0.04833333333333333
      },
      "level": 1,
@@ -384,7 +348,7 @@
      "direction": "lower",
      "range": [
       -0.10933333333333332,
-      -0.04875000000000001
+      -0.08185416666666666
      ],
      "share_worlds_agreeing": 1.0,
      "share_worlds_positive": 0.0,
@@ -401,10 +365,6 @@
       "no_item_memory": -0.08241666666666667,
       "no_lesson_attachment": -0.10933333333333332,
       "no_anchor_encoding": -0.08527083333333334,
-      "load_low": -0.09864583333333336,
-      "load_high": -0.04875000000000001,
-      "alike_low": -0.10864583333333337,
-      "reread_high": -0.09235416666666667,
       "no_quitting": -0.10883333333333334
      },
      "level": 1,
@@ -419,21 +379,21 @@
      "t1": {
       "base_diff": 0.04371890547263679,
       "range": [
-       0.018283582089552244,
-       0.05317164179104478
+       0.03215174129353234,
+       0.04782338308457712
       ]
      },
      "t2": {
       "base_diff": 0.0607142857142857,
       "range": [
-       0.0281954887218045,
+       0.060651629072681734,
        0.0794486215538847
       ]
      },
      "t3": {
       "base_diff": 0.059398496240601485,
       "range": [
-       0.04436090225563908,
+       0.059398496240601485,
        0.08759398496240602
       ]
      }
@@ -442,22 +402,22 @@
      "t1": {
       "base_diff": -0.031218905472636827,
       "range": [
-       -0.047947761194029846,
-       -0.0169776119402985
+       -0.04726368159203981,
+       -0.029228855721393027
       ]
      },
      "t2": {
       "base_diff": -0.08226817042606516,
       "range": [
        -0.10476190476190476,
-       -0.04172932330827069
+       -0.07305764411027567
       ]
      },
      "t3": {
       "base_diff": -0.15457393483709272,
       "range": [
-       -0.18164160401002508,
-       -0.08778195488721806
+       -0.1764411027568922,
+       -0.1338972431077694
       ]
      }
     }
@@ -470,8 +430,8 @@
      "base": 0.18839583333333332,
      "base_seed_sd": 0.06551539458084131,
      "range": [
-      0.15408333333333332,
-      0.22708333333333333
+      0.18170833333333333,
+      0.20847916666666666
      ],
      "per_world": {
       "base": 0.18839583333333332,
@@ -486,10 +446,6 @@
       "no_item_memory": 0.18266666666666667,
       "no_lesson_attachment": 0.20847916666666666,
       "no_anchor_encoding": 0.18406250000000002,
-      "load_low": 0.19539583333333332,
-      "load_high": 0.15408333333333332,
-      "alike_low": 0.22708333333333333,
-      "reread_high": 0.19372916666666665,
       "no_quitting": 0.20283333333333334
      },
      "level": 1
@@ -498,8 +454,8 @@
      "base": 0.24691666666666667,
      "base_seed_sd": 0.08390790462366066,
      "range": [
-      0.18333333333333332,
-      0.2946875
+      0.24060416666666665,
+      0.2850416666666667
      ],
      "per_world": {
       "base": 0.24691666666666667,
@@ -514,10 +470,6 @@
       "no_item_memory": 0.2479375,
       "no_lesson_attachment": 0.2850416666666667,
       "no_anchor_encoding": 0.2472291666666667,
-      "load_low": 0.2692916666666667,
-      "load_high": 0.18333333333333332,
-      "alike_low": 0.2946875,
-      "reread_high": 0.2654791666666667,
       "no_quitting": 0.25806250000000003
      },
      "level": 1
@@ -526,8 +478,8 @@
      "base": 0.11579166666666667,
      "base_seed_sd": 0.038191608480572445,
      "range": [
-      0.11447916666666667,
-      0.13804166666666665
+      0.11452083333333334,
+      0.11958333333333332
      ],
      "per_world": {
       "base": 0.11579166666666667,
@@ -542,10 +494,6 @@
       "no_item_memory": 0.11639583333333332,
       "no_lesson_attachment": 0.11958333333333332,
       "no_anchor_encoding": 0.11452083333333334,
-      "load_low": 0.11545833333333334,
-      "load_high": 0.11447916666666667,
-      "alike_low": 0.13804166666666665,
-      "reread_high": 0.11939583333333333,
       "no_quitting": 0.11420833333333334
      },
      "level": 1
@@ -558,7 +506,7 @@
      "base_diff_seed_se": 0.010699879120552926,
      "direction": "higher",
      "range": [
-      0.02925,
+      0.058520833333333355,
       0.07656250000000005
      ],
      "share_worlds_agreeing": 1.0,
@@ -576,10 +524,6 @@
       "no_item_memory": 0.06527083333333332,
       "no_lesson_attachment": 0.07656250000000005,
       "no_anchor_encoding": 0.06316666666666666,
-      "load_low": 0.07389583333333336,
-      "load_high": 0.02925,
-      "alike_low": 0.06760416666666666,
-      "reread_high": 0.07175000000000004,
       "no_quitting": 0.05522916666666666
      },
      "level": 1,
@@ -594,8 +538,8 @@
      "base_diff_seed_se": 0.01578230538275205,
      "direction": "lower",
      "range": [
-      -0.08904166666666667,
-      -0.039604166666666656
+      -0.08889583333333334,
+      -0.06622916666666667
      ],
      "share_worlds_agreeing": 1.0,
      "share_worlds_positive": 0.0,
@@ -612,10 +556,6 @@
       "no_item_memory": -0.06627083333333333,
       "no_lesson_attachment": -0.08889583333333334,
       "no_anchor_encoding": -0.06954166666666667,
-      "load_low": -0.07993749999999998,
-      "load_high": -0.039604166666666656,
-      "alike_low": -0.08904166666666667,
-      "reread_high": -0.07433333333333332,
       "no_quitting": -0.088625
      },
      "level": 1,
@@ -630,21 +570,21 @@
      "t1": {
       "base_diff": 0.04222636815920398,
       "range": [
-       0.013619402985074634,
-       0.05130597014925372
+       0.03121890547263681,
+       0.04676616915422885
       ]
      },
      "t2": {
       "base_diff": 0.06278195488721805,
       "range": [
-       0.026817042606516284,
+       0.06278195488721805,
        0.08627819548872177
       ]
      },
      "t3": {
       "base_diff": 0.07067669172932332,
       "range": [
-       0.047431077694235546,
+       0.07067669172932332,
        0.09824561403508775
       ]
      }
@@ -654,21 +594,21 @@
       "base_diff": -0.023134328358208955,
       "range": [
        -0.03774875621890548,
-       -0.01293532338308457
+       -0.023134328358208955
       ]
      },
      "t2": {
       "base_diff": -0.06647869674185464,
       "range": [
-       -0.08402255639097744,
-       -0.033020050125313304
+       -0.08276942355889726,
+       -0.05645363408521304
       ]
      },
      "t3": {
       "base_diff": -0.12857142857142856,
       "range": [
-       -0.15018796992481206,
-       -0.07305764411027574
+       -0.1466791979949875,
+       -0.11040100250626561
       ]
      }
     }
@@ -681,8 +621,8 @@
      "base": 0.15727083333333333,
      "base_seed_sd": 0.05578293356469641,
      "range": [
-      0.13531250000000003,
-      0.18922916666666667
+      0.15037499999999998,
+      0.16945833333333335
      ],
      "per_world": {
       "base": 0.15727083333333333,
@@ -697,10 +637,6 @@
       "no_item_memory": 0.15147916666666666,
       "no_lesson_attachment": 0.16945833333333335,
       "no_anchor_encoding": 0.154125,
-      "load_low": 0.160375,
-      "load_high": 0.13531250000000003,
-      "alike_low": 0.18922916666666667,
-      "reread_high": 0.1586666666666667,
       "no_quitting": 0.16560416666666666
      },
      "level": 1
@@ -709,8 +645,8 @@
      "base": 0.21316666666666664,
      "base_seed_sd": 0.07341253121629393,
      "range": [
-      0.16125,
-      0.25510416666666663
+      0.20422916666666668,
+      0.24762499999999998
      ],
      "per_world": {
       "base": 0.21316666666666664,
@@ -725,10 +661,6 @@
       "no_item_memory": 0.21529166666666666,
       "no_lesson_attachment": 0.24762499999999998,
       "no_anchor_encoding": 0.21385416666666668,
-      "load_low": 0.2321875,
-      "load_high": 0.16125,
-      "alike_low": 0.25510416666666663,
-      "reread_high": 0.23070833333333332,
       "no_quitting": 0.22295833333333334
      },
      "level": 1
@@ -737,8 +669,8 @@
      "base": 0.11533333333333333,
      "base_seed_sd": 0.03789666940620684,
      "range": [
-      0.11391666666666667,
-      0.13727083333333331
+      0.11397916666666667,
+      0.11939583333333333
      ],
      "per_world": {
       "base": 0.11533333333333333,
@@ -753,10 +685,6 @@
       "no_item_memory": 0.11599999999999999,
       "no_lesson_attachment": 0.11939583333333333,
       "no_anchor_encoding": 0.11397916666666667,
-      "load_low": 0.11504166666666667,
-      "load_high": 0.11391666666666667,
-      "alike_low": 0.13727083333333331,
-      "reread_high": 0.11937500000000001,
       "no_quitting": 0.11364583333333333
      },
      "level": 1
@@ -769,7 +697,7 @@
      "base_diff_seed_se": 0.010179721809121849,
      "direction": "higher",
      "range": [
-      0.02593749999999999,
+      0.053854166666666696,
       0.07816666666666668
      ],
      "share_worlds_agreeing": 1.0,
@@ -787,10 +715,6 @@
       "no_item_memory": 0.06381250000000001,
       "no_lesson_attachment": 0.07816666666666668,
       "no_anchor_encoding": 0.059729166666666646,
-      "load_low": 0.0718125,
-      "load_high": 0.02593749999999999,
-      "alike_low": 0.06587499999999999,
-      "reread_high": 0.07204166666666666,
       "no_quitting": 0.05735416666666667
      },
      "level": 1,
@@ -805,8 +729,8 @@
      "base_diff_seed_se": 0.01041058155596186,
      "direction": "lower",
      "range": [
-      -0.05195833333333335,
-      -0.021395833333333347
+      -0.05006250000000001,
+      -0.03547916666666666
      ],
      "share_worlds_agreeing": 1.0,
      "share_worlds_positive": 0.0,
@@ -823,10 +747,6 @@
       "no_item_memory": -0.03547916666666666,
       "no_lesson_attachment": -0.05006250000000001,
       "no_anchor_encoding": -0.04014583333333334,
-      "load_low": -0.04533333333333334,
-      "load_high": -0.021395833333333347,
-      "alike_low": -0.05195833333333335,
-      "reread_high": -0.03929166666666669,
       "no_quitting": -0.051958333333333336
      },
      "level": 1,
@@ -841,21 +761,21 @@
      "t1": {
       "base_diff": 0.03271144278606964,
       "range": [
-       0.007649253731343291,
-       0.04216417910447761
+       0.024067164179104487,
+       0.041604477611940284
       ]
      },
      "t2": {
       "base_diff": 0.055889724310776934,
       "range": [
-       0.022117794486215526,
+       0.055889724310776934,
        0.08421052631578947
       ]
      },
      "t3": {
       "base_diff": 0.07926065162907267,
       "range": [
-       0.04818295739348374,
+       0.07775689223057645,
        0.11234335839598993
       ]
      }
@@ -864,22 +784,22 @@
      "t1": {
       "base_diff": -0.01038557213930348,
       "range": [
-       -0.020149253731343294,
-       -0.004975124378109437
+       -0.019962686567164167,
+       -0.008830845771144269
       ]
      },
      "t2": {
       "base_diff": -0.037531328320802006,
       "range": [
-       -0.050187969924812004,
-       -0.016604010025062673
+       -0.047055137844611544,
+       -0.029072681704260653
       ]
      },
      "t3": {
       "base_diff": -0.07813283208020048,
       "range": [
-       -0.09085213032581453,
-       -0.042731829573934836
+       -0.0862781954887218,
+       -0.06422305764411027
       ]
      }
     }
@@ -892,8 +812,8 @@
      "base": 0.609525669499707,
      "base_seed_sd": 0.030307384965075682,
      "range": [
-      0.4283084291282358,
-      0.6417264230800247
+      0.5778743096548697,
+      0.6319066468185798
      ],
      "per_world": {
       "base": 0.609525669499707,
@@ -908,10 +828,6 @@
       "no_item_memory": 0.5778743096548697,
       "no_lesson_attachment": 0.6319066468185798,
       "no_anchor_encoding": 0.6019152466747618,
-      "load_low": 0.6417264230800247,
-      "load_high": 0.4283084291282358,
-      "alike_low": 0.6152046249882517,
-      "reread_high": 0.6212637458774767,
       "no_quitting": 0.6351041666666667
      },
      "level": 1
@@ -920,8 +836,8 @@
      "base": 0.6558542938960055,
      "base_seed_sd": 0.02477438188896769,
      "range": [
-      0.4754106685618876,
-      0.710507768642494
+      0.6493595374263617,
+      0.6919019834777466
      ],
      "per_world": {
       "base": 0.6558542938960055,
@@ -936,10 +852,6 @@
       "no_item_memory": 0.6493595374263617,
       "no_lesson_attachment": 0.6919019834777466,
       "no_anchor_encoding": 0.6614705395116579,
-      "load_low": 0.710507768642494,
-      "load_high": 0.4754106685618876,
-      "alike_low": 0.6599129691574124,
-      "reread_high": 0.673909776383305,
       "no_quitting": 0.6672916666666667
      },
      "level": 1
@@ -964,10 +876,6 @@
       "no_item_memory": NaN,
       "no_lesson_attachment": NaN,
       "no_anchor_encoding": NaN,
-      "load_low": NaN,
-      "load_high": NaN,
-      "alike_low": NaN,
-      "reread_high": NaN,
       "no_quitting": NaN
      },
      "level": 1
@@ -980,7 +888,7 @@
      "base_diff_seed_se": 0.005587709493815961,
      "direction": "higher",
      "range": [
-      0.04470834416916073,
+      0.04632862439629837,
       0.07148522777149191
      ],
      "share_worlds_agreeing": 1.0,
@@ -998,10 +906,6 @@
       "no_item_memory": 0.07148522777149191,
       "no_lesson_attachment": 0.05999533665916675,
       "no_anchor_encoding": 0.059555292836896166,
-      "load_low": 0.06878134556246936,
-      "load_high": 0.04710223943365177,
-      "alike_low": 0.04470834416916073,
-      "reread_high": 0.05264603050582817,
       "no_quitting": 0.0321875
      },
      "level": 1,
@@ -1034,10 +938,6 @@
       "no_item_memory": NaN,
       "no_lesson_attachment": NaN,
       "no_anchor_encoding": NaN,
-      "load_low": NaN,
-      "load_high": NaN,
-      "alike_low": NaN,
-      "reread_high": NaN,
       "no_quitting": NaN
      },
      "level": 1,
@@ -1056,8 +956,8 @@
      "base": 4.173967269026571,
      "base_seed_sd": 0.2324161283580519,
      "range": [
-      3.3512238596313524,
-      5.062894369916783
+      3.9848966971536477,
+      4.175330941491656
      ],
      "per_world": {
       "base": 4.173967269026571,
@@ -1072,10 +972,6 @@
       "no_item_memory": 3.9848966971536477,
       "no_lesson_attachment": 4.017155443333917,
       "no_anchor_encoding": 4.08133968635069,
-      "load_low": 3.3512238596313524,
-      "load_high": 5.062894369916783,
-      "alike_low": 4.141487106452385,
-      "reread_high": 4.152899755785863,
       "no_quitting": 5.253676447454427
      },
      "level": 1
@@ -1084,8 +980,8 @@
      "base": 5.268328654064072,
      "base_seed_sd": 0.12086195149448417,
      "range": [
-      4.286579144010941,
-      7.185299134559102
+      5.174490458140771,
+      5.355605960388978
      ],
      "per_world": {
       "base": 5.268328654064072,
@@ -1100,10 +996,6 @@
       "no_item_memory": 5.296915597220262,
       "no_lesson_attachment": 5.174490458140771,
       "no_anchor_encoding": 5.3013337400621845,
-      "load_low": 4.286579144010941,
-      "load_high": 7.185299134559102,
-      "alike_low": 5.306771412124236,
-      "reread_high": 5.311514368663231,
       "no_quitting": 5.625243666165406
      },
      "level": 1
@@ -1128,10 +1020,6 @@
       "no_item_memory": NaN,
       "no_lesson_attachment": NaN,
       "no_anchor_encoding": NaN,
-      "load_low": NaN,
-      "load_high": NaN,
-      "alike_low": NaN,
-      "reread_high": NaN,
       "no_quitting": NaN
      },
      "level": 1
@@ -1144,8 +1032,8 @@
      "base_diff_seed_se": 0.10091935164339558,
      "direction": "higher",
      "range": [
-      0.9353552843795884,
-      2.1224047646423183
+      1.0943613850375014,
+      1.3120189000666143
      ],
      "share_worlds_agreeing": 1.0,
      "share_worlds_positive": 1.0,
@@ -1162,10 +1050,6 @@
       "no_item_memory": 1.3120189000666143,
       "no_lesson_attachment": 1.1573350148068535,
       "no_anchor_encoding": 1.2199940537114942,
-      "load_low": 0.9353552843795884,
-      "load_high": 2.1224047646423183,
-      "alike_low": 1.165284305671851,
-      "reread_high": 1.1586146128773682,
       "no_quitting": 0.37156721871097914
      },
      "level": 1,
@@ -1198,10 +1082,6 @@
       "no_item_memory": NaN,
       "no_lesson_attachment": NaN,
       "no_anchor_encoding": NaN,
-      "load_low": NaN,
-      "load_high": NaN,
-      "alike_low": NaN,
-      "reread_high": NaN,
       "no_quitting": NaN
      },
      "level": 1,
@@ -1220,8 +1100,8 @@
      "base": 0.5308333333333334,
      "base_seed_sd": 0.047718794340734685,
      "range": [
-      0.3741666666666667,
-      0.5591666666666666
+      0.4975,
+      0.5466666666666666
      ],
      "per_world": {
       "base": 0.5308333333333334,
@@ -1236,10 +1116,6 @@
       "no_item_memory": 0.4975,
       "no_lesson_attachment": 0.5325,
       "no_anchor_encoding": 0.5183333333333334,
-      "load_low": 0.5591666666666666,
-      "load_high": 0.3741666666666667,
-      "alike_low": 0.5125,
-      "reread_high": 0.5358333333333333,
       "no_quitting": 1.0
      },
      "level": 1
@@ -1248,8 +1124,8 @@
      "base": 0.85125,
      "base_seed_sd": 0.021650635094610952,
      "range": [
-      0.7875,
-      0.8702083333333333
+      0.8408333333333333,
+      0.8622916666666667
      ],
      "per_world": {
       "base": 0.85125,
@@ -1264,10 +1140,6 @@
       "no_item_memory": 0.8429166666666665,
       "no_lesson_attachment": 0.8622916666666667,
       "no_anchor_encoding": 0.8537500000000001,
-      "load_low": 0.8702083333333333,
-      "load_high": 0.7875,
-      "alike_low": 0.855,
-      "reread_high": 0.8672916666666667,
       "no_quitting": 1.0
      },
      "level": 1
@@ -1292,10 +1164,6 @@
       "no_item_memory": NaN,
       "no_lesson_attachment": NaN,
       "no_anchor_encoding": NaN,
-      "load_low": NaN,
-      "load_high": NaN,
-      "alike_low": NaN,
-      "reread_high": NaN,
       "no_quitting": NaN
      },
      "level": 1
@@ -1309,7 +1177,7 @@
      "direction": "higher",
      "range": [
       0.30854166666666666,
-      0.41333333333333333
+      0.35437500000000005
      ],
      "share_worlds_agreeing": 1.0,
      "share_worlds_positive": 1.0,
@@ -1326,10 +1194,6 @@
       "no_item_memory": 0.34541666666666665,
       "no_lesson_attachment": 0.3297916666666667,
       "no_anchor_encoding": 0.3354166666666667,
-      "load_low": 0.31104166666666666,
-      "load_high": 0.41333333333333333,
-      "alike_low": 0.3425,
-      "reread_high": 0.33145833333333335,
       "no_quitting": 0.0
      },
      "level": 1,
@@ -1362,10 +1226,6 @@
       "no_item_memory": NaN,
       "no_lesson_attachment": NaN,
       "no_anchor_encoding": NaN,
-      "load_low": NaN,
-      "load_high": NaN,
-      "alike_low": NaN,
-      "reread_high": NaN,
       "no_quitting": NaN
      },
      "level": 1,
@@ -1384,8 +1244,8 @@
      "base": 0.14000344901081876,
      "base_seed_sd": 0.009634291270634896,
      "range": [
-      0.11504167058817753,
-      0.15084363539759624
+      0.12503260141418038,
+      0.14094194194356144
      ],
      "per_world": {
       "base": 0.14000344901081876,
@@ -1400,10 +1260,6 @@
       "no_item_memory": 0.1334068848249971,
       "no_lesson_attachment": 0.1390714446646268,
       "no_anchor_encoding": 0.14094194194356144,
-      "load_low": 0.13213269163778568,
-      "load_high": 0.15084363539759624,
-      "alike_low": 0.11504167058817753,
-      "reread_high": 0.12874220851465853,
       "no_quitting": 0.16065972222222222
      },
      "level": 1
@@ -1412,8 +1268,8 @@
      "base": 0.11156420483871184,
      "base_seed_sd": 0.005360869685883706,
      "range": [
-      0.10128765505647068,
-      0.1301244265822271
+      0.10646951539966666,
+      0.11519490608110376
      ],
      "per_world": {
       "base": 0.11156420483871184,
@@ -1428,10 +1284,6 @@
       "no_item_memory": 0.10785957965559863,
       "no_lesson_attachment": 0.11160828100516314,
       "no_anchor_encoding": 0.11172069599388636,
-      "load_low": 0.10128765505647068,
-      "load_high": 0.1301244265822271,
-      "alike_low": 0.10989610048618244,
-      "reread_high": 0.10882408914456043,
       "no_quitting": 0.11003472222222221
      },
      "level": 1
@@ -1456,10 +1308,6 @@
       "no_item_memory": NaN,
       "no_lesson_attachment": NaN,
       "no_anchor_encoding": NaN,
-      "load_low": NaN,
-      "load_high": NaN,
-      "alike_low": NaN,
-      "reread_high": NaN,
       "no_quitting": NaN
      },
      "level": 1
@@ -1472,8 +1320,8 @@
      "base_diff_seed_se": 0.007056389875583584,
      "direction": "lower",
      "range": [
-      -0.03084503658131502,
-      -0.005145570101995091
+      -0.02922124594967507,
+      -0.016083514791613972
      ],
      "share_worlds_agreeing": 1.0,
      "share_worlds_positive": 0.0,
@@ -1490,10 +1338,6 @@
       "no_item_memory": -0.025547305169398488,
       "no_lesson_attachment": -0.02746316365946364,
       "no_anchor_encoding": -0.02922124594967507,
-      "load_low": -0.03084503658131502,
-      "load_high": -0.02071920881536914,
-      "alike_low": -0.005145570101995091,
-      "reread_high": -0.019918119370098106,
       "no_quitting": -0.050624999999999996
      },
      "level": 1,
@@ -1526,10 +1370,6 @@
       "no_item_memory": NaN,
       "no_lesson_attachment": NaN,
       "no_anchor_encoding": NaN,
-      "load_low": NaN,
-      "load_high": NaN,
-      "alike_low": NaN,
-      "reread_high": NaN,
       "no_quitting": NaN
      },
      "level": 1,
@@ -1549,7 +1389,7 @@
      "base_seed_sd": 0.00988236522970018,
      "range": [
       0.40031922123308067,
-      0.4556472494342005
+      0.44731870537112944
      ],
      "per_world": {
       "base": 0.43666858771118616,
@@ -1564,10 +1404,6 @@
       "no_item_memory": 0.4335223189958463,
       "no_lesson_attachment": 0.40031922123308067,
       "no_anchor_encoding": 0.42467121247317646,
-      "load_low": 0.4423424192638574,
-      "load_high": 0.4556472494342005,
-      "alike_low": 0.43314803147466724,
-      "reread_high": 0.4156775073767373,
       "no_quitting": 0.4224084067885438
      },
      "level": 2
@@ -1577,7 +1413,7 @@
      "base_seed_sd": 0.023837041691519626,
      "range": [
       0.4007120880138997,
-      0.4592702668763979
+      0.4484440718865783
      ],
      "per_world": {
       "base": 0.4484440718865783,
@@ -1592,10 +1428,6 @@
       "no_item_memory": 0.43168688907653224,
       "no_lesson_attachment": 0.4007120880138997,
       "no_anchor_encoding": 0.4217971915339012,
-      "load_low": 0.4333981042280029,
-      "load_high": 0.4592702668763979,
-      "alike_low": 0.4244263668804226,
-      "reread_high": 0.4140632398701729,
       "no_quitting": 0.43461863996308026
      },
      "level": 2
@@ -1620,10 +1452,6 @@
       "no_item_memory": NaN,
       "no_lesson_attachment": NaN,
       "no_anchor_encoding": NaN,
-      "load_low": NaN,
-      "load_high": NaN,
-      "alike_low": NaN,
-      "reread_high": NaN,
       "no_quitting": NaN
      },
      "level": 2
@@ -1639,8 +1467,8 @@
       -0.01780366408631325,
       0.011775484175392112
      ],
-     "share_worlds_agreeing": 0.4666666666666667,
-     "share_worlds_positive": 0.4666666666666667,
+     "share_worlds_agreeing": 0.5454545454545454,
+     "share_worlds_positive": 0.5454545454545454,
      "per_world": {
       "base": 0.011775484175392112,
       "space_off": -0.005616337106680691,
@@ -1654,10 +1482,6 @@
       "no_item_memory": -0.0018354299193140318,
       "no_lesson_attachment": 0.0003928667808190123,
       "no_anchor_encoding": -0.00287402093927532,
-      "load_low": -0.008944315035854522,
-      "load_high": 0.003623017442197396,
-      "alike_low": -0.008721664594244652,
-      "reread_high": -0.0016142675065644412,
       "no_quitting": 0.012210233174536475
      },
      "level": 2,
@@ -1690,10 +1514,6 @@
       "no_item_memory": NaN,
       "no_lesson_attachment": NaN,
       "no_anchor_encoding": NaN,
-      "load_low": NaN,
-      "load_high": NaN,
-      "alike_low": NaN,
-      "reread_high": NaN,
       "no_quitting": NaN
      },
      "level": 2,

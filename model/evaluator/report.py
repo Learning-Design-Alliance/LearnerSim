@@ -23,9 +23,9 @@ BANNER = ("**Descriptive simulation on spent development seeds, not a validated 
           "evidence (roadmap section 9, circularity warning). Ranges are across plausible worlds (base, relevant "
           "ablations, parameter settings), not confidence intervals.")
 RANGE = ("**How to read a range.** We ran the comparison in several versions of the simulator, because nobody knows every setting for sure. The range runs from the smallest difference to the largest that any of them gave. It is "
-         "not a confidence interval. There are few versions, chosen by hand. Every design for skills is run with more and with less mental load, with skills that are less alike, and with rereading that teaches more. That is because "
-         "the simulated school year before your design depends on those settings too, even when the design itself doesn't. For the first two, how far to move the setting is our judgement. For rereading, the figure was measured for "
-         "something else: what learners gain from seeing the answer after they fail to remember it.")
+         "not a confidence interval, and it is **likely to be too narrow**: there are few versions, chosen by hand, and settings we didn't try could give a smaller or a larger difference.")
+RANGE_SKILLS = (" For example, we don't try mental load at half or at twice its usual weight, skills that are less alike, or rereading that teaches more. When we did, on many designs like these, most ranges came out wider. "
+                "So use a range as a rough guide to how big a difference is, not as its limits.")
 
 
 TIED = "same for every learner"
@@ -108,8 +108,8 @@ def render_design(agg: dict) -> str:
     if unsure:
         L += ["", "**What the unsure answers depend on.** Each holds in the simulator's default version and not in every other plausible one:", ""]
         L += [f"- {a} vs {ref} ({', '.join(os_)}): {way} by default. {says}" for (a, ref, way, says), os_ in unsure.items()]
-    if any(w in agg["worlds"] for w in ("load_low", "load_high", "alike_low", "reread_high")):
-        L += ["", RANGE]
+    if any(row["comparisons"] for row in agg["outputs"].values()):
+        L += ["", RANGE + (RANGE_SKILLS if agg["engine"] != "facts" else "")]
     notes = {}
     for o, row in agg["outputs"].items():
         for a, c in row["comparisons"].items():
