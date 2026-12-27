@@ -137,6 +137,8 @@ def _score(W, w, d, k, delta, a_it, form, fmt, dist, select, raw, options, pool,
     if W.HALF_KNOWN:  # world.py test_score's HALF_KNOWN term
         q = W.respond((1 - W.half_known(w, np.arange(n)[:, None], k, w.limit())) * W.logistic_resp(eta),
                       W.known(th / Lk)) / (1 + np.exp(-(W.NOTICE_K * (span - dist) + W.NOTICE_0)))
+    if W.KIND_KNOWN:  # world.py test_score's KIND_KNOWN term
+        q = q * W.kind_keep(np.take_along_axis(W.kind_link(w), k, 1))
     lure = (np.random.default_rng(form) if form is not None else w.rng).random(n_items)
     p = W.RSP.observed(q, fmt == "mc", W.FAM_REC, np.take_along_axis(w.fam, k, 1), (1 - lure), options=options)
     p = np.where(tau < -1.8, W.RSP.floor(fmt == "mc", options) if W.FIX_GUESS_FLOOR else W.RSP.CHANCE_MC, p)
@@ -219,6 +221,8 @@ def _lesson_direct(W, w, idx, ks):
     w.theta[ix] += np.where(hybrid, 0.5 * gain, gain)
     w.half[ix] = W.KC_HALF * np.exp(W.BETA_LAMBDA * (A - W.ENC_MID))
     w.last_prac[ix] = W.calendar(w.day)
+    if W.KIND_KNOWN:
+        W.kind_lesson(w, ix)
     w.fam[ix] += W.FAM_LESSON * (1 - w.fam[ix])
     w.fam_peak[ix] = np.maximum(w.fam_peak[ix], w.fam[ix])
     w.span[ix] += W.SPAN_CASE * (1 - w.span[ix])

@@ -977,6 +977,17 @@ IL_D2, D2_G, D2_B = 1, 0.1, 0.5  # IL_D2: release base (D0063); 0 = off
 # confusion it acts whether or not the question names its skill, and practice that switches between skills does not cure
 # it. The value and the form are judgement: no source found gives either. Draws no random number (half_known_share).
 HALF_KNOWN = 0.0
+# KIND_KNOWN, a rival (off): a learner sees which kind of question it is, named or not, but half-knows which method goes with
+# that kind, and learns that link only by fetching the method afresh (Rohrer, Dedrick & Burgess 2014, p. 1328, propose it;
+# Taylor & Rohrer 2010, p. 845). In a run of one kind the method is still in view from the last question, so nothing is
+# fetched and the link does not grow; a switch forces a fetch. Each learner has a link in [0, 1] per component, from 0.
+# When the method must be fetched, the chance of a right answer is multiplied by 1 - KIND_KNOWN (1 - link): 0 = off, 1 = no
+# right answer without the link. A fetch whose answer is shown, or right, closes KIND_G of what is left; so does a lesson.
+# It does not depend on how alike the skills are. Draws no random number. KIND_KNOWN has no source. KIND_G .22 is the middle
+# of .12, .22 and .31, by formula from Karpicke & Bauernschmidt (2011, p. 1254): three more recalls of a word pair with
+# short, medium or long gaps took recall a week later from 25% to 49%, 64% and 75%; three at once left it at 26%, so a
+# method in view adds nothing. That is 1 - ((1 - later) / (1 - .25)) ** (1/3). Not fitted.
+KIND_KNOWN, KIND_G = 0.0, 0.22
 NOTICE_K, NOTICE_0, RE_C = 8.0, 2.0, 1.0  # v6a2
 # v6b: attribution and persistence (set before any v6b run)
 STYLE_GEN, STYLE_DOM, AB0, EF0, EX0, SSB = 0.3, 0.8, -1.0, 0.0, -0.5, 0.5
@@ -2554,6 +2565,40 @@ def half_known(w, idx, k, L):
     return half_known_share(lev(k), near)
 
 
+def kind_keep(link):
+    """KIND_KNOWN: the share of the chance of a right answer that is kept when the method must be fetched."""
+    return 1 - KIND_KNOWN * (1 - np.asarray(link, float))
+
+
+def kind_grow(link):
+    """KIND_KNOWN: the link after one fetch of the method (or one lesson)."""
+    link = np.asarray(link, float)
+    return link + KIND_G * (1 - link)
+
+
+def kind_link(w):
+    """KIND_KNOWN: the links, learners x components, made at 0 on first use, with each learner's last question whose answer
+    was shown (kind_prev_k, -1 for none) and its day. No world holds them while the switch is off."""
+    if not (0 <= KIND_KNOWN <= 1 and 0 <= KIND_G <= 1):  # also false for NaN
+        raise ValueError(f"KIND_KNOWN and KIND_G must lie in 0 to 1, not {KIND_KNOWN} and {KIND_G}")
+    if getattr(w, "kind_a", None) is None:
+        w.kind_a = np.zeros(w.theta.shape)
+        w.kind_prev_k, w.kind_prev_cal = np.full(len(w.theta), -1, np.int64), np.full(len(w.theta), -999, np.int64)
+    return w.kind_a
+
+
+def kind_in_view(w, idx, k, cal):
+    """KIND_KNOWN: whether the learner's last question today was on component k and its answer was shown."""
+    kind_link(w)
+    return (w.kind_prev_k[idx] == k) & (w.kind_prev_cal[idx] == cal)
+
+
+def kind_lesson(w, ix):
+    """KIND_KNOWN: a lesson shows which method goes with the kind: one step of the link. ix indexes learners x components."""
+    a = kind_link(w)
+    a[ix] = kind_grow(a[ix])
+
+
 def frag_share(frac):
     """c4e: chance an effortful trap attempt is fragmentary; coherent in the known state."""
     return FRAG_H * (1 - known(frac))
@@ -2800,6 +2845,8 @@ def summer_use(w: World, c0: int, c1: int):
         floor_f = min(FLOOR_FRAC * ROLE_FLOOR_FAM, 1.0) * w.fam_peak[i, k]
         if w.fam[i, k] > floor_f:
             w.fam[i, k] = floor_f + (w.fam[i, k] - floor_f) * ff
+        if KIND_KNOWN:  # it fades up to the use, which teaches it nothing
+            kind_link(w)[i, k] *= dur_kept(d - lp, hl) / dur_kept(ref - lp, hl)
         w.theta[i, k] += US_G * max(0.0, 1 - w.theta[i, k] / L[i, k])
         w.peak[i, k] = max(w.peak[i, k], w.theta[i, k])
         w.last_prac[i, k] = d
@@ -2854,6 +2901,8 @@ def decay_to(w: World, cal: int):
     factor_f = (1 + t_prev / hf) / (1 + t_now / hf)
     floor_f = min(FLOOR_FRAC * ROLE_FLOOR_FAM, 1.0) * w.fam_peak
     w.fam = np.where(used & (w.fam > floor_f), floor_f + (w.fam - floor_f) * factor_f, w.fam)
+    if KIND_KNOWN:  # the link fades by the curve of the skill's level, with no floor
+        w.kind_a = np.where(used, kind_link(w) * (dur_kept(t_now, w.half) / dur_kept(t_prev, w.half)), w.kind_a)
     w.decay_cal = cal
 
 
@@ -3009,6 +3058,8 @@ def lessons(w: World, idx=None, ks=None):
     w.last_prac[:, ks] = calendar(w.day)
     if WD_CLOCK:  # row 401: the lesson takes WD_LESSON_S
         w.wd_t = np.minimum(w.wd_t + WD_LESSON_S, WD_DAY_MAX)
+    if KIND_KNOWN:
+        kind_lesson(w, np.ix_(np.arange(N_LEARNERS), ks))
     w.fam[:, ks] += FAM_LESSON * (1 - w.fam[:, ks])
     w.fam_peak[:, ks] = np.maximum(w.fam_peak[:, ks], w.fam[:, ks])
     w.span[:, ks] += SPAN_CASE * (1 - w.span[:, ks])
@@ -3027,6 +3078,8 @@ def _lesson_present(w: World, rows, ks, A, gain, hybrid, mu):
     w.last_prac[ix] = calendar(w.day)
     if WD_CLOCK:
         w.wd_t[rows] = np.minimum(w.wd_t[rows] + WD_LESSON_S, WD_DAY_MAX)
+    if KIND_KNOWN:
+        kind_lesson(w, ix)
     w.fam[ix] += FAM_LESSON * (1 - w.fam[ix])
     w.fam_peak[ix] = np.maximum(w.fam_peak[ix], w.fam[ix])
     w.span[ix] += SPAN_CASE * (1 - w.span[ix])
@@ -3060,6 +3113,8 @@ def _lesson_targeted(w: World, idx, ks):
     w.last_prac[ix] = calendar(w.day)
     if WD_CLOCK:  # row 401: the lesson takes WD_LESSON_S
         w.wd_t[idx] = np.minimum(w.wd_t[idx] + WD_LESSON_S, WD_DAY_MAX)
+    if KIND_KNOWN:
+        kind_lesson(w, ix)
     w.fam[ix] += FAM_LESSON * (1 - w.fam[ix])
     w.fam_peak[ix] = np.maximum(w.fam_peak[ix], w.fam[ix])
     w.span[ix] += SPAN_CASE * (1 - w.span[ix])
@@ -3592,6 +3647,10 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     eta_d2 = np.where(is_short, d2_eta(w, idx, k_c), 0.0) if IL_D2 else None
     hk_b = np.where(is_short, half_known(w, idx, k_c, L), 0.0) if HALF_KNOWN else None
 
+    if KIND_KNOWN:  # the method is fetched unless it is in view: from the last question, or a worked example
+        kind_f = is_short & ~kind_in_view(w, idx, k_c, cal) & ~assist
+        kind_q = np.where(kind_f, kind_keep(kind_link(w)[idx, k_c]), 1.0)
+
     def p_of(un, boost=0.0):
         load = np.where(assist, np.maximum(0, un - ASSIST_STEPS), un) + 0.3 * n_auto
         if red is not None and R188_RED == 1:
@@ -3605,6 +3664,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         q = notice * respond(logistic_resp(eta), kn)
         if HALF_KNOWN:  # the part of an unsure learner's answers that the neighbour's method takes is wrong
             q = notice * respond((1 - hk_b) * logistic_resp(eta), kn)
+        if KIND_KNOWN:
+            q = q * kind_q
         return RSP.observed(q, mc, fam_f), over, q
 
     p0, _, _ = p_of(n_un)
@@ -3669,6 +3730,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
                 if w.day >= SUMMER_AT:
                     w.help_edges.append(np.column_stack([best, ai]))
     hinted = (support == HINT) | (support == HINT_AI)
+    if KIND_KNOWN:  # a hint or a given answer puts the method in view
+        kind_f = kind_f & ~hinted & (support != ANSWER_AI)
+        kind_q = np.where(kind_f, kind_q, 1.0)
     p, overload, q_rec = p_of(np.where(hinted, np.maximum(0, n_un - HINT_REMOVES), n_un), HINT_BOOST * hinted)
     p_obs = (p_of(np.where(hinted, np.maximum(0, n_un - HINT_REMOVES), n_un), HINT_BOOST * hinted + ATT_ETA0)[0]
              if ATT_ETA0_OBS else None)  # draw-free
@@ -3855,6 +3919,10 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     if copied is not None:
         rt = np.where(copied, rt_c, rt)
     if learn:
+        if KIND_KNOWN:  # a fetch teaches the link when its answer is shown or right, not from a guessed or copied answer
+            i_, k_ = idx[kind_f & ~guess & (y | shown)], k_c[kind_f & ~guess & (y | shown)]
+            w.kind_a[i_, k_] = kind_grow(w.kind_a[i_, k_])
+            w.kind_prev_k[idx], w.kind_prev_cal[idx] = np.where(is_short & shown, k_c, -1), cal
         gen = np.select([support == ANSWER_AI, hinted & ~bottom, bottom], [0.0, HINT_GEN, 0.0], 1.0)
         via_recall = y & (~mc | (w.rng.random(n) < q_rec / np.maximum(q_rec + (1 - q_rec) * fam_f, 1e-9)))
         effort_bonus = (1 + RE_C * (1 - p)) / (1 + RE_C / 2)
@@ -4289,6 +4357,9 @@ def answer_short(w: World, idx, d, item, inst=None, var=None):
     if HALF_KNOWN:
         q = respond((1 - half_known(w, idx, k, L)) * logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
         p = RSP.observed(q, mc, *((FAM_REC, w.fam[idx, k], 1 - w.lure[item]) if RESP_RECOG_SHORT else ()), **opt)
+    if KIND_KNOWN:
+        q = q * kind_keep(kind_link(w)[idx, k])
+        p = RSP.observed(q, mc, *((FAM_REC, w.fam[idx, k], 1 - w.lure[item]) if RESP_RECOG_SHORT else ()), **opt)
     y = probe_u(w, idx, k) < p
     y = y & ~intuitive_fires(w, idx, item, L)
     return y, judged(w, idx, d, p)
@@ -4324,6 +4395,10 @@ def answer_kind(w: World, idx, d, item, inst=None, with_option=False):
         q = RSP.observed(q, mc, FAM_REC, w.fam[idx, k], 1 - w.lure[item], **opt)
     if HALF_KNOWN:
         q = respond((1 - half_known(w, idx, k, L)) * logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
+        q = RSP.observed(q, mc, FAM_REC, w.fam[idx, k], 1 - w.lure[item], **opt) if RESP_RECOG_KIND else q
+    if KIND_KNOWN:
+        q = respond((1 - half_known(w, idx, k, L) if HALF_KNOWN else 1.0) * logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
+        q = q * kind_keep(kind_link(w)[idx, k])
         q = RSP.observed(q, mc, FAM_REC, w.fam[idx, k], 1 - w.lure[item], **opt) if RESP_RECOG_KIND else q
     right = probe_u(w, idx, k) < q
     fired, frag = intuitive_fires(w, idx, item, L, with_frag=True)
@@ -4675,6 +4750,8 @@ def new_cycle(w: World):
     w.fam_peak = w.fam.copy()
     w.span[:] = SPAN0
     w.discrim[:] = 0
+    if KIND_KNOWN:
+        kind_link(w)[:], w.kind_prev_k[:] = 0.0, -1
     w.r231_choice[:] = 0
     w.last_seen[:] = -999
     w.stab[:] = 0
@@ -5080,6 +5157,8 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
     if HALF_KNOWN:  # as in attempt, on every question, named or not
         q = respond((1 - half_known(w, np.arange(n)[:, None], k, w.limit())) * logistic_resp(eta),
                     known(th / Lk)) / (1 + np.exp(-(NOTICE_K * (span - dist) + NOTICE_0)))
+    if KIND_KNOWN:  # no answer is shown on a test, so every question is a fetch, named or not
+        q = q * kind_keep(np.take_along_axis(kind_link(w), k, 1))
     lure = (np.random.default_rng(form) if form is not None else w.rng).random(n_items)
     p = RSP.observed(q, fmt == "mc", FAM_REC, np.take_along_axis(w.fam, k, 1), (1 - lure), options=options)
     if ANX_DEMAND:  # anxiety x item demand, the answer channel, on the observed credit logit (draw-free; the trait is
@@ -5211,6 +5290,8 @@ def case_lesson(w: World, idx, k: int, kind: str):
     w.theta[idx, k] += G_LESSON * rate(w, idx) * np.maximum(0, 1 - w.theta[idx, k] / L[idx, k])
     add = {"tell": SPAN_CASE, "separate": 2 * SPAN_CASE, "compare": SPAN_CMP, "invent": SPAN_INV}[kind]
     w.span[idx, k] += add * (1 - w.span[idx, k])
+    if KIND_KNOWN:
+        kind_lesson(w, (idx, k))
     w.fam[idx, k] += FAM_LESSON * (1 - w.fam[idx, k])
     w.fam_peak[idx, k] = np.maximum(w.fam_peak[idx, k], w.fam[idx, k])
     w.last_prac[idx, k] = calendar(w.day)
