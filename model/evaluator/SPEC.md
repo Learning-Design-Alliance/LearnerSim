@@ -91,7 +91,7 @@ The last three change no run: the simulator has no rule for them, and each is lo
 
 **Two comparisons, and how to read them.**
 
-1. *Corrective against the right answer.* LearnerSim runs both the same way, so there is no simulated difference to read. That is not a finding that they work alike. The report says that two experiments with adults are too few to say which is better. So treat it as open: choose on what the messages
+1. *Corrective against the right answer.* LearnerSim runs both the same way, so there is no simulated difference to read. That is not a finding that they work alike. The report says that one experiment, with adults, is too few to say which is better. So treat it as open: choose on what the messages
    cost to write, or try both.
 2. *Feed forward against the right answer.* Here the report does print a difference. **If the right answer is ahead, don't read it as a loss from feed forward.** It is the right answer against nothing said, because that is what runs. The report says this beside the pair, and that no
    experiment was found.

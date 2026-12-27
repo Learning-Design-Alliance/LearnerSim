@@ -423,23 +423,23 @@ research:
       sources: [ERIC ED334969, ERIC ED288521]
       also: [10.1037/edu0000764]
     # Corrective: a message on what went wrong in the learner's own answer. Plus = corrective ahead, SD of the test. Against the right answer: Lee et al. 1991, Table 2, p. 429 (its "explanatory" feedback says why the answer is wrong and never
-    # gives the right one, p. 415), one try +.06 (-.48 to +.61) at once, -.06 (-.68 to +.56) a week later; two tries on both sides +.34 (-.19 to +.88) and +.60 (+.01 to +1.20). Asher, Cao & Carvalho 2026, Table S2, p. 43 (the message came
-    # on top of an explanation): +.03 (-.25 to +.30) on questions like the practised, -.13 and -.24 on two others.
+    # gives the right one, p. 415), one try +.06 (-.48 to +.61) at once, -.06 (-.68 to +.56) a week later; two tries on both sides +.34 (-.19 to +.88) and +.60 (+.01 to +1.20). Not counted, because its message on the mistake came on top of
+    # an explanation and the right answer, so it is a mix: Asher, Cao & Carvalho 2026, Table S2, p. 43, +.03 (-.25 to +.30) on questions like the practised, -.13 and -.24 on two others.
     - values: [corrective, immediate_correct]
       kind: too_little_research
       about: skills
-      papers: 2
-      experiments: 2
-      groups: 2
-      learners: {adults: 2}
+      papers: 1
+      experiments: 1
+      groups: 1
+      learners: {adults: 1}
       same_time: not_stated
       measured: new questions of the same kind
       searched: 2026
       pooled_by: one AI reader, not yet checked by a second
-      so_far: "with one try at each question, neither showed a clear lead for either side. A study of 50 fourth graders who had trouble with subtraction had messages about their own mistakes ahead, by its summary, but gave them more tries as well; it could not be opened here."
-      note: "In one of the two, the message came on top of an explanation of the right answer."
-      sources: [ERIC ED334969, 10.48550/arxiv.2611.20061]
-      also: [10.1016/j.learninstruc.2006.07.003]
+      so_far: "with one try at each question, it showed no clear lead for either side. In another, with 201 adults, a message about the mistake was added to an explanation and the right answer, and that showed no clear lead over the right answer alone; it mixes kinds, so it isn't counted. A study of 50 fourth graders who had trouble with subtraction had messages about their own mistakes ahead, by its summary, but gave them more tries as well; it could not be opened here."
+      note: "Where learners could try the same question again, on both sides, the message was ahead a week later."
+      sources: [ERIC ED334969]
+      also: [10.48550/arxiv.2611.20061, 10.1016/j.learninstruc.2006.07.003]
     # Against right or wrong only. Lee et al. 1991, the same table: one try +.53 (-.02 to +1.09) and +.28 (-.31 to +.88), two tries +.33 (-.23 to +.89) and +.35 (-.25 to +.94). Clerjuste 2025, a dissertation, Table 4.1, p. 104: +.17 (-.31 to +.65)
     # on gains, 67 pupils in grades 6 to 8. Not counted, because they score the next problem of the practice and no later test: Worden et al. 2026 (10.48550/arxiv.2612.21169, Table 3, p. 8), 20,833 seventh graders, odds ratio 1.07 (1.02 to 1.12)
     # for pupils who got none of their last five right (42.5 against 40.8 in 100; 58.7 against 58.6 for those who got all five), and Gurung et al. 2023 (10.1145/3573051.3593390, Table 5), 1.07 (1.01 to 1.13). With both counted: no difference
