@@ -20,7 +20,7 @@ This is about points, badges, ranking lists and other game elements together. No
 
 *How to read the figures.* A line of 100: picture 100 learners in order of their score; 9 places ahead means that the learner in the middle moves up past 9 others. This is worked out from SD (standard deviation), the scale researchers use, and assumes bell-shaped scores. 0.2 SD is often called small, 0.5 middling, 0.8 large. Likely range: where the real average probably lies (a 95% interval).
 
-Design `d-catalogue-adult-italian`; engine facts; reference arm `one_session_drill`. Run: N 400 learners, spent seeds [0, 1, 2], 4 worlds, 12 jobs, 2 CPU seconds.
+Design `d-catalogue-adult-italian`; engine facts; reference arm `one_session_drill`. Run: N 400 learners, spent seeds [0, 1, 2], 4 worlds, 12 jobs, 4 CPU seconds.
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).
 
 **OUT OF RANGE (age, domain): every output below is an extrapolation at level 0. It shows what the machinery does, not what these learners would do.**
@@ -41,34 +41,34 @@ Base world mean (seed SD) and range across counted worlds. Level: evidence level
 
 | output | arm | base | seed SD | range | level |
 |---|---|---:|---:|---|:-:|
-| immediate | one_session_drill | 0.300 | 0.001 | 0.168 to 0.545 | 0 |
-| immediate | game_based_mastery | 0.876 | 0.000 | 0.692 to 0.876 | 0 |
-| delayed_7 | one_session_drill | 0.238 | 0.000 | 0.129 to 0.489 | 0 |
-| delayed_7 | game_based_mastery | 0.382 | 0.002 | 0.263 to 0.599 | 0 |
-| delayed_30 | one_session_drill | 0.150 | 0.000 | 0.080 to 0.374 | 0 |
-| delayed_30 | game_based_mastery | 0.185 | 0.001 | 0.110 to 0.447 | 0 |
-| practice_accuracy | one_session_drill | 0.876 | 0.001 | 0.691 to 0.876 | 0 |
-| practice_accuracy | game_based_mastery | 0.682 | 0.002 | 0.654 to 0.724 | 0 |
+| immediate | one_session_drill | 0.319 | 0.001 | 0.205 to 0.373 | 0 |
+| immediate | game_based_mastery | 0.869 | 0.001 | 0.686 to 0.869 | 0 |
+| delayed_7 | one_session_drill | 0.261 | 0.001 | 0.169 to 0.309 | 0 |
+| delayed_7 | game_based_mastery | 0.679 | 0.001 | 0.458 to 0.683 | 0 |
+| delayed_30 | one_session_drill | 0.175 | 0.001 | 0.116 to 0.210 | 0 |
+| delayed_30 | game_based_mastery | 0.655 | 0.000 | 0.402 to 0.672 | 0 |
+| practice_accuracy | one_session_drill | 0.869 | 0.001 | 0.687 to 0.869 | 0 |
+| practice_accuracy | game_based_mastery | 0.800 | 0.000 | 0.677 to 0.800 | 0 |
 
 ## Comparisons with the reference arm
 
-Difference arm minus reference (paired, same learners). Direction is called only when the base difference exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign. Level: rows the difference rests on (the levers that differ, plus the output's own rows).
+Difference arm minus reference (paired, same learners). Direction is called only when the base difference exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign. "Unsure" beside a direction: the base world names it, and at least one other counted world doesn't share it. Level: rows the difference rests on (the levers that differ, plus the output's own rows).
 
 | output | arm vs ref | base diff | direction | range | worlds agreeing | level |
 |---|---|---:|---|---|---:|:-:|
-| immediate | game_based_mastery vs one_session_drill | +0.576 | higher | +0.250 to +0.708 | 100% | 0 |
-| delayed_7 | game_based_mastery vs one_session_drill | +0.144 | higher | +0.051 to +0.218 | 100% | 0 |
-| delayed_30 | game_based_mastery vs one_session_drill | +0.036 | higher | -0.008 to +0.172 | 75% | 0 |
-| practice_accuracy | game_based_mastery vs one_session_drill | -0.194 | lower | -0.222 to -0.015 | 100% | 0 |
+| immediate | game_based_mastery vs one_session_drill | +0.550 | higher | +0.482 to +0.583 | 100% | 0 |
+| delayed_7 | game_based_mastery vs one_session_drill | +0.418 | higher | +0.290 to +0.440 | 100% | 0 |
+| delayed_30 | game_based_mastery vs one_session_drill | +0.480 | higher | +0.286 to +0.480 | 100% | 0 |
+| practice_accuracy | game_based_mastery vs one_session_drill | -0.070 | lower | -0.071 to -0.010 | 100% | 0 |
 
 ## Worlds
 
 | world | status | counted | per-world difference on the decision check | note |
 |---|---|:-:|---|---|
-| base | clean | yes | game_based_mastery: +0.036 | world.py defaults at HEAD |
-| g_stab_low | parameter | yes | game_based_mastery: +0.030 | G_STAB / 2 (judgement) |
-| g_stab_high | parameter | yes | game_based_mastery: -0.008 | G_STAB x 2 (judgement) |
-| no_item_memory | clean | yes | game_based_mastery: +0.172 | clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost |
+| base | clean | yes | game_based_mastery: +0.480 | world.py defaults at HEAD |
+| g_stab_low | parameter | yes | game_based_mastery: +0.437 | FACT_G_STAB / 2 (judgement; the fact engine's success growth scale) |
+| g_stab_high | parameter | yes | game_based_mastery: +0.462 | FACT_G_STAB x 2 (judgement; the fact engine's success growth scale) |
+| no_item_memory | clean | yes | game_based_mastery: +0.286 | clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost |
 
 ## Alignment checker (principles/check_alignment.py), per arm
 

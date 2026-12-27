@@ -18,7 +18,7 @@ This is about points, badges, ranking lists and other game elements together. No
 
 *How to read the figures.* A line of 100: picture 100 learners in order of their score; 9 places ahead means that the learner in the middle moves up past 9 others. This is worked out from SD (standard deviation), the scale researchers use, and assumes bell-shaped scores. 0.2 SD is often called small, 0.5 middling, 0.8 large. Likely range: where the real average probably lies (a 95% interval).
 
-Design `c-third-grade-leaderboard`; engine component; reference arm `no_leaderboard`. Run: N 400 learners, spent seeds [0, 1, 2], 19 worlds, 57 jobs, 311 CPU seconds.
+Design `c-third-grade-leaderboard`; engine component; reference arm `no_leaderboard`. Run: N 400 learners, spent seeds [0, 1, 2], 20 worlds, 60 jobs, 278 CPU seconds.
 Simulated start: year 1, school day 46; target maths components [2, 3].
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).
 
@@ -39,43 +39,50 @@ Base world mean (seed SD) and range across counted worlds. Level: evidence level
 
 | output | arm | base | seed SD | range | level |
 |---|---|---:|---:|---|:-:|
-| immediate | no_leaderboard | 0.600 | 0.010 | 0.587 to 0.641 | 1 |
-| immediate | leaderboard | 0.598 | 0.014 | 0.590 to 0.642 | 1 |
-| delayed_7 | no_leaderboard | 0.595 | 0.009 | 0.582 to 0.636 | 1 |
-| delayed_7 | leaderboard | 0.592 | 0.014 | 0.585 to 0.637 | 1 |
-| delayed_30 | no_leaderboard | 0.581 | 0.008 | 0.564 to 0.623 | 1 |
-| delayed_30 | leaderboard | 0.577 | 0.013 | 0.565 to 0.625 | 1 |
-| practice_accuracy | no_leaderboard | 0.538 | 0.005 | 0.523 to 0.602 | 1 |
-| practice_accuracy | leaderboard | 0.539 | 0.009 | 0.523 to 0.599 | 1 |
-| time_on_task_min | no_leaderboard | 11.2 | 0.2 | 10.6 to 11.4 | 1 |
-| time_on_task_min | leaderboard | 11.2 | 0.2 | 10.5 to 11.5 | 1 |
-| completion | no_leaderboard | 0.775 | 0.016 | 0.765 to 0.810 | 1 |
-| completion | leaderboard | 0.777 | 0.016 | 0.762 to 0.812 | 1 |
-| disengaged_share | no_leaderboard | 0.150 | 0.012 | 0.138 to 0.158 | 1 |
-| disengaged_share | leaderboard | 0.146 | 0.009 | 0.137 to 0.158 | 1 |
-| self_concept_change | no_leaderboard | -0.108 | 0.005 | -0.214 to -0.106 | 1 |
-| self_concept_change | leaderboard | -0.107 | 0.008 | -0.215 to -0.106 | 1 |
+| immediate | no_leaderboard | 0.569 | 0.057 | 0.559 to 0.601 | 1 |
+| immediate | leaderboard | 0.566 | 0.059 | 0.559 to 0.606 | 1 |
+| delayed_7 | no_leaderboard | 0.557 | 0.055 | 0.546 to 0.589 | 1 |
+| delayed_7 | leaderboard | 0.554 | 0.057 | 0.546 to 0.594 | 1 |
+| delayed_30 | no_leaderboard | 0.526 | 0.049 | 0.514 to 0.555 | 1 |
+| delayed_30 | leaderboard | 0.523 | 0.052 | 0.512 to 0.559 | 1 |
+| practice_accuracy | no_leaderboard | 0.737 | 0.013 | 0.719 to 0.800 | 1 |
+| practice_accuracy | leaderboard | 0.734 | 0.008 | 0.721 to 0.805 | 1 |
+| time_on_task_min | no_leaderboard | 12.8 | 0.1 | 12.3 to 13.0 | 1 |
+| time_on_task_min | leaderboard | 12.7 | 0.1 | 12.2 to 13.0 | 1 |
+| completion | no_leaderboard | 0.887 | 0.007 | 0.881 to 0.912 | 1 |
+| completion | leaderboard | 0.884 | 0.008 | 0.880 to 0.912 | 1 |
+| disengaged_share | no_leaderboard | 0.108 | 0.006 | 0.094 to 0.113 | 1 |
+| disengaged_share | leaderboard | 0.112 | 0.002 | 0.090 to 0.112 | 1 |
+| self_concept_change | no_leaderboard | -0.084 | 0.015 | -0.133 to -0.061 | 1 |
+| self_concept_change | leaderboard | -0.085 | 0.009 | -0.133 to -0.061 | 1 |
 | belonging_change | no_leaderboard | -0.001 | 0.001 | -0.001 to -0.000 | 1 |
-| belonging_change | leaderboard | -0.001 | 0.001 | -0.001 to -0.000 | 1 |
-| curriculum_attempts | no_leaderboard | 120.5 | 0.5 | 118.9 to 121.8 | 1 |
-| curriculum_attempts | leaderboard | 119.5 | 1.0 | 117.4 to 120.5 | 1 |
+| belonging_change | leaderboard | -0.001 | 0.001 | -0.001 to -0.001 | 1 |
+| curriculum_attempts | no_leaderboard | 108.4 | 0.6 | 101.8 to 109.5 | 1 |
+| curriculum_attempts | leaderboard | 107.0 | 0.7 | 100.6 to 108.4 | 1 |
 
 ## Comparisons with the reference arm
 
-Difference arm minus reference (paired, same learners). Direction is called only when the base difference exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign. Level: rows the difference rests on (the levers that differ, plus the output's own rows).
+Difference arm minus reference (paired, same learners). Direction is called only when the base difference exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign. "Unsure" beside a direction: the base world names it, and at least one other counted world doesn't share it. Level: rows the difference rests on (the levers that differ, plus the output's own rows).
 
 | output | arm vs ref | base diff | direction | range | worlds agreeing | level |
 |---|---|---:|---|---|---:|:-:|
-| immediate | leaderboard vs no_leaderboard | -0.002 | unclear (within 2 seed SE) | -0.003 to +0.007 | 29% | 2 |
-| delayed_7 | leaderboard vs no_leaderboard | -0.002 | unclear (within 2 seed SE) | -0.003 to +0.007 | 35% | 1 |
-| delayed_30 | leaderboard vs no_leaderboard | -0.004 | unclear (within 2 seed SE) | -0.004 to +0.007 | 53% | 1 |
-| practice_accuracy | leaderboard vs no_leaderboard | +0.002 | unclear (within 2 seed SE) | -0.005 to +0.004 | 35% | 1 |
-| time_on_task_min | leaderboard vs no_leaderboard | +0.0 | unclear (within 2 seed SE) | -0.1 to +0.1 | 47% | 1 |
-| completion | leaderboard vs no_leaderboard | +0.002 | higher | -0.007 to +0.009 | 71% | 1 |
-| disengaged_share | leaderboard vs no_leaderboard | -0.003 | unclear (within 2 seed SE) | -0.004 to +0.009 | 29% | 1 |
-| self_concept_change | leaderboard vs no_leaderboard | +0.001 | unclear (within 2 seed SE) | -0.004 to +0.004 | 53% | 1 |
-| belonging_change | leaderboard vs no_leaderboard | +0.000 | unclear (within 2 seed SE) | -0.000 to +0.000 | 59% | 1 |
-| curriculum_attempts | leaderboard vs no_leaderboard | -1.0 | lower | -2.0 to +0.0 | 94% | 1 |
+| immediate | leaderboard vs no_leaderboard | -0.003 | unclear (within 2 seed SE) | -0.003 to +0.007 | 50% | 2 |
+| delayed_7 | leaderboard vs no_leaderboard | -0.003 | lower, unsure (see below) | -0.004 to +0.006 | 56% | 1 |
+| delayed_30 | leaderboard vs no_leaderboard | -0.003 | unclear (within 2 seed SE) | -0.004 to +0.005 | 50% | 1 |
+| practice_accuracy | leaderboard vs no_leaderboard | -0.003 | unclear (within 2 seed SE) | -0.003 to +0.004 | 33% | 1 |
+| time_on_task_min | leaderboard vs no_leaderboard | -0.1 | unclear (within 2 seed SE) | -0.1 to +0.1 | 39% | 1 |
+| completion | leaderboard vs no_leaderboard | -0.003 | lower, unsure (see below) | -0.007 to +0.008 | 50% | 1 |
+| disengaged_share | leaderboard vs no_leaderboard | +0.005 | unclear (within 2 seed SE) | -0.004 to +0.005 | 39% | 1 |
+| self_concept_change | leaderboard vs no_leaderboard | -0.001 | unclear (within 2 seed SE) | -0.002 to +0.004 | 67% | 1 |
+| belonging_change | leaderboard vs no_leaderboard | -0.000 | lower, unsure (see below) | -0.000 to +0.000 | 67% | 1 |
+| curriculum_attempts | leaderboard vs no_leaderboard | -1.4 | lower, unsure (see below) | -1.8 to +0.0 | 94% | 1 |
+
+**What the unsure answers depend on.** Each holds in the simulator's default version and not in every other plausible one:
+
+- leaderboard vs no_leaderboard (delayed_7): lower by default. 8 of the 17 other versions don't share it, so don't rely on it.
+- leaderboard vs no_leaderboard (completion): lower by default. 9 of the 17 other versions don't share it, so don't rely on it.
+- leaderboard vs no_leaderboard (belonging_change): lower by default. 6 of the 17 other versions don't share it, so don't rely on it.
+- leaderboard vs no_leaderboard (curriculum_attempts): lower by default. Neither is shown to be ahead if a leaderboard doesn't change how much learners practise by choice.
 
 ### By prior attainment third (general maths level at the start)
 
@@ -83,33 +90,34 @@ Base difference arm minus reference, and range across counted worlds. Shown for 
 
 | output | arm | bottom third | middle third | top third |
 |---|---|---|---|---|
-| immediate | leaderboard | +0.000 (-0.008 to +0.004) | -0.007 (-0.007 to +0.015) | +0.001 (-0.009 to +0.007) |
-| delayed_7 | leaderboard | +0.000 (-0.008 to +0.005) | -0.007 (-0.007 to +0.014) | +0.000 (-0.009 to +0.007) |
-| delayed_30 | leaderboard | -0.000 (-0.008 to +0.006) | -0.009 (-0.009 to +0.013) | -0.002 (-0.005 to +0.005) |
+| immediate | leaderboard | -0.003 (-0.007 to +0.012) | -0.008 (-0.009 to +0.011) | +0.003 (-0.006 to +0.009) |
+| delayed_7 | leaderboard | -0.003 (-0.007 to +0.013) | -0.009 (-0.009 to +0.009) | +0.003 (-0.005 to +0.010) |
+| delayed_30 | leaderboard | -0.004 (-0.007 to +0.011) | -0.009 (-0.009 to +0.009) | +0.004 (-0.008 to +0.010) |
 
 ## Worlds
 
 | world | status | counted | per-world difference on the decision check | note |
 |---|---|:-:|---|---|
-| base | clean | yes | leaderboard: -0.002 | world.py defaults at HEAD |
-| space_off | clean | yes | leaderboard: +0.000 | consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting) |
+| base | clean | yes | leaderboard: -0.003 | world.py defaults at HEAD |
+| space_off | clean | yes | leaderboard: +0.002 | consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting) |
 | space_v7f | clean | yes | leaderboard: -0.001 | the v7f rival spacing rule (consolidate.ABLATIONS) |
-| kc_half_short | parameter | yes | leaderboard: +0.000 | KC_HALF / 2. constants.yaml flags KC_HALF wrong-quantity, abstract-only, off-population; the halving is a judgement, not a range from a source |
-| kc_half_long | parameter | yes | leaderboard: +0.005 | KC_HALF x 2 (same caveat) |
-| sp_g2_low | parameter | yes | leaderboard: -0.000 | SP_G2 is unsourced (constants.yaml: judgement, citation NONE); 1 and 3 bracket the default 2 by judgement |
-| sp_g2_high | parameter | yes | leaderboard: -0.003 | as sp_g2_low |
-| no_forgetting | broken | NO | leaderboard: -0.001 | ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range |
-| no_retrieval_bonus | clean | yes | leaderboard: +0.001 | ablation-specs section 1, arm (i): retrieval-independent learning (not yet in consolidate.ABLATIONS) |
-| no_item_memory | clean | yes | leaderboard: +0.007 | clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost |
-| no_lesson_attachment | clean | yes | leaderboard: +0.002 | clean_switches.py (ENC_FLOOR 1, BETA_LAMBDA 0): every lesson encoded, every half-life KC_HALF |
-| no_anchor_encoding | incomplete | yes | leaderboard: +0.002 | rival_coupling_cc.install AE 0 (discrimination v2): a PARTIAL lesson-attachment arm (only the between-learner variation in anchoring removed; mean kept), not a coupling ablation |
-| no_growth_coupling | clean | yes | leaderboard: +0.003 | rival_coupling_cc.install GC 0 (discrimination v2): limit() = k_tilde; the clean coupling arm (consolidate's no_coupling .05 also rescales lesson anchoring) |
-| no_goals | over-broad | yes | leaderboard: -0.001 | shared with help-seeking-gaming; also cuts Q_MAP (quitting) and VIS_PAP (board); incomplete (explain gate, agentic engagement) |
-| no_self_concept_comparison | clean | yes | leaderboard: -0.002 | ablation-specs section 1 (not yet in consolidate.ABLATIONS) |
+| kc_half_short | parameter | yes | leaderboard: -0.001 | KC_HALF / 2. constants.yaml flags KC_HALF wrong-quantity, abstract-only, off-population; the halving is a judgement, not a range from a source |
+| kc_half_long | parameter | yes | leaderboard: -0.002 | KC_HALF x 2 (same caveat) |
+| sp_g2_low | parameter | yes | leaderboard: +0.002 | SP_G2 is unsourced (constants.yaml: judgement, citation NONE); 1 and 3 bracket the default 2 by judgement |
+| sp_g2_high | parameter | yes | leaderboard: -0.000 | as sp_g2_low |
+| no_forgetting | broken | NO | leaderboard: -0.003 | ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range |
+| no_retrieval_bonus | clean | yes | leaderboard: -0.004 | ablation-specs section 1, arm (i): retrieval-independent learning (not yet in consolidate.ABLATIONS) |
+| no_item_memory | clean | yes | leaderboard: +0.001 | clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost |
+| no_lesson_attachment | clean | yes | leaderboard: +0.001 | clean_switches.py (ENC_FLOOR 1, BETA_LAMBDA 0): every lesson encoded, every half-life KC_HALF |
+| no_anchor_encoding | incomplete | yes | leaderboard: +0.003 | rival_coupling_cc.install AE 0 (discrimination v2): a PARTIAL lesson-attachment arm (only the between-learner variation in anchoring removed; mean kept), not a coupling ablation |
+| no_growth_coupling | clean | yes | leaderboard: +0.006 | rival_coupling_cc.install GC 0 (discrimination v2): limit() = k_tilde; the clean coupling arm (consolidate's no_coupling .05 also rescales lesson anchoring) |
+| no_load | clean | yes | leaderboard: +0.006 | ablation-specs section 1: the no_load arm |
+| no_goals | over-broad | yes | leaderboard: -0.002 | shared with help-seeking-gaming; also cuts Q_MAP (quitting) and VIS_PAP (board); incomplete (explain gate, agentic engagement) |
+| no_self_concept_comparison | clean | yes | leaderboard: -0.001 | ablation-specs section 1 (not yet in consolidate.ABLATIONS) |
 | no_board_norm | sensitivity | yes | leaderboard: +0.000 | this evaluator's lever-specific null: the board's two channels off; not an ablation of record |
-| no_quitting | sensitivity | NO | leaderboard: -0.002 | this evaluator's dose check: quit chance ~0 everywhere (Q0 -50), so every arm gets its planned practice (not a plausible world: shown, never counted in a range); separates a design's effect from practice lost to quitting (restudy cannot quit at all) |
-| above_mild | parameter | yes | leaderboard: +0.001 | content above grade, milder (knowledge of the targets x .8) |
-| above_severe | parameter | yes | leaderboard: +0.000 | content above grade, more severe (x .4) |
+| no_quitting | sensitivity | NO | leaderboard: +0.002 | this evaluator's dose check: quit chance ~0 everywhere (Q0 -50), so every arm gets its planned practice (not a plausible world: shown, never counted in a range); separates a design's effect from practice lost to quitting (restudy cannot quit at all) |
+| above_mild | parameter | yes | leaderboard: -0.001 | content above grade, milder (knowledge of the targets x .8) |
+| above_severe | parameter | yes | leaderboard: -0.000 | content above grade, more severe (x .4) |
 
 ## Alignment checker (principles/check_alignment.py), per arm
 
@@ -173,7 +181,7 @@ One AI coder, no second coder: flags are prompts for a designer, not predictions
 | arms.leaderboard.Timed practice race.activity | retrieval | maps | W.attempt on the target component, constructed response by default, help_ok True (hints, rapid guessing, gaming and attribution live), session effort drawn once as school_day does (effort(), minus .05 per slot) |  |
 | arms.leaderboard.Timed practice race.time_budget_min | 10 min | approximates | a learner's session stops when the summed simulated response times of its attempts reach the budget | lesson time, reading time and restudy time are not simulated, so the budget covers attempts only |
 
-## Holes for this design (31), by scope
+## Holes for this design (32), by scope
 
 ### pack (4)
 
@@ -193,8 +201,10 @@ One AI coder, no second coder: flags are prompts for a designer, not predictions
 - **[DEFAULTED POPULATION FIELD] default-prior-spread** (importance 1; external data): population.prior_spread unknown; defaulted to 'wide' (the simulated cohort as built), marked assumed Where: evaluator/levers.yaml population. Remedy: class-level spread norms by age band (e.g. TIMSS G4 within-class SD)
 - **[DEFAULTED POPULATION FIELD] default-self-efficacy** (importance 1; external data): population.self_efficacy unknown; filled with 'unknown' (the cohort's own self-concept spread); the simulator does not represent it, so the answer cannot move the prediction Where: evaluator/levers.yaml population. Remedy: a sourced age-band distribution, and a channel in the model if the field is a measured moderator
 
-### output (10)
+### output (12)
 
+- **[WEAK MECHANISM] dose-carried-by-quitting** (importance 3; study): design c-third-grade-leaderboard: with quitting off, the immediate difference 'leaderboard' vs 'no_leaderboard' falls from -0.003 to +0.001: most of it is practice lost to quitting (completion is a level-1 output; the model's effort carry is about four times the measured value) Where: world.py quit_chance; evaluate.py practice(). Remedy: refit effort carry and quitting to measured values (board: synth-completion) before a design comparison that changes session length is read
+- **[WEAK MECHANISM] dose-carried-by-quitting** (importance 3; study): design c-third-grade-leaderboard: with quitting off, the delayed_7 difference 'leaderboard' vs 'no_leaderboard' falls from -0.003 to +0.002: most of it is practice lost to quitting (completion is a level-1 output; the model's effort carry is about four times the measured value) Where: world.py quit_chance; evaluate.py practice(). Remedy: refit effort carry and quitting to measured values (board: synth-completion) before a design comparison that changes session length is read
 - **[WEAK MECHANISM] weak:mech-effort-state** (importance 3; study): mech-effort-state (level 1) caps the evidence level of outputs that rest on it Where: evaluator/levels.yaml. Remedy: a firmer effort target and rivals
 - **[WEAK MECHANISM] weak:mech-memory-forgetting** (importance 3; study): mech-memory-forgetting (level 1) caps the evidence level of outputs that rest on it Where: evaluator/levels.yaml. Remedy: a target separating memory-forgetting from spacing (flight 2 retention, half B)
 - **[WEAK MECHANISM] weak:mech-observation-measurement** (importance 3; study): mech-observation-measurement (level 1) caps the evidence level of outputs that rest on it Where: evaluator/levels.yaml. Remedy: an ablation; TIMSS G4 item-response study
@@ -206,13 +216,12 @@ One AI coder, no second coder: flags are prompts for a designer, not predictions
 - **[MISSING OUTPUT] no-anxiety-output** (importance 3; code fix): output 'anxiety' was asked for and the simulator cannot produce it Where: world.py (no state for it). Remedy: add an anxiety state (see anxiety-moderator-missing); until then report the literature direction only (board synth-anxiety, level 1)
 - **[MISSING OUTPUT] no-motivation-output** (importance 2; study): output 'motivation' was asked for and the simulator cannot produce it Where: world.py (no state for it). Remedy: value and expectancy forms are screened, not adopted (board synth-motivation, level 1); value-achievement needs an ablation and a held-out row
 
-### world (7)
+### world (6)
 
 - **[BROKEN/OVER-BROAD ABLATION] no-forgetting-broken** (importance 3; code fix): world 'no_forgetting' (broken): ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range Where: consolidate.ABLATIONS / out/audit/ablation-specs-2026-11-11.md. Remedy: a switch inside decay_to (and _mem_decay) that skips the decay steps (ablation-specs section 3)
-- **[BROKEN/OVER-BROAD ABLATION] lever-null-ineffective:no_board_norm** (importance 2; code fix): design c-third-grade-leaderboard: world 'no_board_norm' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, +0.000 under it): the lever has no channel to this outcome Where: this evaluator's lever-specific null: the board's two channels off; not an ablation of record. Remedy: check the lever's path to the outcome; if none is meant, say so in levers.yaml
-- **[BROKEN/OVER-BROAD ABLATION] lever-null-ineffective:no_board_norm** (importance 2; code fix): design c-third-grade-leaderboard: world 'no_board_norm' (the null of a lever this design varies) leaves the delayed_7 comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, +0.000 under it): the lever has no channel to this outcome Where: this evaluator's lever-specific null: the board's two channels off; not an ablation of record. Remedy: check the lever's path to the outcome; if none is meant, say so in levers.yaml
-- **[BROKEN/OVER-BROAD ABLATION] lever-null-ineffective:no_self_concept_comparison** (importance 2; code fix): design c-third-grade-leaderboard: world 'no_self_concept_comparison' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, -0.002 under it): the lever has no channel to this outcome Where: ablation-specs section 1 (not yet in consolidate.ABLATIONS). Remedy: check the lever's path to the outcome; if none is meant, say so in levers.yaml
-- **[BROKEN/OVER-BROAD ABLATION] lever-null-ineffective:no_self_concept_comparison** (importance 2; code fix): design c-third-grade-leaderboard: world 'no_self_concept_comparison' (the null of a lever this design varies) leaves the delayed_7 comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, -0.002 under it): the lever has no channel to this outcome Where: ablation-specs section 1 (not yet in consolidate.ABLATIONS). Remedy: check the lever's path to the outcome; if none is meant, say so in levers.yaml
+- **[BROKEN/OVER-BROAD ABLATION] no-forgetting-broken** (importance 3; code fix): observed in this design: under no_forgetting the arm 'no_leaderboard' still loses 0.030 proportion correct between the end-of-design check and 30 days later Where: world.py space (HALF_MAX cap), decay_to. Remedy: a switch inside decay_to (and _mem_decay) that skips the decay steps (ablation-specs section 3)
+- **[BROKEN/OVER-BROAD ABLATION] lever-null-ineffective:no_board_norm** (importance 2; code fix): design c-third-grade-leaderboard: world 'no_board_norm' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.003 base, +0.000 under it): the lever has no channel to this outcome Where: this evaluator's lever-specific null: the board's two channels off; not an ablation of record. Remedy: check the lever's path to the outcome; if none is meant, say so in levers.yaml
+- **[BROKEN/OVER-BROAD ABLATION] lever-null-ineffective:no_self_concept_comparison** (importance 2; code fix): design c-third-grade-leaderboard: world 'no_self_concept_comparison' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.003 base, -0.001 under it): the lever has no channel to this outcome Where: ablation-specs section 1 (not yet in consolidate.ABLATIONS). Remedy: check the lever's path to the outcome; if none is meant, say so in levers.yaml
 - **[BROKEN/OVER-BROAD ABLATION] no-goals-over-broad** (importance 2; code fix): world 'no_goals' (over-broad): shared with help-seeking-gaming; also cuts Q_MAP (quitting) and VIS_PAP (board); incomplete (explain gate, agentic engagement) Where: consolidate.ABLATIONS / out/audit/ablation-specs-2026-11-11.md. Remedy: split GOAL_SCALE into one scale per claim (ablation-specs section 2)
 - **[BROKEN/OVER-BROAD ABLATION] no-ablation:time_budget** (importance 1; code fix): lever time_budget rests on response-and-within-task-learning, and no ablation or sensitivity world bears on it, so its share of the prediction cannot be shown Where: world.py attempt (rt). Remedy: an ablation of its mechanism (ablation-specs section 1)
 

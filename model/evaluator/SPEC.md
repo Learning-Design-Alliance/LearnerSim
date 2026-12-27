@@ -38,6 +38,9 @@ about unknowns instead of guessing them.
 `skills` (1-3), `items_per_skill`, `content_type` (checker values; `word_lists` and `verbal_facts` run the fact
 paradigm), `content_confusable`, `element_interactivity`, `format` (cr or mc), `mc_options`.
 
+Two of these choose which plausible worlds the design is run in, whatever its arms do: `content_confusable: yes` adds `no_discrimination` (learners never mix up similar skills) and `element_interactivity: high`
+adds `no_load` (mental load plays no part). They change nothing else: how alike the simulated skills are and how much load they carry are set by the simulator, not by the design.
+
 ## arms and phases
 
 ```yaml
@@ -142,3 +145,9 @@ author builds into the pages.
 the delays. `outputs:` lists what the designer wants; producible outputs are in `levers.yaml` `outputs`, the rest
 (anxiety, motivation, enjoyment, transfer) log MISSING OUTPUT. `run: {n_learners, seeds}`: seeds must be spent
 development seeds (0-31).
+
+### When an answer is unsure
+
+A direction is named from the default (base) world, when the difference is beyond two seed standard errors. Where another counted world doesn't share it, the report prints "higher, unsure" or "lower, unsure", and
+a line below the table says what the answer depends on: the other design comes out ahead if ..., neither is shown to be ahead if .... Each world's plain words are `plain` in `levers.yaml` `worlds` (`unsure.py`).
+An answer without that word is one that every world this design was run in agrees on. It isn't a proof: the worlds are few, and chosen by hand.

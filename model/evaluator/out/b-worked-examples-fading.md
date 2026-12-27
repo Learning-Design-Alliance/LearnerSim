@@ -34,7 +34,7 @@ This is about waiting until learners reach a set level on a test. If your design
 
 *How to read the figures.* A line of 100: picture 100 learners in order of their score; 9 places ahead means that the learner in the middle moves up past 9 others. This is worked out from SD (standard deviation), the scale researchers use, and assumes bell-shaped scores. 0.2 SD is often called small, 0.5 middling, 0.8 large. Likely range: where the real average probably lies (a 95% interval).
 
-Design `b-worked-examples-fading`; engine component; reference arm `problem_solving`. Run: N 400 learners, spent seeds [0, 1, 2], 16 worlds, 48 jobs, 821 CPU seconds.
+Design `b-worked-examples-fading`; engine component; reference arm `problem_solving`. Run: N 400 learners, spent seeds [0, 1, 2], 16 worlds, 48 jobs, 561 CPU seconds.
 Simulated start: year 2, school day 181; target maths components [5, 6].
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).
 
@@ -52,37 +52,42 @@ Base world mean (seed SD) and range across counted worlds. Level: evidence level
 
 | output | arm | base | seed SD | range | level |
 |---|---|---:|---:|---|:-:|
-| immediate | problem_solving | 0.332 | 0.018 | 0.321 to 0.417 | 1 |
-| immediate | worked_then_faded | 0.325 | 0.020 | 0.319 to 0.415 | 1 |
-| delayed_7 | problem_solving | 0.324 | 0.017 | 0.311 to 0.410 | 1 |
-| delayed_7 | worked_then_faded | 0.317 | 0.019 | 0.305 to 0.408 | 1 |
-| delayed_30 | problem_solving | 0.304 | 0.017 | 0.281 to 0.391 | 1 |
-| delayed_30 | worked_then_faded | 0.296 | 0.019 | 0.273 to 0.388 | 1 |
-| practice_accuracy | problem_solving | 0.322 | 0.004 | 0.302 to 0.396 | 1 |
-| practice_accuracy | worked_then_faded | 0.336 | 0.005 | 0.309 to 0.421 | 1 |
-| time_on_task_min | problem_solving | 7.8 | 0.3 | 7.6 to 8.5 | 1 |
-| time_on_task_min | worked_then_faded | 8.0 | 0.3 | 7.8 to 8.7 | 1 |
-| completion | problem_solving | 0.474 | 0.023 | 0.461 to 0.551 | 1 |
-| completion | worked_then_faded | 0.499 | 0.012 | 0.473 to 0.576 | 1 |
-| disengaged_share | problem_solving | 0.225 | 0.011 | 0.207 to 0.240 | 1 |
-| disengaged_share | worked_then_faded | 0.233 | 0.024 | 0.201 to 0.234 | 1 |
-| misconception_errors | problem_solving | 0.320 | 0.050 | 0.252 to 0.330 | 2 |
-| misconception_errors | worked_then_faded | 0.334 | 0.066 | 0.260 to 0.343 | 2 |
+| immediate | problem_solving | 0.354 | 0.089 | 0.353 to 0.480 | 1 |
+| immediate | worked_then_faded | 0.374 | 0.091 | 0.352 to 0.499 | 1 |
+| delayed_7 | problem_solving | 0.330 | 0.085 | 0.330 to 0.455 | 1 |
+| delayed_7 | worked_then_faded | 0.350 | 0.087 | 0.330 to 0.473 | 1 |
+| delayed_30 | problem_solving | 0.274 | 0.076 | 0.274 to 0.388 | 1 |
+| delayed_30 | worked_then_faded | 0.291 | 0.079 | 0.278 to 0.404 | 1 |
+| practice_accuracy | problem_solving | 0.656 | 0.023 | 0.641 to 0.719 | 1 |
+| practice_accuracy | worked_then_faded | 0.692 | 0.035 | 0.684 to 0.739 | 1 |
+| time_on_task_min | problem_solving | 10.0 | 0.2 | 9.8 to 10.2 | 1 |
+| time_on_task_min | worked_then_faded | 9.9 | 0.2 | 9.7 to 10.1 | 1 |
+| completion | problem_solving | 0.791 | 0.017 | 0.780 to 0.832 | 1 |
+| completion | worked_then_faded | 0.813 | 0.021 | 0.801 to 0.840 | 1 |
+| disengaged_share | problem_solving | 0.130 | 0.009 | 0.113 to 0.130 | 1 |
+| disengaged_share | worked_then_faded | 0.126 | 0.006 | 0.115 to 0.126 | 1 |
+| misconception_errors | problem_solving | 0.368 | 0.029 | 0.323 to 0.368 | 2 |
+| misconception_errors | worked_then_faded | 0.351 | 0.027 | 0.311 to 0.354 | 2 |
 
 ## Comparisons with the reference arm
 
-Difference arm minus reference (paired, same learners). Direction is called only when the base difference exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign. Level: rows the difference rests on (the levers that differ, plus the output's own rows).
+Difference arm minus reference (paired, same learners). Direction is called only when the base difference exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign. "Unsure" beside a direction: the base world names it, and at least one other counted world doesn't share it. Level: rows the difference rests on (the levers that differ, plus the output's own rows).
 
 | output | arm vs ref | base diff | direction | range | worlds agreeing | level |
 |---|---|---:|---|---|---:|:-:|
-| immediate | worked_then_faded vs problem_solving | -0.007 | lower | -0.011 to +0.001 | 93% | 1 |
-| delayed_7 | worked_then_faded vs problem_solving | -0.007 | lower | -0.011 to +0.001 | 93% | 1 |
-| delayed_30 | worked_then_faded vs problem_solving | -0.007 | lower | -0.011 to +0.000 | 86% | 1 |
-| practice_accuracy | worked_then_faded vs problem_solving | +0.014 | higher | +0.006 to +0.025 | 100% | 1 |
-| time_on_task_min | worked_then_faded vs problem_solving | +0.2 | higher | +0.1 to +0.3 | 100% | 1 |
-| completion | worked_then_faded vs problem_solving | +0.025 | higher | +0.013 to +0.037 | 100% | 1 |
-| disengaged_share | worked_then_faded vs problem_solving | +0.007 | unclear (within 2 seed SE) | -0.010 to +0.007 | 29% | 1 |
-| misconception_errors | worked_then_faded vs problem_solving | +0.015 | unclear (within 2 seed SE) | -0.006 to +0.021 | 93% | 2 |
+| immediate | worked_then_faded vs problem_solving | +0.020 | higher, unsure (see below) | -0.009 to +0.024 | 79% | 1 |
+| delayed_7 | worked_then_faded vs problem_solving | +0.020 | higher, unsure (see below) | -0.008 to +0.023 | 93% | 1 |
+| delayed_30 | worked_then_faded vs problem_solving | +0.017 | higher, unsure (see below) | -0.003 to +0.020 | 93% | 1 |
+| practice_accuracy | worked_then_faded vs problem_solving | +0.037 | higher | +0.009 to +0.043 | 100% | 1 |
+| time_on_task_min | worked_then_faded vs problem_solving | -0.1 | unclear (within 2 seed SE) | -0.2 to +0.0 | 93% | 1 |
+| completion | worked_then_faded vs problem_solving | +0.022 | higher | +0.008 to +0.025 | 100% | 1 |
+| disengaged_share | worked_then_faded vs problem_solving | -0.004 | unclear (within 2 seed SE) | -0.009 to +0.002 | 86% | 1 |
+| misconception_errors | worked_then_faded vs problem_solving | -0.017 | lower | -0.022 to -0.004 | 100% | 2 |
+
+**What the unsure answers depend on.** Each holds in the simulator's default version and not in every other plausible one:
+
+- worked_then_faded vs problem_solving (immediate): higher by default. Neither is shown to be ahead if learners forget twice as fast; or if mental load plays no part; or if knowing a skill well doesn't make its answers more reliable.
+- worked_then_faded vs problem_solving (delayed_7, delayed_30): higher by default. Neither is shown to be ahead if knowing a skill well doesn't make its answers more reliable.
 
 ### By prior attainment third (general maths level at the start)
 
@@ -90,30 +95,30 @@ Base difference arm minus reference, and range across counted worlds. Shown for 
 
 | output | arm | bottom third | middle third | top third |
 |---|---|---|---|---|
-| immediate | worked_then_faded | +0.001 (-0.008 to +0.007) | -0.006 (-0.015 to +0.005) | -0.017 (-0.024 to -0.002) |
-| delayed_7 | worked_then_faded | +0.001 (-0.009 to +0.006) | -0.007 (-0.015 to +0.004) | -0.016 (-0.024 to -0.001) |
-| delayed_30 | worked_then_faded | +0.001 (-0.007 to +0.005) | -0.007 (-0.016 to +0.002) | -0.016 (-0.023 to -0.003) |
+| immediate | worked_then_faded | +0.021 (-0.005 to +0.032) | +0.017 (-0.007 to +0.027) | +0.023 (-0.024 to +0.030) |
+| delayed_7 | worked_then_faded | +0.020 (-0.000 to +0.030) | +0.017 (-0.006 to +0.026) | +0.022 (-0.022 to +0.028) |
+| delayed_30 | worked_then_faded | +0.018 (+0.002 to +0.024) | +0.009 (-0.004 to +0.024) | +0.024 (-0.016 to +0.027) |
 
 ## Worlds
 
 | world | status | counted | per-world difference on the decision check | note |
 |---|---|:-:|---|---|
-| base | clean | yes | worked_then_faded: -0.007 | world.py defaults at HEAD |
-| space_off | clean | yes | worked_then_faded: -0.010 | consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting) |
-| space_v7f | clean | yes | worked_then_faded: +0.001 | the v7f rival spacing rule (consolidate.ABLATIONS) |
-| kc_half_short | parameter | yes | worked_then_faded: -0.007 | KC_HALF / 2. constants.yaml flags KC_HALF wrong-quantity, abstract-only, off-population; the halving is a judgement, not a range from a source |
-| kc_half_long | parameter | yes | worked_then_faded: -0.004 | KC_HALF x 2 (same caveat) |
-| sp_g2_low | parameter | yes | worked_then_faded: -0.002 | SP_G2 is unsourced (constants.yaml: judgement, citation NONE); 1 and 3 bracket the default 2 by judgement |
-| sp_g2_high | parameter | yes | worked_then_faded: -0.008 | as sp_g2_low |
-| no_forgetting | broken | NO | worked_then_faded: -0.008 | ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range |
-| no_retrieval_bonus | clean | yes | worked_then_faded: -0.006 | ablation-specs section 1, arm (i): retrieval-independent learning (not yet in consolidate.ABLATIONS) |
-| no_item_memory | clean | yes | worked_then_faded: -0.008 | clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost |
-| no_lesson_attachment | clean | yes | worked_then_faded: -0.003 | clean_switches.py (ENC_FLOOR 1, BETA_LAMBDA 0): every lesson encoded, every half-life KC_HALF |
-| no_anchor_encoding | incomplete | yes | worked_then_faded: -0.002 | rival_coupling_cc.install AE 0 (discrimination v2): a PARTIAL lesson-attachment arm (only the between-learner variation in anchoring removed; mean kept), not a coupling ablation |
-| no_load | clean | yes | worked_then_faded: -0.011 | ablation-specs section 1: the no_load arm |
-| no_discrimination | clean | yes | worked_then_faded: -0.011 | consolidate.ABLATIONS |
-| no_known | clean | yes | worked_then_faded: -0.001 | consolidate.ABLATIONS; moves no held-out target (dossier) |
-| no_quitting | sensitivity | NO | worked_then_faded: -0.012 | this evaluator's dose check: quit chance ~0 everywhere (Q0 -50), so every arm gets its planned practice (not a plausible world: shown, never counted in a range); separates a design's effect from practice lost to quitting (restudy cannot quit at all) |
+| base | clean | yes | worked_then_faded: +0.020 | world.py defaults at HEAD |
+| space_off | clean | yes | worked_then_faded: +0.022 | consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting) |
+| space_v7f | clean | yes | worked_then_faded: +0.003 | the v7f rival spacing rule (consolidate.ABLATIONS) |
+| kc_half_short | parameter | yes | worked_then_faded: +0.001 | KC_HALF / 2. constants.yaml flags KC_HALF wrong-quantity, abstract-only, off-population; the halving is a judgement, not a range from a source |
+| kc_half_long | parameter | yes | worked_then_faded: +0.023 | KC_HALF x 2 (same caveat) |
+| sp_g2_low | parameter | yes | worked_then_faded: +0.010 | SP_G2 is unsourced (constants.yaml: judgement, citation NONE); 1 and 3 bracket the default 2 by judgement |
+| sp_g2_high | parameter | yes | worked_then_faded: +0.019 | as sp_g2_low |
+| no_forgetting | broken | NO | worked_then_faded: +0.025 | ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range |
+| no_retrieval_bonus | clean | yes | worked_then_faded: +0.009 | ablation-specs section 1, arm (i): retrieval-independent learning (not yet in consolidate.ABLATIONS) |
+| no_item_memory | clean | yes | worked_then_faded: +0.015 | clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost |
+| no_lesson_attachment | clean | yes | worked_then_faded: +0.008 | clean_switches.py (ENC_FLOOR 1, BETA_LAMBDA 0): every lesson encoded, every half-life KC_HALF |
+| no_anchor_encoding | incomplete | yes | worked_then_faded: +0.014 | rival_coupling_cc.install AE 0 (discrimination v2): a PARTIAL lesson-attachment arm (only the between-learner variation in anchoring removed; mean kept), not a coupling ablation |
+| no_load | clean | yes | worked_then_faded: +0.001 | ablation-specs section 1: the no_load arm |
+| no_discrimination | clean | yes | worked_then_faded: +0.018 | consolidate.ABLATIONS |
+| no_known | clean | yes | worked_then_faded: -0.008 | consolidate.ABLATIONS; moves no held-out target (dossier) |
+| no_quitting | sensitivity | NO | worked_then_faded: +0.012 | this evaluator's dose check: quit chance ~0 everywhere (Q0 -50), so every arm gets its planned practice (not a plausible world: shown, never counted in a range); separates a design's effect from practice lost to quitting (restudy cannot quit at all) |
 
 ## Alignment checker (principles/check_alignment.py), per arm
 
@@ -204,9 +209,8 @@ One AI coder, no second coder: flags are prompts for a designer, not predictions
 - **[DEFAULTED POPULATION FIELD] default-motivation** (importance 1; study): population.motivation_orientation unknown and has no default for this age band Where: evaluator/levers.yaml population. Remedy: only matters with extrinsic features (leaderboards, points); measure the moderator first (board moderator-motivation, level 1)
 - **[DEFAULTED POPULATION FIELD] default-self-efficacy** (importance 1; external data): population.self_efficacy unknown; filled with 'unknown' (the cohort's own self-concept spread); the simulator does not represent it, so the answer cannot move the prediction Where: evaluator/levers.yaml population. Remedy: a sourced age-band distribution, and a channel in the model if the field is a measured moderator
 
-### output (7)
+### output (6)
 
-- **[WEAK MECHANISM] comparison-not-carried-by-its-lever** (importance 3; study): design b-worked-examples-fading: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'worked_then_faded' vs 'problem_solving' under no_load (cognitive-load off): -0.011 against -0.007; delayed_7 'worked_then_faded' vs 'problem_solving' under no_load (cognitive-load off): -0.011 against -0.007 Where: evaluator levers.yaml worlds. Remedy: decompose the difference (dose, effort, item memory, the lever's mechanism) before quoting its level; then test the carrying path, not the named one
 - **[WEAK MECHANISM] weak:mech-cognitive-load** (importance 3; study): mech-cognitive-load (level 1) caps the evidence level of outputs that rest on it Where: evaluator/levels.yaml. Remedy: an ablation and a human-coded reference
 - **[WEAK MECHANISM] weak:mech-effort-state** (importance 3; study): mech-effort-state (level 1) caps the evidence level of outputs that rest on it Where: evaluator/levels.yaml. Remedy: a firmer effort target and rivals
 - **[WEAK MECHANISM] weak:mech-memory-forgetting** (importance 3; study): mech-memory-forgetting (level 1) caps the evidence level of outputs that rest on it Where: evaluator/levels.yaml. Remedy: a target separating memory-forgetting from spacing (flight 2 retention, half B)
@@ -214,9 +218,10 @@ One AI coder, no second coder: flags are prompts for a designer, not predictions
 - **[WEAK MECHANISM] weak:mech-response-and-within-task-learning** (importance 3; study): mech-response-and-within-task-learning (level 1) caps the evidence level of outputs that rest on it Where: evaluator/levels.yaml. Remedy: an ablation and rivals (xes3g5m study)
 - **[WEAK MECHANISM] weak:synth-completion** (importance 3; study): synth-completion (level 1) caps the evidence level of outputs that rest on it Where: evaluator/levels.yaml. Remedy: refit effort carry to the measured .21 and compare completion with j6esa and ATTR-1
 
-### world (1)
+### world (2)
 
 - **[BROKEN/OVER-BROAD ABLATION] no-forgetting-broken** (importance 3; code fix): world 'no_forgetting' (broken): ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range Where: consolidate.ABLATIONS / out/audit/ablation-specs-2026-11-11.md. Remedy: a switch inside decay_to (and _mem_decay) that skips the decay steps (ablation-specs section 3)
+- **[BROKEN/OVER-BROAD ABLATION] no-forgetting-broken** (importance 3; code fix): observed in this design: under no_forgetting the arm 'problem_solving' still loses 0.065 proportion correct between the end-of-design check and 30 days later Where: world.py space (HALF_MAX cap), decay_to. Remedy: a switch inside decay_to (and _mem_decay) that skips the decay steps (ablation-specs section 3)
 
 ### code (2)
 

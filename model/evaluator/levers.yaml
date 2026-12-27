@@ -1199,50 +1199,50 @@ missing_outputs:
 # not ruled out by a source), or sensitivity (a lever-specific null this evaluator adds).
 worlds:
   base:                {set: {}, status: clean, for: [all], note: "world.py defaults at HEAD"}
-  space_off:           {set: {SPACE_RULE: none}, status: clean, mechanism: spacing, for: [schedule], note: "consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting)"}
-  space_v7f:           {set: {SPACE_RULE: v7f}, status: clean, mechanism: spacing, for: [schedule], note: "the v7f rival spacing rule (consolidate.ABLATIONS)"}
-  kc_half_short:       {set: {KC_HALF: 97.5}, status: parameter, mechanism: memory-forgetting, for: [schedule], note: "KC_HALF / 2. constants.yaml flags KC_HALF wrong-quantity, abstract-only, off-population; the halving is a judgement, not a range from a source"}
-  kc_half_long:        {set: {KC_HALF: 390.0}, status: parameter, mechanism: memory-forgetting, for: [schedule], note: "KC_HALF x 2 (same caveat)"}
-  sp_g2_low:           {set: {SP_G2: 1.0}, status: parameter, mechanism: spacing, for: [schedule], note: "SP_G2 is unsourced (constants.yaml: judgement, citation NONE); 1 and 3 bracket the default 2 by judgement"}
-  sp_g2_high:          {set: {SP_G2: 3.0}, status: parameter, mechanism: spacing, for: [schedule], note: "as sp_g2_low"}
-  no_forgetting:       {set: {KC_HALF: 1000000.0}, status: broken, mechanism: memory-forgetting, for: [schedule], exclude_from_range: true,
+  space_off:           {plain: "spreading practice over days doesn't make learning last longer", set: {SPACE_RULE: none}, status: clean, mechanism: spacing, for: [schedule], note: "consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting)"}
+  space_v7f:           {plain: "spreading practice over days helps by a different rule", set: {SPACE_RULE: v7f}, status: clean, mechanism: spacing, for: [schedule], note: "the v7f rival spacing rule (consolidate.ABLATIONS)"}
+  kc_half_short:       {plain: "learners forget twice as fast", set: {KC_HALF: 97.5}, status: parameter, mechanism: memory-forgetting, for: [schedule], note: "KC_HALF / 2. constants.yaml flags KC_HALF wrong-quantity, abstract-only, off-population; the halving is a judgement, not a range from a source"}
+  kc_half_long:        {plain: "learners forget half as fast", set: {KC_HALF: 390.0}, status: parameter, mechanism: memory-forgetting, for: [schedule], note: "KC_HALF x 2 (same caveat)"}
+  sp_g2_low:           {plain: "spreading practice over days helps less", set: {SP_G2: 1.0}, status: parameter, mechanism: spacing, for: [schedule], note: "SP_G2 is unsourced (constants.yaml: judgement, citation NONE); 1 and 3 bracket the default 2 by judgement"}
+  sp_g2_high:          {plain: "spreading practice over days helps more", set: {SP_G2: 3.0}, status: parameter, mechanism: spacing, for: [schedule], note: "as sp_g2_low"}
+  no_forgetting:       {plain: "learners forget almost nothing", set: {KC_HALF: 1000000.0}, status: broken, mechanism: memory-forgetting, for: [schedule], exclude_from_range: true,
                         note: "ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range",
                         hole: {id: no-forgetting-broken, type: BROKEN/OVER-BROAD ABLATION, remedy_class: code fix, importance: 3,
                                remedy: "a switch inside decay_to (and _mem_decay) that skips the decay steps (ablation-specs section 3)"}}
-  no_retrieval_bonus:  {set: {RE_C: 0.0, FAIL_LEARN: 1.0}, status: clean, mechanism: response-and-within-task-learning, for: [activity.retrieval, activity.restudy], note: "ablation-specs section 1, arm (i): retrieval-independent learning (not yet in consolidate.ABLATIONS)"}
-  no_item_memory:      {switch: no_item_memory, status: clean, mechanism: item-memory, for: [activity.retrieval], note: "clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost"}
-  no_lesson_attachment: {switch: no_lesson_attachment, status: clean, mechanism: lesson-attachment, for: [activity.lesson], note: "clean_switches.py (ENC_FLOOR 1, BETA_LAMBDA 0): every lesson encoded, every half-life KC_HALF"}
-  no_anchor_encoding:  {coupling_switch: {AE: 0}, status: incomplete, mechanism: lesson-attachment, for: [activity.lesson], note: "rival_coupling_cc.install AE 0 (discrimination v2): a PARTIAL lesson-attachment arm (only the between-learner variation in anchoring removed; mean kept), not a coupling ablation"}
-  no_growth_coupling:  {coupling_switch: {GC: 0}, status: clean, mechanism: coupling, for: [content.difficulty_vs_population], note: "rival_coupling_cc.install GC 0 (discrimination v2): limit() = k_tilde; the clean coupling arm (consolidate's no_coupling .05 also rescales lesson anchoring)"}
-  no_chunks:           {switch: no_chunks, status: clean, mechanism: chunking, for: [], note: "clean_switches.py (DISC_H0 0). Run by no design: the evaluator practises single components only, and chunking acts on composite items"}
-  no_load:             {set: {GAMMA_R: 0.0, GAMMA_L: 0.0}, status: clean, mechanism: cognitive-load, for: [activity.worked_example, activity.fading, content.element_interactivity], note: "ablation-specs section 1: the no_load arm"}
-  no_discrimination:   {set: {SIM_MAX: 0.0}, status: clean, mechanism: discrimination, for: [order, content.confusable], note: "consolidate.ABLATIONS"}
-  no_misconceptions:   {set: {MIS_PREV: 0.0}, status: incomplete, mechanism: misconceptions, for: [feedback.immediate_correct, feedback.refutation],
+  no_retrieval_bonus:  {plain: "getting an answer right from memory teaches no more than reading it", set: {RE_C: 0.0, FAIL_LEARN: 1.0}, status: clean, mechanism: response-and-within-task-learning, for: [activity.retrieval, activity.restudy], note: "ablation-specs section 1, arm (i): retrieval-independent learning (not yet in consolidate.ABLATIONS)"}
+  no_item_memory:      {plain: "learners don't remember the particular questions they practised", switch: no_item_memory, status: clean, mechanism: item-memory, for: [activity.retrieval], note: "clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost"}
+  no_lesson_attachment: {plain: "a lesson sticks equally well whatever learners already know", switch: no_lesson_attachment, status: clean, mechanism: lesson-attachment, for: [activity.lesson], note: "clean_switches.py (ENC_FLOOR 1, BETA_LAMBDA 0): every lesson encoded, every half-life KC_HALF"}
+  no_anchor_encoding:  {plain: "a lesson is taken in equally well whatever learners already know", coupling_switch: {AE: 0}, status: incomplete, mechanism: lesson-attachment, for: [activity.lesson], note: "rival_coupling_cc.install AE 0 (discrimination v2): a PARTIAL lesson-attachment arm (only the between-learner variation in anchoring removed; mean kept), not a coupling ablation"}
+  no_growth_coupling:  {plain: "what learners already know doesn't change how far they can get in a new skill", coupling_switch: {GC: 0}, status: clean, mechanism: coupling, for: [content.difficulty_vs_population], note: "rival_coupling_cc.install GC 0 (discrimination v2): limit() = k_tilde; the clean coupling arm (consolidate's no_coupling .05 also rescales lesson anchoring)"}
+  no_chunks:           {plain: "learners never find a shortcut that joins several steps", switch: no_chunks, status: clean, mechanism: chunking, for: [], note: "clean_switches.py (DISC_H0 0). Run by no design: the evaluator practises single components only, and chunking acts on composite items"}
+  no_load:             {plain: "mental load plays no part", set: {GAMMA_R: 0.0, GAMMA_L: 0.0}, status: clean, mechanism: cognitive-load, for: [activity.worked_example, activity.fading, content.element_interactivity], note: "ablation-specs section 1: the no_load arm"}
+  no_discrimination:   {plain: "learners never mix up similar skills", set: {SIM_MAX: 0.0}, status: clean, mechanism: discrimination, for: [order, content.confusable], note: "consolidate.ABLATIONS"}
+  no_misconceptions:   {plain: "learners start with no wrong ideas", set: {MIS_PREV: 0.0}, status: incomplete, mechanism: misconceptions, for: [feedback.immediate_correct, feedback.refutation],
                         note: "ablation-specs section 3: fires() still fires at about .5 at low knowledge and peers create fragments from 0",
                         hole: {id: no-misconceptions-incomplete, type: BROKEN/OVER-BROAD ABLATION, remedy_class: code fix, importance: 2,
                                remedy: "a gate in fires() and on MIS_PASS creation (ablation-specs section 3)"}}
-  no_known:            {set: {USE_KNOWN: 0}, status: clean, mechanism: known-state, for: [mastery], note: "consolidate.ABLATIONS; moves no held-out target (dossier)"}
-  no_goals:            {set: {GOAL_SCALE: 0.0}, status: over-broad, mechanism: goals-behaviour, for: [hints, social.leaderboard],
+  no_known:            {plain: "knowing a skill well doesn't make its answers more reliable", set: {USE_KNOWN: 0}, status: clean, mechanism: known-state, for: [mastery], note: "consolidate.ABLATIONS; moves no held-out target (dossier)"}
+  no_goals:            {plain: "learners' goals don't change how they work", set: {GOAL_SCALE: 0.0}, status: over-broad, mechanism: goals-behaviour, for: [hints, social.leaderboard],
                         note: "shared with help-seeking-gaming; also cuts Q_MAP (quitting) and VIS_PAP (board); incomplete (explain gate, agentic engagement)",
                         hole: {id: no-goals-over-broad, type: BROKEN/OVER-BROAD ABLATION, remedy_class: code fix, importance: 2,
                                remedy: "split GOAL_SCALE into one scale per claim (ablation-specs section 2)"}}
-  no_attribution:      {set: {AB_BETA: 0.0, AB_PAV: 0.0, HELP_TAU: 0.0, EFF_TAU: 0.0, EXT_VAL: 0.0, Q_RUN: 0.0, Q_AB: 0.0}, status: over-broad, mechanism: attribution-persistence, for: [completion],
+  no_attribution:      {plain: "a run of mistakes doesn't put learners off", set: {AB_BETA: 0.0, AB_PAV: 0.0, HELP_TAU: 0.0, EFF_TAU: 0.0, EXT_VAL: 0.0, Q_RUN: 0.0, Q_AB: 0.0}, status: over-broad, mechanism: attribution-persistence, for: [completion],
                         note: "bundles five paths and Q_RUN (quitting by error run, not attribution)",
                         hole: {id: no-attribution-over-broad, type: BROKEN/OVER-BROAD ABLATION, remedy_class: code fix, importance: 2,
                                remedy: "no_attribution_consequences without Q_RUN, Q_RUN as its own persistence arm (ablation-specs section 2)"}}
-  no_state:            {set: {STATE_SD: 0.0, ENGAGE_SD: 0.0}, status: over-broad, mechanism: effort-state, for: [completion], note: "bundles two paths of effort-state (reported, not failed, by the scope check)"}
-  no_self_concept_comparison: {set: {RHO_SELF: 0.0, KAPPA_SELF: 0.0, KAPPA_NEAR: 0.0}, status: clean, mechanism: self-concept-comparison, for: [social.leaderboard], note: "ablation-specs section 1 (not yet in consolidate.ABLATIONS)"}
-  no_board_norm:       {set: {VIS_COST: 0.0, VIS_PAP: 0.0}, status: sensitivity, mechanism: peer-help-networks, for: [social.leaderboard], note: "this evaluator's lever-specific null: the board's two channels off; not an ablation of record"}
-  no_quitting:         {set: {Q0: -50.0}, status: sensitivity, exclude_from_range: true, mechanism: attribution-persistence, for: [schedule, activity.retrieval, activity.restudy, mastery],
+  no_state:            {plain: "effort doesn't vary from day to day", set: {STATE_SD: 0.0, ENGAGE_SD: 0.0}, status: over-broad, mechanism: effort-state, for: [completion], note: "bundles two paths of effort-state (reported, not failed, by the scope check)"}
+  no_self_concept_comparison: {plain: "learners don't compare themselves with others", set: {RHO_SELF: 0.0, KAPPA_SELF: 0.0, KAPPA_NEAR: 0.0}, status: clean, mechanism: self-concept-comparison, for: [social.leaderboard], note: "ablation-specs section 1 (not yet in consolidate.ABLATIONS)"}
+  no_board_norm:       {plain: "a leaderboard doesn't change how much learners practise by choice", set: {VIS_COST: 0.0, VIS_PAP: 0.0}, status: sensitivity, mechanism: peer-help-networks, for: [social.leaderboard], note: "this evaluator's lever-specific null: the board's two channels off; not an ablation of record"}
+  no_quitting:         {plain: "no learner gives up", set: {Q0: -50.0}, status: sensitivity, exclude_from_range: true, mechanism: attribution-persistence, for: [schedule, activity.retrieval, activity.restudy, mastery],
                         note: "this evaluator's dose check: quit chance ~0 everywhere (Q0 -50), so every arm gets its planned practice (not a plausible world: shown, never counted in a range); separates a design's effect from practice lost to quitting (restudy cannot quit at all)"}
-  above_mild:          {population: {above_factor: 0.8}, status: parameter, for: [content.difficulty_vs_population], note: "content above grade, milder (knowledge of the targets x .8)"}
-  above_severe:        {population: {above_factor: 0.4}, status: parameter, for: [content.difficulty_vs_population], note: "content above grade, more severe (x .4)"}
+  above_mild:          {plain: "the content is less far above grade", population: {above_factor: 0.8}, status: parameter, for: [content.difficulty_vs_population], note: "content above grade, milder (knowledge of the targets x .8)"}
+  above_severe:        {plain: "the content is further above grade", population: {above_factor: 0.4}, status: parameter, for: [content.difficulty_vs_population], note: "content above grade, more severe (x .4)"}
   # fact paradigm (out-of-range word lists): parameters of the item-memory (FSRS) rule it rests on
   # Found by a design search over the worked briefs: these set G_STAB, which the fact engine has not read since FACT_FIX_GROWTH 1 became the base
   # (fact_update_stability reads FACT_G_STAB), so both were base to every digit. They vary FACT_G_STAB on the screen's
   # x0.5..x2 scale around 15 (emulator_v6 EXTRA_JUDGE; diag/row403_rebase_recheck.py part 2).
-  g_stab_low:          {set: {FACT_G_STAB: 7.5}, status: parameter, mechanism: item-memory, for: [facts], note: "FACT_G_STAB / 2 (judgement; the fact engine's success growth scale)"}
-  g_stab_high:         {set: {FACT_G_STAB: 30.0}, status: parameter, mechanism: item-memory, for: [facts], note: "FACT_G_STAB x 2 (judgement; the fact engine's success growth scale)"}
+  g_stab_low:          {plain: "each recall makes a memory last less long", set: {FACT_G_STAB: 7.5}, status: parameter, mechanism: item-memory, for: [facts], note: "FACT_G_STAB / 2 (judgement; the fact engine's success growth scale)"}
+  g_stab_high:         {plain: "each recall makes a memory last longer", set: {FACT_G_STAB: 30.0}, status: parameter, mechanism: item-memory, for: [facts], note: "FACT_G_STAB x 2 (judgement; the fact engine's success growth scale)"}
 
 # ---------------------------------------------------------------- catalogue patterns
 # A catalogue entry names principles, not a schedule. When an arm gives only `catalogue:`, each principle

@@ -17,19 +17,19 @@ studies, external data or code fixes (David).
 
 ## What came back
 
-Five example designs, N 400 learners, spent seeds 0-2, 4-19 worlds each (174 jobs, about 28 CPU minutes on two cores at
-nice 15), harness v1 (12 Nov; below). Proportions are proportion correct on 40 items on the design's two target skills.
-"Level" is the evidence level of the weakest row the number rests on (`levels.yaml`).
+Five example designs, N 400 learners, spent seeds 0-2, 4-20 worlds each (177 jobs, about 26 CPU minutes), harness v1 (12 Nov; below). **Run again on 27 December 2026.** The reports had not been simulated again since November,
+and the simulator's defaults have changed since then, so several answers are new. Proportions are proportion correct on 40 items on the design's two target skills. "Level" is the evidence level of the weakest row the
+number rests on (`levels.yaml`). "Unsure": the default world names a direction that at least one other counted world doesn't share (`unsure.py`).
 
 | design | what the simulator says | level |
 |---|---|:-:|
-| (a) spaced retrieval vs massed practice, ages 8-11 | spaced beats massed at 30 days by +0.016 (range +0.007 to +0.022, all 11 counted worlds agree); massed restudy beats both (+0.063, +0.036 to +0.111). **But** switching the spacing rule off leaves the spaced advantage in place (+0.022), and switching quitting off removes it (−0.001): it is practice lost to quitting in the 24-attempt massed session (completion 0.25 vs 0.58), not spacing; restudy wins partly because restudy cannot fail, tire or quit. | 1 |
-| (b) worked examples then fading vs problem solving, mixed class, ages 9-10 (a pattern of 3 packs) | slightly worse overall (−0.007 immediate, beyond two seed SE; range −0.011 to +0.001, 93% of worlds); by prior attainment the top third does worse with worked examples (−0.017, −0.024 to −0.002) and the bottom third no better (+0.001, −0.008 to +0.007): only the top-third half of the expertise-reversal sign remains, at level 1. Self-explanation is in the design and not represented. | 1 |
-| (c) third graders, above-grade content, leaderboard, timed checks | the leaderboard changes nothing the designer asked about (immediate −0.002, worlds split; self-concept +0.001); it lowers ordinary optional practice by about 1.0 attempt per learner over the window (94% of worlds). Timing, points and anxiety are not represented; the "above grade" content is an approximation. | 1 |
-| (d) catalogue "Game-Based Mastery Learning" for adult Italian vocabulary | OUT OF RANGE (age and domain): run as an extrapolation in the fact paradigm. The pattern's spaced mastery rounds beat one drill session at the end (+0.58) but by 30 days the difference is +0.036 (−0.008 to +0.172). Shows what the machinery does, not what adults would do. Unchanged by harness v1 (the fact paradigm uses none of the changed calls). | 0 |
-| (e) single pack: teaching page plus six checks per skill, one sitting | 0.522 at the end, 0.508 at 30 days; completion 0.59 (41% of learners quit the 12-attempt sitting). Elaborated feedback is not represented; items per skill (6) is not settable. | 1 |
+| (a) spaced retrieval vs massed practice, ages 8-11 | spaced beats massed at 30 days by +0.056 (range +0.054 to +0.078, all 11 counted worlds agree), and massed restudy is behind both (−0.042 against massed practice, −0.050 to −0.035). Switching the spacing rule off leaves the spaced advantage in place (+0.059), and so does switching quitting off (+0.057): neither carries it. In November massed restudy was ahead of both, and the spaced advantage was practice lost to quitting. | 1 |
+| (b) worked examples then fading vs problem solving, mixed class, ages 9-10 (a pattern of 3 packs) | better overall by +0.020 at the end, **unsure** (range −0.009 to +0.024, 79% of worlds): with mental load playing no part there is no difference (−0.001), nor is one shown if learners forget twice as fast. Every third of the class gains about the same (+0.017 to +0.023). In November it was slightly worse. Self-explanation is in the design and not represented. | 1 |
+| (c) third graders, above-grade content, leaderboard, timed checks | the leaderboard changes nothing the designer asked about (immediate −0.003, worlds split; self-concept −0.001); it lowers ordinary optional practice by about 1.4 attempts per learner over the window (94% of worlds: not where a leaderboard is taken to leave optional practice alone). Timing, points and anxiety are not represented; the "above grade" content is an approximation. | 1 |
+| (d) catalogue "Game-Based Mastery Learning" for adult Italian vocabulary | OUT OF RANGE (age and domain): run as an extrapolation in the fact paradigm. The pattern's spaced mastery rounds beat one drill session at the end (+0.55) and at 30 days (+0.48, +0.29 to +0.48). Shows what the machinery does, not what adults would do. | 0 |
+| (e) single pack: teaching page plus six checks per skill, one sitting | 0.506 at the end, 0.461 at 30 days; completion 0.77 (23% of sittings end in quitting). Elaborated feedback has no rule of its own; items per skill (6) is not settable. | 1 |
 
-**What harness v1 changed (v0, 11 Nov, in brackets).** Absolute levels fell by .05-.09 in every component design (a:
+**What harness v1 changed in November (v0, 11 Nov, in brackets; these numbers are from before the December run above).** Absolute levels fell by .05-.09 in every component design (a:
 massed 0.232 at 30 days [0.322]; e: 0.508 [0.560]), because the design lesson now runs the curriculum's attachment path
 (an unencoded lesson gives G_UNANCHORED, 1/8, of the gain) and the check reads the targets' own item difficulties; the
 two changes were made together and are not separated here. Comparisons: (a) the spaced advantage grew (+0.016 [+0.010]
@@ -39,13 +39,13 @@ gain vanished (+0.001 [+0.006]). (c) the immediate difference changed sign insid
 practice-volume effect held (−1.0 [−1.3]). With item memory off (no_item_memory, the `product_safe` configuration), (a)
 reads +0.014 and +0.060: no conclusion depends on the dataset-derived item-memory constants.
 
-**Hole log.** 52 distinct holes (`HOLES.md`, ranked; `out/holes.json`, machine-readable; per design in
+**Hole log.** 53 distinct holes (`HOLES.md`, ranked; `out/holes.json`, machine-readable; per design in
 `out/<design>.md`). The top of the ranking (designs affected x decision importance), grouped:
 
 1. Five board rows cap every performance and completion output at level 1: effort-state, memory-forgetting,
    observation-measurement, response-and-within-task-learning, and the completion output itself (study).
 2. Long sessions extrapolate school_day's fatigue (−.05 effort per attempt) and quit rule far beyond the 2-6 attempts
-   they were set on, and that extrapolation carries design (a)'s answer (study: within-session fatigue by position).
+   they were set on (study: within-session fatigue by position).
 3. `no_forgetting` does not stop forgetting (code fix; ablation-specs section 3). Not visible in these designs: a
    half-life capped at 2000 days loses almost nothing in a 30-day check, so here it behaves as intended; it is kept
    out of every range anyway.
@@ -53,8 +53,8 @@ reads +0.014 and +0.060: no conclusion depends on the dataset-derived item-memor
    the evaluator, and labelled so in the log).
 5. Anxiety: a measured moderator (PISA, level 3) with no state in the simulator, and no anxiety output (code fix).
 6. The leaderboard acts only on optional practice volume (study).
-7. Design comparisons carried by quitting and dose, not by the lever named: (a)'s spaced advantage and (b)'s difference
-   survive switching their mechanism off (study).
+7. A design comparison not carried by the lever named: (a)'s spaced advantage survives switching the spacing rule off
+   (study).
 
 **Code findings** (`levers.yaml` `code_findings`): `help_ok=False` turns off hints *and* rapid guessing, gaming and
 attribution, so five patterns.py harnesses simulate learners who never disengage; `case_lesson` and `lessons()` set
@@ -107,7 +107,8 @@ patch from this repository's own files, each with a test.
   runs `../principles/check_alignment.py` on each arm, and adds the holes the runs themselves reveal (a comparison
   that survives switching its mechanism off; a lever null that changes nothing; a comparison carried by quitting).
   `report.py`: renders `out/` and `HOLES.md`. `ties.py`: where two arms give every learner the same result, the report
-  prints a sentence in place of a difference of 0 (what it misses is in its docstring). `design_contrast.py` (D0056) runs four paired-arm design contrasts at a
+  prints a sentence in place of a difference of 0 (what it misses is in its docstring). `unsure.py`: where the default
+  world names a better design and another counted world doesn't share it, the report calls the answer unsure and says what it depends on. `design_contrast.py` (D0056) runs four paired-arm design contrasts at a
   search unit's own constants and seed, beside their ablation worlds, and writes their keys. Every hole carries a scope: pack, pattern, population, output, world or
   code, so pattern-level gaps (order, gaps and progression between packs) are kept apart from pack-level ones.
 
@@ -115,7 +116,7 @@ patch from this repository's own files, each with a test.
 python3 compile.py designs/a-spaced-retrieval.yaml     # mapping and compile-time holes, no simulation
 python3 evaluate.py run --workers 2                    # all designs; raw runs in runs/ (gitignored)
 python3 evaluate.py aggregate                          # out/<design>.json|.md, out/holes.json, HOLES.md
-python3 test_evaluator.py                              # 29 tests: compiler, packs and patterns, hole log, switches
+python3 test_evaluator.py                              # 42 tests: compiler, packs and patterns, hole log, switches
 python3 test_workarounds.py                            # 9 tests: the four world.py workarounds against world.py
 ```
 
