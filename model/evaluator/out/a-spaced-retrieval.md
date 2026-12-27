@@ -2,7 +2,7 @@
 
 **Descriptive simulation on spent development seeds, not a validated prediction.** Mechanisms were tuned largely to the literature the principles come from, so agreement with a principle is not independent evidence (roadmap section 9, circularity warning). Ranges are across plausible worlds (base, relevant ablations, parameter settings), not confidence intervals.
 
-Design `a-spaced-retrieval`; engine component; reference arm `massed_practice`. Run: N 400 learners, spent seeds [0, 1, 2], 13 worlds, 39 jobs, 680 CPU seconds.
+Design `a-spaced-retrieval`; engine component; reference arm `massed_practice`. Run: N 400 learners, spent seeds [0, 1, 2], 17 worlds, 51 jobs, 876 CPU seconds.
 Simulated start: year 2, school day 181; target maths components [5, 6].
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).
 
@@ -21,29 +21,29 @@ Base world mean (seed SD) and range across counted worlds. Level: evidence level
 
 | output | arm | base | seed SD | range | level |
 |---|---|---:|---:|---|:-:|
-| immediate | massed_practice | 0.205 | 0.070 | 0.198 to 0.229 | 1 |
-| immediate | spaced_retrieval | 0.260 | 0.087 | 0.256 to 0.299 | 1 |
-| immediate | massed_restudy | 0.116 | 0.038 | 0.115 to 0.120 | 1 |
-| delayed_7 | massed_practice | 0.188 | 0.066 | 0.182 to 0.208 | 1 |
-| delayed_7 | spaced_retrieval | 0.247 | 0.084 | 0.241 to 0.285 | 1 |
-| delayed_7 | massed_restudy | 0.116 | 0.038 | 0.115 to 0.120 | 1 |
-| delayed_30 | massed_practice | 0.157 | 0.056 | 0.150 to 0.169 | 1 |
-| delayed_30 | spaced_retrieval | 0.213 | 0.073 | 0.204 to 0.248 | 1 |
-| delayed_30 | massed_restudy | 0.115 | 0.038 | 0.114 to 0.119 | 1 |
-| practice_accuracy | massed_practice | 0.610 | 0.030 | 0.578 to 0.632 | 1 |
-| practice_accuracy | spaced_retrieval | 0.656 | 0.025 | 0.649 to 0.692 | 1 |
+| immediate | massed_practice | 0.205 | 0.070 | 0.164 to 0.247 | 1 |
+| immediate | spaced_retrieval | 0.260 | 0.087 | 0.194 to 0.311 | 1 |
+| immediate | massed_restudy | 0.116 | 0.038 | 0.115 to 0.138 | 1 |
+| delayed_7 | massed_practice | 0.188 | 0.066 | 0.154 to 0.227 | 1 |
+| delayed_7 | spaced_retrieval | 0.247 | 0.084 | 0.183 to 0.295 | 1 |
+| delayed_7 | massed_restudy | 0.116 | 0.038 | 0.114 to 0.138 | 1 |
+| delayed_30 | massed_practice | 0.157 | 0.056 | 0.135 to 0.189 | 1 |
+| delayed_30 | spaced_retrieval | 0.213 | 0.073 | 0.161 to 0.255 | 1 |
+| delayed_30 | massed_restudy | 0.115 | 0.038 | 0.114 to 0.137 | 1 |
+| practice_accuracy | massed_practice | 0.610 | 0.030 | 0.428 to 0.642 | 1 |
+| practice_accuracy | spaced_retrieval | 0.656 | 0.025 | 0.475 to 0.711 | 1 |
 | practice_accuracy | massed_restudy | n/a | n/a | n/a to n/a | 1 |
-| time_on_task_min | massed_practice | 4.2 | 0.2 | 4.0 to 4.2 | 1 |
-| time_on_task_min | spaced_retrieval | 5.3 | 0.1 | 5.2 to 5.4 | 1 |
+| time_on_task_min | massed_practice | 4.2 | 0.2 | 3.4 to 5.1 | 1 |
+| time_on_task_min | spaced_retrieval | 5.3 | 0.1 | 4.3 to 7.2 | 1 |
 | time_on_task_min | massed_restudy | n/a | n/a | n/a to n/a | 1 |
-| completion | massed_practice | 0.531 | 0.048 | 0.497 to 0.547 | 1 |
-| completion | spaced_retrieval | 0.851 | 0.022 | 0.841 to 0.862 | 1 |
+| completion | massed_practice | 0.531 | 0.048 | 0.374 to 0.559 | 1 |
+| completion | spaced_retrieval | 0.851 | 0.022 | 0.787 to 0.870 | 1 |
 | completion | massed_restudy | n/a | n/a | n/a to n/a | 1 |
-| disengaged_share | massed_practice | 0.140 | 0.010 | 0.125 to 0.141 | 1 |
-| disengaged_share | spaced_retrieval | 0.112 | 0.005 | 0.106 to 0.115 | 1 |
+| disengaged_share | massed_practice | 0.140 | 0.010 | 0.115 to 0.151 | 1 |
+| disengaged_share | spaced_retrieval | 0.112 | 0.005 | 0.101 to 0.130 | 1 |
 | disengaged_share | massed_restudy | n/a | n/a | n/a to n/a | 1 |
-| misconception_errors | massed_practice | 0.437 | 0.010 | 0.400 to 0.447 | 2 |
-| misconception_errors | spaced_retrieval | 0.448 | 0.024 | 0.401 to 0.448 | 2 |
+| misconception_errors | massed_practice | 0.437 | 0.010 | 0.400 to 0.456 | 2 |
+| misconception_errors | spaced_retrieval | 0.448 | 0.024 | 0.401 to 0.459 | 2 |
 | misconception_errors | massed_restudy | n/a | n/a | n/a to n/a | 2 |
 
 ## Comparisons with the reference arm
@@ -52,22 +52,24 @@ Difference arm minus reference (paired, same learners). Direction is called only
 
 | output | arm vs ref | base diff | direction | range | worlds agreeing | level |
 |---|---|---:|---|---|---:|:-:|
-| immediate | spaced_retrieval vs massed_practice | +0.055 | higher | +0.054 to +0.071 | 100% | 1 |
-| immediate | massed_restudy vs massed_practice | -0.089 | lower | -0.109 to -0.082 | 100% | 1 |
-| delayed_7 | spaced_retrieval vs massed_practice | +0.059 | higher | +0.059 to +0.077 | 100% | 1 |
-| delayed_7 | massed_restudy vs massed_practice | -0.073 | lower | -0.089 to -0.066 | 100% | 1 |
-| delayed_30 | spaced_retrieval vs massed_practice | +0.056 | higher | +0.054 to +0.078 | 100% | 1 |
-| delayed_30 | massed_restudy vs massed_practice | -0.042 | lower | -0.050 to -0.035 | 100% | 1 |
-| practice_accuracy | spaced_retrieval vs massed_practice | +0.046 | higher | +0.046 to +0.071 | 100% | 1 |
+| immediate | spaced_retrieval vs massed_practice | +0.055 | higher | +0.030 to +0.071 | 100% | 1 |
+| immediate | massed_restudy vs massed_practice | -0.089 | lower | -0.109 to -0.049 | 100% | 1 |
+| delayed_7 | spaced_retrieval vs massed_practice | +0.059 | higher | +0.029 to +0.077 | 100% | 1 |
+| delayed_7 | massed_restudy vs massed_practice | -0.073 | lower | -0.089 to -0.040 | 100% | 1 |
+| delayed_30 | spaced_retrieval vs massed_practice | +0.056 | higher | +0.026 to +0.078 | 100% | 1 |
+| delayed_30 | massed_restudy vs massed_practice | -0.042 | lower | -0.052 to -0.021 | 100% | 1 |
+| practice_accuracy | spaced_retrieval vs massed_practice | +0.046 | higher | +0.045 to +0.071 | 100% | 1 |
 | practice_accuracy | massed_restudy vs massed_practice | n/a | unclear (within 2 seed SE) | n/a to n/a | n/a | 1 |
-| time_on_task_min | spaced_retrieval vs massed_practice | +1.1 | higher | +1.1 to +1.3 | 100% | 1 |
+| time_on_task_min | spaced_retrieval vs massed_practice | +1.1 | higher | +0.9 to +2.1 | 100% | 1 |
 | time_on_task_min | massed_restudy vs massed_practice | n/a | unclear (within 2 seed SE) | n/a to n/a | n/a | 1 |
-| completion | spaced_retrieval vs massed_practice | +0.320 | higher | +0.309 to +0.354 | 100% | 1 |
+| completion | spaced_retrieval vs massed_practice | +0.320 | higher | +0.309 to +0.413 | 100% | 1 |
 | completion | massed_restudy vs massed_practice | n/a | unclear (within 2 seed SE) | n/a to n/a | n/a | 1 |
-| disengaged_share | spaced_retrieval vs massed_practice | -0.028 | lower | -0.029 to -0.016 | 100% | 1 |
+| disengaged_share | spaced_retrieval vs massed_practice | -0.028 | lower | -0.031 to -0.005 | 100% | 1 |
 | disengaged_share | massed_restudy vs massed_practice | n/a | unclear (within 2 seed SE) | n/a to n/a | n/a | 1 |
-| misconception_errors | spaced_retrieval vs massed_practice | +0.012 | unclear (within 2 seed SE) | -0.018 to +0.012 | 55% | 2 |
+| misconception_errors | spaced_retrieval vs massed_practice | +0.012 | unclear (within 2 seed SE) | -0.018 to +0.012 | 47% | 2 |
 | misconception_errors | massed_restudy vs massed_practice | n/a | unclear (within 2 seed SE) | n/a to n/a | n/a | 2 |
+
+**How to read a range.** It is the least and the most over the versions of the simulator that were run, and no more than that: not a confidence interval, and not a bound on what could happen. The versions are few and chosen by hand. For mental load and for how alike skills are, how far to move the setting is a judgement. For what rereading teaches, it was measured for something else, a failed recall.
 
 ### By prior attainment third (general maths level at the start)
 
@@ -75,12 +77,12 @@ Base difference arm minus reference, and range across counted worlds. Shown for 
 
 | output | arm | bottom third | middle third | top third |
 |---|---|---|---|---|
-| immediate | spaced_retrieval | +0.044 (+0.032 to +0.048) | +0.061 (+0.061 to +0.079) | +0.059 (+0.059 to +0.088) |
-| immediate | massed_restudy | -0.031 (-0.047 to -0.029) | -0.082 (-0.105 to -0.073) | -0.155 (-0.176 to -0.134) |
-| delayed_7 | spaced_retrieval | +0.042 (+0.031 to +0.047) | +0.063 (+0.063 to +0.086) | +0.071 (+0.071 to +0.098) |
-| delayed_7 | massed_restudy | -0.023 (-0.038 to -0.023) | -0.066 (-0.083 to -0.056) | -0.129 (-0.147 to -0.110) |
-| delayed_30 | spaced_retrieval | +0.033 (+0.024 to +0.042) | +0.056 (+0.056 to +0.084) | +0.079 (+0.078 to +0.112) |
-| delayed_30 | massed_restudy | -0.010 (-0.020 to -0.009) | -0.038 (-0.047 to -0.029) | -0.078 (-0.086 to -0.064) |
+| immediate | spaced_retrieval | +0.044 (+0.018 to +0.053) | +0.061 (+0.028 to +0.079) | +0.059 (+0.044 to +0.088) |
+| immediate | massed_restudy | -0.031 (-0.048 to -0.017) | -0.082 (-0.105 to -0.042) | -0.155 (-0.182 to -0.088) |
+| delayed_7 | spaced_retrieval | +0.042 (+0.014 to +0.051) | +0.063 (+0.027 to +0.086) | +0.071 (+0.047 to +0.098) |
+| delayed_7 | massed_restudy | -0.023 (-0.038 to -0.013) | -0.066 (-0.084 to -0.033) | -0.129 (-0.150 to -0.073) |
+| delayed_30 | spaced_retrieval | +0.033 (+0.008 to +0.042) | +0.056 (+0.022 to +0.084) | +0.079 (+0.048 to +0.112) |
+| delayed_30 | massed_restudy | -0.010 (-0.020 to -0.005) | -0.038 (-0.050 to -0.017) | -0.078 (-0.091 to -0.043) |
 
 ## Worlds
 
@@ -98,6 +100,10 @@ Base difference arm minus reference, and range across counted worlds. Shown for 
 | no_item_memory | clean | yes | spaced_retrieval: +0.064; massed_restudy: -0.035 | clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost |
 | no_lesson_attachment | clean | yes | spaced_retrieval: +0.078; massed_restudy: -0.050 | clean_switches.py (ENC_FLOOR 1, BETA_LAMBDA 0): every lesson encoded, every half-life KC_HALF |
 | no_anchor_encoding | incomplete | yes | spaced_retrieval: +0.060; massed_restudy: -0.040 | rival_coupling_cc.install AE 0 (discrimination v2): a PARTIAL lesson-attachment arm (only the between-learner variation in anchoring removed; mean kept), not a coupling ablation |
+| load_low | parameter | yes | spaced_retrieval: +0.072; massed_restudy: -0.045 | E_INNER / 2 (judgement) |
+| load_high | parameter | yes | spaced_retrieval: +0.026; massed_restudy: -0.021 | E_INNER x 2 (judgement) |
+| alike_low | parameter | yes | spaced_retrieval: +0.066; massed_restudy: -0.052 | D1_SIM_MAX .25, from 1 (judgement; the default is the top of its range) |
+| reread_high | parameter | yes | spaced_retrieval: +0.072; massed_restudy: -0.039 | FAIL_LEARN 1.3, from .5 (Kornell, Hays & Bjork 2009 and Rowland 2014, for a failed recall with the answer shown, not for rereading; the default is the bottom of its range) |
 | no_quitting | sensitivity | NO | spaced_retrieval: +0.057; massed_restudy: -0.052 | this evaluator's dose check: quit chance ~0 everywhere (Q0 -50), so every arm gets its planned practice (not a plausible world: shown, never counted in a range); separates a design's effect from practice lost to quitting (restudy cannot quit at all) |
 
 ## Alignment checker (principles/check_alignment.py), per arm

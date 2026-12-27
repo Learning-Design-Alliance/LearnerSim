@@ -146,6 +146,12 @@ the delays. `outputs:` lists what the designer wants; producible outputs are in 
 (anxiety, motivation, enjoyment, transfer) log MISSING OUTPUT. `run: {n_learners, seeds}`: seeds must be spent
 development seeds (0-31).
 
+### What the range is
+
+The range beside each number is the least and the most over the counted worlds that the design was run in. It is not a confidence interval. Every design for skills is also run with a new skill taking half and twice the mental
+load, with neighbouring skills much less alike, and with rereading and seeing the answer after a failed try teaching more (`load_low`, `load_high`, `alike_low`, `reread_high`). The simulated school year before the design uses
+these settings too, so no design for skills is free of them. Designs for word lists use none, and don't run them.
+
 ### When an answer is unsure
 
 A direction is named from the default (base) world, when the difference is beyond two seed standard errors. Where another counted world doesn't share it, the report prints "higher, unsure" or "lower, unsure", and

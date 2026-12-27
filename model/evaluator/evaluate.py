@@ -506,6 +506,13 @@ def _mean(v, m):
     return float(v.mean()) if len(v) else float("nan")
 
 
+def first_seed(rec) -> dict:
+    """Each arm's mean scores in the default world on the first seed. checks/test_examples_current.py simulates them again, to show when a committed report is older than the simulator."""
+    every = [True] * len(rec["masks"]["subset"])
+    out = {a: {o: _mean(v, every) for o, v in by.items()} for a, by in rec["arms"].items()}
+    return {a: {o: None if np.isnan(x) else round(x, 9) for o, x in by.items()} for a, by in out.items()}
+
+
 def not_simulated(spec, plan, levers) -> list:
     """What each arm and the reference differ in that LearnerSim has no rule for, and what research says about it (dont_know.py). Reads the specification only: no run, no number."""
     pop, _, arms = C.adapt(spec)
@@ -610,6 +617,7 @@ def aggregate_design(spec_path, levers=None) -> dict:
            "worlds": {w: {"status": W_[w]["status"], "note": W_[w]["note"], "counted": w in counted} for w in plan["worlds"]},
            "run": {"n_learners": plan["run"]["n_learners"], "seeds": seeds, "jobs": len(plan["worlds"]) * len(seeds),
                    "cpu_seconds": round(secs, 1)},
+           "first_seed": first_seed(recs["base"][seeds[0]]),
            "decision_check": plan["checks"]["decision_check"], "checks": plan["checks"],
            "outputs": table, "levels": plan["outputs"], "mapping": plan["mapping"], "alignment": checker,
            "levers_used": plan["levers_used"], "levers_differing": plan["levers_differing"],

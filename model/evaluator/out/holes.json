@@ -10,8 +10,8 @@
      1,
      2
     ],
-    "jobs": 39,
-    "cpu_seconds": 679.9
+    "jobs": 51,
+    "cpu_seconds": 876.3
    }
   },
   "b-worked-examples-fading": {
@@ -23,8 +23,8 @@
      1,
      2
     ],
-    "jobs": 48,
-    "cpu_seconds": 561.1
+    "jobs": 60,
+    "cpu_seconds": 584.3
    }
   },
   "c-third-grade-leaderboard": {
@@ -36,8 +36,8 @@
      1,
      2
     ],
-    "jobs": 60,
-    "cpu_seconds": 277.8
+    "jobs": 72,
+    "cpu_seconds": 332.1
    }
   },
   "d-catalogue-adult-italian": {
@@ -62,8 +62,8 @@
      1,
      2
     ],
-    "jobs": 18,
-    "cpu_seconds": 25.0
+    "jobs": 30,
+    "cpu_seconds": 31.3
    }
   }
  },

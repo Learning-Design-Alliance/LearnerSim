@@ -183,6 +183,26 @@
    "note": "ablation-specs section 1: the no_load arm",
    "counted": true
   },
+  "load_low": {
+   "status": "parameter",
+   "note": "E_INNER / 2 (judgement)",
+   "counted": true
+  },
+  "load_high": {
+   "status": "parameter",
+   "note": "E_INNER x 2 (judgement)",
+   "counted": true
+  },
+  "alike_low": {
+   "status": "parameter",
+   "note": "D1_SIM_MAX .25, from 1 (judgement; the default is the top of its range)",
+   "counted": true
+  },
+  "reread_high": {
+   "status": "parameter",
+   "note": "FAIL_LEARN 1.3, from .5 (Kornell, Hays & Bjork 2009 and Rowland 2014, for a failed recall with the answer shown, not for rereading; the default is the bottom of its range)",
+   "counted": true
+  },
   "no_goals": {
    "status": "over-broad",
    "note": "shared with help-seeking-gaming; also cuts Q_MAP (quitting) and VIS_PAP (board); incomplete (explain gate, agentic engagement)",
@@ -221,8 +241,36 @@
    1,
    2
   ],
-  "jobs": 60,
-  "cpu_seconds": 277.8
+  "jobs": 72,
+  "cpu_seconds": 332.1
+ },
+ "first_seed": {
+  "no_leaderboard": {
+   "immediate": 0.5093125,
+   "delayed_7": 0.4991875,
+   "delayed_30": 0.4741875,
+   "practice_accuracy": 0.747089043,
+   "time_on_task_min": 12.677881503,
+   "completion": 0.8935,
+   "disengaged_share": 0.102282695,
+   "misconception_errors": 0.47442781,
+   "self_concept_change": -0.090658054,
+   "belonging_change": 2.583e-06,
+   "curriculum_attempts": 108.955
+  },
+  "leaderboard": {
+   "immediate": 0.504125,
+   "delayed_7": 0.4929375,
+   "delayed_30": 0.4674375,
+   "practice_accuracy": 0.73882312,
+   "time_on_task_min": 12.685581384,
+   "completion": 0.89225,
+   "disengaged_share": 0.109220534,
+   "misconception_errors": 0.479359992,
+   "self_concept_change": -0.088555306,
+   "belonging_change": -3.8401e-05,
+   "curriculum_attempts": 107.815
+  }
  },
  "decision_check": "delayed_7",
  "checks": {
@@ -243,8 +291,8 @@
      "base": 0.5690208333333334,
      "base_seed_sd": 0.05651746595817385,
      "range": [
-      0.5591875000000001,
-      0.6008333333333333
+      0.49300000000000005,
+      0.6632916666666667
      ],
      "per_world": {
       "base": 0.5690208333333334,
@@ -261,6 +309,10 @@
       "no_anchor_encoding": 0.5625833333333333,
       "no_growth_coupling": 0.5711875000000001,
       "no_load": 0.5995,
+      "load_low": 0.5948958333333333,
+      "load_high": 0.49300000000000005,
+      "alike_low": 0.6632916666666667,
+      "reread_high": 0.5816875,
       "no_goals": 0.5714583333333333,
       "no_self_concept_comparison": 0.568375,
       "no_board_norm": 0.5690208333333334,
@@ -274,8 +326,8 @@
      "base": 0.5664791666666668,
      "base_seed_sd": 0.05890459491485644,
      "range": [
-      0.558625,
-      0.6064375
+      0.4993541666666667,
+      0.6639375
      ],
      "per_world": {
       "base": 0.5664791666666668,
@@ -292,6 +344,10 @@
       "no_anchor_encoding": 0.5665625,
       "no_growth_coupling": 0.5766875,
       "no_load": 0.6064375,
+      "load_low": 0.59425,
+      "load_high": 0.4993541666666667,
+      "alike_low": 0.6639375,
+      "reread_high": 0.5783541666666666,
       "no_goals": 0.56975,
       "no_self_concept_comparison": 0.5677291666666666,
       "no_board_norm": 0.5690208333333334,
@@ -309,11 +365,11 @@
      "base_diff_seed_se": 0.0013864735943311885,
      "direction": "unclear (within 2 seed SE)",
      "range": [
-      -0.002562500000000023,
+      -0.003333333333333336,
       0.00693749999999993
      ],
      "share_worlds_agreeing": 0.5,
-     "share_worlds_positive": 0.4444444444444444,
+     "share_worlds_positive": 0.45454545454545453,
      "per_world": {
       "base": -0.0025416666666666643,
       "space_off": 0.0015416666666666263,
@@ -329,6 +385,10 @@
       "no_anchor_encoding": 0.003979166666666645,
       "no_growth_coupling": 0.005499999999999987,
       "no_load": 0.00693749999999993,
+      "load_low": -0.0006458333333333455,
+      "load_high": 0.006354166666666698,
+      "alike_low": 0.0006458333333332714,
+      "reread_high": -0.003333333333333336,
       "no_goals": -0.0017083333333333117,
       "no_self_concept_comparison": -0.0006458333333333085,
       "no_board_norm": 0.0,
@@ -356,7 +416,7 @@
       "base_diff": -0.0081453634085214,
       "range": [
        -0.00877192982456143,
-       0.010776942355889626
+       0.010964912280701788
       ]
      },
      "t3": {
@@ -376,8 +436,8 @@
      "base": 0.5569375,
      "base_seed_sd": 0.05484110570548341,
      "range": [
-      0.54625,
-      0.588875
+      0.480875,
+      0.6467083333333333
      ],
      "per_world": {
       "base": 0.5569375,
@@ -394,6 +454,10 @@
       "no_anchor_encoding": 0.5510416666666667,
       "no_growth_coupling": 0.5566875,
       "no_load": 0.5876458333333332,
+      "load_low": 0.5821875,
+      "load_high": 0.480875,
+      "alike_low": 0.6467083333333333,
+      "reread_high": 0.5696458333333333,
       "no_goals": 0.5590208333333333,
       "no_self_concept_comparison": 0.5567291666666666,
       "no_board_norm": 0.5569375,
@@ -407,8 +471,8 @@
      "base": 0.5535833333333334,
      "base_seed_sd": 0.05702728011297166,
      "range": [
-      0.5457916666666667,
-      0.5938333333333334
+      0.4876875,
+      0.6476458333333334
      ],
      "per_world": {
       "base": 0.5535833333333334,
@@ -425,6 +489,10 @@
       "no_anchor_encoding": 0.5540416666666667,
       "no_growth_coupling": 0.5627291666666666,
       "no_load": 0.5938333333333334,
+      "load_low": 0.5819791666666667,
+      "load_high": 0.4876875,
+      "alike_low": 0.6476458333333334,
+      "reread_high": 0.565875,
       "no_goals": 0.5570833333333333,
       "no_self_concept_comparison": 0.5559583333333333,
       "no_board_norm": 0.5569375,
@@ -443,10 +511,10 @@
      "direction": "lower",
      "range": [
       -0.004083333333333328,
-      0.0061875000000001235
+      0.006812499999999999
      ],
-     "share_worlds_agreeing": 0.5555555555555556,
-     "share_worlds_positive": 0.3888888888888889,
+     "share_worlds_agreeing": 0.5454545454545454,
+     "share_worlds_positive": 0.4090909090909091,
      "per_world": {
       "base": -0.0033541666666666394,
       "space_off": 0.0022916666666667105,
@@ -462,6 +530,10 @@
       "no_anchor_encoding": 0.0030000000000000395,
       "no_growth_coupling": 0.00604166666666663,
       "no_load": 0.0061875000000001235,
+      "load_low": -0.0002083333333333659,
+      "load_high": 0.006812499999999999,
+      "alike_low": 0.0009374999999999615,
+      "reread_high": -0.0037708333333333157,
       "no_goals": -0.0019375000000000548,
       "no_self_concept_comparison": -0.0007708333333333132,
       "no_board_norm": 0.0,
@@ -505,11 +577,19 @@
         "says": "no answer"
        },
        {
+        "world": "load_high",
+        "says": "other way"
+       },
+       {
+        "world": "alike_low",
+        "says": "no answer"
+       },
+       {
         "world": "no_board_norm",
         "says": "no answer"
        }
       ],
-      "says": "8 of the 17 other versions don't share it, so don't rely on it."
+      "says": "10 of the 21 other versions don't share it, so don't rely on it."
      }
     }
    },
@@ -526,7 +606,7 @@
       "base_diff": -0.009210526315789391,
       "range": [
        -0.009210526315789391,
-       0.008583959899749324
+       0.010275689223057716
       ]
      },
      "t3": {
@@ -546,8 +626,8 @@
      "base": 0.5257916666666667,
      "base_seed_sd": 0.04892342283695338,
      "range": [
-      0.5139166666666667,
-      0.554875
+      0.45504166666666673,
+      0.6037708333333334
      ],
      "per_world": {
       "base": 0.5257916666666667,
@@ -564,6 +644,10 @@
       "no_anchor_encoding": 0.5202916666666666,
       "no_growth_coupling": 0.5219375,
       "no_load": 0.5539166666666667,
+      "load_low": 0.5475,
+      "load_high": 0.45504166666666673,
+      "alike_low": 0.6037708333333334,
+      "reread_high": 0.5363541666666666,
       "no_goals": 0.5271666666666667,
       "no_self_concept_comparison": 0.5252291666666666,
       "no_board_norm": 0.5257916666666667,
@@ -577,8 +661,8 @@
      "base": 0.5228333333333334,
      "base_seed_sd": 0.052109422632411986,
      "range": [
-      0.51225,
-      0.5586458333333333
+      0.4598541666666667,
+      0.6058958333333333
      ],
      "per_world": {
       "base": 0.5228333333333334,
@@ -595,6 +679,10 @@
       "no_anchor_encoding": 0.5229166666666667,
       "no_growth_coupling": 0.5270416666666666,
       "no_load": 0.5586458333333333,
+      "load_low": 0.5496666666666666,
+      "load_high": 0.4598541666666667,
+      "alike_low": 0.6058958333333333,
+      "reread_high": 0.5319791666666667,
       "no_goals": 0.52425,
       "no_self_concept_comparison": 0.525375,
       "no_board_norm": 0.5257916666666667,
@@ -612,11 +700,11 @@
      "base_diff_seed_se": 0.0019125862362547388,
      "direction": "unclear (within 2 seed SE)",
      "range": [
-      -0.004062499999999951,
+      -0.0043749999999999805,
       0.005104166666666595
      ],
-     "share_worlds_agreeing": 0.5,
-     "share_worlds_positive": 0.4444444444444444,
+     "share_worlds_agreeing": 0.45454545454545453,
+     "share_worlds_positive": 0.5,
      "per_world": {
       "base": -0.0029583333333333406,
       "space_off": 0.0013541666666666747,
@@ -632,6 +720,10 @@
       "no_anchor_encoding": 0.002625000000000007,
       "no_growth_coupling": 0.005104166666666595,
       "no_load": 0.00472916666666658,
+      "load_low": 0.0021666666666666314,
+      "load_high": 0.00481249999999996,
+      "alike_low": 0.0021249999999999694,
+      "reread_high": -0.0043749999999999805,
       "no_goals": -0.00291666666666666,
       "no_self_concept_comparison": 0.00014583333333334503,
       "no_board_norm": 0.0,
@@ -679,7 +771,7 @@
      "base": 0.7369076843624067,
      "base_seed_sd": 0.012784635661241208,
      "range": [
-      0.7190391430226627,
+      0.5854262267622086,
       0.8004624878185398
      ],
      "per_world": {
@@ -697,6 +789,10 @@
       "no_anchor_encoding": 0.7348901092244388,
       "no_growth_coupling": 0.7490395934027608,
       "no_load": 0.8004624878185398,
+      "load_low": 0.7883228645395287,
+      "load_high": 0.5854262267622086,
+      "alike_low": 0.7390788148208753,
+      "reread_high": 0.7520561671274063,
       "no_goals": 0.7537939806033404,
       "no_self_concept_comparison": 0.7334131593674892,
       "no_board_norm": 0.7369076843624067,
@@ -710,7 +806,7 @@
      "base": 0.7338151897220396,
      "base_seed_sd": 0.007522338011857463,
      "range": [
-      0.7213569639835494,
+      0.5858161542932784,
       0.8047083153779301
      ],
      "per_world": {
@@ -728,6 +824,10 @@
       "no_anchor_encoding": 0.7389550136408948,
       "no_growth_coupling": 0.7486769232887057,
       "no_load": 0.8047083153779301,
+      "load_low": 0.7845258356506952,
+      "load_high": 0.5858161542932784,
+      "alike_low": 0.7376327778792313,
+      "reread_high": 0.7529844417990338,
       "no_goals": 0.7510347401182272,
       "no_self_concept_comparison": 0.7372810851739756,
       "no_board_norm": 0.7369076843624067,
@@ -745,11 +845,11 @@
      "base_diff_seed_se": 0.0031492597097415058,
      "direction": "unclear (within 2 seed SE)",
      "range": [
-      -0.003092494640367057,
+      -0.003797028888833376,
       0.0043558625354149045
      ],
-     "share_worlds_agreeing": 0.3333333333333333,
-     "share_worlds_positive": 0.6111111111111112,
+     "share_worlds_agreeing": 0.36363636363636365,
+     "share_worlds_positive": 0.5909090909090909,
      "per_world": {
       "base": -0.003092494640367057,
       "space_off": 4.272710237355574e-05,
@@ -765,6 +865,10 @@
       "no_anchor_encoding": 0.004064904416455795,
       "no_growth_coupling": -0.00036267011405496,
       "no_load": 0.004245827559390107,
+      "load_low": -0.003797028888833376,
+      "load_high": 0.00038992753106988537,
+      "alike_low": -0.0014460369416440615,
+      "reread_high": 0.0009282746716274826,
       "no_goals": -0.0027592404851130383,
       "no_self_concept_comparison": 0.0038679258064862423,
       "no_board_norm": 0.0,
@@ -788,8 +892,8 @@
      "base": 12.78129345469508,
      "base_seed_sd": 0.0895591565951856,
      "range": [
-      12.260325636105405,
-      12.951213712523378
+      10.137480952054261,
+      18.07932943195436
      ],
      "per_world": {
       "base": 12.78129345469508,
@@ -806,6 +910,10 @@
       "no_anchor_encoding": 12.715853238877324,
       "no_growth_coupling": 12.356265010332068,
       "no_load": 12.260325636105405,
+      "load_low": 10.137480952054261,
+      "load_high": 18.07932943195436,
+      "alike_low": 12.758418914026684,
+      "reread_high": 12.542956829253171,
       "no_goals": 12.951213712523378,
       "no_self_concept_comparison": 12.69351013888253,
       "no_board_norm": 12.78129345469508,
@@ -819,8 +927,8 @@
      "base": 12.720638075540464,
      "base_seed_sd": 0.06642589642702951,
      "range": [
-      12.234435605920021,
-      13.010081848926013
+      10.106245483924946,
+      18.079257126145894
      ],
      "per_world": {
       "base": 12.720638075540464,
@@ -837,6 +945,10 @@
       "no_anchor_encoding": 12.777708337403006,
       "no_growth_coupling": 12.358510748239027,
       "no_load": 12.234435605920021,
+      "load_low": 10.106245483924946,
+      "load_high": 18.079257126145894,
+      "alike_low": 12.764262794377075,
+      "reread_high": 12.558956868122022,
       "no_goals": 13.010081848926013,
       "no_self_concept_comparison": 12.735842457271284,
       "no_board_norm": 12.78129345469508,
@@ -857,8 +969,8 @@
       -0.060655379154617016,
       0.061995119786924256
      ],
-     "share_worlds_agreeing": 0.3888888888888889,
-     "share_worlds_positive": 0.5555555555555556,
+     "share_worlds_agreeing": 0.4090909090909091,
+     "share_worlds_positive": 0.5454545454545454,
      "per_world": {
       "base": -0.060655379154617016,
       "space_off": 0.000857322623330603,
@@ -874,6 +986,10 @@
       "no_anchor_encoding": 0.061855098525681974,
       "no_growth_coupling": 0.002245737906957738,
       "no_load": -0.02589003018538231,
+      "load_low": -0.03123546812931662,
+      "load_high": -7.230580846477135e-05,
+      "alike_low": 0.005843880350390407,
+      "reread_high": 0.016000038868851263,
       "no_goals": 0.05886813640263414,
       "no_self_concept_comparison": 0.0423323183887554,
       "no_board_norm": 0.0,
@@ -897,7 +1013,7 @@
      "base": 0.88675,
      "base_seed_sd": 0.0073015409332550995,
      "range": [
-      0.8805000000000001,
+      0.8258333333333333,
       0.9123333333333333
      ],
      "per_world": {
@@ -915,6 +1031,10 @@
       "no_anchor_encoding": 0.8857499999999999,
       "no_growth_coupling": 0.8928333333333335,
       "no_load": 0.9123333333333333,
+      "load_low": 0.9082500000000001,
+      "load_high": 0.8258333333333333,
+      "alike_low": 0.8921666666666667,
+      "reread_high": 0.8935000000000001,
       "no_goals": 0.89175,
       "no_self_concept_comparison": 0.8860000000000001,
       "no_board_norm": 0.88675,
@@ -928,7 +1048,7 @@
      "base": 0.8840000000000002,
      "base_seed_sd": 0.007611668673819163,
      "range": [
-      0.8795000000000001,
+      0.8295833333333335,
       0.9115833333333333
      ],
      "per_world": {
@@ -946,6 +1066,10 @@
       "no_anchor_encoding": 0.8921666666666668,
       "no_growth_coupling": 0.8921666666666668,
       "no_load": 0.9115833333333333,
+      "load_low": 0.9059166666666668,
+      "load_high": 0.8295833333333335,
+      "alike_low": 0.8869166666666667,
+      "reread_high": 0.8940833333333335,
       "no_goals": 0.8965833333333334,
       "no_self_concept_comparison": 0.8942499999999999,
       "no_board_norm": 0.88675,
@@ -967,7 +1091,7 @@
       0.008249999999999943
      ],
      "share_worlds_agreeing": 0.5,
-     "share_worlds_positive": 0.4444444444444444,
+     "share_worlds_positive": 0.45454545454545453,
      "per_world": {
       "base": -0.0027499999999998823,
       "space_off": -8.333333333339817e-05,
@@ -983,6 +1107,10 @@
       "no_anchor_encoding": 0.0064166666666667,
       "no_growth_coupling": -0.0006666666666667043,
       "no_load": -0.0007499999999999174,
+      "load_low": -0.0023333333333332984,
+      "load_high": 0.003750000000000031,
+      "alike_low": -0.005249999999999903,
+      "reread_high": 0.0005833333333333431,
       "no_goals": 0.004833333333333319,
       "no_self_concept_comparison": 0.008249999999999943,
       "no_board_norm": 0.0,
@@ -1022,6 +1150,14 @@
         "says": "no answer"
        },
        {
+        "world": "load_high",
+        "says": "other way"
+       },
+       {
+        "world": "reread_high",
+        "says": "no answer"
+       },
+       {
         "world": "no_goals",
         "says": "other way"
        },
@@ -1034,7 +1170,7 @@
         "says": "no answer"
        }
       ],
-      "says": "9 of the 17 other versions don't share it, so don't rely on it."
+      "says": "11 of the 21 other versions don't share it, so don't rely on it."
      }
     }
    },
@@ -1048,7 +1184,7 @@
      "base_seed_sd": 0.0064898692648310535,
      "range": [
       0.09367091997874759,
-      0.11329330358612894
+      0.1316896752960583
      ],
      "per_world": {
       "base": 0.10752948122230117,
@@ -1065,6 +1201,10 @@
       "no_anchor_encoding": 0.10987923852250263,
       "no_growth_coupling": 0.10352709732628292,
       "no_load": 0.10086069117833853,
+      "load_low": 0.09877182777719773,
+      "load_high": 0.1316896752960583,
+      "alike_low": 0.1102992767460303,
+      "reread_high": 0.10856812452203353,
       "no_goals": 0.09367091997874759,
       "no_self_concept_comparison": 0.11215099925842299,
       "no_board_norm": 0.10752948122230117,
@@ -1079,7 +1219,7 @@
      "base_seed_sd": 0.0024779821999915204,
      "range": [
       0.0897179159686939,
-      0.11203629542136596
+      0.13270121492952947
      ],
      "per_world": {
       "base": 0.11203629542136596,
@@ -1096,6 +1236,10 @@
       "no_anchor_encoding": 0.10714400112518836,
       "no_growth_coupling": 0.10642683397819852,
       "no_load": 0.09963422638677881,
+      "load_low": 0.10276927821153108,
+      "load_high": 0.13270121492952947,
+      "alike_low": 0.10975859474156086,
+      "reread_high": 0.1072583944977837,
       "no_goals": 0.0897179159686939,
       "no_self_concept_comparison": 0.10840278654524367,
       "no_board_norm": 0.10752948122230117,
@@ -1116,8 +1260,8 @@
       -0.003953004010053662,
       0.00468946212798306
      ],
-     "share_worlds_agreeing": 0.3888888888888889,
-     "share_worlds_positive": 0.3888888888888889,
+     "share_worlds_agreeing": 0.4090909090909091,
+     "share_worlds_positive": 0.4090909090909091,
      "per_world": {
       "base": 0.004506814199064795,
       "space_off": 0.0016596196667126907,
@@ -1133,6 +1277,10 @@
       "no_anchor_encoding": -0.0027352373973142476,
       "no_growth_coupling": 0.002899736651915614,
       "no_load": -0.001226464791559731,
+      "load_low": 0.003997450434333351,
+      "load_high": 0.0010115396334711424,
+      "alike_low": -0.0005406820044694394,
+      "reread_high": -0.0013097300242498149,
       "no_goals": -0.003953004010053662,
       "no_self_concept_comparison": -0.0037482127131793267,
       "no_board_norm": 0.0,
@@ -1174,6 +1322,10 @@
       "no_anchor_encoding": -0.08754806722106533,
       "no_growth_coupling": -0.07951167772049116,
       "no_load": -0.061298217528167165,
+      "load_low": -0.06702852564602406,
+      "load_high": -0.11767072565735502,
+      "alike_low": -0.08295911603502747,
+      "reread_high": -0.07810644162093322,
       "no_goals": -0.0838141155908647,
       "no_self_concept_comparison": -0.1325823881483827,
       "no_board_norm": -0.08379545085050089,
@@ -1205,6 +1357,10 @@
       "no_anchor_encoding": -0.08585497136678055,
       "no_growth_coupling": -0.07754666591688995,
       "no_load": -0.0614242490418258,
+      "load_low": -0.06592263110962839,
+      "load_high": -0.11728358996408432,
+      "alike_low": -0.08450754014755668,
+      "reread_high": -0.07672674333278218,
       "no_goals": -0.08620373004293602,
       "no_self_concept_comparison": -0.1327179199840376,
       "no_board_norm": -0.08379545085050089,
@@ -1225,8 +1381,8 @@
       -0.0023896144520713183,
       0.004156479611494744
      ],
-     "share_worlds_agreeing": 0.6666666666666666,
-     "share_worlds_positive": 0.2777777777777778,
+     "share_worlds_agreeing": 0.5909090909090909,
+     "share_worlds_positive": 0.36363636363636365,
      "per_world": {
       "base": -0.0014075106140839972,
       "space_off": -0.00023794002145097656,
@@ -1242,6 +1398,10 @@
       "no_anchor_encoding": 0.001693095854284778,
       "no_growth_coupling": 0.0019650118036011973,
       "no_load": -0.00012603151365863283,
+      "load_low": 0.0011058945363956578,
+      "load_high": 0.00038713569327069225,
+      "alike_low": -0.0015484241125292054,
+      "reread_high": 0.001379698288151048,
       "no_goals": -0.0023896144520713183,
       "no_self_concept_comparison": -0.00013553183565489604,
       "no_board_norm": 0.0,
@@ -1283,6 +1443,10 @@
       "no_anchor_encoding": -0.0008202711477575228,
       "no_growth_coupling": -0.000994547584357965,
       "no_load": -0.0007468792753905633,
+      "load_low": -0.0008654729792370925,
+      "load_high": -0.0007346242120662591,
+      "alike_low": -0.0008354622365997297,
+      "reread_high": -0.0008156183601176675,
       "no_goals": -0.0005558708528571034,
       "no_self_concept_comparison": -0.0006185575325464429,
       "no_board_norm": -0.0008155030930143653,
@@ -1314,6 +1478,10 @@
       "no_anchor_encoding": -0.0008301553502188267,
       "no_growth_coupling": -0.0010075133891615626,
       "no_load": -0.0007104452803962545,
+      "load_low": -0.0008124694949514827,
+      "load_high": -0.0008027599402076858,
+      "alike_low": -0.0006161469260350861,
+      "reread_high": -0.0007309416157763345,
       "no_goals": -0.0006069145181307895,
       "no_self_concept_comparison": -0.0007750476150384634,
       "no_board_norm": -0.0008155030930143653,
@@ -1332,10 +1500,10 @@
      "direction": "lower",
      "range": [
       -0.0002342816168697759,
-      0.00012425815577652116
+      0.00021931531056464373
      ],
-     "share_worlds_agreeing": 0.6666666666666666,
-     "share_worlds_positive": 0.2777777777777778,
+     "share_worlds_agreeing": 0.5909090909090909,
+     "share_worlds_positive": 0.36363636363636365,
      "per_world": {
       "base": -0.00011263355688484824,
       "space_off": -0.00018751090128880636,
@@ -1351,6 +1519,10 @@
       "no_anchor_encoding": -9.884202461303806e-06,
       "no_growth_coupling": -1.2965804803597697e-05,
       "no_load": 3.6433994994308884e-05,
+      "load_low": 5.3003484285609804e-05,
+      "load_high": -6.813572814142674e-05,
+      "alike_low": 0.00021931531056464373,
+      "reread_high": 8.4676744341333e-05,
       "no_goals": -5.104366527368615e-05,
       "no_self_concept_comparison": -0.00015649008249202047,
       "no_board_norm": 0.0,
@@ -1382,6 +1554,18 @@
         "says": "no answer"
        },
        {
+        "world": "load_low",
+        "says": "no answer"
+       },
+       {
+        "world": "alike_low",
+        "says": "no answer"
+       },
+       {
+        "world": "reread_high",
+        "says": "no answer"
+       },
+       {
         "world": "no_board_norm",
         "says": "no answer"
        },
@@ -1390,7 +1574,7 @@
         "says": "no answer"
        }
       ],
-      "says": "6 of the 17 other versions don't share it, so don't rely on it."
+      "says": "9 of the 21 other versions don't share it, so don't rely on it."
      }
     }
    },
@@ -1404,7 +1588,7 @@
      "base_seed_sd": 0.6146696267101548,
      "range": [
       101.82666666666667,
-      109.46833333333335
+      125.03666666666668
      ],
      "per_world": {
       "base": 108.42750000000001,
@@ -1421,6 +1605,10 @@
       "no_anchor_encoding": 108.34333333333332,
       "no_growth_coupling": 107.01833333333333,
       "no_load": 101.82666666666667,
+      "load_low": 103.66416666666667,
+      "load_high": 125.03666666666668,
+      "alike_low": 107.375,
+      "reread_high": 107.27416666666666,
       "no_goals": 108.3275,
       "no_self_concept_comparison": 108.63333333333333,
       "no_board_norm": 108.42750000000001,
@@ -1435,7 +1623,7 @@
      "base_seed_sd": 0.7258486412469188,
      "range": [
       100.55916666666667,
-      108.42750000000001
+      123.045
      ],
      "per_world": {
       "base": 107.0225,
@@ -1452,6 +1640,10 @@
       "no_anchor_encoding": 107.04083333333334,
       "no_growth_coupling": 106.11333333333334,
       "no_load": 100.55916666666667,
+      "load_low": 102.36083333333333,
+      "load_high": 123.045,
+      "alike_low": 105.96249999999999,
+      "reread_high": 105.93916666666667,
       "no_goals": 107.01166666666666,
       "no_self_concept_comparison": 107.04166666666667,
       "no_board_norm": 108.42750000000001,
@@ -1469,10 +1661,10 @@
      "base_diff_seed_se": 0.16662707863169754,
      "direction": "lower",
      "range": [
-      -1.8341666666666658,
+      -1.9916666666666696,
       0.0
      ],
-     "share_worlds_agreeing": 0.9444444444444444,
+     "share_worlds_agreeing": 0.9545454545454546,
      "share_worlds_positive": 0.0,
      "per_world": {
       "base": -1.4050000000000011,
@@ -1489,6 +1681,10 @@
       "no_anchor_encoding": -1.3024999999999995,
       "no_growth_coupling": -0.9050000000000011,
       "no_load": -1.2674999999999936,
+      "load_low": -1.3033333333333321,
+      "load_high": -1.9916666666666696,
+      "alike_low": -1.412499999999999,
+      "reread_high": -1.3349999999999984,
       "no_goals": -1.315833333333335,
       "no_self_concept_comparison": -1.5916666666666686,
       "no_board_norm": 0.0,

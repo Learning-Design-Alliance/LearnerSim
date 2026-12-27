@@ -131,6 +131,20 @@
   "jobs": 12,
   "cpu_seconds": 4.1
  },
+ "first_seed": {
+  "one_session_drill": {
+   "immediate": 0.318267005,
+   "delayed_7": 0.260420841,
+   "delayed_30": 0.174315083,
+   "practice_accuracy": 0.868125
+  },
+  "game_based_mastery": {
+   "immediate": 0.87006508,
+   "delayed_7": 0.680262307,
+   "delayed_30": 0.655388623,
+   "practice_accuracy": 0.799671288
+  }
+ },
  "decision_check": "delayed_30",
  "checks": {
   "end_day": 14,

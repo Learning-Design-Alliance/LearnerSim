@@ -22,6 +22,8 @@ BANNER = ("**Descriptive simulation on spent development seeds, not a validated 
           "largely to the literature the principles come from, so agreement with a principle is not independent "
           "evidence (roadmap section 9, circularity warning). Ranges are across plausible worlds (base, relevant "
           "ablations, parameter settings), not confidence intervals.")
+RANGE = ("**How to read a range.** It is the least and the most over the versions of the simulator that were run, and no more than that: not a confidence interval, and not a bound on what could happen. The versions are few "
+         "and chosen by hand. For mental load and for how alike skills are, how far to move the setting is a judgement. For what rereading teaches, it was measured for something else, a failed recall.")
 
 
 TIED = "same for every learner"
@@ -104,6 +106,8 @@ def render_design(agg: dict) -> str:
     if unsure:
         L += ["", "**What the unsure answers depend on.** Each holds in the simulator's default version and not in every other plausible one:", ""]
         L += [f"- {a} vs {ref} ({', '.join(os_)}): {way} by default. {says}" for (a, ref, way, says), os_ in unsure.items()]
+    if any(w in agg["worlds"] for w in ("load_low", "load_high", "alike_low", "reread_high")):
+        L += ["", RANGE]
     notes = {}
     for o, row in agg["outputs"].items():
         for a, c in row["comparisons"].items():

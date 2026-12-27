@@ -34,7 +34,7 @@ This is about waiting until learners reach a set level on a test. If your design
 
 *How to read the figures.* A line of 100: picture 100 learners in order of their score; 9 places ahead means that the learner in the middle moves up past 9 others. This is worked out from SD (standard deviation), the scale researchers use, and assumes bell-shaped scores. 0.2 SD is often called small, 0.5 middling, 0.8 large. Likely range: where the real average probably lies (a 95% interval).
 
-Design `b-worked-examples-fading`; engine component; reference arm `problem_solving`. Run: N 400 learners, spent seeds [0, 1, 2], 16 worlds, 48 jobs, 561 CPU seconds.
+Design `b-worked-examples-fading`; engine component; reference arm `problem_solving`. Run: N 400 learners, spent seeds [0, 1, 2], 20 worlds, 60 jobs, 584 CPU seconds.
 Simulated start: year 2, school day 181; target maths components [5, 6].
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).
 
@@ -52,22 +52,22 @@ Base world mean (seed SD) and range across counted worlds. Level: evidence level
 
 | output | arm | base | seed SD | range | level |
 |---|---|---:|---:|---|:-:|
-| immediate | problem_solving | 0.354 | 0.089 | 0.353 to 0.480 | 1 |
-| immediate | worked_then_faded | 0.374 | 0.091 | 0.352 to 0.499 | 1 |
-| delayed_7 | problem_solving | 0.330 | 0.085 | 0.330 to 0.455 | 1 |
-| delayed_7 | worked_then_faded | 0.350 | 0.087 | 0.330 to 0.473 | 1 |
-| delayed_30 | problem_solving | 0.274 | 0.076 | 0.274 to 0.388 | 1 |
-| delayed_30 | worked_then_faded | 0.291 | 0.079 | 0.278 to 0.404 | 1 |
-| practice_accuracy | problem_solving | 0.656 | 0.023 | 0.641 to 0.719 | 1 |
-| practice_accuracy | worked_then_faded | 0.692 | 0.035 | 0.684 to 0.739 | 1 |
-| time_on_task_min | problem_solving | 10.0 | 0.2 | 9.8 to 10.2 | 1 |
-| time_on_task_min | worked_then_faded | 9.9 | 0.2 | 9.7 to 10.1 | 1 |
-| completion | problem_solving | 0.791 | 0.017 | 0.780 to 0.832 | 1 |
-| completion | worked_then_faded | 0.813 | 0.021 | 0.801 to 0.840 | 1 |
-| disengaged_share | problem_solving | 0.130 | 0.009 | 0.113 to 0.130 | 1 |
-| disengaged_share | worked_then_faded | 0.126 | 0.006 | 0.115 to 0.126 | 1 |
-| misconception_errors | problem_solving | 0.368 | 0.029 | 0.323 to 0.368 | 2 |
-| misconception_errors | worked_then_faded | 0.351 | 0.027 | 0.311 to 0.354 | 2 |
+| immediate | problem_solving | 0.354 | 0.089 | 0.249 to 0.480 | 1 |
+| immediate | worked_then_faded | 0.374 | 0.091 | 0.283 to 0.499 | 1 |
+| delayed_7 | problem_solving | 0.330 | 0.085 | 0.232 to 0.455 | 1 |
+| delayed_7 | worked_then_faded | 0.350 | 0.087 | 0.263 to 0.473 | 1 |
+| delayed_30 | problem_solving | 0.274 | 0.076 | 0.193 to 0.388 | 1 |
+| delayed_30 | worked_then_faded | 0.291 | 0.079 | 0.219 to 0.404 | 1 |
+| practice_accuracy | problem_solving | 0.656 | 0.023 | 0.480 to 0.719 | 1 |
+| practice_accuracy | worked_then_faded | 0.692 | 0.035 | 0.564 to 0.739 | 1 |
+| time_on_task_min | problem_solving | 10.0 | 0.2 | 8.1 to 14.2 | 1 |
+| time_on_task_min | worked_then_faded | 9.9 | 0.2 | 8.0 to 13.9 | 1 |
+| completion | problem_solving | 0.791 | 0.017 | 0.696 to 0.832 | 1 |
+| completion | worked_then_faded | 0.813 | 0.021 | 0.735 to 0.840 | 1 |
+| disengaged_share | problem_solving | 0.130 | 0.009 | 0.113 to 0.150 | 1 |
+| disengaged_share | worked_then_faded | 0.126 | 0.006 | 0.115 to 0.142 | 1 |
+| misconception_errors | problem_solving | 0.368 | 0.029 | 0.323 to 0.416 | 2 |
+| misconception_errors | worked_then_faded | 0.351 | 0.027 | 0.311 to 0.376 | 2 |
 
 ## Comparisons with the reference arm
 
@@ -75,19 +75,21 @@ Difference arm minus reference (paired, same learners). Direction is called only
 
 | output | arm vs ref | base diff | direction | range | worlds agreeing | level |
 |---|---|---:|---|---|---:|:-:|
-| immediate | worked_then_faded vs problem_solving | +0.020 | higher, unsure (see below) | -0.009 to +0.024 | 79% | 1 |
-| delayed_7 | worked_then_faded vs problem_solving | +0.020 | higher, unsure (see below) | -0.008 to +0.023 | 93% | 1 |
-| delayed_30 | worked_then_faded vs problem_solving | +0.017 | higher, unsure (see below) | -0.003 to +0.020 | 93% | 1 |
-| practice_accuracy | worked_then_faded vs problem_solving | +0.037 | higher | +0.009 to +0.043 | 100% | 1 |
-| time_on_task_min | worked_then_faded vs problem_solving | -0.1 | unclear (within 2 seed SE) | -0.2 to +0.0 | 93% | 1 |
-| completion | worked_then_faded vs problem_solving | +0.022 | higher | +0.008 to +0.025 | 100% | 1 |
-| disengaged_share | worked_then_faded vs problem_solving | -0.004 | unclear (within 2 seed SE) | -0.009 to +0.002 | 86% | 1 |
-| misconception_errors | worked_then_faded vs problem_solving | -0.017 | lower | -0.022 to -0.004 | 100% | 2 |
+| immediate | worked_then_faded vs problem_solving | +0.020 | higher, unsure (see below) | -0.009 to +0.034 | 78% | 1 |
+| delayed_7 | worked_then_faded vs problem_solving | +0.020 | higher, unsure (see below) | -0.008 to +0.031 | 89% | 1 |
+| delayed_30 | worked_then_faded vs problem_solving | +0.017 | higher, unsure (see below) | -0.005 to +0.026 | 89% | 1 |
+| practice_accuracy | worked_then_faded vs problem_solving | +0.037 | higher | +0.009 to +0.084 | 100% | 1 |
+| time_on_task_min | worked_then_faded vs problem_solving | -0.1 | unclear (within 2 seed SE) | -0.3 to +0.0 | 94% | 1 |
+| completion | worked_then_faded vs problem_solving | +0.022 | higher | +0.004 to +0.039 | 100% | 1 |
+| disengaged_share | worked_then_faded vs problem_solving | -0.004 | unclear (within 2 seed SE) | -0.009 to +0.002 | 89% | 1 |
+| misconception_errors | worked_then_faded vs problem_solving | -0.017 | lower | -0.041 to -0.003 | 100% | 2 |
 
 **What the unsure answers depend on.** Each holds in the simulator's default version and not in every other plausible one:
 
-- worked_then_faded vs problem_solving (immediate): higher by default. Neither is shown to be ahead if learners forget twice as fast; or if mental load plays no part; or if knowing a skill well doesn't make its answers more reliable.
-- worked_then_faded vs problem_solving (delayed_7, delayed_30): higher by default. Neither is shown to be ahead if knowing a skill well doesn't make its answers more reliable.
+- worked_then_faded vs problem_solving (immediate): higher by default. Neither is shown to be ahead if learners forget twice as fast; or if mental load plays no part; or if a new skill takes half as much mental load; or if knowing a skill well doesn't make its answers more reliable.
+- worked_then_faded vs problem_solving (delayed_7, delayed_30): higher by default. Neither is shown to be ahead if a new skill takes half as much mental load; or if knowing a skill well doesn't make its answers more reliable.
+
+**How to read a range.** It is the least and the most over the versions of the simulator that were run, and no more than that: not a confidence interval, and not a bound on what could happen. The versions are few and chosen by hand. For mental load and for how alike skills are, how far to move the setting is a judgement. For what rereading teaches, it was measured for something else, a failed recall.
 
 ### By prior attainment third (general maths level at the start)
 
@@ -95,9 +97,9 @@ Base difference arm minus reference, and range across counted worlds. Shown for 
 
 | output | arm | bottom third | middle third | top third |
 |---|---|---|---|---|
-| immediate | worked_then_faded | +0.021 (-0.005 to +0.032) | +0.017 (-0.007 to +0.027) | +0.023 (-0.024 to +0.030) |
-| delayed_7 | worked_then_faded | +0.020 (-0.000 to +0.030) | +0.017 (-0.006 to +0.026) | +0.022 (-0.022 to +0.028) |
-| delayed_30 | worked_then_faded | +0.018 (+0.002 to +0.024) | +0.009 (-0.004 to +0.024) | +0.024 (-0.016 to +0.027) |
+| immediate | worked_then_faded | +0.021 (-0.005 to +0.032) | +0.017 (-0.007 to +0.031) | +0.023 (-0.024 to +0.040) |
+| delayed_7 | worked_then_faded | +0.020 (-0.001 to +0.030) | +0.017 (-0.007 to +0.028) | +0.022 (-0.022 to +0.037) |
+| delayed_30 | worked_then_faded | +0.018 (-0.005 to +0.024) | +0.009 (-0.005 to +0.024) | +0.024 (-0.016 to +0.033) |
 
 ## Worlds
 
@@ -117,6 +119,10 @@ Base difference arm minus reference, and range across counted worlds. Shown for 
 | no_anchor_encoding | incomplete | yes | worked_then_faded: +0.014 | rival_coupling_cc.install AE 0 (discrimination v2): a PARTIAL lesson-attachment arm (only the between-learner variation in anchoring removed; mean kept), not a coupling ablation |
 | no_load | clean | yes | worked_then_faded: +0.001 | ablation-specs section 1: the no_load arm |
 | no_discrimination | clean | yes | worked_then_faded: +0.018 | consolidate.ABLATIONS |
+| load_low | parameter | yes | worked_then_faded: -0.004 | E_INNER / 2 (judgement) |
+| load_high | parameter | yes | worked_then_faded: +0.031 | E_INNER x 2 (judgement) |
+| alike_low | parameter | yes | worked_then_faded: +0.019 | D1_SIM_MAX .25, from 1 (judgement; the default is the top of its range) |
+| reread_high | parameter | yes | worked_then_faded: +0.013 | FAIL_LEARN 1.3, from .5 (Kornell, Hays & Bjork 2009 and Rowland 2014, for a failed recall with the answer shown, not for rereading; the default is the bottom of its range) |
 | no_known | clean | yes | worked_then_faded: -0.008 | consolidate.ABLATIONS; moves no held-out target (dossier) |
 | no_quitting | sensitivity | NO | worked_then_faded: +0.012 | this evaluator's dose check: quit chance ~0 everywhere (Q0 -50), so every arm gets its planned practice (not a plausible world: shown, never counted in a range); separates a design's effect from practice lost to quitting (restudy cannot quit at all) |
 

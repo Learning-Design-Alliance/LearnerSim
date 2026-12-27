@@ -2,7 +2,7 @@
 
 **Descriptive simulation on spent development seeds, not a validated prediction.** Mechanisms were tuned largely to the literature the principles come from, so agreement with a principle is not independent evidence (roadmap section 9, circularity warning). Ranges are across plausible worlds (base, relevant ablations, parameter settings), not confidence intervals.
 
-Design `e-single-pack-retrieval`; engine component; reference arm `pack`. Run: N 400 learners, spent seeds [0, 1, 2], 6 worlds, 18 jobs, 25 CPU seconds.
+Design `e-single-pack-retrieval`; engine component; reference arm `pack`. Run: N 400 learners, spent seeds [0, 1, 2], 10 worlds, 30 jobs, 31 CPU seconds.
 Simulated start: year 2, school day 181; target maths components [5, 6].
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).
 
@@ -22,14 +22,14 @@ Base world mean (seed SD) and range across counted worlds. Level: evidence level
 
 | output | arm | base | seed SD | range | level |
 |---|---|---:|---:|---|:-:|
-| immediate | pack | 0.506 | 0.072 | 0.500 to 0.526 | 1 |
-| delayed_7 | pack | 0.490 | 0.068 | 0.482 to 0.505 | 1 |
-| delayed_30 | pack | 0.461 | 0.061 | 0.454 to 0.470 | 1 |
-| practice_accuracy | pack | 0.690 | 0.022 | 0.668 to 0.711 | 1 |
-| time_on_task_min | pack | 2.5 | 0.1 | 2.5 to 2.6 | 1 |
-| completion | pack | 0.772 | 0.016 | 0.757 to 0.793 | 1 |
-| disengaged_share | pack | 0.111 | 0.002 | 0.111 to 0.129 | 1 |
-| misconception_errors | pack | 0.477 | 0.013 | 0.430 to 0.477 | 2 |
+| immediate | pack | 0.506 | 0.072 | 0.482 to 0.555 | 1 |
+| delayed_7 | pack | 0.490 | 0.068 | 0.468 to 0.533 | 1 |
+| delayed_30 | pack | 0.461 | 0.061 | 0.446 to 0.498 | 1 |
+| practice_accuracy | pack | 0.690 | 0.022 | 0.555 to 0.713 | 1 |
+| time_on_task_min | pack | 2.5 | 0.1 | 2.0 to 3.4 | 1 |
+| completion | pack | 0.772 | 0.016 | 0.688 to 0.793 | 1 |
+| disengaged_share | pack | 0.111 | 0.002 | 0.108 to 0.129 | 1 |
+| misconception_errors | pack | 0.477 | 0.013 | 0.430 to 0.499 | 2 |
 
 ## Comparisons with the reference arm
 
@@ -37,6 +37,8 @@ Difference arm minus reference (paired, same learners). Direction is called only
 
 | output | arm vs ref | base diff | direction | range | worlds agreeing | level |
 |---|---|---:|---|---|---:|:-:|
+
+**How to read a range.** It is the least and the most over the versions of the simulator that were run, and no more than that: not a confidence interval, and not a bound on what could happen. The versions are few and chosen by hand. For mental load and for how alike skills are, how far to move the setting is a judgement. For what rereading teaches, it was measured for something else, a failed recall.
 
 ## Worlds
 
@@ -47,6 +49,10 @@ Difference arm minus reference (paired, same learners). Direction is called only
 | no_item_memory | clean | yes |  | clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost |
 | no_lesson_attachment | clean | yes |  | clean_switches.py (ENC_FLOOR 1, BETA_LAMBDA 0): every lesson encoded, every half-life KC_HALF |
 | no_anchor_encoding | incomplete | yes |  | rival_coupling_cc.install AE 0 (discrimination v2): a PARTIAL lesson-attachment arm (only the between-learner variation in anchoring removed; mean kept), not a coupling ablation |
+| load_low | parameter | yes |  | E_INNER / 2 (judgement) |
+| load_high | parameter | yes |  | E_INNER x 2 (judgement) |
+| alike_low | parameter | yes |  | D1_SIM_MAX .25, from 1 (judgement; the default is the top of its range) |
+| reread_high | parameter | yes |  | FAIL_LEARN 1.3, from .5 (Kornell, Hays & Bjork 2009 and Rowland 2014, for a failed recall with the answer shown, not for rereading; the default is the bottom of its range) |
 | no_quitting | sensitivity | NO |  | this evaluator's dose check: quit chance ~0 everywhere (Q0 -50), so every arm gets its planned practice (not a plausible world: shown, never counted in a range); separates a design's effect from practice lost to quitting (restudy cannot quit at all) |
 
 ## Alignment checker (principles/check_alignment.py), per arm
