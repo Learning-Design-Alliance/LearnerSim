@@ -24,6 +24,8 @@ functions:
   belonging: belonging-identity
   board_chance: peer-help-networks
   branch: infra:harness
+  spread_start: coupling
+  start_by_skill: coupling
   build: hub
   calendar: summer-break
   case_lesson: hub
@@ -592,6 +594,7 @@ constants:
     - pos_drift_u (dead)
     - sc_group
     - school_day
+    - start_by_skill (dead)
     - v8e2_value_update (dead)
     - v8f_value_update
     - value_update (dead)
@@ -612,6 +615,7 @@ constants:
     - prereq_graph (dead)
     - prior_z
     - rich_score
+    - start_by_skill (dead)
     - summer_use (dead)
     - test_score
     - weekly_teaching
@@ -687,6 +691,7 @@ constants:
     - logged_items
     - prereq_graph (dead)
     - set_prereq_graph (dead)
+    - start_by_skill (dead)
     - test_score
     - to_middle_school
     - xfer_matrix (dead)
@@ -4491,6 +4496,18 @@ constants:
       settings (START_SCALE, START_H) are coupling''s'
     read_in:
     - build
+  START_SKILL_SD:
+    owner: coupling
+    reason: 'the rival start that differs by skill (off): the spread over a subject''s skills of the typical starting level;
+      published pretests, not fitted; byte-identical off (checks/test_start_by_skill.py)'
+    read_in:
+    - build
+    - start_by_skill (dead)
+  START_SKILL_Z:
+    owner: coupling
+    reason: 'which skills START_SKILL_SD starts higher and which lower, by position in a subject; none: drawn'
+    read_in:
+    - start_by_skill (dead)
   LESSON_PREP:
     owner: lesson-attachment
     reason: 'row 422 (off at 1): the power on a lesson''s prep (L / mean L) in lessons() and _lesson_targeted(); how a lesson''s

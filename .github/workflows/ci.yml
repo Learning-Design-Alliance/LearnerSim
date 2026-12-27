@@ -319,6 +319,13 @@ jobs:
           # the pre-switch code is read from git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 checks/test_kind_known.py
+      - name: "Starts that differ from skill to skill (START_SKILL_SD), off byte-identical to the code before it, and its invariants (checks/test_start_by_skill.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the pre-switch code is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_start_by_skill.py
       - name: "Half-known methods (HALF_KNOWN), off byte-identical to the code before it, and its invariants (checks/test_half_known.py)"
         env:
           OMP_NUM_THREADS: "1"

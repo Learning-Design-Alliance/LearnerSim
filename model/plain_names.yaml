@@ -420,6 +420,22 @@ entries:
     How much of what they could reach learners already know when the simulation begins. Higher means they start
     further along.
   code: build
+- id: START_SKILL_SD
+  kind: constant
+  part: growth
+  name: Uneven starts across skills
+  text: >-
+    How much what learners already know at the start differs from skill to skill. Higher means that some skills start
+    much further along than others, while each learner's average start stays the same. At zero all skills typically start alike.
+  code: start_by_skill
+- id: START_SKILL_Z
+  kind: constant
+  part: growth
+  name: Which skills start further along
+  text: >-
+    A list that says which skills learners already know more of at the start, and which less. Left empty, chance decides. It counts
+    only when starts differ from skill to skill.
+  code: start_by_skill
 - id: XFER
   kind: switch
   part: growth
