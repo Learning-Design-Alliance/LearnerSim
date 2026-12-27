@@ -1134,6 +1134,20 @@
    "from": "2e0e7f263d639df71894d4488a8a87ed8407b2b801226e83746a3874263def80",
    "to": "f9e402aef5a17cff8f9cdaa518706b0528e1bdc94b4c0fcf47564b0e4f2ff0cd",
    "reason": "Half-known methods, a branch behind HALF_KNOWN, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_half_known.py OFF, against the pre-switch world.py). On, the chance of a right answer when the learner is not sure of the method is multiplied by a share in [0, 1]; the spec does not cover that form"
+  },
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "f9e402aef5a17cff8f9cdaa518706b0528e1bdc94b4c0fcf47564b0e4f2ff0cd",
+   "to": "98cd2f06311d4dc0a560e05596cc21ff8b61a599af6daa138b73a771bf4e1e9e",
+   "reason": "The kind known and its method half-known, branches behind KIND_KNOWN, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_kind_known.py OFF, against the pre-switch world.py). On, the chance of a right answer is multiplied by a factor in [0, 1] when the method must be fetched; the spec does not cover that form"
+  },
+  {
+   "file": "model/world.py",
+   "function": "decay_to",
+   "from": "e30b8ffb25c3dc9e7871d3230ac03b7f15712c9e43a00299dc571a7e19391cf1",
+   "to": "c2cf983307f2ef0e918cae13b3d137c93999363391aa746a52fc24bfacca7fc2",
+   "reason": "The kind known and its method half-known, one branch behind KIND_KNOWN, 0 by default: it fades a store of its own and touches neither the skill's level nor familiarity, so every line the spec covers runs as before and the outputs are byte-identical (checks/test_kind_known.py OFF)"
   }
  ]
 }

@@ -207,6 +207,11 @@ functions:
   d2_eta_grid: discrimination
   half_known: discrimination
   half_known_share: discrimination
+  kind_keep: discrimination
+  kind_grow: discrimination
+  kind_link: discrimination
+  kind_in_view: discrimination
+  kind_lesson: discrimination
   _cond_eff: carry-over
   init_absence: attendance
   absent_today: attendance
@@ -4383,6 +4388,34 @@ constants:
     - half_known
     - half_known_share
     - test_score
+  KIND_KNOWN:
+    owner: discrimination
+    reason: 'the rival kind known, method half-known (off): a learner sees which kind of question it is and half-knows which
+      method goes with it, named or not; no source for its size, not fitted; byte-identical off (checks/test_kind_known.py)'
+    channels:
+      decay_to: the link fades by the curve of the skill's level
+      summer_use: the link fades up to a summer use
+    read_in:
+    - _lesson_present (dead)
+    - _lesson_targeted
+    - answer_kind
+    - answer_short
+    - attempt
+    - case_lesson
+    - decay_to
+    - kind_keep (dead)
+    - kind_link (dead)
+    - lessons
+    - new_cycle
+    - summer_use (dead)
+    - test_score
+  KIND_G:
+    owner: discrimination
+    reason: what one fetch of the method adds to the link of KIND_KNOWN; a proxy from adults' word pairs (Karpicke & Bauernschmidt
+      2011), not fitted
+    read_in:
+    - kind_grow (dead)
+    - kind_link (dead)
   COND_LEVEL:
     owner: carry-over
     reason: 'D0036 (off): the learning-conditions level and its carried record (carry-over''s card)'

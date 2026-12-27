@@ -21947,3 +21947,60 @@ entries:
   flags: []
   drives: []
   verified_by: checks/test_half_known.py
+- name: KIND_KNOWN
+  value: 0.0
+  role: judgement
+  quantity_measured: none; no source found measures how much of a right answer hangs on the link between a kind of question and its method
+  quantity_used: >-
+    the share of the chance of a right answer lost by a learner with no link between the kind of question and its method, when
+    the method must be fetched afresh; 0 = off, 1 = never right without the link
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  match:
+    verdict: n/a
+    reason: a judged value of a rival that is off by default
+  range:
+    low: 0.0
+    high: 1.0
+    scale: linear
+    kind: judgement
+    basis: from no effect to no right answer without the link
+  flags: []
+  drives: []
+  verified_by: checks/test_kind_known.py
+- name: KIND_G
+  value: 0.22
+  role: judgement
+  quantity_measured: >-
+    recall of word pairs one week later by adults, after one correct recall (25%) and after three more with short, medium or
+    long gaps between them (49%, 64%, 75%)
+  quantity_used: >-
+    the share of what is left of the link between a kind of question and its method that one fetch of the method closes; read
+    only when KIND_KNOWN is above 0
+  source:
+    citation: "Karpicke, J. D., & Bauernschmidt, A. (2011). Spaced retrieval: Absolute spacing enhances learning regardless of relative spacing. Journal of Experimental Psychology: Learning, Memory, and Cognition, 37(5), 1250-1257."
+    doi: 10.1037/a0023436
+    locator: "p. 1254, Final Recall"
+    read_level: FULL
+  match:
+    verdict: partial
+    reason: >-
+      word pairs learned by adults stand in for kinds of question and their methods; 1 - ((1 - .64) / (1 - .25)) ** (1/3) = .22,
+      if each recall closes the same share
+  range:
+    low: 0.12
+    high: 0.31
+    scale: linear
+    kind: analogue
+    basis: the same formula for the short gaps (.12) and the long ones (.31)
+    sources:
+    - citation: "Karpicke, J. D., & Bauernschmidt, A. (2011). Journal of Experimental Psychology: Learning, Memory, and Cognition, 37(5), 1250-1257."
+      doi: 10.1037/a0023436
+      locator: "p. 1254, Final Recall"
+      read_level: FULL
+  flags: [quantity-mismatch]
+  drives: []
+  verified_by: checks/test_kind_known.py
