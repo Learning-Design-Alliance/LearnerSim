@@ -291,6 +291,7 @@ levers:
 #   kind         no_difference_shown: the interval holds zero. difference_shown: it doesn't. Both need at least 4 experiments from at least 3 research groups. too_little_research: fewer than that, no size
 #   size, interval   standard deviations of the test, as in the source; the report rounds them once. The interval is the 95% interval of the average
 #   learners     how many of the papers had each kind of learner (a paper can have both)
+#   papers, groups, learners   not_given, all three, where a published review of at least 20 experiments doesn't print them. Never a guess, never left out
 #   same_time    same | in_part | different | not_stated: time on task on the two sides
 #   sources      one for each paper; or review: one published review
 #   spread       how much results differ between studies, in standard deviations, where the source gives it
@@ -626,37 +627,37 @@ research:
       so_far: "if anything, mixing two subjects came out ahead, clearly in only one experiment, where half of the other group's words had waited two days longer. Where learners must find a rule in words, such as how a spelling is pronounced, a review has one kind at a time ahead; a word list doesn't ask for that."
       sources: [10.1016/j.jarmac.2014.03.003]
       also: [10.1037/bul0000209]
-  # Tenenbaum et al. 2020, accepted manuscript: Table 3 (p. 49) for the size against children working alone (68 comparisons) and for being asked to agree; Table 2 (pp. 41-48) for the counts: 62 articles less the three that compare with an adult
-  # only; p. 20 for what is left without any one study (all 71 samples together: +.37 to +.42) and for missing small studies (none shown). Groups: at least 30 that share no author, counted from Table 2. Three rows of Table 2 print an interval
-  # that can't belong to the size beside it, so nothing in the entry rests on that table but the counts. Put together again from the rows that can be used, with children alone, the same task and a test taken afterwards: +.42 (+.23 to +.62), 26 papers.
-  # Chen et al. 2018: p. 818 (+.42, +.32 to +.53, 73 studies) and Table 5, p. 828 (learners assigned by chance: +.27, +.10 to +.44, 25 studies). It would lead, since it gives the size for learners assigned by chance, but it
-  # doesn't print how many papers or which learners that size is from, and an entry has to say so.
+  # Chen et al. 2018: Table 5, p. 828, knowledge, learners assigned by chance (25 of the 73 studies): the size and its interval. It leads because it is the review that gives the size for learners assigned by chance. p. 818 for all 73, Table 5 for those
+  # not assigned by chance (+.54, +.38 to +.70), Table 1 (p. 808) for the test, p. 820 for levels of education and standardized tests. It doesn't print how many papers, groups or learners the 25 have, or the learners' ages; its list of studies
+  # is in a supplement that could not be opened.
+  # Tenenbaum et al. 2020, accepted manuscript: Table 3 (p. 49) for the size against children working alone (68 comparisons), being asked to agree and the time of the test; p. 20 for missing small studies (none shown) and for what is left without any
+  # one study (at the least +.37, +.25 to +.50). Put together again from the rows of its Table 2 with children alone, the same task and a test taken afterwards: +.42 (+.23 to +.62), 26 papers.
   peer_discussion:
     - values: ["yes", "no"]
       kind: difference_shown
       about: skills
-      size: 0.45
-      interval: [0.32, 0.58]
-      without_one_paper: [0.25, 0.50]
-      rests_on_one_paper: false
-      papers: 59
-      experiments: 68
-      groups: 30
-      learners: {school_pupils: 59}
+      size: 0.27
+      interval: [0.10, 0.44]
+      without_one_paper: not_given
+      papers: not_given
+      experiments: 25
+      groups: not_given
+      learners: not_given
       same_time: not_stated
-      measured: reasoning tasks, science and maths, some of them while the learners were still together
-      searched: 2017
+      measured: "what was taught, each learner alone, at once afterwards or in the course's final exam"
+      searched: 2016
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      finding: "It depends on how they talk: children told to agree on an answer were further ahead (+0.61 SD) than those who weren't (+0.17). Where learners were assigned by chance, another review has a smaller lead, +0.27."
-      note: "The learners were 4 to 18, mostly for a single session. Tested at once afterwards: +0.10 SD (-0.26 to +0.46), 15 studies. Tested later, half an hour or more: +0.41 (+0.25 to +0.58), 31 studies. Both also count some comparisons with an adult as the partner. Some studies gave one score for the whole group. The other review compares learners at computers, together or alone, up to university, each tested alone: +0.42 SD (+0.32 to +0.53) in 73 studies, and +0.27 (+0.10 to +0.44) in the 25 where they were assigned by chance. It found no difference between levels of education."
-      left_open: "whether the lead stays when learners work together for weeks, and how much of it is extra time. Many of the tasks were puzzles, not school lessons."
-      review: 10.1037/edu0000436
-      also: [10.3102/0034654318791584]
+      finding: "Everybody was at a computer, together or alone. Another review, of children and teenagers of 4 to 18, has a larger lead, +0.45 SD, but doesn't say if they were assigned by chance. Told to agree on an answer, they were further ahead (+0.61) than when not told (+0.17)."
+      note: "These are the studies that assigned learners by chance; all 73 together have +0.42 SD (+0.32 to +0.53), and the review found no difference between levels of education. Where a study had several tests, the review averaged them. The other review: +0.45 (+0.32 to +0.58), 68 comparisons with children working alone, some tested while still together, many on puzzles. Tested at once afterwards it has +0.10 (-0.26 to +0.46), and half an hour or more later +0.41 (+0.25 to +0.58); both also count some comparisons with an adult as the partner."
+      left_open: "whether the lead lasts, since the review of learners at computers gives nothing apart for later tests; how much of it is extra time; and whether children of 8 to 11 were in it at all."
+      review: 10.3102/0034654318791584
+      also: [10.1037/edu0000436]
   # Guo et al. 2020: p. 10 for the size, the spread (tau squared .07), and missing small studies; Table 2 (p. 11) for the 39 studies; Table 3 (p. 14) for the levels of schooling. Without McCrudden et al. 2009, worked out from Table 2, which gives the
   # review's own average back (+.385, +.263 to +.508). Learners: 11 studies in elementary and 7 in secondary schools and 21 with adults; three articles have two studies each. Groups: at least 25 that share no author.
   # Lei et al. 2025, +.232 (+.166 to +.298), 63 studies of science texts, 7,621 students: from its abstract; it could not be opened. It is later and larger, so it may change this entry.
   "principle:dual-coding":
     - values: ["yes", "no"]
+      outcome: "understanding a text just read"
       kind: difference_shown
       about: skills
       size: 0.39
@@ -669,10 +670,10 @@ research:
       groups: 25
       learners: {school_pupils: 16, adults: 20}
       same_time: not_stated
-      measured: understanding the text that was read
+      measured: understanding a text just read
       searched: 2018
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      finding: "Allowing for missing small studies leaves +0.28 SD. Another review, of science texts and known here from its abstract only, has +0.23. Not all learners were assigned by chance, and the review doesn't say how many were."
+      finding: "Allowing for missing small studies leaves +0.28 SD. This says nothing about pictures in the practice of a skill. Another review, of science texts, has +0.23 by its abstract. Not all learners were assigned by chance, and the review doesn't say how many."
       note: "Elementary school: +0.27 SD (+0.05 to +0.50). Secondary school: +0.23 (-0.03 to +0.49), 7 studies. Adults: +0.52 (+0.34 to +0.69). Allowing for missing small studies: +0.28 (+0.15 to +0.42). The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
       left_open: "whether the lead lasts: the review doesn't say when learners were tested. It is about reading a text, not about practising a skill."
       review: 10.1177/2332858420901696

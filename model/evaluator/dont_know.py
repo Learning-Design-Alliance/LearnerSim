@@ -18,6 +18,9 @@ calls it, so nothing runs on a bad entry):
                         came nearest, and `also` holds the papers it speaks of
   not_looked_up         nothing but the pair
                         A review of at least MANY papers that prints no result for each paper may say `without_one_paper: not_given` instead. Not knowing costs it the firm advice: the report says so, and only leans
+A COUNT THE REVIEW DOESN'T PRINT is written `not_given`, never guessed and never left out. Only for a published review of at least MANY experiments whose papers can't be counted: then papers, groups and learners are all not_given, the number
+of experiments stands as the review prints it, and the report says what the review doesn't say. LEAST can't be checked for groups there; MANY experiments stand in for it.
+
 LEAST (four experiments, three groups that share no author) asks for an amount of research, not for good research: what is weak goes in `left_open`.
 
 TWO OUTCOMES. `outcome` names what was tested ("carrying out procedures"), so that one pair can have an entry for each where they come out differently. Either every entry for a pair and its learners names one, or none does.
@@ -145,10 +148,13 @@ def _problem(choice, e):
         return f"unknown fields {sorted(unknown)}"
     if kind == "too_little_research" and all(_count(e.get(k), 0) and e[k] == 0 for k in LEAST_AND_PAPERS):
         return _none_found(e)
-    for k in LEAST_AND_PAPERS:
+    unprinted = e.get("papers") == "not_given"
+    if unprinted and not (e.get("groups") == e.get("learners") == "not_given" and e.get("review") and _count(e.get("experiments"), MANY) and "results" not in e and kind != "too_little_research"):
+        return f"papers: not_given is only for a published review of at least {MANY} experiments, and then groups and learners are not_given too"
+    for k in ("experiments",) if unprinted else LEAST_AND_PAPERS:
         if not _count(e.get(k)):
-            return f"{k} must be a count of 1 or more"
-    if e["experiments"] < e["papers"] or e["groups"] > e["papers"]:
+            return f"{k} must be a count of 1 or more" + ("" if k == "experiments" else ", or all three of papers, groups and learners not_given where a review doesn't print them")
+    if not unprinted and (e["experiments"] < e["papers"] or e["groups"] > e["papers"]):
         return "there can't be fewer experiments than papers, or more groups than papers"
     if e.get("about") not in ABOUT:
         return f"about must be one of {list(ABOUT)}"
@@ -161,12 +167,12 @@ def _problem(choice, e):
     if "results" in e and not (_count(e["results"], e["papers"]) and e.get("review")):
         return "results is for a review, and there can't be fewer of them than papers"
     who, counted = e.get("learners"), e.get("results", e["papers"])
-    if who == "not_given":
+    if who == "not_given" and not unprinted:
         if "results" not in e:
             return "learners: not_given is only for a published review with results"
-    elif not (isinstance(who, dict) and who and set(who) <= set(LEARNERS) and all(_count(n) and n <= counted for n in who.values()) and sum(who.values()) >= counted):
+    elif not unprinted and not (isinstance(who, dict) and who and set(who) <= set(LEARNERS) and all(_count(n) and n <= counted for n in who.values()) and sum(who.values()) >= counted):
         return f"learners must count the {'results' if 'results' in e else 'papers'} with each of {list(LEARNERS)}, and every one must be in it"
-    elif "results" in e and sum(who.values()) != counted:
+    elif not unprinted and "results" in e and sum(who.values()) != counted:
         return "learners add up to more than the results"
     if bool(e.get("sources")) == bool(e.get("review")):
         return "give either sources (one for each paper) or review (one published review)"
@@ -185,7 +191,7 @@ def _problem(choice, e):
             return f"{k} says {m.group(0)!r}: no entry may say that two choices are equal, or use a long dash"
     if not e.get("pooled_by") or not e.get("measured"):
         return "pooled_by and measured are required"
-    enough = all(e[k] >= n for k, n in LEAST.items())
+    enough = unprinted or all(e[k] >= n for k, n in LEAST.items())
     if kind == "too_little_research":
         if enough:
             return f"{e['experiments']} experiments from {e['groups']} groups are not too few (the least is {LEAST})"
@@ -207,7 +213,7 @@ def _problem(choice, e):
     if kind == "difference_shown":
         out = e.get("without_one_paper")
         if out == "not_given":
-            if not (e.get("review") and e["papers"] >= MANY and "rests_on_one_paper" not in e):
+            if not (e.get("review") and (unprinted or e["papers"] >= MANY) and "rests_on_one_paper" not in e):
                 return f"without_one_paper: not_given is only for a published review of at least {MANY} papers, and then rests_on_one_paper stays away"
             return None if e.get("left_open") else "left_open is required: what the numbers leave open"
         if not (isinstance(out, list) and len(out) == 2 and all(map(_number, out)) and out[0] < out[1]):
@@ -423,6 +429,8 @@ def _whom(e, groups):
     """(does the research cover the design's learners, a sentence where it doesn't)"""
     if not e["papers"]:
         return None, None
+    if e["papers"] == "not_given":
+        return None, "The review doesn't say how many papers these studies are from, how many learners they had, or how old those were."
     if e["learners"] == "not_given":
         return None, "The review doesn't say which learners these results are from."
     has, need = e["learners"], 1 if e["kind"] == "too_little_research" else COVERS
@@ -452,7 +460,7 @@ def says(e: dict | None, choice: str) -> str:
     """The finding, in a few sentences. The figures stand apart."""
     if e is None or e["kind"] == "not_looked_up":
         return "Nobody here has looked."
-    side, n = CHOICES[choice]["side"], f"{e['results']} results from a review of {e['papers']} papers" if "results" in e else _plural(e["experiments"], "experiment")
+    side, n = CHOICES[choice]["side"], f"{e['results']} results from a review of {e['papers']} papers" if "results" in e else _plural(e["experiments"], "study", "studies") if e["papers"] == "not_given" else _plural(e["experiments"], "experiment")
     if e["kind"] == "too_little_research" and not e["papers"]:
         return f"We looked and found no experiment on these two that we could read and count. Nearest, and not enough to go by: {e['so_far']}"
     if e["kind"] == "too_little_research":
@@ -498,7 +506,7 @@ def figures(e: dict, choice: str) -> str:
         return f"none; searched in {e['searched']} by {e['pooled_by']}." + (f" Named above: {', '.join(e['also'])}." if e.get("also") else "")
     size = "" if "size" not in e else f"{e['size']:+.2f} SD for {CHOICES[choice]['side'][e['values'][0]]}, likely range {e['interval'][0]:+.2f} to {e['interval'][1]:+.2f}" + (f", spread between studies {e['spread']:.2f}" if "spread" in e else "") + "; "
     whom = "learners not given" if e["learners"] == "not_given" else ", ".join(f"{n} with {LEARNERS[g]}" for g, n in e["learners"].items())
-    count = f"{e['results']} results ({whom}) from {e['papers']} papers; several results can come from the same study" if "results" in e else f"{_plural(e['papers'], 'paper')} ({whom}), {_plural(e['experiments'], 'experiment')}"
+    count = f"{_plural(e['experiments'], 'study', 'studies')} (papers, research groups and learners not given)" if e["papers"] == "not_given" else f"{e['results']} results ({whom}) from {e['papers']} papers; several results can come from the same study" if "results" in e else f"{_plural(e['papers'], 'paper')} ({whom}), {_plural(e['experiments'], 'experiment')}"
     out = f"{size}{count}; {TIMES[e['same_time']]}; tested on {e['measured']}; searched in {e['searched']}; put together by {e['pooled_by']}."
     out += f" Without the paper that matters most: {e['without_one_paper'][0]:+.2f} to {e['without_one_paper'][1]:+.2f} SD." if isinstance(e.get("without_one_paper"), list) else ""
     out += f" {e['note']}" if e.get("note") else ""

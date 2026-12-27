@@ -140,6 +140,13 @@ def main():
         check(f"R1 refused: {name}", refused(**change))
 
     nothing = dict(kind="too_little_research", papers=0, experiments=0, groups=0, learners=None, sources=None, same_time=None, measured=None, size=None, interval=None, spread=None, left_open=None, note=None, so_far="Two studies of motivation.")
+    unprinted = {**blind, "papers": "not_given", "groups": "not_given", "learners": "not_given", "experiments": 25}
+    check("R1 a review of 25 experiments that doesn't print its papers, groups or learners passes, and the report says so", not refused(**unprinted)
+          and "doesn't say how many papers" in DK._found({**good, **unprinted}, "self_explanation", ["school_pupils"])["for_whom"] and "not given" in DK.figures({**good, **unprinted}, "self_explanation"))
+    for name, change in {"no count of papers, and not said": {"papers": None}, "no count of groups, and not said": {"groups": None}, "no learners, and not said": {"learners": None}, "a guess in words": {"papers": "about 20"}, "a review of 19 experiments": {"experiments": 19},
+                         "no count of experiments": {"experiments": "not_given"}, "papers put together here": {"review": None, "sources": good["sources"]}, "learners counted all the same": {"learners": {"adults": 25}}, "too few to say": {"kind": "too_little_research"}}.items():
+        check(f"R1 refused: a count not printed, with {name}", refused(**{**unprinted, **change}))
+    check("R1 refused: papers counted and groups not_given", refused(**{**big, "groups": "not_given"}))
     check("R1 a search that found no experiment passes, with what came nearest", not refused(**nothing) and not refused(**{**nothing, "also": good["sources"][:2]}))
     for name, change in {"counts": dict(experiments=1), "learners": dict(learners={"adults": 1}), "sources": dict(sources=good["sources"][:1]), "a size": dict(size=.2), "nothing that came nearest": dict(so_far=None), "no year": dict(searched=None),
                          "nobody who looked": dict(pooled_by=None), "'equally well'": dict(so_far="They work equally well."), "a paper that isn't a source": dict(also=["a book"]), "another kind": dict(kind="no_difference_shown")}.items():
@@ -368,7 +375,9 @@ def main():
     check("K10 waiting until ready, pupils: ahead on the course's own test, and at most a small difference on a standardized one", [f["kind"] for f in gate["school_pupils"]] == ["difference_shown", "no_difference_shown"]
           and "it is small" in gate["school_pupils"][1]["says"])
     check("K10 waiting until ready, adults: ahead on both tests", [f["kind"] for f in gate["adults"]] == ["difference_shown"] * 2)
-    check("K10 working together: adults are told that the research is on others", one("peer_discussion", yes, "adults")[0]["about_your_learners"] is False)
+    together = one("peer_discussion", yes, "school_pupils")[0]
+    check("K10 working together: the size for learners assigned by chance leads, only leans, and never counts as covering the design's learners", together["research"]["size"] == .27 and together["what_you_can_do"] == "Lean towards talking it over with others." and together["about_your_learners"] is None)
+    check("K10 pictures: about understanding a text, named before anything else", one("principle:dual-coding", yes, "adults")[0]["research"]["outcome"] == "understanding a text just read")
     check("K10 layout: only leans, and the principle by name says the same as the field", one("presentation", ["split", "integrated"], "adults")[0]["what_you_can_do"].startswith("Lean towards")
           and one("presentation", ["integrated", "split"], "adults")[0]["says"] == one("principle:split-attention", yes, "adults")[0]["says"])
     check("K10 a layout with only some parts apart has no entry", not one("presentation", ["integrated", "split-1"], "adults"))
