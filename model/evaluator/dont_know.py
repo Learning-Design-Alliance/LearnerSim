@@ -45,9 +45,10 @@ TIMES = {"same": "the same time on both sides", "in_part": "the same time on bot
 ABOUT = {"skills": ("component",), "facts": ("facts",), "both": ("component", "facts")}
 TEXTS = ("left_open", "note", "so_far", "pooled_by", "measured")
 # What an entry's own words may not say: that the two are equal, or that nothing is there. The report says it can't tell.
-NEVER = re.compile(r"equally|equivalent|just as (?:good|well)|as good as|as well as|the same (?:effect|result|gain)|(?:makes?|is|are|was|were|has|have|there's) no (?:difference|effect)|doesn't matter|does not matter|—|–", re.I)
+# Plain text and not compiled patterns: start_worlds.py describes every loaded module exactly before it shares a classroom, and it can't describe a compiled one.
+NEVER = r"(?i)equally|equivalent|just as (?:good|well)|as good as|as well as|the same (?:effect|result|gain)|(?:makes?|is|are|was|were|has|have|there's) no (?:difference|effect)|doesn't matter|does not matter|—|–"
 
-SOURCE = re.compile(r"10\.\d{4,9}/\S+|ERIC ED\d+|https://\S+")
+SOURCE = r"10\.\d{4,9}/\S+|ERIC ED\d+|https://\S+"
 
 
 class Refused(ValueError):
@@ -112,17 +113,17 @@ def _problem(choice, e):
     if bool(e.get("sources")) == bool(e.get("review")):
         return "give either sources (one for each paper) or review (one published review)"
     src = e.get("sources") or [e["review"]]
-    if not all(isinstance(s, str) and SOURCE.fullmatch(s) for s in src) or len(set(src)) != len(src):
+    if not all(isinstance(s, str) and re.fullmatch(SOURCE, s) for s in src) or len(set(src)) != len(src):
         return "each source is a DOI, an ERIC number or a link, once"
     if e.get("sources") and len(src) != e["papers"]:
         return f"{e['papers']} papers and {len(src)} sources"
     also = e.get("also", [])
-    if not (isinstance(also, list) and all(isinstance(x, str) and SOURCE.fullmatch(x) and x not in src for x in also)):
+    if not (isinstance(also, list) and all(isinstance(x, str) and re.fullmatch(SOURCE, x) and x not in src for x in also)):
         return "also lists further sources (for note or so_far) that aren't counted as papers"
     for k in TEXTS:
         if k in e and not (isinstance(e[k], str) and e[k].strip()):
             return f"{k} must be text"
-        if k in e and (m := NEVER.search(e[k])):
+        if k in e and (m := re.search(NEVER, e[k])):
             return f"{k} says {m.group(0)!r}: no entry may say that two choices are equal, or use a long dash"
     if not e.get("pooled_by") or not e.get("measured"):
         return "pooled_by and measured are required"

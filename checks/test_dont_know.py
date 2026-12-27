@@ -204,7 +204,7 @@ def main():
     # ---- W1
     text = "\n".join("\n".join(DK.render(blocks(s))) for s in [*every, *RUNS.values(), spec(fb(), fb("explanation"), ADULT), spec(fb("none"), fb("kr")), spec({"difficulty_order": "hard_first"}, {"difficulty_order": "easy_first"})])
     left = text.replace("That doesn't mean they work equally well.", "")
-    check("W1 nothing is called equal, and no long dash", "work equally well" in text and not DK.NEVER.search(left) and not re.search("[\u2013\u2014]", text))
+    check("W1 nothing is called equal, and no long dash", "work equally well" in text and not re.search(DK.NEVER, left) and not re.search("[\u2013\u2014]", text))
 
     # ---- N1
     new = {"difficulty_order": "easy_first", "gap_minutes": 10, "sequencing_control": "learner"}
