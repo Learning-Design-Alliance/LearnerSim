@@ -173,8 +173,10 @@ def main():
     a = items(spec({}, EXPLAIN))
     check("K1 the research can't tell them apart: the only item, with the count and the caution first", list(a) == ["self_explanation"] and a["self_explanation"]["kind"] == "no_difference_shown"
           and a["self_explanation"]["says"].startswith("14 experiments, no difference shown. That doesn't mean they work equally well."))
-    b = items(spec({}, {"gap_minutes": 45}))["gap_minutes"]
-    check("K1 too little research: says how few, and prints no size", b["kind"] == "too_little_research" and "only 1 experiment, by 1 research group" in b["says"] and " SD, likely" not in b["figures"])
+    b = items(spec(fb("none"), fb("kr"), ADULT))["feedback_type"]
+    check("K1 too little research: says how few, and prints no size", b["kind"] == "too_little_research" and "only 3 experiments, by 2 research groups" in b["says"] and " SD, likely" not in b["figures"])
+    g = items(spec({}, {"gap_minutes": 45}))["gap_minutes"]
+    check("K1 no experiment that counts: says so, and what came nearest", g["kind"] == "too_little_research" and g["says"].startswith("We looked and found no experiment on these two") and "weren't assigned by chance" in g["says"] and " SD, likely" not in g["figures"])
     c = items(spec(fb(), fb("explanation"), ADULT))["feedback_type"]
     check("K1 a difference without a rule: which side, how large, and in none of the numbers", c["kind"] == "difference_shown" and "an explained answer did better than the bare answer" in c["says"] and "none of the numbers" in c["says"])
     d = items(spec({}, {"principles": ["belonging"]}))["principle:belonging"]
