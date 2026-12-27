@@ -597,10 +597,11 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
     if engine == "facts":
         worlds += [w for w, ws in W_.items() if "facts" in ws.get("for", [])] + ["no_item_memory"]
     else:
+        bears_on = active | content_levers(content)
         for w, ws in W_.items():
             if w == "base" or "facts" in ws.get("for", []):
                 continue
-            if set(ws.get("for", [])) & active or ("content.difficulty_vs_population" in ws.get("for", []) and psett["above_factor"]):
+            if set(ws.get("for", [])) & bears_on or ("content.difficulty_vs_population" in ws.get("for", []) and psett["above_factor"]):
                 worlds.append(w)
     product_safe = bool((spec.get("run") or {}).get("product_safe", False))
     if product_safe:  # item memory is off in every world, so its own ablation world is the base
@@ -715,6 +716,12 @@ def weak_remedy(rows) -> str:
            "synth-belonging": "ECLS-K:2011 belonging items at grades 3-5 as a held-out row"}
     parts = [key[r] for r in rows if r in key]
     return "; ".join(parts) or "raise the named rows"
+
+
+def content_levers(content) -> set:
+    """What the design says about its content that decides which plausible worlds bear on it: skills that are easily confused, and demanding content (many parts to hold in mind at once). Neither changes a run."""
+    return ({"content.confusable"} if content.get("content_confusable") in ("yes", True) else set()) \
+        | ({"content.element_interactivity"} if str(content.get("element_interactivity")).lower() == "high" else set())
 
 
 def compile_arm(arm, engine, fmt, LV, holes: HoleLog, mapping, n_skills=2) -> tuple[list, dict]:
