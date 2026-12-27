@@ -10,9 +10,9 @@
   K6 what the simulated difference is said to cover is empty exactly when the simulator gives every learner the same result; the sentence for a tie stands beside it, and points to it
   K7 the option that counts an explanation as study: named for ages 8 to 11 in school maths, marked as an assumption when on
   W1 no report says that two designs work equally well, but for "That doesn't mean"; no long dash
-  P1 the plans of the example designs, and of this file's, are those of the code before this module, to the last character. So are the records of a run, word lists too
+  P1 the plan and the records of a run are the same with the entries as with every entry taken out, for the example designs and this file's, word lists too
   P2 the committed example reports hold this module's part as it is worked out today, and render from their own numbers
-  N1 the three new fields change no run and are logged as holes; a wrong value is refused
+  N1 the three new fields change nothing in a plan but where they are listed (holes, mapping, levers), and nothing in the records, word lists too; a wrong value is refused
 
 Simulated learners on a spent seed only; results are compared, never printed.
     python3 checks/test_dont_know.py          # about a minute; exit 1 if any check fails
@@ -30,8 +30,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EV = ROOT / "model" / "evaluator"
 sys.path[:0] = [str(EV), str(ROOT / "model")]
-BEFORE = "15382f2cbbdbb7f6101dc1965f137acf7932ad41"          # the last commit without this module. compile.py and evaluate.py are read from it, with today's levers.yaml. A later change that is meant to move a plan or a
-#                                                              run moves this to the commit before it
 FAILED = []
 POP = {"age_years": [8, 9], "subject": "mathematics", "setting": "class_led", "language_of_instruction": "English", "prior_attainment": "mixed", "content_vs_grade": "at", "delayed_checks_planned": "yes",
        "sequencing_control": "system", "feedback_available": "immediate", "stakes": "low", "goal_horizon": "weeks"}
@@ -55,29 +53,24 @@ def fb(kind="immediate_correct", timing="immediate"):
     return {"feedback": {"type": kind, "timing": timing}}
 
 
+NEW = {"difficulty_order": "easy_first", "gap_minutes": 10, "sequencing_control": "learner"}
+LISTED = {"holes", "mapping", "levers_used", "levers_differing", "levers_active"}          # where a plan lists what a design says and the simulator can't do
 EXPLAIN = {"self_explanation": True}
 RUNS = {"explain": spec({}, EXPLAIN, name="t-dk-explain"), "explain, and more practice": spec({}, {**EXPLAIN, "attempts_per_skill": 5}, name="t-dk-mixed"), "hints": spec({}, {"hints": "off"}, name="t-dk-hints"),
         "words, later": spec(fb(), fb(timing="delayed"), WORDS, True, "t-dk-words"), "words, no answer": spec(fb(), fb("none"), WORDS, True, "t-dk-words-none")}
 
 
-def then():
-    """compile.py and evaluate.py as they were at BEFORE, in place of today's."""
-    for name in ("compile", "evaluate"):
-        src = subprocess.run(["git", "show", f"{BEFORE}:model/evaluator/{name}.py"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
-        m = types.ModuleType(name)
-        m.__file__ = str(EV / f"{name}.py")
-        sys.modules[name] = m
-        exec(compile(src, m.__file__, "exec"), m.__dict__)  # noqa: S102  this repository's own earlier code
-
-
-def child(what, when):
-    if when == "then":
-        then()
+def child(what, how):
+    """One design in the base world. how: "all", with the entries; "emptied", without them; "said", with the three new fields in the second arm."""
     import compile as C
     import evaluate as E
     levers = C.load_levers()
     sp = copy.deepcopy(RUNS[what]) if what in RUNS else C.load_spec(EV / "designs" / f"{what}.yaml")
     sp["run"] = {"n_learners": 50, "seeds": [0]}
+    if how == "emptied":
+        levers["research"] = {}
+    if how == "said":
+        sp["arms"][1]["phases"][1].update(NEW)
     plan = C.compile_design(sp, levers)
     r = (E.run_facts if plan["engine"] == "facts" else E.run_component)(plan, "base", 0, levers)
     print(json.dumps({"plan": plan, "run": r}, default=str))
@@ -113,11 +106,14 @@ def main():
         except DK.Refused:
             return True
         return False
+    shown = dict(kind="difference_shown", interval=[.1, .5], without_one_paper=[.05, .6], rests_on_one_paper=False)
     few = dict(kind="too_little_research", size=None, interval=None, spread=None, left_open=None)
     two = dict(papers=2, experiments=2, groups=2, sources=good["sources"][:2], learners={"adults": 2})
-    check("R1 every entry passes, and so do the three made-up entries the faults start from", DK.check(research) == research and not refused() and not refused(kind="difference_shown", interval=[.1, .5])
+    check("R1 every entry passes, and so do the three made-up entries the faults start from", DK.check(research) == research and not refused() and not refused(**shown)
           and not refused(**few, **two))
     for name, change in {"a wide interval called a difference": dict(kind="difference_shown"), "an interval off zero called none shown": dict(interval=[.01, .5]), "no papers": dict(papers=None),
+                         "a difference that rests on one paper and doesn't say so": {**shown, "without_one_paper": [-.1, .6]}, "one that says so and doesn't": {**shown, "rests_on_one_paper": True},
+                         "a difference without the range that leaves one paper out": {**shown, "without_one_paper": None}, "the same without saying whether": {**shown, "rests_on_one_paper": None},
                          "no papers, counted as 0": dict(papers=0), "no sources": dict(sources=None), "fewer sources than papers": dict(sources=good["sources"][:9]), "no size": dict(size=None), "a size outside its interval": dict(size=.9),
                          "a size that is no number": dict(size=float("nan")), "two experiments": two, "two research groups": dict(groups=2), "nothing left open": dict(left_open=None), "fourteen experiments called too few": few,
                          "a size where there are too few": {**few, **two, "size": .2}, "a spread where there are too few": {**few, **two, "spread": .2}, "so_far beside a size": dict(so_far="One found a gain."),
@@ -145,12 +141,17 @@ def main():
 
     def sentence(lo, hi):
         return DK.says({**good, "size": (lo + hi) / 2, "interval": [lo, hi]}, "self_explanation")
-    check("K1 a range within .20 on both sides: small. Past it on one side or both: may matter", "it is small" in sentence(-.2, .2) and "is unlikely to hurt" in sentence(-.2, .21) and "is unlikely to help" in sentence(-.21, .2)
-          and "either way" in sentence(-.21, .21) and all("doesn't mean they work equally well" in sentence(*x) for x in ((-.01, .01), (-.2, .2), (-.9, .9))))
+    check("K1 a range within .20 on both sides: small. Past it: may matter, and unlikely on a side only where that end is within .10", "it is small" in sentence(-.2, .2) and "is unlikely to hurt" in sentence(-.1, .21) and "is unlikely to help" in sentence(-.21, .1)
+          and all("either way" in sentence(*x) for x in ((-.21, .21), (-.11, .21), (-.21, .11))) and all("doesn't mean they work equally well" in sentence(*x) for x in ((-.01, .01), (-.2, .2), (-.9, .9))))
     t = items(spec(fb(), fb(timing="delayed")))["feedback_timing"]
     check("K1 feedback at once or later: the narrow one, and studies that differ a lot", "it is small" in t["says"] and "Studies differ a lot" in t["says"])
-    up, down = (DK.says({**good, "kind": "difference_shown", "size": s, "interval": iv}, "self_explanation") for s, iv in ((.3, [.1, .5]), (-.3, [-.5, -.1])))
+    up, down = (DK.says({**good, **shown, "size": s, "interval": iv}, "self_explanation") for s, iv in ((.3, [.1, .5]), (-.3, [-.5, -.1])))
     check("K1 the direction follows the sign", "asking learners to explain did better than not asking" in up and "not asking did better than asking learners to explain" in down)
+    firm = {**good, **shown}
+    check("K1 a difference that rests on one paper says so in the finding, and the advice only leans", "Most of this comes from one paper" in c["says"] and c["what_you_can_do"] == "Lean towards an explained answer, for learners like those studied."
+          and "one paper" not in DK.says(firm, "self_explanation") and DK.advice(firm, "self_explanation").startswith("Go by the research")
+          and "Lean towards not asking" in DK.advice({**firm, "size": -.3, "rests_on_one_paper": True}, "self_explanation"))
+    check("K1 can't tell them apart: a wide range advises to try both, a narrow one doesn't", "try both" in a["self_explanation"]["what_you_can_do"] and "try both" not in t["what_you_can_do"])
     check("K1 places in a line of 100", [DK.places(x) for x in (0, .2, -.2, .5, 1)] == [0, 8, 8, 19, 34])
 
     # ---- K2
@@ -207,9 +208,8 @@ def main():
     check("W1 nothing is called equal, and no long dash", "work equally well" in text and not re.search(DK.NEVER, left) and not re.search("[\u2013\u2014]", text))
 
     # ---- N1
-    new = {"difficulty_order": "easy_first", "gap_minutes": 10, "sequencing_control": "learner"}
     ids = {"no-difficulty-order", "no-gap-within-day", "learner-sequencing-not-represented"}
-    plain, said = (C.compile_design(spec({}, x), levers) for x in ({}, new))
+    plain, said = (C.compile_design(spec({}, x), levers) for x in ({}, NEW))
     ops = [[x["sessions"] for x in q["arms"]] for q in (plain, said)]
     check("N1 the new fields change no run and are logged as holes", ops[0] == ops[1] and plain["worlds"] == said["worlds"] and ids <= {h["id"] for h in said["holes"]} and not ids & {h["id"] for h in plain["holes"]})
     for k, v in {"difficulty_order": "easiest", "gap_minutes": 1440, "sequencing_control": "parent"}.items():
@@ -221,7 +221,7 @@ def main():
 
     # ---- P1, K6
     examples = sorted(p.stem for p in (EV / "designs").glob("*.yaml"))
-    jobs = [(w, when) for w in [*examples, *RUNS] for when in ("then", "now")]
+    jobs = [(w, how) for w in [*examples, *RUNS] for how in ("all", "emptied")] + [(w, "said") for w in RUNS]
 
     def launch(job):
         p = subprocess.run([sys.executable, __file__, "--child", *job], capture_output=True, text=True)
@@ -229,10 +229,14 @@ def main():
     with ThreadPoolExecutor(4) as ex:
         got = dict(ex.map(launch, jobs))
     for w in [*examples, *RUNS]:
-        x, y = got[w, "then"], got[w, "now"]
+        x, y = got[w, "all"], got[w, "emptied"]
         if isinstance(x, str) or isinstance(y, str):
             print(x if isinstance(x, str) else y)
-        check(f"P1 {w}: the same plan and the same records as before", isinstance(x, dict) and x == y)
+        check(f"P1 {w}: the same plan and the same records without the entries", isinstance(x, dict) and x == y)
+    for w in RUNS:
+        x, y = got[w, "all"], got[w, "said"]
+        ok = isinstance(x, dict) and isinstance(y, dict)
+        check(f"N1 {w}: the new fields move nothing but where they are listed", ok and x["run"] == y["run"] and x["plan"].keys() == y["plan"].keys() and "holes" in (d := {k for k in x["plan"] if x["plan"][k] != y["plan"][k]}) and d <= LISTED)
 
     def aggregate(what):
         with tempfile.TemporaryDirectory() as folder:
@@ -242,12 +246,12 @@ def main():
             plan = C.compile_design(copy.deepcopy(RUNS[what]), levers)
             (E.RUNS / plan["run_id"]).mkdir()
             for world in plan["worlds"]:          # the base run stands in for every world
-                (E.RUNS / plan["run_id"] / f"{world}-seed0.json").write_text(json.dumps({"world": world, "seed": 0, "seconds": 0.0, "harness": E.WA.HARNESS, **got[what, "now"]["run"]}))
+                (E.RUNS / plan["run_id"] / f"{world}-seed0.json").write_text(json.dumps({"world": world, "seed": 0, "seconds": 0.0, "harness": E.WA.HARNESS, **got[what, "all"]["run"]}))
             agg = E.aggregate_design(f, levers)
             E.RUNS = keep
         return agg
     for what in RUNS:
-        if not isinstance(got[what, "now"], dict):
+        if not isinstance(got[what, "all"], dict):
             check(f"K6 {what}", False)
             continue
         agg = aggregate(what)

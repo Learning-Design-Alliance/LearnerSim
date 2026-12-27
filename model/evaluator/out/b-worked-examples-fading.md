@@ -12,7 +12,7 @@ LearnerSim has no rule for two things in which these designs differ. The simulat
 
 14 experiments, no difference shown. That doesn't mean they work equally well. On average, asking learners to explain could still be anywhere from 4 places behind to 21 places ahead in a line of 100: it may help by an amount that matters, and is unlikely to hurt by one. Studies differ a lot, so a single course could come out quite differently.
 
-*What you can do:* Choose on time, cost or what suits your learners.
+*What you can do:* If it matters to you, try both and compare. Otherwise choose on time, cost or what suits your learners.
 
 *Figures:* +0.23 SD for asking learners to explain, likely range -0.09 to +0.55, spread between studies 0.42; 10 papers (4 with school pupils, 7 with adults), 14 experiments; the same time on both sides; tested on new questions; searched in 2026; put together by one AI reader, not yet checked by a second. Two papers in which adults look for a hidden rule carry much of the lead: without them it is +0.07 SD (-0.19 to +0.34). Still open: what it does for school pupils (with their four papers alone the range is about twice as wide), and whether anything lasts, since only two papers tested a day or more later. Sources: 10.3389/feduc.2018.00100, 10.1016/j.jecp.2008.08.004, 10.1207/s1532690xci1602_2, 10.1037/0022-0663.95.4.774, 10.48550/arxiv.2604.00142, 10.1016/j.learninstruc.2020.101438, 10.1111/j.1551-6709.2010.01113.x, https://cognition.princeton.edu/sites/default/files/cognition/files/explaining_constrains_learning.pdf, 10.1186/s12909-015-0308-3, 10.22492/ije.5.si.03.
 

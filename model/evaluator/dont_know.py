@@ -11,16 +11,19 @@ WHERE THE ENTRIES ARE. levers.yaml, `research`: for a choice, a list of entries,
 calls it, so nothing runs on a bad entry):
 
   no_difference_shown   an interval with zero in it, at least LEAST experiments from at least LEAST research groups, and what is left open
-  difference_shown      an interval without zero in it, and the same least numbers
+  difference_shown      an interval without zero in it, and the same least numbers. Also the interval with the paper left out that matters most, and rests_on_one_paper: true exactly when that one holds zero.
+                        The report then says so in the finding, and advises to lean that way instead of going by it
   too_little_research   counts below LEAST, and no size or interval: a size that nobody should lean on isn't printed. What single papers found can stand in `so_far`
   not_looked_up         nothing but the pair
 LEAST (four experiments, three groups that share no author) asks for an amount of research, not for good research: what is weak goes in `left_open`.
 
 ONE KIND, TWO MESSAGES. With no_difference_shown the numbers choose the sentence. A likely range within SMALL (.20 standard deviations, about 8 places in a line of 100) on both sides: if there is a difference, it is
-small. A wider one: a difference that matters is still possible, on one side or on both. SMALL is .20 because that is what the report's own gloss calls small.
+small. A wider one: a difference that matters is still possible, on one side or on both. Only an end within CLEAR (.10) of zero lets the report call a difference that matters unlikely on that side. SMALL is .20
+because that is what the report's own gloss calls small.
 
 THESE NUMBERS WERE NOT CHOSEN BLIND. LEAST and SMALL were fixed before the entries were written, but by somebody who had already read the sizes. LEAST was taken from a rule written down before the search for
-them. Neither was changed afterwards to move an entry from one kind or sentence to another.
+them. Neither was changed afterwards. CLEAR was set after the entries had been read, by the coordinator of this work: with SMALL in its
+place, the entry on learners choosing (-.19 to +.50) called a loss "unlikely" by a hair. It moves that entry from one sentence to another, and none from one kind to another.
 
 HOW TWO DESIGNS ARE COMPARED. By the values of their fields in the specification (read), never by a name, a title or any other free text. A field this module doesn't know is reported as not looked up. A
 choice is listed when the values differ and LearnerSim runs at least one of them as something else (RUNS_AS). What the simulated difference does cover is read off the compiled sessions (covered).
@@ -40,6 +43,7 @@ KINDS = {"no_difference_shown": "The research can't tell them apart", "too_littl
 LEAST = {"experiments": 4, "groups": 3}
 COVERS = 3          # papers with a kind of learner before the research counts as being about them
 SMALL = .2          # standard deviations: an average difference up to this is called small, and a spread between studies of at least this is worth a sentence
+CLEAR = .1          # an end of the likely range this close to zero makes a difference that matters unlikely on that side
 LEARNERS = {"school_pupils": "school pupils", "adults": "adults", "under_6": "children under 6"}
 TIMES = {"same": "the same time on both sides", "in_part": "the same time on both sides in some papers only", "different": "more time on one side", "not_stated": "time on the two sides not stated"}
 ABOUT = {"skills": ("component",), "facts": ("facts",), "both": ("component", "facts")}
@@ -93,7 +97,7 @@ def _problem(choice, e):
         return f"kind {kind!r} is not one of {list(KINDS)}"
     if kind == "not_looked_up":
         return "not_looked_up carries nothing but the pair" if set(e) - {"values", "kind"} else None
-    unknown = set(e) - {"values", "kind", "about", "learners", "papers", "experiments", "groups", "same_time", "searched", "sources", "review", "size", "interval", "spread", "also", *TEXTS}
+    unknown = set(e) - {"values", "kind", "about", "learners", "papers", "experiments", "groups", "same_time", "searched", "sources", "review", "size", "interval", "spread", "also", "without_one_paper", "rests_on_one_paper", *TEXTS}
     if unknown:
         return f"unknown fields {sorted(unknown)}"
     for k in ("papers", "experiments", "groups"):
@@ -131,7 +135,7 @@ def _problem(choice, e):
     if kind == "too_little_research":
         if enough:
             return f"{e['experiments']} experiments from {e['groups']} groups are not too few (the least is {LEAST})"
-        return "too_little_research prints no size: say in so_far what single papers found" if {"size", "interval", "spread"} & set(e) else None
+        return "too_little_research prints no size: say in so_far what single papers found" if {"size", "interval", "spread", "without_one_paper", "rests_on_one_paper"} & set(e) else None
     if not enough:
         return f"{kind} needs at least {LEAST['experiments']} experiments from {LEAST['groups']} groups"
     size, iv = e.get("size"), e.get("interval")
@@ -146,6 +150,14 @@ def _problem(choice, e):
         return "no_difference_shown, but the interval leaves out zero"
     if kind == "difference_shown" and holds_zero:
         return "difference_shown, but the interval holds zero"
+    if kind == "difference_shown":
+        out = e.get("without_one_paper")
+        if not (isinstance(out, list) and len(out) == 2 and all(map(_number, out)) and out[0] < out[1]):
+            return "difference_shown needs without_one_paper: the interval with the paper left out that matters most"
+        if e.get("rests_on_one_paper") is not (out[0] <= 0 <= out[1]):
+            return "rests_on_one_paper must be true when the interval without one paper holds zero, and false when it doesn't"
+    elif {"without_one_paper", "rests_on_one_paper"} & set(e):
+        return "without_one_paper and rests_on_one_paper are for difference_shown only"
     return None if e.get("left_open") else "left_open is required: what the numbers leave open"
 
 
@@ -344,9 +356,9 @@ def _still(e, side):
     if max(-lo, hi) <= SMALL:
         return f"If there is a difference, it is small: on average, {side} is likely between {_places(lo)} behind and {_places(hi)} ahead in a line of 100."
     could = f"On average, {side} could still be anywhere from {_places(lo)} behind to {_places(hi)} ahead in a line of 100"
-    if -lo <= SMALL:
+    if -lo <= CLEAR:
         return f"{could}: it may help by an amount that matters, and is unlikely to hurt by one."
-    if hi <= SMALL:
+    if hi <= CLEAR:
         return f"{could}: it may hurt by an amount that matters, and is unlikely to help by one."
     return f"{could}, so it may matter either way."
 
@@ -364,16 +376,29 @@ def says(e: dict | None, choice: str) -> str:
         out = f"{n}, no difference shown. That doesn't mean they work equally well. {_still(e, side[e['values'][0]])}"
     else:
         up = e["size"] > 0
+        one = " Most of this comes from one paper; without it, the others can't settle it." if e["rests_on_one_paper"] else ""
         near, far = sorted(places(x) for x in e["interval"])
         out = (f"{n}: {side[e['values'][0 if up else 1]]} did better than {side[e['values'][1 if up else 0]]}, by about {_places(e['size'])} in a line of 100 on average (likely {near} to {far}). "
-               "It is in none of the numbers below.")
+               f"It is in none of the numbers below.{one}")
     if e.get("spread", 0) >= SMALL:
         out += " Studies differ a lot, so a single course could come out quite differently."
     return out
 
 
-DO = {"no_difference_shown": "Choose on time, cost or what suits your learners.", "too_little_research": "Treat it as open. If it matters to you, try both and compare.",
-      "difference_shown": "Go by the research, for learners like those studied.", "not_looked_up": "Don't read anything into it."}
+def advice(e: dict | None, choice: str) -> str:
+    """What the reader can do about it."""
+    if e is None or e["kind"] == "not_looked_up":
+        return "Don't read anything into it."
+    if e["kind"] == "too_little_research":
+        return "Treat it as open. If it matters to you, try both and compare."
+    if e["kind"] == "difference_shown":
+        side = CHOICES[choice]["side"][e["values"][0 if e["size"] > 0 else 1]]
+        return f"{f'Lean towards {side}' if e['rests_on_one_paper'] else 'Go by the research'}, for learners like those studied."
+    if max(-e["interval"][0], e["interval"][1]) <= SMALL:
+        return "Choose on time, cost or what suits your learners."
+    return "If it matters to you, try both and compare. Otherwise choose on time, cost or what suits your learners."
+
+
 NUMBER = {2: "two", 3: "three", 4: "four", 5: "five"}
 
 
@@ -381,6 +406,7 @@ def figures(e: dict, choice: str) -> str:
     size = "" if "size" not in e else f"{e['size']:+.2f} SD for {CHOICES[choice]['side'][e['values'][0]]}, likely range {e['interval'][0]:+.2f} to {e['interval'][1]:+.2f}" + (f", spread between studies {e['spread']:.2f}" if "spread" in e else "") + "; "
     papers = ", ".join(f"{n} with {LEARNERS[g]}" for g, n in e["learners"].items())
     out = f"{size}{_plural(e['papers'], 'paper')} ({papers}), {_plural(e['experiments'], 'experiment')}; {TIMES[e['same_time']]}; tested on {e['measured']}; searched in {e['searched']}; put together by {e['pooled_by']}."
+    out += f" Without the paper that matters most: {e['without_one_paper'][0]:+.2f} to {e['without_one_paper'][1]:+.2f} SD." if "without_one_paper" in e else ""
     out += f" {e['note']}" if e.get("note") else ""
     out += f" Still open: {e['left_open']}" if e.get("left_open") else ""
     return out + f" Sources: {', '.join((e.get('sources') or [e['review']]) + e.get('also', []))}."
@@ -413,7 +439,7 @@ def for_pair(plan: dict, choices: dict, research: dict, a: str, b: str, ages) ->
         option = d["choice"] == "feedback_type" and "explanation" in d["a"] + d["b"] and plan["engine"] == "component" and plan["range_uncertainty"]["in_range"] and not plan["out_of_range"]
         items.append({"choice": d["choice"], "title": c["title"] if c else d["choice"].split(":", 1)[1].replace("-", " ").replace("_", " "), "values": {a: d["a"], b: d["b"]},
                       "in_words": {a: _does(a, d["a"], d["pair"] and d["pair"][0], say), b: _does(b, d["b"], d["pair"] and d["pair"][1], say)}, "in_part_of_the_practice": d["part"], "kind": kind,
-                      "heading": KINDS[kind], "says": says(e, d["choice"]), "what_you_can_do": DO[kind], "about_your_learners": covers, "for_whom": whom, "option": OPTION[on] if option else None, "simulated_by_assumption": option and on,
+                      "heading": KINDS[kind], "says": says(e, d["choice"]), "what_you_can_do": advice(e, d["choice"]), "about_your_learners": covers, "for_whom": whom, "option": OPTION[on] if option else None, "simulated_by_assumption": option and on,
                       "research": e, "figures": figures(e, d["choice"]) if e and kind != "not_looked_up" else None})
     return {"arm": a, "vs": b, "simulated_difference_covers": covered(plan, a, b), "not_simulated": items}
 

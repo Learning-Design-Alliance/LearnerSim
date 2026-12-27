@@ -263,6 +263,7 @@ levers:
 #   same_time    same | in_part | different | not_stated: time on task on the two sides
 #   sources      one for each paper; or review: one published review
 #   spread       how much results differ between studies, in standard deviations, where the source gives it
+#   without_one_paper, rests_on_one_paper   for difference_shown: the interval with the paper left out that matters most, and whether it holds zero
 #   note, so_far, left_open   plain sentences: beside the figures; what single papers found when there are too few; what the numbers leave open. `also` holds further sources for them
 research:
   self_explanation:
@@ -334,6 +335,8 @@ research:
       size: 0.32689
       interval: [0.12556, 0.52822]
       spread: 0.20600
+      without_one_paper: [-0.44066, 1.03101]          # without Corral & Carpenter 2024, six of the ten experiments
+      rests_on_one_paper: true
       papers: 4
       experiments: 10
       groups: 4
@@ -342,7 +345,7 @@ research:
       measured: new questions
       searched: 2026
       pooled_by: one AI reader; a second AI reader's sizes for two of the papers agree
-      left_open: "how many explanations it takes, and whether it lasts. Six of the ten experiments are one paper's; without that paper the range holds zero (-0.44 to +1.03 SD)."
+      left_open: "how many explanations it takes, and whether it lasts. Six of the ten experiments are one paper's."
       sources: [10.1037/a0031026, 10.1186/s41235-024-00608-z, 10.1007/s10648-025-10103-6, 10.1016/j.cedpsych.2020.101844]
     - values: [explanation, immediate_correct]
       kind: too_little_research
