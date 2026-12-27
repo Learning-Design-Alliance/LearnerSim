@@ -14,6 +14,7 @@
   K6 what the simulated difference is said to cover is empty exactly when the simulator gives every learner the same result; the sentence for a tie stands beside it, and points to it
   K7 the option that counts an explanation as study: named for ages 8 to 11 in school maths, marked as an assumption when on
   W1 no report says that two designs work equally well, but for "That doesn't mean"; no long dash
+  K10 the entries on working together, pictures, layout and waiting until ready say what their numbers bear out, for pupils and for adults
   P1 the plan and the records of a run are the same with the entries as with every entry taken out, for the example designs and this file's, word lists too
   P2 the committed example reports hold this module's part as it is worked out today, and render from their own numbers
   N1 the three new fields change nothing in a plan but where they are listed (holes, mapping, levers), and nothing in the records, word lists too; a wrong value is refused
@@ -204,7 +205,7 @@ def main():
     check("K3 children under 6: on others", items(spec({}, EXPLAIN, {"age_years": [4, 5]}))["self_explanation"]["about_your_learners"] is False)
 
     # ---- K4
-    unsaid = {"an unknown field": ({}, {"background_music": True}), "a principle without a rule": ({}, {"principles": ["split-attention"]}), "a feature without a rule": ({}, {"features": ["streaks"]}),
+    unsaid = {"an unknown field": ({}, {"background_music": True}), "a principle without a rule": ({}, {"principles": ["goal-setting"]}), "a feature without a rule": ({}, {"features": ["streaks"]}),
               "two gaps of minutes, one longer": ({"gap_minutes": 5}, {"gap_minutes": 45}), "a pair nobody compared": (fb("explanation"), fb("kr"))}
     for name, (x, y) in unsaid.items():
         i = items(spec(x, y))
@@ -359,6 +360,18 @@ def main():
         check(f"K6 {what}: the part stands above the numbers, and the sentence for a tie points to it", (DK.TITLE in md) == bool(block) and (not block or md.index(DK.TITLE) < md.index("## Outputs by arm"))
               and ("at the top of this report" in md) == (bool(block) and kinds != {None}))
 
+    # ---- K10: the entries on working together, pictures, layout and waiting until learners are ready
+    def one(choice, pair, who):
+        return [DK._found(e, choice, [who]) for e in DK.find(research, {"choice": choice, "pair": pair}, "component", [who])]
+    yes = ["yes", "no"]
+    gate = {w: one("pack_gate", yes, w) for w in ("school_pupils", "adults")}
+    check("K10 waiting until ready, pupils: ahead on the course's own test, and at most a small difference on a standardized one", [f["kind"] for f in gate["school_pupils"]] == ["difference_shown", "no_difference_shown"]
+          and "it is small" in gate["school_pupils"][1]["says"])
+    check("K10 waiting until ready, adults: ahead on both tests", [f["kind"] for f in gate["adults"]] == ["difference_shown"] * 2)
+    check("K10 working together: adults are told that the research is on others", one("peer_discussion", yes, "adults")[0]["about_your_learners"] is False)
+    check("K10 layout: only leans, and the principle by name says the same as the field", one("presentation", ["split", "integrated"], "adults")[0]["what_you_can_do"].startswith("Lean towards")
+          and one("presentation", ["integrated", "split"], "adults")[0]["says"] == one("principle:split-attention", yes, "adults")[0]["says"])
+    check("K10 a layout with only some parts apart has no entry", not one("presentation", ["integrated", "split-1"], "adults"))
     # ---- P2
     for name in examples:
         agg = json.loads((EV / "out" / f"{name}.json").read_text())

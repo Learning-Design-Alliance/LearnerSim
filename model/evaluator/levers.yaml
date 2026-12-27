@@ -626,6 +626,150 @@ research:
       so_far: "if anything, mixing two subjects came out ahead, clearly in only one experiment, where half of the other group's words had waited two days longer. Where learners must find a rule in words, such as how a spelling is pronounced, a review has one kind at a time ahead; a word list doesn't ask for that."
       sources: [10.1016/j.jarmac.2014.03.003]
       also: [10.1037/bul0000209]
+  # Tenenbaum et al. 2020, accepted manuscript: Table 3 (p. 49) for the size against children working alone (68 comparisons) and for being asked to agree; Table 2 (pp. 41-48) for the counts: 62 articles less the three that compare with an adult
+  # only; p. 20 for what is left without any one study (all 71 samples together: +.37 to +.42) and for missing small studies (none shown). Groups: at least 30 that share no author, counted from Table 2. Three rows of Table 2 print an interval
+  # that can't belong to the size beside it, so nothing in the entry rests on that table but the counts. Put together again from the rows that can be used, with children alone, the same task and a test taken afterwards: +.42 (+.23 to +.62), 26 papers.
+  # Chen et al. 2018: p. 818 (+.42, +.32 to +.53, 73 studies) and Table 5, p. 828 (learners assigned by chance: +.27, +.10 to +.44, 25 studies). It would lead, since it gives the size for learners assigned by chance, but it
+  # doesn't print how many papers or which learners that size is from, and an entry has to say so.
+  peer_discussion:
+    - values: ["yes", "no"]
+      kind: difference_shown
+      about: skills
+      size: 0.45
+      interval: [0.32, 0.58]
+      without_one_paper: [0.25, 0.50]
+      rests_on_one_paper: false
+      papers: 59
+      experiments: 68
+      groups: 30
+      learners: {school_pupils: 59}
+      same_time: not_stated
+      measured: reasoning tasks, science and maths, some of them while the learners were still together
+      searched: 2017
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      finding: "It depends on how they talk: children told to agree on an answer were further ahead (+0.61 SD) than those who weren't (+0.17). Where learners were assigned by chance, another review has a smaller lead, +0.27."
+      note: "The learners were 4 to 18, mostly for a single session. Tested at once afterwards: +0.10 SD (-0.26 to +0.46), 15 studies. Tested later, half an hour or more: +0.41 (+0.25 to +0.58), 31 studies. Both also count some comparisons with an adult as the partner. Some studies gave one score for the whole group. The other review compares learners at computers, together or alone, up to university, each tested alone: +0.42 SD (+0.32 to +0.53) in 73 studies, and +0.27 (+0.10 to +0.44) in the 25 where they were assigned by chance. It found no difference between levels of education."
+      left_open: "whether the lead stays when learners work together for weeks, and how much of it is extra time. Many of the tasks were puzzles, not school lessons."
+      review: 10.1037/edu0000436
+      also: [10.3102/0034654318791584]
+  # Guo et al. 2020: p. 10 for the size, the spread (tau squared .07), and missing small studies; Table 2 (p. 11) for the 39 studies; Table 3 (p. 14) for the levels of schooling. Without McCrudden et al. 2009, worked out from Table 2, which gives the
+  # review's own average back (+.385, +.263 to +.508). Learners: 11 studies in elementary and 7 in secondary schools and 21 with adults; three articles have two studies each. Groups: at least 25 that share no author.
+  # Lei et al. 2025, +.232 (+.166 to +.298), 63 studies of science texts, 7,621 students: from its abstract; it could not be opened. It is later and larger, so it may change this entry.
+  "principle:dual-coding":
+    - values: ["yes", "no"]
+      kind: difference_shown
+      about: skills
+      size: 0.39
+      interval: [0.26, 0.51]
+      spread: 0.26
+      without_one_paper: [0.23, 0.48]
+      rests_on_one_paper: false
+      papers: 36
+      experiments: 39
+      groups: 25
+      learners: {school_pupils: 16, adults: 20}
+      same_time: not_stated
+      measured: understanding the text that was read
+      searched: 2018
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      finding: "Allowing for missing small studies leaves +0.28 SD. Another review, of science texts and known here from its abstract only, has +0.23. Not all learners were assigned by chance, and the review doesn't say how many were."
+      note: "Elementary school: +0.27 SD (+0.05 to +0.50). Secondary school: +0.23 (-0.03 to +0.49), 7 studies. Adults: +0.52 (+0.34 to +0.69). Allowing for missing small studies: +0.28 (+0.15 to +0.42). The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
+      left_open: "whether the lead lasts: the review doesn't say when learners were tested. It is about reading a text, not about practising a skill."
+      review: 10.1177/2332858420901696
+      also: [10.1007/s10648-025-10053-z]
+  # Ginns 2006, accepted manuscript: Table 2 (p. 32) for the size of spatial contiguity (37 results) and for simple material; p. 11 for assignment by chance and the end of the search; pp. 13-14 for how one result was picked for each study; Table 1
+  # (pp. 28-31) for the counts. Learners: pupils of technical colleges (mostly 16 to 18) are counted as school pupils, as the review does. Groups: 7 that share no author. Put together again with every result counted alike: +.85 (+.68 to +1.03), and at
+  # the least +.82 (+.63 to +1.00) without one paper; each of the 7 groups counted once: +.72 (+.38 to +1.05). The review prints no error for
+  # each study, so the range in its own weights isn't known; its size for everything (+.85) lies above both of its parts (+.72 and +.78), which one set of weights can't give.
+  # Schroeder & Cenkci 2018, +.63, 58 comparisons: from its abstract; it could not be opened. Cammeraat et al. 2020, Experiment 2, Table 5: 140 adults in three groups, new problems, together against apart +.15 (-.26 to +.55).
+  presentation:
+    - &together
+      values: [integrated, split]
+      kind: difference_shown
+      about: skills
+      size: 0.72
+      interval: [0.61, 0.82]
+      without_one_paper: not_given
+      papers: 24
+      experiments: 37
+      groups: 7
+      learners: {school_pupils: 15, adults: 10}
+      same_time: not_stated
+      measured: new problems, or problems like those studied
+      searched: 2004
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      finding: "The real lead is probably smaller: two groups who developed this idea ran 28 of the 37 experiments, and where one had several results, the review mostly took a clear one. For simple material no lead is shown."
+      note: "Learners were assigned by chance. The printed range looks too narrow: with each of the seven research groups counted once, it is +0.38 to +1.05. Simple material: +0.28 SD (-0.03 to +0.58), 7 results; complex material: +0.78 (+0.69 to +0.87). Both figures also count words and pictures shown at the same time or one after the other. A later review of 58 comparisons, known here from its abstract only, has +0.63. A repeat in 2020 of an earlier experiment, with adults, showed no clear lead."
+      left_open: "how large the lead is where nobody picked the result, whether it lasts, and what it is for children under 12, who were in two of the papers. All learners were new to the subject; those who know it already may not need the help."
+      review: 10.1016/j.learninstruc.2006.10.001
+      also: [10.1007/s10648-018-9435-9, 10.1016/j.chb.2019.106203]
+  "principle:split-attention":
+    - <<: *together
+      values: ["yes", "no"]
+  # Kulik, Kulik & Bangert-Drowns 1990, Table 2 (p. 278) for the size, the error and the count by kind of test, and for assignment by chance (+.52 with it, 28 studies, and +.52 without it, 75); Table 1 (pp. 272-276) for the counts and for what is left
+  # without one paper; it gives the printed averages back. The intervals are worked out from the errors (t). p. 281 for time, p. 277 for later tests (its text says about 8 weeks; its Table 1 has 4 to 48), p. 285 for dropping out. The review doesn't say when its search ended; its newest studies are from 1985 and 1986.
+  # Slavin 1987: Table 1 (p. 188) for the seven comparisons with a standardized test and the same time on both sides, 0, 0, +.02, +.04, +.09, +.12 and +.25, each counted alike here; p. 192 for the middle result on tests made for the study; p. 202 for
+  # later tests. The four assigned by chance: +.04 (-.06 to +.13). The five school studies in Kulik et al. give +.08 (+.01 to +.15).
+  # Kulik et al. (pp. 288-289) dispute Gutkin 1985 and Chance 1980.
+  # Fleming et al. 2018, pp. 180-183: 914 students in four groups, 24 units, 90% right needed to move on. Exam (F(3, 572) = 21.38): level and support messages 66.9, level only 59.2, messages only 55.3, ordinary classes 58.4.
+  pack_gate:
+    - values: ["yes", "no"]
+      outcome: "a test made for what was taught"
+      kind: difference_shown
+      about: skills
+      size: 0.57
+      interval: [0.51, 0.63]
+      without_one_paper: [0.50, 0.62]
+      rests_on_one_paper: false
+      papers: 87
+      experiments: 88
+      groups: 60
+      learners: {school_pupils: 12, adults: 75}
+      same_time: in_part
+      measured: the course's own exam
+      searched: 1990
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      finding: "In these studies, waiting meant until learners had reached a set level on a test, often 80 to 100% right. For school classes with the same time on both sides, another review found less: +0.26 SD in the middle study, and on average nothing left 4 to 12 weeks later."
+      note: "In the middle one of eight studies that measured it, the side that waited took 4% more teaching time. College students mostly worked at their own pace, school classes mostly moved on together after extra help. Eleven studies, mostly with college students, tested again 4 to 48 weeks later: +0.71 SD. In college courses with this rule slightly more students dropped out. In a trial of 2018 with 914 college students, those who had to get 90% right before moving on and got a supporting message each week were well ahead of those with the messages alone; without the messages, they had no clear lead over ordinary classes."
+      left_open: "whether the other side was taught the same things: where both sides aimed at the same test, the lead may be smaller. Nearly all of these studies are from 1969 to 1986."
+      review: 10.3102/00346543060002265
+      also: [10.3102/00346543057002175, 10.24059/olj.v22i3.1317]
+    - values: ["yes", "no"]
+      outcome: "a standardized test of the whole subject"
+      kind: no_difference_shown
+      about: skills
+      size: 0.07
+      interval: [-0.01, 0.16]
+      papers: 7
+      experiments: 7
+      groups: 6
+      learners: {school_pupils: 7}
+      same_time: same
+      measured: standardized tests of maths or reading
+      searched: 2026
+      pooled_by: two AI readers from a published review's table, each study counted alike, and no person has checked it
+      note: "The four studies that assigned classes, schools or pupils by chance: +0.04 SD (-0.06 to +0.13). The authors of the other review say that two of the seven don't compare this kind of teaching with ordinary teaching; without them it is +0.08 (-0.05 to +0.21)."
+      left_open: "whether it would show after more than a year, since such a test asks much that the classes weren't taught. The studies are from 1970 to 1985, and a search in 2026 found no later one that fits."
+      review: 10.3102/00346543057002175
+    - values: ["yes", "no"]
+      outcome: "a standardized test of the whole subject"
+      kind: difference_shown
+      about: skills
+      size: 0.33
+      interval: [0.08, 0.59]
+      without_one_paper: [0.02, 0.53]
+      rests_on_one_paper: false
+      papers: 9
+      experiments: 9
+      groups: 9
+      learners: {adults: 9}
+      same_time: not_stated
+      measured: standardized tests in college courses
+      searched: 1990
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      note: "All nine are college courses in which students worked at their own pace and had to pass a test on each unit."
+      left_open: "whether it holds today: the studies are from 1971 to 1976. The results run from -0.22 to +0.82 SD."
+      review: 10.3102/00346543060002265
   difficulty_order:
     - values: [easy_first, mixed]
       kind: too_little_research

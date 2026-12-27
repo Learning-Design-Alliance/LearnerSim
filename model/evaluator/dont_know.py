@@ -256,12 +256,15 @@ CHOICES = {
                            {"minutes": "a short break", "none": "no break"}, {eng: {"minutes": "none"} for eng in BOTH}),
     "timed": _onoff("a time limit on each try", "sets a time limit", "sets none"),
     "points": _onoff("points for finishing", "gives points", "gives none"),
-    "peer_discussion": _onoff("talking it over with other learners", "has learners talk it over", "doesn't"),
-    "pack_gate": _onoff("waiting until learners are ready for the next part", "waits", "goes on at a fixed day"),
+    "peer_discussion": _onoff("talking it over with other learners", "has learners talk it over", "doesn't", side={"yes": "talking it over with others", "no": "working alone"}),
+    "pack_gate": _onoff("waiting until learners are ready for the next part", "waits", "goes on at a fixed day", side={"yes": "waiting until learners are ready", "no": "going on at a fixed day"}),
     # principles a design names (compile.py gives them no lever)
     "principle:productive-failure": _onoff("trying a problem before being taught", "has learners try a problem before they are taught", "doesn't ask for that", side={"yes": "a problem first", "no": "teaching first"}),
     "principle:growth-mindset-messaging": _onoff("a growth-mindset message", "tells learners that ability can grow", "doesn't", side={"yes": "a growth-mindset message", "no": "none"}),
+    "principle:dual-coding": _onoff("pictures or diagrams with the words", "shows pictures or diagrams with the words", "doesn't ask for that", side={"yes": "words with pictures", "no": "words alone"}),
+    "principle:split-attention": _onoff("keeping the parts of a task together", "keeps together what learners must read together", "doesn't ask for that", side={"yes": "parts laid out together", "no": "parts laid out apart"}),
     "presentation": _choice("how the parts of a task are laid out", {"integrated": "puts them together", "split": "sets them apart", "split-1": "sets some of them apart", "unset": "doesn't say"},
+                            {"integrated": "parts laid out together", "split": "parts laid out apart", "split-1": "some parts apart", "unset": "a layout that isn't said"},
                             runs_as={eng: {v: "unset" for v in ("integrated", "split", "split-1")} for eng in BOTH}),
     # word lists only: the engine for skills has a rule for these
     "leaderboard": _onoff("a public leaderboard", "has one", "has none", ("facts",)),
