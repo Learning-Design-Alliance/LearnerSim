@@ -14,13 +14,14 @@ calls it, so nothing runs on a bad entry):
   difference_shown      an interval without zero in it, and the same least numbers. Also the interval with the paper left out that matters most, and rests_on_one_paper: true exactly when that one holds zero.
                         The report then says so in the finding, and advises to lean that way instead of going by it
   too_little_research   counts below LEAST, and no size or interval: a size that nobody should lean on isn't printed. What single papers found can stand in `so_far`
-                        Somebody looked and found no experiment that sets the two against each other: papers, experiments and groups are all 0. Then there are no learners, no times and no sources to give, `so_far` says what
+                        Somebody looked and found no experiment on the two that could be read and counted: papers, experiments and groups are all 0. Then there are no learners, no times and no sources to give, `so_far` says what
                         came nearest, and `also` holds the papers it speaks of
   not_looked_up         nothing but the pair
                         A review of at least MANY papers that prints no result for each paper may say `without_one_paper: not_given` instead. Not knowing costs it the firm advice: the report says so, and only leans
 LEAST (four experiments, three groups that share no author) asks for an amount of research, not for good research: what is weak goes in `left_open`.
 
 TWO OUTCOMES. `outcome` names what was tested ("carrying out procedures"), so that one pair can have an entry for each where they come out differently. Either every entry for a pair and its learners names one, or none does.
+It can also name the subject ("grammar in a foreign language", "subjects other than language"), so that a result on one subject is never read as one on another.
 The report prints them side by side under one heading, and says first that it depends, when their kinds or directions differ.
 
 WHAT A READER MUST NOT MISS goes in `finding`, one or two sentences that stand in the finding itself; `note` and `left_open` stand under the figures. `results` is for a review that prints how many results it has, for whom, and not how many papers:
@@ -112,7 +113,7 @@ LEAST_AND_PAPERS = ("papers", "experiments", "groups")
 
 
 def _none_found(e):
-    """An entry for a pair that somebody searched for and found no experiment on."""
+    """An entry for a pair that somebody searched for and found no experiment on that could be counted."""
     if e.get("about") not in ABOUT:
         return f"about must be one of {list(ABOUT)}"
     if not _count(e.get("searched"), 1990):
@@ -450,7 +451,7 @@ def says(e: dict | None, choice: str) -> str:
         return "Nobody here has looked."
     side, n = CHOICES[choice]["side"], f"{e['results']} results from a review of {e['papers']} papers" if "results" in e else _plural(e["experiments"], "experiment")
     if e["kind"] == "too_little_research" and not e["papers"]:
-        return f"We looked and found no experiment that sets these two against each other. Nearest, and not enough to go by: {e['so_far']}"
+        return f"We looked and found no experiment on these two that we could read and count. Nearest, and not enough to go by: {e['so_far']}"
     if e["kind"] == "too_little_research":
         groups = _plural(e["groups"], "research group")
         few = f"We found only {n}, by {groups}: too few" if e["experiments"] < LEAST["experiments"] else f"We found {n}, but by only {groups}: too little"

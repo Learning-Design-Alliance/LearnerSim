@@ -426,6 +426,7 @@ research:
     # gives the right one, p. 415), one try +.06 (-.48 to +.61) at once, -.06 (-.68 to +.56) a week later; two tries on both sides +.34 (-.19 to +.88) and +.60 (+.01 to +1.20). Not counted, because its message on the mistake came on top of
     # an explanation and the right answer, so it is a mix: Asher, Cao & Carvalho 2026, Table S2, p. 43, +.03 (-.25 to +.30) on questions like the practised, -.13 and -.24 on two others.
     - values: [corrective, immediate_correct]
+      outcome: "subjects other than language"
       kind: too_little_research
       about: skills
       papers: 1
@@ -440,11 +441,33 @@ research:
       note: "Where learners could try the same question again, on both sides, the message was ahead a week later."
       sources: [ERIC ED334969]
       also: [10.48550/arxiv.2611.20061, 10.1016/j.learninstruc.2006.07.003]
+    # A second entry, told apart by the subject, because a result on grammar says nothing yet about fractions. Grammar: "which rule was broken" (a comment or a code) against the right form (a recast or a correction), on new sentences or texts.
+    # Plus = corrective ahead. Bonilla Lopez et al. 2018, Table 2: -.50 (-1.03 to +.02) in a new text at once and -1.13 (-1.69 to -.57) four weeks later with grammar corrected; -.33 (-.86 to +.20) and -.46 (-.99 to +.08) with other errors
+    # corrected too. Bozorgian & Yazdani 2021, Table 2, p. 74, the right form on both sides: -.47 (-1.69 to +.74) and +.19 (-1.01 to +1.40). Kubota 1994, Tables 7 and 16, pp. 14 and 22: -.04, +.47, -.38 and -.38, none clear.
+    # Not counted, no draw by chance: Ellis, Loewen & Erlam 2006 (classes "arbitrarily assigned", p. 351; +.79 on average), Salmi & Farvardin 2025 (+.27; its abstract and its method disagree), Rassaei & Moinzadeh 2011 (+.63), Saadi & Saadat
+    # 2015 (-.25). With the first of them there would be four experiments, and the kind would be no_difference_shown: -.20 (-1.08 to +.69).
+    - values: [corrective, immediate_correct]
+      outcome: "grammar in a foreign language"
+      kind: too_little_research
+      about: skills
+      papers: 3
+      experiments: 3
+      groups: 3
+      learners: {adults: 2, school_pupils: 1}
+      same_time: not_stated
+      measured: new sentences or new texts
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "in one, university students shown the right form made fewer mistakes in new texts than those told which rule they had broken; in the other two, no clear lead for either side. Studies that didn't assign learners by chance point both ways."
+      note: "This is about grammar only and says nothing yet about other subjects. The pupils were 15 to 18; nothing with younger children could be counted."
+      sources: [10.1111/lang.12295, "https://files.eric.ed.gov/fulltext/EJ1282285.pdf", ERIC ED386023]
+      also: [10.1017/s0272263106060141, 10.32038/ltrq.2025.47.03]
     # Against right or wrong only. Lee et al. 1991, the same table: one try +.53 (-.02 to +1.09) and +.28 (-.31 to +.88), two tries +.33 (-.23 to +.89) and +.35 (-.25 to +.94). Clerjuste 2025, a dissertation, Table 4.1, p. 104: +.17 (-.31 to +.65)
     # on gains, 67 pupils in grades 6 to 8. Not counted, because they score the next problem of the practice and no later test: Worden et al. 2026 (10.48550/arxiv.2612.21169, Table 3, p. 8), 20,833 seventh graders, odds ratio 1.07 (1.02 to 1.12)
     # for pupils who got none of their last five right (42.5 against 40.8 in 100; 58.7 against 58.6 for those who got all five), and Gurung et al. 2023 (10.1145/3573051.3593390, Table 5), 1.07 (1.01 to 1.13). With both counted: no difference
     # shown for a pupil halfway, +.004 (-.08 to +.09).
     - values: [corrective, kr]
+      outcome: "subjects other than language"
       kind: too_little_research
       about: skills
       papers: 2
@@ -455,9 +478,25 @@ research:
       measured: new questions of the same kind
       searched: 2026
       pooled_by: one AI reader, not yet checked by a second
-      so_far: "those told what went wrong were ahead in both, but not reliably. In a very large trial with seventh graders, such a message made the very next practice problem about 2 in 100 more likely to be right for pupils who had been getting things wrong, and hardly at all for pupils doing well. That is a score during practice and no later test, so it isn't counted."
+      so_far: "those told what went wrong were ahead in both, but not reliably. In two very large trials of online maths practice, such a message made the very next problem slightly more likely to be right: in one, by about 2 in 100 for seventh graders who had been getting things wrong, and hardly at all for those doing well. Both scored the practice itself and gave no later test, so neither is counted."
       sources: [ERIC ED334969, 10.58088/2zp6-y186]
       also: [10.48550/arxiv.2612.21169, 10.1145/3573051.3593390]
+    # Grammar: Kubota 1994, the same tables, told which rule was broken against told only that it was wrong: -.43, +.08, -.58 and -.73, none clear (each about 1.2 either way).
+    - values: [corrective, kr]
+      outcome: "grammar in a foreign language"
+      kind: too_little_research
+      about: skills
+      papers: 1
+      experiments: 1
+      groups: 1
+      learners: {adults: 1}
+      same_time: not_stated
+      measured: new sentences
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "with college students, it showed no clear lead for either side."
+      note: "This is about grammar only and says nothing yet about other subjects."
+      sources: [ERIC ED386023]
     # Epistemic: asks for the reasons behind the learner's own answer, or takes them up. The tutor of Asher et al. 2026 asks leading questions until the answer is right, so it counts as hints and more tries: .54 against .41 for the right
     # answer (Table S2, p. 43), 13.3 against 6.8 minutes (p. 20). Moreno & Mayer 2005, Experiment 1, asked students to explain their own answers, with feedback on both sides; read as an abstract only.
     - values: [epistemic, immediate_correct]
@@ -468,8 +507,8 @@ research:
       groups: 0
       searched: 2026
       pooled_by: one AI reader, not yet checked by a second
-      so_far: "an online tutor that led adults to the answer with questions was ahead of showing them the answer, for twice the time. That is nearer to hints. The one study known to ask learners to explain their own answers could not be opened here; by its summary, it brought no gain in an interactive game."
-      also: [10.48550/arxiv.2611.20061, 10.1037/0022-0663.97.1.117]
+      so_far: "an online tutor that led adults to the answer with questions was ahead of showing them the answer, for twice the time. That is nearer to hints. The one study known to ask learners to explain their own answers could not be opened here; by its summary, it brought no gain in an interactive game. In one study of university students learning English, those who also explained their corrected mistakes did better than those given the same feedback alone, which is another question."
+      also: [10.48550/arxiv.2611.20061, 10.1037/0022-0663.97.1.117, 10.15858/engtea.78.1.202303.225]
     - values: [epistemic, kr]
       kind: too_little_research
       about: skills
@@ -478,8 +517,8 @@ research:
       groups: 0
       searched: 2026
       pooled_by: one AI reader, not yet checked by a second
-      so_far: "studies of students writing in groups, where questions about their reasons made the same text better. That shows that the questions were used, not that something was learned for the next text."
-      also: [10.1080/01587919.2013.835772, 10.1080/02602938.2018.1479373]
+      so_far: "a study of 108 sixth graders in maths, where questions about their own thinking did better than word on the result alone, by its summary; it could not be opened here, so this may change. Studies of students writing in groups had the same text made better, which shows that the questions were used, not that something was learned for the next text."
+      also: [10.1080/09523980110041458, 10.1080/01587919.2013.835772, 10.1080/02602938.2018.1479373]
     # Feed forward: what to do next. Nothing found that measures a new task, a later test or anything but the same work, motivation, or what learners say of themselves.
     - values: [feed_forward, immediate_correct]
       kind: too_little_research

@@ -249,7 +249,7 @@ def main():
         against = {o: items(spec(fb(o), fb(kind)))["feedback_type"] for o in ("immediate_correct", "kr", "none", "explanation")}
         check(f"K9 {kind}: against every other kind, no rule is said, and what runs in its place", all("LearnerSim has no rule yet for what learners gain from being" in i["no_rule_for"] and "It runs" in i["no_rule_for"] for i in against.values())
               and words in against["immediate_correct"]["no_rule_for"] and (stand_in or "bare answer") in against["immediate_correct"]["no_rule_for"])
-        check(f"K9 {kind}: too little research against the right answer and against right or wrong, no size", all(against[o]["kind"] == "too_little_research" and " SD" not in against[o]["figures"] for o in ("immediate_correct", "kr")))
+        check(f"K9 {kind}: too little research against the right answer and against right or wrong, no size", all(against[o]["kind"] == "too_little_research" and all(" SD" not in f["figures"] for f in against[o].get("by_outcome") or [against[o]]) for o in ("immediate_correct", "kr")))
         check(f"K9 {kind}: against right or wrong, both gaps are said", "nor for" in against["kr"]["no_rule_for"])
         plan = C.compile_design(spec(fb(), fb(kind)), levers)
         check(f"K9 {kind}: logged as a hole, for that arm alone", [h["id"] for h in plan["holes"] if h["id"].endswith("-feedback")] == [f"no-{kind.replace('_', '-')}-feedback"])
@@ -257,7 +257,11 @@ def main():
     check("K9 a number is printed only where the stand-ins differ, and is said not to be about the feedback", ff["simulated_difference_covers"] == ["what learners are told after a try"] and "doesn't show what this feedback does" in ff["not_simulated"][0]["no_rule_for"]
           and all(blocks(s)[0]["simulated_difference_covers"] == [] for s in UNRULED.values()) and blocks(spec(fb("none"), fb("feed_forward"), WORDS, True))[0]["simulated_difference_covers"] == [])
     ep = items(spec(fb(), fb("epistemic")))["feedback_type"]
-    check("K9 a search that found nothing is said as that, and never as learners studied", ep["says"].startswith("We looked and found no experiment that sets these two against each other") and ep["figures"].startswith("none; searched in 2026") and ep["about_your_learners"] is None and ep["for_whom"] is None)
+    check("K9 a search that found nothing is said as that, and never as learners studied", ep["says"].startswith("We looked and found no experiment on these two that we could read and count") and ep["figures"].startswith("none; searched in 2026") and ep["about_your_learners"] is None and ep["for_whom"] is None)
+    for other in ("immediate_correct", "kr"):
+        both = items(spec(fb(other), fb("corrective")))["feedback_type"]["by_outcome"]
+        check(f"K9 corrective against {other}: grammar and other subjects stand apart, each named, and the one on grammar says that it is about nothing else", [f["outcome"] for f in both] == ["subjects other than language", "grammar in a foreign language"]
+              and "says nothing yet about other subjects" in both[1]["figures"] and "grammar" not in both[0]["says"])
     try:
         C.compile_design(spec(fb(), fb("feed-forward")), levers)
         check("K9 refused: a kind that doesn't exist", False)

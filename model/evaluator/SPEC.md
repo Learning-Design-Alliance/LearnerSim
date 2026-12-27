@@ -91,16 +91,16 @@ The last three change no run: the simulator has no rule for them, and each is lo
 
 **Two comparisons, and how to read them.**
 
-1. *Corrective against the right answer.* LearnerSim runs both the same way, so there is no simulated difference to read. That is not a finding that they work alike. The report says that one experiment, with adults, is too few to say which is better. So treat it as open: choose on what the messages
+1. *Corrective against the right answer.* LearnerSim runs both the same way, so there is no simulated difference to read. That is not a finding that they work alike. The report says that one experiment, with adults, is too few to say which is better, and prints apart the three found on grammar in a foreign language, also too few. A result on grammar says nothing yet about fractions. So treat it as open: choose on what the messages
    cost to write, or try both.
 2. *Feed forward against the right answer.* Here the report does print a difference. **If the right answer is ahead, don't read it as a loss from feed forward.** It is the right answer against nothing said, because that is what runs. The report says this beside the pair, and that no
-   experiment was found.
+   experiment was found that could be read and counted.
 
 ### What the simulator has no rule for
 
 Where two arms differ in something the simulator can't feel, the report opens with what research says about it: the research can't tell them apart, there is too little of it, it shows a difference that the simulator has no
-rule for, or nobody here has looked. "Too little" includes a search that found no experiment at all, which the report says. The arms are compared by the values of the fields above, never by their names or any other free text. The entries are in `levers.yaml`, `research`; the rules they must pass are in
-`dont_know.py`. Where the research comes out differently for two outcomes, such as understanding an idea and carrying out a procedure, the report prints both, each with its own advice. The same content is in `out/<design>.json`, `not_simulated`.
+rule for, or nobody here has looked. "Too little" includes a search that found no experiment that could be read and counted, which the report says. The arms are compared by the values of the fields above, never by their names or any other free text. The entries are in `levers.yaml`, `research`; the rules they must pass are in
+`dont_know.py`. Where the research comes out differently for two outcomes, such as understanding an idea and carrying out a procedure, the report prints both, each with its own advice. It does the same for two subjects, such as grammar in a foreign language and everything else, and names each. The same content is in `out/<design>.json`, `not_simulated`.
 
 ### Packs and patterns (the base unit is one pack)
 
