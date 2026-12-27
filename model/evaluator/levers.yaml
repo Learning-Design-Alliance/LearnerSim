@@ -299,14 +299,16 @@ levers:
 #   note, so_far, left_open   plain sentences: beside the figures; what single papers found when there are too few; what the numbers leave open. `also` holds further sources for them
 research:
   self_explanation:
-    # Without one more paper that could not be opened again (Aleven & Koedinger 2002, 10.1207/s15516709cog2602_1); with it +.241 (-.061 to .544). School pupils alone: +.068 (-.606 to .742).
+    # Without one more paper that could not be opened again (Aleven & Koedinger 2002, 10.1207/s15516709cog2602_1); with it +.231 (-.069 to .532). School pupils alone: +.056 (-.629 to .741).
+    # Mended after a second reading: Williams & Lombrozo 2010, Experiment 1, is new items alone (t = 2.91, p. 785; F = 16.10 is for old and new together), and the error of Lee 2017 is widened for whole classes. Before: +.226 (-.093 to .546).
+    # Not opened by the second reader: Atkinson et al. 2003, and a one-page erratum to Williams & Lombrozo 2010 (10.1111/j.1551-6709.2010.01133.x).
     # Known and not read: Hänze & Leiß 2022, 314 pupils (10.1007/s11251-022-09583-8).
     - values: ["yes", "no"]
       kind: no_difference_shown
       about: skills
-      size: 0.226
-      interval: [-0.093, 0.546]
-      spread: 0.422
+      size: 0.216
+      interval: [-0.101, 0.533]
+      spread: 0.419
       papers: 10
       experiments: 14
       groups: 8
@@ -314,8 +316,8 @@ research:
       same_time: same
       measured: new questions
       searched: 2026
-      pooled_by: "one AI reader; a second one read eight of the ten papers, and no person has checked it"
-      note: "Two papers in which adults look for a hidden rule carry much of the lead: without them it is +0.07 SD (-0.19 to +0.34)."
+      pooled_by: "one AI reader; a second one read nine of the ten papers, and no person has checked it"
+      note: "Two papers in which adults look for a hidden rule carry much of the lead: without them it is +0.07 SD (-0.20 to +0.33)."
       left_open: "what it does for school pupils (with their four papers alone the range is about twice as wide), and whether anything lasts, since only two papers tested a day or more later."
       sources: [10.3389/feduc.2018.00100, 10.1016/j.jecp.2008.08.004, "10.1207/s1532690xci1602_2", 10.1037/0022-0663.95.4.774, 10.48550/arxiv.2604.00142, 10.1016/j.learninstruc.2020.101438,
                 10.1111/j.1551-6709.2010.01113.x, "https://cognition.princeton.edu/sites/default/files/cognition/files/explaining_constrains_learning.pdf", 10.1186/s12909-015-0308-3, 10.22492/ije.5.si.03]
@@ -335,7 +337,7 @@ research:
       same_time: in_part
       measured: new questions
       searched: 2026
-      pooled_by: "one AI reader; a second one read five of the six papers, and no person has checked it"
+      pooled_by: two AI readers here, and no person has checked it
       note: "In the three papers with the same time on both sides the average is -0.03 SD (-0.55 to +0.49)."
       left_open: "whether the lead is only extra time. Any lead comes from one paper in which adults look for a hidden rule; without it the average is +0.04 SD (-0.18 to +0.26)."
       sources: [ERIC ED201531, 10.1371/journal.pone.0152115, 10.1037/a0032108, ERIC ED571418, 10.1037/a0019545, 10.1016/j.learninstruc.2008.07.002]
@@ -395,7 +397,8 @@ research:
       same_time: same
       measured: new questions
       searched: 2026
-      pooled_by: one AI reader; a second AI reader's sizes for two of the papers agree
+      pooled_by: two AI readers here, and no person has checked it
+      note: "In six of the ten experiments half of the learners saw the answer without trying first. Without them it is +0.31 SD (+0.08 to +0.54)."
       left_open: "how many explanations it takes, and whether it lasts. Six of the ten experiments are one paper's."
       sources: [10.1037/a0031026, 10.1186/s41235-024-00608-z, 10.1007/s10648-025-10103-6, 10.1016/j.cedpsych.2020.101844]
     # School pupils. A score on the next problem of the practice is no later test, so it isn't counted. That rule was written for the entries on corrective feedback below and applied here afterwards. The kind of answer didn't change: with
@@ -410,7 +413,7 @@ research:
       same_time: not_stated
       measured: new maths questions
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
+      pooled_by: two AI readers here, and no person has checked it
       so_far: "neither found a gain on a later test. In three large trials by one research group, one explanation made the next maths problem 1 to 4 percentage points more likely to be right, and a smaller one points the same way. Those four scored the next problem and gave no later test, so they aren't counted."
       sources: [10.1016/j.chb.2016.05.082, 10.5281/zenodo.6853041]
       also: [10.1145/3386527.3405912, 10.1145/3430895.3460130, 10.1145/3698205.3729546]
@@ -424,9 +427,10 @@ research:
       same_time: not_stated
       measured: new problems
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
-      so_far: "one experiment found a clear gain from being told right or wrong; in the other two no difference is shown."
-      sources: ["https://hdl.handle.net/2097/18725", 10.1119/perc.2015.pr.002, 10.1007/s11251-019-09501-5]
+      pooled_by: two AI readers here, and no person has checked it
+      so_far: "one experiment found a clear gain from being told right or wrong; in the other two no difference is shown. A short report on part of one of these two has those told right or wrong behind on the hardest new problems; the full account, with more students, shows no difference there."
+      sources: ["https://hdl.handle.net/2097/18725", "https://hdl.handle.net/2097/20438", 10.1007/s11251-019-09501-5]
+      also: [10.1119/perc.2015.pr.002]
     # Told right or wrong (knowledge of results, verification) against shown the right answer (knowledge of the correct response), one try. Lee et al. 1991, Table 2, p. 429: +.56 (+.01 to +1.10) at once, +.40 (-.20 to +1.00) a week later.
     # Feng & Reigeluth 1983, Table 1, p. 11: +.46 (-.34 to +1.26). With a second try at the same question, which is another kind of feedback, Lee et al. found no lead (-.04 and -.23).
     # Known and not read, and the best fit: Mertens et al. 2022, a review of 77 experiments (10.1037/edu0000764).
@@ -440,8 +444,8 @@ research:
       same_time: not_stated
       measured: new questions of the same kind
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
-      so_far: "in both, one with students learning to program and one with first graders, those shown the right answer were ahead. A review of 77 experiments on kinds of feedback compares these two as well and could not be opened here, so this may change."
+      pooled_by: two AI readers here, and no person has checked it
+      so_far: "in both, one with students learning to program and one with first graders, those shown the right answer were ahead, but neither paper finds the difference reliable. A review of 77 experiments on kinds of feedback compares these two as well and could not be opened here, so this may change."
       note: "One try at each question. Where learners could try the same question again, one of the two found no lead for the right answer."
       sources: [ERIC ED334969, ERIC ED288521]
       also: [10.1037/edu0000764]
@@ -459,7 +463,7 @@ research:
       same_time: not_stated
       measured: new questions of the same kind
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
+      pooled_by: "two AI readers here, but for what is known by its summary only, and no person has checked it"
       so_far: "with one try at each question, it showed no clear lead for either side. In another, with 201 adults, a message about the mistake was added to an explanation and the right answer, and that showed no clear lead over the right answer alone; it mixes kinds, so it isn't counted. A study of 50 fourth graders who had trouble with subtraction had messages about their own mistakes ahead, by its summary, but gave them more tries as well; it could not be opened here."
       note: "Where learners could try the same question again, on both sides, the message was ahead a week later."
       sources: [ERIC ED334969]
@@ -480,7 +484,7 @@ research:
       same_time: not_stated
       measured: new sentences or new texts
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
+      pooled_by: "one AI reader; a second one read two of the three papers, and no person has checked it"
       so_far: "in one, university students shown the right form made fewer mistakes in new texts than those told which rule they had broken; in the other two, no clear lead for either side. A fourth, whose classes were 'arbitrarily assigned', had the message ahead (Ellis, Loewen & Erlam 2006); if it counted, the four together still couldn't tell the two apart, with a likely range of -1.08 to +0.69 SD."
       note: "This is about grammar only and says nothing yet about other subjects. The pupils were 15 to 18; nothing with younger children could be counted."
       sources: [10.1111/lang.12295, "https://files.eric.ed.gov/fulltext/EJ1282285.pdf", ERIC ED386023]
@@ -500,7 +504,7 @@ research:
       same_time: not_stated
       measured: new questions of the same kind
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
+      pooled_by: two AI readers here, and no person has checked it
       so_far: "those told what went wrong were ahead in both, but not reliably. In two very large trials of online maths practice, such a message made the very next problem slightly more likely to be right: in one, by about 2 in 100 for seventh graders who had been getting things wrong, and hardly at all for those doing well. Both scored the practice itself and gave no later test, so neither is counted."
       sources: [ERIC ED334969, 10.58088/2zp6-y186]
       also: [10.48550/arxiv.2612.21169, 10.1145/3573051.3593390]
@@ -516,7 +520,7 @@ research:
       same_time: not_stated
       measured: new sentences
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
+      pooled_by: two AI readers here, and no person has checked it
       so_far: "with college students, it showed no clear lead for either side."
       note: "This is about grammar only and says nothing yet about other subjects."
       sources: [ERIC ED386023]
@@ -529,7 +533,7 @@ research:
       experiments: 0
       groups: 0
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
+      pooled_by: "two AI readers here, but for what is known by its summary only, and no person has checked it"
       so_far: "an online tutor that led adults to the answer with questions was ahead of showing them the answer, for twice the time. That is nearer to hints. The one study known to ask learners to explain their own answers could not be opened here; by its summary, it brought no gain in an interactive game. In one study of university students learning English, those who also explained their corrected mistakes did better than those given the same feedback alone, which is another question."
       also: [10.48550/arxiv.2611.20061, 10.1037/0022-0663.97.1.117, 10.15858/engtea.78.1.202303.225]
     - values: [epistemic, kr]
@@ -550,8 +554,8 @@ research:
       experiments: 0
       groups: 0
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
-      so_far: "studies of what such advice does for motivation, or for what students say about their own studying. None had a test of what they learned."
+      pooled_by: "two AI readers here, but for what is known by its summary only, and no person has checked it"
+      so_far: "studies of what such advice does for motivation, or for what students say about their own studying. In one of them, students who got a message each day for a month, about how they were doing, what to do next, or both, also reported better exam grades than students who got none."
       also: [10.1177/1362168820960725, 10.1016/j.iheduc.2022.100872]
     - values: [feed_forward, kr]
       kind: too_little_research
@@ -560,8 +564,8 @@ research:
       experiments: 0
       groups: 0
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
-      so_far: "studies of what such advice does for motivation, or for what students say about their own studying. None had a test of what they learned."
+      pooled_by: "two AI readers here, but for what is known by its summary only, and no person has checked it"
+      so_far: "studies of what such advice does for motivation, or for what students say about their own studying. In one of them, students who got a message each day for a month, about how they were doing, what to do next, or both, also reported better exam grades than students who got none."
       also: [10.1177/1362168820960725, 10.1016/j.iheduc.2022.100872]
   # Sinha & Kapur 2021: pp. 776-777 and 783 for the sizes, Table 1 (p. 769) for the counts, Table 5 (p. 779) for the results where learners were assigned by chance, p. 782 for missing small studies. Its Tables 3 to 5 print intervals that
   # don't hold the sizes beside them, so none is quoted. Groups: at least one in each of the four parts of the world it names. What is left without one paper would need its online Table S1, which could not be opened.
@@ -581,10 +585,10 @@ research:
       same_time: not_stated
       measured: understanding and transfer
       searched: 2019
-      pooled_by: a published review
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
       finding: "In grades 2 to 5 the review found no such lead, and its printed figures for them don't agree with each other."
       note: "Where learners were assigned by chance: +0.25 SD (+0.04 to +0.47). The review found no sign that small studies are missing. Its authors lead the research on this design."
-      left_open: "what it does for children of 7 to 11. A study with 228 fifth graders found no gain in understanding; its classes weren't assigned by chance."
+      left_open: "what it does for children of 7 to 11. A study with 228 fifth graders in nine classes, assigned by chance as whole classes, found no gain in understanding."
       review: 10.3102/00346543211019105
       also: [10.1038/s41539-019-0041-5]
     - values: ["yes", "no"]
@@ -601,7 +605,7 @@ research:
       same_time: not_stated
       measured: carrying out what was taught
       searched: 2019
-      pooled_by: a published review
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
       left_open: "whether it differs by age or by subject: the review gives this result for all learners together."
       review: 10.3102/00346543211019105
   # Macnamara & Burgoyne 2023: the sizes by age (moderator results of the first meta-analysis, "Developmental Stage"), which lead over the size for everybody (p. 152: +.05, +.02 to +.09): adults +.07 (-.01 to +.14), 34 results; teenagers +.04 (+.002 to
@@ -624,7 +628,7 @@ research:
       same_time: in_part
       measured: grades and test scores
       searched: 2019
-      pooled_by: a published review
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
       finding: "This is for teenagers; in primary school none is shown (+0.09 SD, -0.06 to +0.23). In the review's best studies no difference is shown, and it may be nothing once missing small studies are allowed for. In half of the samples, learners weren't assigned by chance one by one."
       note: "All ages: +0.05 SD (+0.02 to +0.09); the six best studies +0.02 (-0.06 to +0.10); allowing for missing small studies +0.01 to +0.03. Another review, known here from its abstract only, is more hopeful: +0.14 (+0.06 to +0.22) for the learners expected to gain most, where the message was given as planned."
       left_open: "whether learners who are behind gain more. The largest trial since, 108,345 pupils in Brazil who got text messages (not yet reviewed by other researchers), found +0.05 to +0.09 while the messages ran, and no clear lead once they had stopped."
@@ -643,7 +647,7 @@ research:
       same_time: in_part
       measured: grades and test scores
       searched: 2019
-      pooled_by: a published review
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
       finding: "All ages together there is a small lead, which may be nothing once missing small studies are allowed for."
       note: "All ages: +0.05 SD (+0.02 to +0.09); the six best studies +0.02 (-0.06 to +0.10); allowing for missing small studies +0.01 to +0.03. In about half of the samples, learners weren't assigned by chance one by one. Another review, known here from its abstract only, is more hopeful: +0.14 (+0.06 to +0.22) for the learners expected to gain most, where the message was given as planned."
       left_open: "whether learners who are behind gain more."
@@ -662,7 +666,7 @@ research:
       same_time: same
       measured: the practised word pairs, two days to a week later
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
+      pooled_by: two AI readers here, and no person has checked it
       so_far: "if anything, mixing two subjects came out ahead, clearly in only one experiment, where half of the other group's words had waited two days longer. Where learners must find a rule in words, such as how a spelling is pronounced, a review has one kind at a time ahead; a word list doesn't ask for that."
       sources: [10.1016/j.jarmac.2014.03.003]
       also: [10.1037/bul0000209]
@@ -794,10 +798,10 @@ research:
       same_time: same
       measured: tests made for the study
       searched: 2026
-      pooled_by: one AI reader from a published review's table, each study counted alike, and no person has checked it
+      pooled_by: two AI readers from a published review's table, each study counted alike, and no person has checked it
       finding: "The middle study has +0.26 SD. In the middle one of six later tests, 4 to 12 weeks on, nothing was left."
       note: "In five of the eight studies, pupils, classes or teachers were assigned by chance. Another review has a larger lead in 12 school studies, +0.63 SD, but not all of them gave both sides the same time."
-      left_open: "whether the other side was taught the same things: where both sides aimed at the same test, the lead may be smaller. The studies are from 1970 to 1986, and a search in 2026 found no later one that fits."
+      left_open: "whether the other side was taught the same things: where both sides aimed at the same test, the lead may be smaller. And whether the time was truly the same, which the review says was hard to tell. The studies are from 1970 to 1986, and a search in 2026 found no later one that fits."
       review: 10.3102/00346543057002175
       also: [10.3102/00346543060002265]
     - values: ["yes", "no"]
@@ -815,7 +819,7 @@ research:
       same_time: in_part
       measured: the course's own exam
       searched: 1990
-      pooled_by: one AI reader from a published review's table, each study counted alike, and no person has checked it
+      pooled_by: two AI readers from a published review's table, each study counted alike, and no person has checked it
       finding: "Slightly more students dropped out of college courses with this rule."
       note: "The review itself prints one size for college and school together: +0.57 SD (+0.51 to +0.63), 88 studies, 76 of them in college. Eleven studies, two of them in schools, tested again 4 to 48 weeks later: +0.71. In a trial of 2018 with 914 college students, those who had to get 90% right before moving on and got a supporting message each week were well ahead of those with the messages alone; without the messages, they had no clear lead over ordinary classes."
       left_open: "how much is extra time: in the middle one of eight studies that measured it, the side that waited took 4% more. Nearly all of these studies are from 1969 to 1986."
@@ -882,25 +886,22 @@ research:
       same_time: same
       measured: new questions
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
+      pooled_by: "one AI reader; a second one read one of the two papers, and no person has checked it"
       so_far: "sorting pictures of skin marks, 62 students showed no clear difference between the orders; in French lessons one class with easy tasks first did better than one other class."
       sources: ["https://spectrum.library.concordia.ca/id/eprint/982096/", 10.1186/s41235-018-0131-6]
   gap_minutes:
-    # Suzuki & Hanzawa 2021, Table 4: 43 students, whole classes, 45 minutes. Donovan & Radosevich 1999, pp. 799-801.
+    # Suzuki & Hanzawa 2021, Table 4 and pp. 551-552: 43 students in two of four whole classes, 45 minutes. A quasi-experiment, by its own words; random assignment "was not feasible", so it isn't counted, as the plan for this choice says. At once on a new
+    # story, the break ahead on speed (.88) and on fewer repeats (1.13), behind on pauses within and between clauses (.62 and .64). Donovan & Radosevich 1999, pp. 799-801.
     - values: [minutes, none]
       kind: too_little_research
       about: skills
-      papers: 1
-      experiments: 1
-      groups: 1
-      learners: {adults: 1}
-      same_time: same
-      measured: a new task
+      papers: 0
+      experiments: 0
+      groups: 0
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
-      so_far: "in one experiment, students who told a story with a 45-minute break in the middle told a new one more slowly at once, and a week later no difference was shown. An older review of adults, tested mostly straight away and with facts and movements counted in, has breaks of 1 to 10 minutes ahead."
-      sources: [10.1017/s0272263121000358]
-      also: [10.1037/0021-9010.84.5.795]
+      pooled_by: two AI readers here, and no person has checked it
+      so_far: "a study in which two classes of students told a story six times, one of them with a 45-minute break in the middle. The classes weren't assigned by chance. Those with the break told a new story faster at once and repeated fewer words, but seemed to pause more often; a week later no difference was shown. An older review of adults, tested mostly straight away and with facts and movements counted in, has breaks of 1 to 10 minutes ahead."
+      also: [10.1017/s0272263121000358, 10.1037/0021-9010.84.5.795]
   # Put together here, because no review gives an average. Pupils: Johnson et al. 2014, Table 2, p. 256 (343 pupils, -.41 and -.32 against abstract then concrete, -.26 and -.17 against abstract only); Osana et al. 2017, Tables 2 to 4, pp. 14-15 (59 second
   # graders, ten results from -.80 to +.52 against symbols first); Witzel 2005, Table 2, p. 56 (231 pupils, 12 classes assigned, +.49 and +.41 against abstract only); Peterson et al. 1987, Tables 3 and 4, pp. 9-10 (24 pupils, +1.17 and +.51 against
   # abstract only). Adults: McNeil & Fyfe 2012, pp. 444-445 (+.60); Kaminski et al. 2008, Experiment 4, p. 455 (-.84); Markova 2021, Table 6.1, p. 69 (-.28 and -.12), all against abstract only.
