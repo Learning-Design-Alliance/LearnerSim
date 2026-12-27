@@ -2,7 +2,7 @@
 
 **Descriptive simulation on spent development seeds, not a validated prediction.** Mechanisms were tuned largely to the literature the principles come from, so agreement with a principle is not independent evidence (roadmap section 9, circularity warning). Ranges are across plausible worlds (base, relevant ablations, parameter settings), not confidence intervals.
 
-Design `e-single-pack-retrieval`; engine component; reference arm `pack`. Run: N 400 learners, spent seeds [0, 1, 2], 6 worlds, 18 jobs, 277 CPU seconds.
+Design `e-single-pack-retrieval`; engine component; reference arm `pack`. Run: N 400 learners, spent seeds [0, 1, 2], 6 worlds, 18 jobs, 25 CPU seconds.
 Simulated start: year 2, school day 181; target maths components [5, 6].
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).
 
@@ -22,18 +22,18 @@ Base world mean (seed SD) and range across counted worlds. Level: evidence level
 
 | output | arm | base | seed SD | range | level |
 |---|---|---:|---:|---|:-:|
-| immediate | pack | 0.522 | 0.016 | 0.519 to 0.577 | 1 |
-| delayed_7 | pack | 0.519 | 0.015 | 0.515 to 0.573 | 1 |
-| delayed_30 | pack | 0.508 | 0.015 | 0.503 to 0.562 | 1 |
-| practice_accuracy | pack | 0.407 | 0.029 | 0.407 to 0.469 | 1 |
-| time_on_task_min | pack | 2.0 | 0.2 | 1.9 to 2.0 | 1 |
-| completion | pack | 0.592 | 0.061 | 0.573 to 0.619 | 1 |
-| disengaged_share | pack | 0.211 | 0.021 | 0.194 to 0.211 | 1 |
-| misconception_errors | pack | 0.483 | 0.054 | 0.429 to 0.493 | 2 |
+| immediate | pack | 0.506 | 0.072 | 0.500 to 0.526 | 1 |
+| delayed_7 | pack | 0.490 | 0.068 | 0.482 to 0.505 | 1 |
+| delayed_30 | pack | 0.461 | 0.061 | 0.454 to 0.470 | 1 |
+| practice_accuracy | pack | 0.690 | 0.022 | 0.668 to 0.711 | 1 |
+| time_on_task_min | pack | 2.5 | 0.1 | 2.5 to 2.6 | 1 |
+| completion | pack | 0.772 | 0.016 | 0.757 to 0.793 | 1 |
+| disengaged_share | pack | 0.111 | 0.002 | 0.111 to 0.129 | 1 |
+| misconception_errors | pack | 0.477 | 0.013 | 0.430 to 0.477 | 2 |
 
 ## Comparisons with the reference arm
 
-Difference arm minus reference (paired, same learners). Direction is called only when the base difference exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign. Level: rows the difference rests on (the levers that differ, plus the output's own rows).
+Difference arm minus reference (paired, same learners). Direction is called only when the base difference exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign. "Unsure" beside a direction: the base world names it, and at least one other counted world doesn't share it. Level: rows the difference rests on (the levers that differ, plus the output's own rows).
 
 | output | arm vs ref | base diff | direction | range | worlds agreeing | level |
 |---|---|---:|---|---|---:|:-:|
@@ -87,16 +87,16 @@ One AI coder, no second coder: flags are prompts for a designer, not predictions
 | content.items_per_skill | 6 | approximates | practice draws from the world's ITEMS_PER_COMP (20) items per component | the item count per component is fixed at build (an infrastructure constant); a design with fewer distinct items gets 20, so item repetition and its item-memory gain are understated |
 | arms.pack.practice-pack: Teaching page | tell | approximates | the curriculum's lesson on every target component (evaluator workarounds.lesson: lessons()'s body targeted at the design's learners and components, tested bit-identical to W.lessons): encoding from anchors, G_UNANCHORED of the gain when unencoded, hybrid misconceptions, half-life KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), familiarity and span. Harness v1 (12 Nov); v0 used W.case_lesson('tell'), which skips all of this | world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable |
 | arms.pack.practice-pack: Knowledge checks.activity | retrieval | maps | W.attempt on the target component, constructed response by default, help_ok True (hints, rapid guessing, gaming and attribution live), session effort drawn once as school_day does (effort(), minus .05 per slot) |  |
-| arms.pack.practice-pack: Knowledge checks.feedback.type | explanation | hole |  |  |
+| arms.pack.practice-pack: Knowledge checks.feedback.type | explanation | approximates | attempt(feedback='elaborated'), run as correct-answer feedback, so the two give every learner the same result by construction: read a comparison of them as unknown, not as a finding of no difference. On the practised questions themselves no difference is shown (Butler, Godbole & Marsh 2013, Exp. 1: .62 vs .66, t < 1, p. 292) | the gain on new questions has no channel. In print an explained answer teaches more: +.17 SD over 13 papers (95% interval .03 to .30), with a wide spread between results (.23). At about the same time on task it is +.33 (.13 to .53), from four papers, all with adults or college students; six of those ten experiments are one paper's. For school pupils one explanation makes the next maths problem 1 to 4 percentage points more likely to be right in three large trials by one research group; two smaller studies found no gain. Unknown: how many explanations it takes, what a set of them gives school pupils, and whether the gain lasts. An option, off by default, counts the explanation as a short worked example for ages 8 to 11 in school maths; with it on, every comparison is marked as an assumption |
 | arms.pack.practice-pack: Knowledge checks.attempts_per_skill | up to 12 attempts in one session | approximates | effort is drawn once per session and falls by .05 per attempt slot, school_day's convention | school_day runs 2-6 attempts a day per domain; a session of more than 8 attempts extrapolates that linear fatigue (24 attempts take effort down by 1.2), and the world's quit rule after each failure, far past what they were set on |
 
 ## Holes for this design (17), by scope
 
 ### pack (4)
 
-- **[UNMAPPED LEVER] no-elaborated-feedback** (importance 2; study): feedback.explanation = explanation: no lever in the simulator Where: world.py: feedback type is partial (principles.yaml feedback-type: representation partial). Remedy: separate correct-answer from elaborated feedback in the model only after a source gives their difference at this age
 - **[APPROXIMATED LEVER] long-session-extrapolation** (importance 3; study): session_length: school_day runs 2-6 attempts a day per domain; a session of more than 8 attempts extrapolates that linear fatigue (24 attempts take effort down by 1.2), and the world's quit rule after each failure, far past what they were set on Where: world.py school_day (tau - 0.05 * slot); evaluator evaluate.py practice(). Remedy: within-session fatigue and quitting by attempt position from an open log (e.g. ASSISTments or Eedi sessions at ages 8-11), then a session-length rule fitted to it
 - **[APPROXIMATED LEVER] lesson-path-split** (importance 2; code fix): activity.lesson: world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable Where: world.py case_lesson vs lessons; evaluator workarounds.lesson. Remedy: WORKED AROUND IN EVALUATOR, FIX BELONGS IN WORLD.PY (MAIN SESSION) (workarounds.lesson, the curriculum path, used for every design lesson; recorded as harness.lesson_path). give lessons() a targeted form (components and learners as arguments) so a design's lesson runs the attachment path the curriculum uses
+- **[APPROXIMATED LEVER] no-elaborated-feedback** (importance 2; study): feedback.explanation: the gain on new questions has no channel. In print an explained answer teaches more: +.17 SD over 13 papers (95% interval .03 to .30), with a wide spread between results (.23). At about the same time on task it is +.33 (.13 to .53), from four papers, all with adults or college students; six of those ten experiments are one paper's. For school pupils one explanation makes the next maths problem 1 to 4 percentage points more likely to be right in three large trials by one research group; two smaller studies found no gain. Unknown: how many explanations it takes, what a set of them gives school pupils, and whether the gain lasts. An option, off by default, counts the explanation as a short worked example for ages 8 to 11 in school maths; with it on, every comparison is marked as an assumption Where: world.py feedback_shows_answer; evaluate.py EXPLAINED_AS_STUDY (off). Remedy: a further independent study with school pupils at equal time on task, and an experiment that varies the number of explanations, tested at once and later on new questions; then a rule for the gain
 - **[APPROXIMATED LEVER] items-per-skill-fixed** (importance 1; code fix): items_per_skill 6: the item count per component is fixed at build (an infrastructure constant); a design with fewer distinct items gets 20, so item repetition and its item-memory gain are understated Where: world.py ITEMS_PER_COMP, short_item. Remedy: let a harness restrict short_item to the first n items of a component (draw-aligned) so item reuse can be designed
 
 ### population (6)

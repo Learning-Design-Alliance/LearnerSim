@@ -83,6 +83,7 @@ def render_design(agg: dict) -> str:
     L += ["", "## Comparisons with the reference arm", "",
           "Difference arm minus reference (paired, same learners). Direction is called only when the base difference "
           "exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign. "
+          "\"Unsure\" beside a direction: the base world names it, and at least one other counted world doesn't share it. "
           "Level: rows the difference rests on (the levers that differ, plus the output's own rows).", "",
           "| output | arm vs ref | base diff | direction | range | worlds agreeing | level |", "|---|---|---:|---|---|---:|:-:|"]
     for o, row in agg["outputs"].items():
@@ -93,8 +94,16 @@ def render_design(agg: dict) -> str:
                 continue
             ag = "n/a" if isinstance(c["share_worlds_agreeing"], float) and math.isnan(c["share_worlds_agreeing"]) \
                 else f"{c['share_worlds_agreeing']:.0%}"
-            L.append(f"| {o} | {a} vs {c['vs']} | {sf(c['base_diff'], nd)} | {c['direction']} | {sf(c['range'][0], nd)} to "
+            L.append(f"| {o} | {a} vs {c['vs']} | {sf(c['base_diff'], nd)} | {c['direction']}{', unsure (see below)' if c.get('unsure') else ''} | {sf(c['range'][0], nd)} to "
                      f"{sf(c['range'][1], nd)} | {ag} | {c['level']} |")
+    unsure = {}
+    for o, row in agg["outputs"].items():
+        for a, c in row["comparisons"].items():
+            if c.get("unsure"):
+                unsure.setdefault((a, c["vs"], c["direction"], c["unsure"]["says"]), []).append(o)
+    if unsure:
+        L += ["", "**What the unsure answers depend on.** Each holds in the simulator's default version and not in every other plausible one:", ""]
+        L += [f"- {a} vs {ref} ({', '.join(os_)}): {way} by default. {says}" for (a, ref, way, says), os_ in unsure.items()]
     notes = {}
     for o, row in agg["outputs"].items():
         for a, c in row["comparisons"].items():

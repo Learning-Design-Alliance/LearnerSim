@@ -107,12 +107,12 @@
   },
   "g_stab_low": {
    "status": "parameter",
-   "note": "G_STAB / 2 (judgement)",
+   "note": "FACT_G_STAB / 2 (judgement; the fact engine's success growth scale)",
    "counted": true
   },
   "g_stab_high": {
    "status": "parameter",
-   "note": "G_STAB x 2 (judgement)",
+   "note": "FACT_G_STAB x 2 (judgement; the fact engine's success growth scale)",
    "counted": true
   },
   "no_item_memory": {
@@ -129,7 +129,7 @@
    2
   ],
   "jobs": 12,
-  "cpu_seconds": 1.6
+  "cpu_seconds": 4.1
  },
  "decision_check": "delayed_30",
  "checks": {
@@ -147,32 +147,32 @@
    "label": "immediate check (proportion correct, 40 fresh items on the target skills)",
    "arms": {
     "one_session_drill": {
-     "base": 0.300083568771302,
-     "base_seed_sd": 0.0006087359091104279,
+     "base": 0.3191253812202984,
+     "base_seed_sd": 0.0013611918397834874,
      "range": [
-      0.16791391318727458,
-      0.5450376692324819
+      0.2047639004242139,
+      0.37263393217322527
      ],
      "per_world": {
-      "base": 0.300083568771302,
-      "g_stab_low": 0.16791391318727458,
-      "g_stab_high": 0.5450376692324819,
-      "no_item_memory": 0.4413508326787055
+      "base": 0.3191253812202984,
+      "g_stab_low": 0.2857734804611688,
+      "g_stab_high": 0.37263393217322527,
+      "no_item_memory": 0.2047639004242139
      },
      "level": 0
     },
     "game_based_mastery": {
-     "base": 0.8762497003208786,
-     "base_seed_sd": 1.3597399555105182e-16,
+     "base": 0.8692307082331175,
+     "base_seed_sd": 0.0007228118054624599,
      "range": [
-      0.6916342022682338,
-      0.8762497003208786
+      0.6864242194793261,
+      0.8692307082331175
      ],
      "per_world": {
-      "base": 0.8762497003208786,
-      "g_stab_low": 0.8762497003208786,
-      "g_stab_high": 0.8762497003208786,
-      "no_item_memory": 0.6916342022682338
+      "base": 0.8692307082331175,
+      "g_stab_low": 0.8692307082331175,
+      "g_stab_high": 0.8692307082331175,
+      "no_item_memory": 0.6864242194793261
      },
      "level": 0
     }
@@ -180,20 +180,20 @@
    "comparisons": {
     "game_based_mastery": {
      "vs": "one_session_drill",
-     "base_diff": 0.5761661315495764,
-     "base_diff_seed_se": 0.0003514538409903156,
+     "base_diff": 0.5501053270128192,
+     "base_diff_seed_se": 0.0010659105883226844,
      "direction": "higher",
      "range": [
-      0.2502833695895283,
-      0.7083357871336039
+      0.48166031905511214,
+      0.5834572277719487
      ],
      "share_worlds_agreeing": 1.0,
      "share_worlds_positive": 1.0,
      "per_world": {
-      "base": 0.5761661315495764,
-      "g_stab_low": 0.7083357871336039,
-      "g_stab_high": 0.3312120310883966,
-      "no_item_memory": 0.2502833695895283
+      "base": 0.5501053270128192,
+      "g_stab_low": 0.5834572277719487,
+      "g_stab_high": 0.49659677605989233,
+      "no_item_memory": 0.48166031905511214
      },
      "level": 0,
      "excluded_worlds": {}
@@ -205,32 +205,32 @@
    "label": "check 7 days after the design ends",
    "arms": {
     "one_session_drill": {
-     "base": 0.23767315693639088,
-     "base_seed_sd": 0.000492796270169564,
+     "base": 0.2611388505174351,
+     "base_seed_sd": 0.0013078561645256538,
      "range": [
-      0.1291231779196166,
-      0.4893099520870818
+      0.16874300516418458,
+      0.3088003321146102
      ],
      "per_world": {
-      "base": 0.23767315693639088,
-      "g_stab_low": 0.1291231779196166,
-      "g_stab_high": 0.4893099520870818,
-      "no_item_memory": 0.3813965733198786
+      "base": 0.2611388505174351,
+      "g_stab_low": 0.23252345324289034,
+      "g_stab_high": 0.3088003321146102,
+      "no_item_memory": 0.16874300516418458
      },
      "level": 0
     },
     "game_based_mastery": {
-     "base": 0.3819034251290922,
-     "base_seed_sd": 0.0018372000381935048,
+     "base": 0.6794707870300621,
+     "base_seed_sd": 0.000724228672241116,
      "range": [
-      0.26325777490673474,
-      0.5991679692291793
+      0.4583226967817821,
+      0.682690951254194
      ],
      "per_world": {
-      "base": 0.3819034251290922,
-      "g_stab_low": 0.26325777490673474,
-      "g_stab_high": 0.5401551768622235,
-      "no_item_memory": 0.5991679692291793
+      "base": 0.6794707870300621,
+      "g_stab_low": 0.6726369060678263,
+      "g_stab_high": 0.682690951254194,
+      "no_item_memory": 0.4583226967817821
      },
      "level": 0
     }
@@ -238,20 +238,20 @@
    "comparisons": {
     "game_based_mastery": {
      "vs": "one_session_drill",
-     "base_diff": 0.14423026819270135,
-     "base_diff_seed_se": 0.0010743966996292031,
+     "base_diff": 0.418331936512627,
+     "base_diff_seed_se": 0.0009218870961713279,
      "direction": "higher",
      "range": [
-      0.05084522477514175,
-      0.2177713959093007
+      0.2895796916175976,
+      0.44011345282493614
      ],
      "share_worlds_agreeing": 1.0,
      "share_worlds_positive": 1.0,
      "per_world": {
-      "base": 0.14423026819270135,
-      "g_stab_low": 0.1341345969871181,
-      "g_stab_high": 0.05084522477514175,
-      "no_item_memory": 0.2177713959093007
+      "base": 0.418331936512627,
+      "g_stab_low": 0.44011345282493614,
+      "g_stab_high": 0.37389061913958366,
+      "no_item_memory": 0.2895796916175976
      },
      "level": 0,
      "excluded_worlds": {}
@@ -263,32 +263,32 @@
    "label": "check 30 days after the design ends",
    "arms": {
     "one_session_drill": {
-     "base": 0.14956348814350093,
-     "base_seed_sd": 0.00025963021029106007,
+     "base": 0.17477959558801992,
+     "base_seed_sd": 0.001124506658601714,
      "range": [
-      0.08026258041732172,
-      0.3744545797684946
+      0.11550906289706468,
+      0.2095961775813878
      ],
      "per_world": {
-      "base": 0.14956348814350093,
-      "g_stab_low": 0.08026258041732172,
-      "g_stab_high": 0.3744545797684946,
-      "no_item_memory": 0.2750582208236882
+      "base": 0.17477959558801992,
+      "g_stab_low": 0.1549140200883697,
+      "g_stab_high": 0.2095961775813878,
+      "no_item_memory": 0.11550906289706468
      },
      "level": 0
     },
     "game_based_mastery": {
-     "base": 0.18530608146986768,
-     "base_seed_sd": 0.0012109947816469596,
+     "base": 0.6549225745021374,
+     "base_seed_sd": 0.0004496630895572602,
      "range": [
-      0.1100163761827525,
-      0.44704823895673956
+      0.4018870511007182,
+      0.6720755059157457
      ],
      "per_world": {
-      "base": 0.18530608146986768,
-      "g_stab_low": 0.1100163761827525,
-      "g_stab_high": 0.3666096394529424,
-      "no_item_memory": 0.44704823895673956
+      "base": 0.6549225745021374,
+      "g_stab_low": 0.5918881171373256,
+      "g_stab_high": 0.6720755059157457,
+      "no_item_memory": 0.4018870511007182
      },
      "level": 0
     }
@@ -296,20 +296,20 @@
    "comparisons": {
     "game_based_mastery": {
      "vs": "one_session_drill",
-     "base_diff": 0.035742593326366756,
-     "base_diff_seed_se": 0.0007253955493949731,
+     "base_diff": 0.48014297891411745,
+     "base_diff_seed_se": 0.0008578582105356198,
      "direction": "higher",
      "range": [
-      -0.007844940315552273,
-      0.1719900181330513
+      0.28637798820365357,
+      0.48014297891411745
      ],
-     "share_worlds_agreeing": 0.75,
-     "share_worlds_positive": 0.75,
+     "share_worlds_agreeing": 1.0,
+     "share_worlds_positive": 1.0,
      "per_world": {
-      "base": 0.035742593326366756,
-      "g_stab_low": 0.029753795765430763,
-      "g_stab_high": -0.007844940315552273,
-      "no_item_memory": 0.1719900181330513
+      "base": 0.48014297891411745,
+      "g_stab_low": 0.4369740970489559,
+      "g_stab_high": 0.46247932833435795,
+      "no_item_memory": 0.28637798820365357
      },
      "level": 0,
      "excluded_worlds": {}
@@ -321,32 +321,32 @@
    "label": "accuracy during the design's practice",
    "arms": {
     "one_session_drill": {
-     "base": 0.8756222222222223,
-     "base_seed_sd": 0.0008998585279755709,
+     "base": 0.8692277777777777,
+     "base_seed_sd": 0.0009551153701884392,
      "range": [
-      0.6913444444444444,
-      0.8756222222222223
+      0.6865472222222223,
+      0.8692277777777777
      ],
      "per_world": {
-      "base": 0.8756222222222223,
-      "g_stab_low": 0.8756222222222223,
-      "g_stab_high": 0.8756222222222223,
-      "no_item_memory": 0.6913444444444444
+      "base": 0.8692277777777777,
+      "g_stab_low": 0.8692277777777777,
+      "g_stab_high": 0.8692277777777777,
+      "no_item_memory": 0.6865472222222223
      },
      "level": 0
     },
     "game_based_mastery": {
-     "base": 0.6818540096477598,
-     "base_seed_sd": 0.0021507642135321406,
+     "base": 0.7995821835677296,
+     "base_seed_sd": 0.000455310646689047,
      "range": [
-      0.6539790922040923,
-      0.7239200746013245
+      0.6767095486326155,
+      0.7999747730559159
      ],
      "per_world": {
-      "base": 0.6818540096477598,
-      "g_stab_low": 0.6539790922040923,
-      "g_stab_high": 0.7239200746013245,
-      "no_item_memory": 0.6765991346209712
+      "base": 0.7995821835677296,
+      "g_stab_low": 0.7986971419090637,
+      "g_stab_high": 0.7999747730559159,
+      "no_item_memory": 0.6767095486326155
      },
      "level": 0
     }
@@ -354,20 +354,20 @@
    "comparisons": {
     "game_based_mastery": {
      "vs": "one_session_drill",
-     "base_diff": -0.1937682125744626,
-     "base_diff_seed_se": 0.0007244818614025904,
+     "base_diff": -0.06964559421004805,
+     "base_diff_seed_se": 0.0006527287731043764,
      "direction": "lower",
      "range": [
-      -0.22164313001813,
-      -0.01474530982347333
+      -0.07053063586871404,
+      -0.009837673589606744
      ],
      "share_worlds_agreeing": 1.0,
      "share_worlds_positive": 0.0,
      "per_world": {
-      "base": -0.1937682125744626,
-      "g_stab_low": -0.22164313001813,
-      "g_stab_high": -0.1517021476208977,
-      "no_item_memory": -0.01474530982347333
+      "base": -0.06964559421004805,
+      "g_stab_low": -0.07053063586871404,
+      "g_stab_high": -0.06925300472186184,
+      "no_item_memory": -0.009837673589606744
      },
      "level": 0,
      "excluded_worlds": {}
@@ -767,7 +767,7 @@
       "partial": false,
       "mechanisms": [
        "item-memory (adopted, rung C1)",
-       "spacing (adopted, rung C0)"
+       "spacing (adopted, rung C2)"
       ],
       "circularity": "yes"
      }
@@ -943,7 +943,7 @@
       "partial": false,
       "mechanisms": [
        "item-memory (adopted, rung C1)",
-       "spacing (adopted, rung C0)"
+       "spacing (adopted, rung C2)"
       ],
       "circularity": "yes"
      },
@@ -951,7 +951,7 @@
       "level": 1,
       "partial": false,
       "mechanisms": [
-       "spacing (adopted, rung C0)",
+       "spacing (adopted, rung C2)",
        "item-memory (adopted, rung C1)",
        "memory-forgetting (proposed, rung C1)"
       ],

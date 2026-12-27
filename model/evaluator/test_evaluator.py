@@ -115,6 +115,21 @@ class Compiler(unittest.TestCase):
         d = plan("d-catalogue-adult-italian")
         self.assertEqual(set(d["worlds"]), {"base", "g_stab_low", "g_stab_high", "no_item_memory"})
 
+    def test_worlds_follow_the_content(self):
+        """What the designer says of the content chooses worlds too, whatever the arms do."""
+        def worlds(**content):
+            spec = copy.deepcopy(C.load_spec(HERE / "designs" / "a-spaced-retrieval.yaml"))
+            spec["content"].update(content)
+            return set(C.compile_design(spec, LEVERS)["worlds"])
+        plain = worlds(content_confusable="no", element_interactivity="low")
+        self.assertFalse({"no_load", "no_discrimination"} & plain)
+        self.assertEqual(worlds(content_confusable="yes", element_interactivity="low") - plain, {"no_discrimination"})
+        self.assertEqual(worlds(content_confusable="no", element_interactivity="high") - plain, {"no_load"})
+        self.assertEqual(worlds(content_confusable=True, element_interactivity="high") - plain, {"no_load", "no_discrimination"})
+        # every content field a world names is one that the compiler can switch on, or is chosen by another rule
+        named = {x for ws in LEVERS["worlds"].values() for x in ws.get("for", []) if x.startswith("content.")}
+        self.assertEqual(named, C.content_levers({"content_confusable": "yes", "element_interactivity": "high"}) | {"content.difficulty_vs_population"})
+
     def test_comparison_levels_follow_differing_levers(self):
         p = plan("a-spaced-retrieval")
         # the massed arm is one 24-attempt session, so session length differs too (effort-state, level 1)

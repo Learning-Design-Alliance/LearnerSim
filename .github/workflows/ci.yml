@@ -697,6 +697,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_ties.py
+      - name: "A named direction that some plausible version doesn't share is called unsure, with what it depends on (checks/test_unsure.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_unsure.py
       - name: "An explained answer counted as a short worked example: off, nothing changes; on, one study and marked as an assumption (checks/test_explained_as_study.py)"
         env:
           OMP_NUM_THREADS: "1"

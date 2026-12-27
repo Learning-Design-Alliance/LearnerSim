@@ -11,7 +11,7 @@
      2
     ],
     "jobs": 39,
-    "cpu_seconds": 894.8
+    "cpu_seconds": 679.9
    }
   },
   "b-worked-examples-fading": {
@@ -24,7 +24,7 @@
      2
     ],
     "jobs": 48,
-    "cpu_seconds": 821.1
+    "cpu_seconds": 561.1
    }
   },
   "c-third-grade-leaderboard": {
@@ -36,8 +36,8 @@
      1,
      2
     ],
-    "jobs": 57,
-    "cpu_seconds": 311.4
+    "jobs": 60,
+    "cpu_seconds": 277.8
    }
   },
   "d-catalogue-adult-italian": {
@@ -50,7 +50,7 @@
      2
     ],
     "jobs": 12,
-    "cpu_seconds": 1.6
+    "cpu_seconds": 4.1
    }
   },
   "e-single-pack-retrieval": {
@@ -63,7 +63,7 @@
      2
     ],
     "jobs": 18,
-    "cpu_seconds": 277.3
+    "cpu_seconds": 25.0
    }
   }
  },
@@ -360,27 +360,6 @@
    "rank": 12
   },
   {
-   "id": "comparison-not-carried-by-its-lever",
-   "type": "WEAK MECHANISM",
-   "what": "design a-spaced-retrieval: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.025 against +0.022; immediate 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.018 against +0.022; immediate 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): +0.117 against +0.067; immediate 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): +0.064 against +0.067; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.022 against +0.016; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.017 against +0.016; delayed_30 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): +0.111 against +0.063; delayed_30 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): +0.060 against +0.063",
-   "where": "evaluator levers.yaml worlds",
-   "designs": [
-    "a-spaced-retrieval",
-    "b-worked-examples-fading"
-   ],
-   "field": "worlds",
-   "remedy_class": "study",
-   "remedy": "decompose the difference (dose, effort, item memory, the lever's mechanism) before quoting its level; then test the carrying path, not the named one",
-   "importance": 3,
-   "scope": "output",
-   "what_by_design": {
-    "a-spaced-retrieval": "design a-spaced-retrieval: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.025 against +0.022; immediate 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.018 against +0.022; immediate 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): +0.117 against +0.067; immediate 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): +0.064 against +0.067; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.022 against +0.016; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.017 against +0.016; delayed_30 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): +0.111 against +0.063; delayed_30 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): +0.060 against +0.063",
-    "b-worked-examples-fading": "design b-worked-examples-fading: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'worked_then_faded' vs 'problem_solving' under no_load (cognitive-load off): -0.011 against -0.007; delayed_7 'worked_then_faded' vs 'problem_solving' under no_load (cognitive-load off): -0.011 against -0.007"
-   },
-   "score": 6,
-   "rank": 13
-  },
-  {
    "id": "default-anxiety",
    "type": "DEFAULTED POPULATION FIELD",
    "what": "population.anxiety unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
@@ -405,7 +384,7 @@
     "e-single-pack-retrieval": "population.anxiety unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction"
    },
    "score": 5,
-   "rank": 14
+   "rank": 13
   },
   {
    "id": "default-ell-share",
@@ -432,7 +411,7 @@
     "e-single-pack-retrieval": "population.ell_share unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction"
    },
    "score": 5,
-   "rank": 15
+   "rank": 14
   },
   {
    "id": "no-reward-contingency",
@@ -453,7 +432,7 @@
     "d-catalogue-adult-italian": "social.points_for_completion = True: no lever in the simulator"
    },
    "score": 4,
-   "rank": 16
+   "rank": 15
   },
   {
    "id": "default-motivation",
@@ -478,7 +457,7 @@
     "e-single-pack-retrieval": "population.motivation_orientation unknown and has no default for this age band"
    },
    "score": 4,
-   "rank": 17
+   "rank": 16
   },
   {
    "id": "default-prior-attainment",
@@ -499,7 +478,7 @@
     "e-single-pack-retrieval": "population.prior_attainment unknown; defaulted to 'mixed' (the simulated cohort as built (world.build); no TIMSS/PISA/ECLS-K norm is mapped onto it yet), marked assumed"
    },
    "score": 4,
-   "rank": 18
+   "rank": 17
   },
   {
    "id": "default-prior-spread",
@@ -524,7 +503,7 @@
     "e-single-pack-retrieval": "population.prior_spread unknown; defaulted to 'wide' (the simulated cohort as built), marked assumed"
    },
    "score": 4,
-   "rank": 19
+   "rank": 18
   },
   {
    "id": "default-self-efficacy",
@@ -549,7 +528,7 @@
     "e-single-pack-retrieval": "population.self_efficacy unknown; filled with 'unknown' (the cohort's own self-concept spread); the simulator does not represent it, so the answer cannot move the prediction"
    },
    "score": 4,
-   "rank": 20
+   "rank": 19
   },
   {
    "id": "no-motivation-output",
@@ -570,7 +549,7 @@
     "d-catalogue-adult-italian": "output 'motivation' was asked for and the simulator cannot produce it"
    },
    "score": 4,
-   "rank": 21
+   "rank": 20
   },
   {
    "id": "no-time-pressure",
@@ -589,7 +568,7 @@
     "c-third-grade-leaderboard": "timed = True: no lever in the simulator"
    },
    "score": 3,
-   "rank": 22
+   "rank": 21
   },
   {
    "id": "no-content-level-lever",
@@ -608,15 +587,34 @@
     "c-third-grade-leaderboard": "content above grade: there is no item-difficulty-relative-to-grade lever: within a domain coupling is uniform (no prerequisite order), and test_score draws its own item difficulties, ignoring the world's item table, so a check's items cannot be made harder"
    },
    "score": 3,
+   "rank": 22
+  },
+  {
+   "id": "comparison-not-carried-by-its-lever",
+   "type": "WEAK MECHANISM",
+   "what": "design a-spaced-retrieval: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.060 against +0.055; immediate 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.059 against +0.055; immediate 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.106 against -0.089; immediate 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.082 against -0.089; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.059 against +0.056; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.064 against +0.056; delayed_30 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.049 against -0.042; delayed_30 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.035 against -0.042",
+   "where": "evaluator levers.yaml worlds",
+   "designs": [
+    "a-spaced-retrieval"
+   ],
+   "field": "worlds",
+   "remedy_class": "study",
+   "remedy": "decompose the difference (dose, effort, item memory, the lever's mechanism) before quoting its level; then test the carrying path, not the named one",
+   "importance": 3,
+   "scope": "output",
+   "what_by_design": {
+    "a-spaced-retrieval": "design a-spaced-retrieval: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.060 against +0.055; immediate 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.059 against +0.055; immediate 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.106 against -0.089; immediate 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.082 against -0.089; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.059 against +0.056; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.064 against +0.056; delayed_30 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.049 against -0.042; delayed_30 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.035 against -0.042"
+   },
+   "score": 3,
    "rank": 23
   },
   {
    "id": "dose-carried-by-quitting",
    "type": "WEAK MECHANISM",
-   "what": "design a-spaced-retrieval: with quitting off, the immediate difference 'spaced_retrieval' vs 'massed_practice' falls from +0.022 to +0.003: most of it is practice lost to quitting (completion is a level-1 output; the model's effort carry is about four times the measured value)",
+   "what": "design c-third-grade-leaderboard: with quitting off, the immediate difference 'leaderboard' vs 'no_leaderboard' falls from -0.003 to +0.001: most of it is practice lost to quitting (completion is a level-1 output; the model's effort carry is about four times the measured value)",
    "where": "world.py quit_chance; evaluate.py practice()",
    "designs": [
-    "a-spaced-retrieval"
+    "c-third-grade-leaderboard"
    ],
    "field": "worlds.no_quitting",
    "remedy_class": "study",
@@ -624,7 +622,7 @@
    "importance": 3,
    "scope": "output",
    "what_by_design": {
-    "a-spaced-retrieval": "design a-spaced-retrieval: with quitting off, the immediate difference 'spaced_retrieval' vs 'massed_practice' falls from +0.022 to +0.003: most of it is practice lost to quitting (completion is a level-1 output; the model's effort carry is about four times the measured value)"
+    "c-third-grade-leaderboard": "design c-third-grade-leaderboard: with quitting off, the immediate difference 'leaderboard' vs 'no_leaderboard' falls from -0.003 to +0.001: most of it is practice lost to quitting (completion is a level-1 output; the model's effort carry is about four times the measured value)"
    },
    "score": 3,
    "rank": 24
@@ -725,25 +723,6 @@
    "rank": 29
   },
   {
-   "id": "no-elaborated-feedback",
-   "type": "UNMAPPED LEVER",
-   "what": "feedback.explanation = explanation: no lever in the simulator",
-   "where": "world.py: feedback type is partial (principles.yaml feedback-type: representation partial)",
-   "designs": [
-    "e-single-pack-retrieval"
-   ],
-   "field": "arms.pack.practice-pack: Knowledge checks.feedback.type",
-   "remedy_class": "study",
-   "remedy": "separate correct-answer from elaborated feedback in the model only after a source gives their difference at this age",
-   "importance": 2,
-   "scope": "pack",
-   "what_by_design": {
-    "e-single-pack-retrieval": "feedback.explanation = explanation: no lever in the simulator"
-   },
-   "score": 2,
-   "rank": 30
-  },
-  {
    "id": "no-self-explanation",
    "type": "UNMAPPED LEVER",
    "what": "self_explanation = True: no lever in the simulator",
@@ -760,7 +739,7 @@
     "b-worked-examples-fading": "self_explanation = True: no lever in the simulator"
    },
    "score": 2,
-   "rank": 31
+   "rank": 30
   },
   {
    "id": "pattern-progression-rule",
@@ -779,7 +758,7 @@
     "b-worked-examples-fading": "pack use 'mastery-check' advances when the class has finished mixed practice: the evaluator runs pack uses at fixed days, so a gate between packs (advance on mastery or completion) is ignored"
    },
    "score": 2,
-   "rank": 32
+   "rank": 31
   },
   {
    "id": "population-settings-not-read-by-fact-engine",
@@ -798,7 +777,7 @@
     "d-catalogue-adult-italian": "population settings {'subset': 'bottom_third'} (from prior_attainment, content_vs_grade or prior_spread) on a fact-engine design: run_facts reads the whole class on items new to every learner and scales no maths knowledge, so outputs are on everyone, not the subset asked for"
    },
    "score": 2,
-   "rank": 33
+   "rank": 32
   },
   {
    "id": "catalogue-defaults",
@@ -817,7 +796,7 @@
     "d-catalogue-adult-italian": "arm 'game_based_mastery' is the catalogue pattern 'Game-Based Mastery Learning (e.g., Duolingo Pattern)', which names principles, not a schedule or dose; defaults used: mastery-learning->mastery={'criterion': 0.8, 'window': 4, 'max_attempts': 12}; retrieval-practice->activity=retrieval; spacing->sessions=[0, 1, 3, 7, 14]; competition-leaderboards->social={'leaderboard': True}; competition-leaderboards->features=['public_ranking', 'points_for_completion']; feedback-timing->feedback={'type': 'immediate_correct', 'timing': 'immediate'}; attempts_per_skill=3 (no principle sets it)"
    },
    "score": 2,
-   "rank": 34
+   "rank": 33
   },
   {
    "id": "facts-paradigm-proxy",
@@ -834,6 +813,25 @@
    "scope": "pack",
    "what_by_design": {
     "d-catalogue-adult-italian": "word-list content runs in the fact paradigm (item memory only): the schedule acts through FSRS stability (item-memory), not the component spacing rule; nothing in it times, quits or feels"
+   },
+   "score": 2,
+   "rank": 34
+  },
+  {
+   "id": "no-elaborated-feedback",
+   "type": "APPROXIMATED LEVER",
+   "what": "feedback.explanation: the gain on new questions has no channel. In print an explained answer teaches more: +.17 SD over 13 papers (95% interval .03 to .30), with a wide spread between results (.23). At about the same time on task it is +.33 (.13 to .53), from four papers, all with adults or college students; six of those ten experiments are one paper's. For school pupils one explanation makes the next maths problem 1 to 4 percentage points more likely to be right in three large trials by one research group; two smaller studies found no gain. Unknown: how many explanations it takes, what a set of them gives school pupils, and whether the gain lasts. An option, off by default, counts the explanation as a short worked example for ages 8 to 11 in school maths; with it on, every comparison is marked as an assumption",
+   "where": "world.py feedback_shows_answer; evaluate.py EXPLAINED_AS_STUDY (off)",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "arms.pack.practice-pack: Knowledge checks.feedback.type",
+   "remedy_class": "study",
+   "remedy": "a further independent study with school pupils at equal time on task, and an experiment that varies the number of explanations, tested at once and later on new questions; then a rule for the gain",
+   "importance": 2,
+   "scope": "pack",
+   "what_by_design": {
+    "e-single-pack-retrieval": "feedback.explanation: the gain on new questions has no channel. In print an explained answer teaches more: +.17 SD over 13 papers (95% interval .03 to .30), with a wide spread between results (.23). At about the same time on task it is +.33 (.13 to .53), from four papers, all with adults or college students; six of those ten experiments are one paper's. For school pupils one explanation makes the next maths problem 1 to 4 percentage points more likely to be right in three large trials by one research group; two smaller studies found no gain. Unknown: how many explanations it takes, what a set of them gives school pupils, and whether the gain lasts. An option, off by default, counts the explanation as a short worked example for ages 8 to 11 in school maths; with it on, every comparison is marked as an assumption"
    },
    "score": 2,
    "rank": 35
@@ -974,7 +972,7 @@
   {
    "id": "lever-null-ineffective:no_board_norm",
    "type": "BROKEN/OVER-BROAD ABLATION",
-   "what": "design c-third-grade-leaderboard: world 'no_board_norm' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, +0.000 under it): the lever has no channel to this outcome",
+   "what": "design c-third-grade-leaderboard: world 'no_board_norm' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.003 base, +0.000 under it): the lever has no channel to this outcome",
    "where": "this evaluator's lever-specific null: the board's two channels off; not an ablation of record",
    "designs": [
     "c-third-grade-leaderboard"
@@ -985,7 +983,7 @@
    "importance": 2,
    "scope": "world",
    "what_by_design": {
-    "c-third-grade-leaderboard": "design c-third-grade-leaderboard: world 'no_board_norm' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, +0.000 under it): the lever has no channel to this outcome"
+    "c-third-grade-leaderboard": "design c-third-grade-leaderboard: world 'no_board_norm' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.003 base, +0.000 under it): the lever has no channel to this outcome"
    },
    "score": 2,
    "rank": 43
@@ -993,7 +991,7 @@
   {
    "id": "lever-null-ineffective:no_self_concept_comparison",
    "type": "BROKEN/OVER-BROAD ABLATION",
-   "what": "design c-third-grade-leaderboard: world 'no_self_concept_comparison' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, -0.002 under it): the lever has no channel to this outcome",
+   "what": "design c-third-grade-leaderboard: world 'no_self_concept_comparison' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.003 base, -0.001 under it): the lever has no channel to this outcome",
    "where": "ablation-specs section 1 (not yet in consolidate.ABLATIONS)",
    "designs": [
     "c-third-grade-leaderboard"
@@ -1004,7 +1002,7 @@
    "importance": 2,
    "scope": "world",
    "what_by_design": {
-    "c-third-grade-leaderboard": "design c-third-grade-leaderboard: world 'no_self_concept_comparison' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, -0.002 under it): the lever has no channel to this outcome"
+    "c-third-grade-leaderboard": "design c-third-grade-leaderboard: world 'no_self_concept_comparison' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.003 base, -0.001 under it): the lever has no channel to this outcome"
    },
    "score": 2,
    "rank": 44

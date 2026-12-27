@@ -22,29 +22,29 @@ Scope: pack (a lever inside one pack), pattern (order, gaps and progression betw
 | 10 | 8 | code | CODE DEFECT | test-score-ignores-item-table | 4 | code fix | WORKED AROUND IN EVALUATOR, FIX BELONGS IN WORLD.PY (MAIN SESSION) (workarounds.test_score_items: test_score's fixed form with each item's difficulty from the world's item table (delta_item), plus an offset argument; used for every check). a difficulty offset (or an item table) argument on test_score, draw-aligned at 0 |
 | 11 | 6 | population | UNMAPPED LEVER | anxiety-moderator-missing | 2 | code fix | add an anxiety state with the measured PISA anxiety x demand and omission moderators (level 3, one source), and an anxiety output |
 | 12 | 6 | pack | APPROXIMATED LEVER | leaderboard-volume-only | 2 | study | a randomised leaderboard trial at ages 8-11 with achievement, self-concept and anxiety outcomes; then a comparison channel from the board into self-concept |
-| 13 | 6 | output | WEAK MECHANISM | comparison-not-carried-by-its-lever | 2 | study | decompose the difference (dose, effort, item memory, the lever's mechanism) before quoting its level; then test the carrying path, not the named one |
-| 14 | 5 | population | DEFAULTED POPULATION FIELD | default-anxiety | 5 | external data | a sourced age-band distribution, and a channel in the model if the field is a measured moderator |
-| 15 | 5 | population | DEFAULTED POPULATION FIELD | default-ell-share | 5 | external data | a sourced age-band distribution, and a channel in the model if the field is a measured moderator |
-| 16 | 4 | pack | UNMAPPED LEVER | no-reward-contingency | 2 | study | points, badges and streaks need a reward-contingency lever (and undermining for intrinsic learners); source first, a field A/B test second |
-| 17 | 4 | population | DEFAULTED POPULATION FIELD | default-motivation | 4 | study | only matters with extrinsic features (leaderboards, points); measure the moderator first (board moderator-motivation, level 1) |
-| 18 | 4 | population | DEFAULTED POPULATION FIELD | default-prior-attainment | 2 | external data | map the cohort's level distribution onto age-band norms (TIMSS G4, ECLS-K:2011) so 'unknown' means a sourced distribution with a width |
-| 19 | 4 | population | DEFAULTED POPULATION FIELD | default-prior-spread | 4 | external data | class-level spread norms by age band (e.g. TIMSS G4 within-class SD) |
-| 20 | 4 | population | DEFAULTED POPULATION FIELD | default-self-efficacy | 4 | external data | a sourced age-band distribution, and a channel in the model if the field is a measured moderator |
-| 21 | 4 | output | MISSING OUTPUT | no-motivation-output | 2 | study | value and expectancy forms are screened, not adopted (board synth-motivation, level 1); value-achievement needs an ablation and a held-out row |
-| 22 | 3 | pack | UNMAPPED LEVER | no-time-pressure | 1 | study | timed vs untimed practice trial data with accuracy, speed and anxiety; then a time-limit lever acting on effort and the anxiety moderator |
-| 23 | 3 | population | APPROXIMATED LEVER | no-content-level-lever | 1 | code fix | a difficulty offset argument on test_score and a prerequisite-ordered coupling, then calibrate 'content above grade' on a corpus with grade-coded items (e.g. TIMSS G4 items by curriculum grade) |
+| 13 | 5 | population | DEFAULTED POPULATION FIELD | default-anxiety | 5 | external data | a sourced age-band distribution, and a channel in the model if the field is a measured moderator |
+| 14 | 5 | population | DEFAULTED POPULATION FIELD | default-ell-share | 5 | external data | a sourced age-band distribution, and a channel in the model if the field is a measured moderator |
+| 15 | 4 | pack | UNMAPPED LEVER | no-reward-contingency | 2 | study | points, badges and streaks need a reward-contingency lever (and undermining for intrinsic learners); source first, a field A/B test second |
+| 16 | 4 | population | DEFAULTED POPULATION FIELD | default-motivation | 4 | study | only matters with extrinsic features (leaderboards, points); measure the moderator first (board moderator-motivation, level 1) |
+| 17 | 4 | population | DEFAULTED POPULATION FIELD | default-prior-attainment | 2 | external data | map the cohort's level distribution onto age-band norms (TIMSS G4, ECLS-K:2011) so 'unknown' means a sourced distribution with a width |
+| 18 | 4 | population | DEFAULTED POPULATION FIELD | default-prior-spread | 4 | external data | class-level spread norms by age band (e.g. TIMSS G4 within-class SD) |
+| 19 | 4 | population | DEFAULTED POPULATION FIELD | default-self-efficacy | 4 | external data | a sourced age-band distribution, and a channel in the model if the field is a measured moderator |
+| 20 | 4 | output | MISSING OUTPUT | no-motivation-output | 2 | study | value and expectancy forms are screened, not adopted (board synth-motivation, level 1); value-achievement needs an ablation and a held-out row |
+| 21 | 3 | pack | UNMAPPED LEVER | no-time-pressure | 1 | study | timed vs untimed practice trial data with accuracy, speed and anxiety; then a time-limit lever acting on effort and the anxiety moderator |
+| 22 | 3 | population | APPROXIMATED LEVER | no-content-level-lever | 1 | code fix | a difficulty offset argument on test_score and a prerequisite-ordered coupling, then calibrate 'content above grade' on a corpus with grade-coded items (e.g. TIMSS G4 items by curriculum grade) |
+| 23 | 3 | output | WEAK MECHANISM | comparison-not-carried-by-its-lever | 1 | study | decompose the difference (dose, effort, item memory, the lever's mechanism) before quoting its level; then test the carrying path, not the named one |
 | 24 | 3 | output | WEAK MECHANISM | dose-carried-by-quitting | 1 | study | refit effort carry and quitting to measured values (board: synth-completion) before a design comparison that changes session length is read |
 | 25 | 3 | output | WEAK MECHANISM | weak:mech-cognitive-load | 1 | study | an ablation and a human-coded reference |
 | 26 | 3 | population | OUT-OF-RANGE | out-of-range-age | 1 | code fix | build an age within the grade, then the sources' own ages (fix-queue row 48, gap G7; dossier: age-development, rank 29); until then the design runs capped at level 0 and reports its distance from ages 8-11 as range_uncertainty.age (row 107) |
 | 27 | 3 | population | OUT-OF-RANGE | out-of-range-domain | 1 | code fix | build a fact or vocabulary domain with response times, effort and quitting, calibrated on an open spaced-repetition log at the target ages (hole facts-paradigm-proxy; fix-queue row 107); until then the fact-memory proxy (patterns._facts) runs, capped at level 0, and the design reports its domain tier as range_uncertainty.domain |
 | 28 | 3 | output | MISSING OUTPUT | no-anxiety-output | 1 | code fix | add an anxiety state (see anxiety-moderator-missing); until then report the literature direction only (board synth-anxiety, level 1) |
 | 29 | 2 | population | UNMAPPED LEVER | learner-sequencing-not-represented | 1 | code fix | learner-chosen order (choice.py, v7q5) registered as a mechanism |
-| 30 | 2 | pack | UNMAPPED LEVER | no-elaborated-feedback | 1 | study | separate correct-answer from elaborated feedback in the model only after a source gives their difference at this age |
-| 31 | 2 | pack | UNMAPPED LEVER | no-self-explanation | 1 | study | a mechanism for generation of links from explanations (principles.yaml self-explanation: L1 row 38 MISSING), calibrated on a self-explanation trial at this age |
-| 32 | 2 | pattern | UNMAPPED LEVER | pattern-progression-rule | 1 | code fix | per-learner pack start days driven by the previous pack's outcome |
-| 33 | 2 | population | UNMAPPED LEVER | population-settings-not-read-by-fact-engine | 1 | code fix | a fact or vocabulary domain with learner-level prior knowledge of the items (hole facts-paradigm-proxy; fix-queue row 107) |
-| 34 | 2 | pattern | APPROXIMATED LEVER | catalogue-defaults | 1 | study | give each catalogue pattern a default dose and schedule from its sources (or from existing packs), so a pattern compiles without guessed parameters |
-| 35 | 2 | pack | APPROXIMATED LEVER | facts-paradigm-proxy | 1 | code fix | a vocabulary/fact domain with response times, effort and quitting, calibrated on an open spaced-repetition log (e.g. Duolingo half-life regression data) at the target ages |
+| 30 | 2 | pack | UNMAPPED LEVER | no-self-explanation | 1 | study | a mechanism for generation of links from explanations (principles.yaml self-explanation: L1 row 38 MISSING), calibrated on a self-explanation trial at this age |
+| 31 | 2 | pattern | UNMAPPED LEVER | pattern-progression-rule | 1 | code fix | per-learner pack start days driven by the previous pack's outcome |
+| 32 | 2 | population | UNMAPPED LEVER | population-settings-not-read-by-fact-engine | 1 | code fix | a fact or vocabulary domain with learner-level prior knowledge of the items (hole facts-paradigm-proxy; fix-queue row 107) |
+| 33 | 2 | pattern | APPROXIMATED LEVER | catalogue-defaults | 1 | study | give each catalogue pattern a default dose and schedule from its sources (or from existing packs), so a pattern compiles without guessed parameters |
+| 34 | 2 | pack | APPROXIMATED LEVER | facts-paradigm-proxy | 1 | code fix | a vocabulary/fact domain with response times, effort and quitting, calibrated on an open spaced-repetition log (e.g. Duolingo half-life regression data) at the target ages |
+| 35 | 2 | pack | APPROXIMATED LEVER | no-elaborated-feedback | 1 | study | a further independent study with school pupils at equal time on task, and an experiment that varies the number of explanations, tested at once and later on new questions; then a rule for the gain |
 | 36 | 2 | pattern | APPROXIMATED LEVER | pattern-skill-progression | 1 | code fix | per-pack target skills and a prerequisite-ordered coupling, calibrated on randomised order data (knowledge-structure edges row: almost every edge is unknown from data) |
 | 37 | 2 | population | APPROXIMATED LEVER | self-paced-not-represented | 1 | code fix | register choice.py's learner-choice model as a mechanism and give the world a no-class setting |
 | 38 | 2 | pack | APPROXIMATED LEVER | worked-example-is-assisted-attempt | 1 | code fix | add a study-a-solution activity (gain with no retrieval credit, load from reading the solution) and test it against the expertise-reversal literature |
@@ -75,8 +75,8 @@ Scope: pack (a lever inside one pack), pattern (order, gaps and progression betw
 
 ## By type
 
-- UNMAPPED LEVER: 9
-- APPROXIMATED LEVER: 11
+- UNMAPPED LEVER: 8
+- APPROXIMATED LEVER: 12
 - DEFAULTED POPULATION FIELD: 7
 - WEAK MECHANISM: 11
 - BROKEN/OVER-BROAD ABLATION: 5

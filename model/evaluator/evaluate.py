@@ -66,6 +66,7 @@ import compile as C  # noqa: E402
 import dont_know as DK  # noqa: E402
 import start_worlds as SW  # noqa: E402
 import ties as TI  # noqa: E402
+import unsure as US  # noqa: E402
 import workarounds as WA  # noqa: E402
 
 SPENT_SEEDS = set(range(0, 32)) - {12}  # a working note not in this repository: 0-31 spent; 12 avoided (patterns.py es1_answers fault at small N)
@@ -580,6 +581,9 @@ def aggregate_design(spec_path, levers=None) -> dict:
                 "level": plan["outputs"][o]["comparison"][a]["level"],
                 "excluded_worlds": {w: per_world_d[w] for w in plan["worlds"] if w not in counted}}
             tie = TI.find([r for w in plan["worlds"] for r in recs[w].values()], a, ref, o)
+            dep = [] if tie else US.depends_on({w: [val[(w, s, a, o, "subset")] - val[(w, s, ref, o, "subset")] for s in seeds] for w in counted})
+            if dep:  # a named direction that a counted world doesn't share (unsure.py)
+                table[o]["comparisons"][a]["unsure"] = {"depends_on": dep, "says": US.sentence(dep, {w: W_[w]["plain"] for w in counted if w != "base"})}
             if tie:  # the same for every learner in every world: no size and no winner (ties.py)
                 table[o]["comparisons"][a].update(direction=TI.CANT_TELL, tie={"kind": tie, "says": TI.SAYS[tie]})
             if plan["engine"] == "component" and o in ("immediate", "delayed_7", "delayed_30"):
