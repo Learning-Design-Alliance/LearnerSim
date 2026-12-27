@@ -730,6 +730,14 @@ entries:
     How much a learner's first answer on a skill dips on a new day, however long the gap was. Higher means a
     bigger dip. It counts only when the dip on returning another day is on.
   code: attempt
+- id: HALF_KNOWN
+  kind: constant
+  part: fluency
+  name: Mixing up half-known methods
+  text: >-
+    How often a learner who is unsure of a method uses a similar skill's method instead. Higher means more often, even when
+    the question says which skill it wants. At zero it never happens.
+  code: half_known_share
 - id: HALF_MAX
   kind: constant
   part: forget

@@ -800,6 +800,7 @@ def mixed(read="discrim", switch=True, n=8):
 D("SIM_MAX", -1, lambda: test_mean(level(fresh(), .8)), on=OLD_MIX)
 D("DISC_G", +1, mixed, on=OLD_MIX)
 D("DISC_ERR", +1, mixed)
+D("HALF_KNOWN", -1, lambda: test_mean(level(fresh(), .6), select=False), lo=0.0, hi=1.0)
 D("D1_G", +1, mixed)
 D("D1_C0", -1, lambda: test_mean(able()), lo=-1.0, hi=1.0)
 D("D1_SIM_MAX", -1, lambda: test_mean(level(fresh(), .8)))

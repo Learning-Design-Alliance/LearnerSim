@@ -134,6 +134,9 @@ def _score(W, w, d, k, delta, a_it, form, fmt, dist, select, raw, options, pool,
         eta = eta + W.V8E4_ES * (w.beta[:, d] / w.beta[:, d].std())[:, None]
     Lk = np.take_along_axis(w.limit(), k, 1)
     q = W.respond(W.logistic_resp(eta), W.known(th / Lk)) / (1 + np.exp(-(W.NOTICE_K * (span - dist) + W.NOTICE_0)))
+    if W.HALF_KNOWN:  # world.py test_score's HALF_KNOWN term
+        q = W.respond((1 - W.half_known(w, np.arange(n)[:, None], k, w.limit())) * W.logistic_resp(eta),
+                      W.known(th / Lk)) / (1 + np.exp(-(W.NOTICE_K * (span - dist) + W.NOTICE_0)))
     lure = (np.random.default_rng(form) if form is not None else w.rng).random(n_items)
     p = W.RSP.observed(q, fmt == "mc", W.FAM_REC, np.take_along_axis(w.fam, k, 1), (1 - lure), options=options)
     p = np.where(tau < -1.8, W.RSP.floor(fmt == "mc", options) if W.FIX_GUESS_FLOOR else W.RSP.CHANCE_MC, p)

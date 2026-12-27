@@ -205,6 +205,8 @@ functions:
   d2_dissim: discrimination
   d2_eta: discrimination
   d2_eta_grid: discrimination
+  half_known: discrimination
+  half_known_share: discrimination
   _cond_eff: carry-over
   init_absence: attendance
   absent_today: attendance
@@ -599,6 +601,7 @@ constants:
     - choose
     - comp
     - d2_dissim
+    - half_known
     - lessons
     - new_cycle
     - prereq_graph (dead)
@@ -673,6 +676,7 @@ constants:
     - build
     - composite_item
     - d2_dissim
+    - half_known
     - init_miss_switches (dead)
     - item_cohort_ability (dead)
     - logged_items
@@ -4368,6 +4372,17 @@ constants:
     read_in:
     - d2_eta
     - d2_eta_grid
+  HALF_KNOWN:
+    owner: discrimination
+    reason: 'the rival half-known methods (off): a learner unsure of a method uses a similar skill''s, in proportion to
+      how well each is known, named or not; no source for its size, not fitted; byte-identical off (checks/test_half_known.py)'
+    read_in:
+    - answer_kind
+    - answer_short
+    - attempt
+    - half_known
+    - half_known_share
+    - test_score
   COND_LEVEL:
     owner: carry-over
     reason: 'D0036 (off): the learning-conditions level and its carried record (carry-over''s card)'
