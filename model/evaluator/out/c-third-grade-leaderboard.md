@@ -18,7 +18,7 @@ This is about points, badges, ranking lists and other game elements together. No
 
 *How to read the figures.* A line of 100: picture 100 learners in order of their score; 9 places ahead means that the learner in the middle moves up past 9 others. This is worked out from SD (standard deviation), the scale researchers use, and assumes bell-shaped scores. 0.2 SD is often called small, 0.5 middling, 0.8 large. Likely range: where the real average probably lies (a 95% interval).
 
-Design `c-third-grade-leaderboard`; engine component; reference arm `no_leaderboard`. Run: N 400 learners, spent seeds [0, 1, 2], 20 worlds, 60 jobs, 278 CPU seconds.
+Design `c-third-grade-leaderboard`; engine component; reference arm `no_leaderboard`. Run: N 400 learners, spent seeds [0, 1, 2], 20 worlds, 60 jobs, 332 CPU seconds.
 Simulated start: year 1, school day 46; target maths components [2, 3].
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).
 
@@ -83,6 +83,8 @@ Difference arm minus reference (paired, same learners). Direction is called only
 - leaderboard vs no_leaderboard (completion): lower by default. 9 of the 17 other versions don't share it, so don't rely on it.
 - leaderboard vs no_leaderboard (belonging_change): lower by default. 6 of the 17 other versions don't share it, so don't rely on it.
 - leaderboard vs no_leaderboard (curriculum_attempts): lower by default. Neither is shown to be ahead if a leaderboard doesn't change how much learners practise by choice.
+
+**How to read a range.** We ran the comparison in several versions of the simulator, because nobody knows every setting for sure. The range runs from the smallest difference to the largest that any of them gave. It is not a confidence interval, and it is **likely to be too narrow**: there are few versions, chosen by hand, and settings we didn't try could give a smaller or a larger difference. For example, we don't try mental load at half or at twice its usual weight, skills that are less alike, or rereading that teaches more. When we did, on many designs like these, most ranges came out wider. So use a range as a rough guide to how big a difference is, not as its limits.
 
 ### By prior attainment third (general maths level at the start)
 

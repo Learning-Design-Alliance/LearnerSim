@@ -34,7 +34,7 @@ This is about waiting until learners reach a set level on a test. If your design
 
 *How to read the figures.* A line of 100: picture 100 learners in order of their score; 9 places ahead means that the learner in the middle moves up past 9 others. This is worked out from SD (standard deviation), the scale researchers use, and assumes bell-shaped scores. 0.2 SD is often called small, 0.5 middling, 0.8 large. Likely range: where the real average probably lies (a 95% interval).
 
-Design `b-worked-examples-fading`; engine component; reference arm `problem_solving`. Run: N 400 learners, spent seeds [0, 1, 2], 16 worlds, 48 jobs, 561 CPU seconds.
+Design `b-worked-examples-fading`; engine component; reference arm `problem_solving`. Run: N 400 learners, spent seeds [0, 1, 2], 16 worlds, 48 jobs, 584 CPU seconds.
 Simulated start: year 2, school day 181; target maths components [5, 6].
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).
 
@@ -88,6 +88,8 @@ Difference arm minus reference (paired, same learners). Direction is called only
 
 - worked_then_faded vs problem_solving (immediate): higher by default. Neither is shown to be ahead if learners forget twice as fast; or if mental load plays no part; or if knowing a skill well doesn't make its answers more reliable.
 - worked_then_faded vs problem_solving (delayed_7, delayed_30): higher by default. Neither is shown to be ahead if knowing a skill well doesn't make its answers more reliable.
+
+**How to read a range.** We ran the comparison in several versions of the simulator, because nobody knows every setting for sure. The range runs from the smallest difference to the largest that any of them gave. It is not a confidence interval, and it is **likely to be too narrow**: there are few versions, chosen by hand, and settings we didn't try could give a smaller or a larger difference. For example, we don't try mental load at half or at twice its usual weight, skills that are less alike, or rereading that teaches more. When we did, on many designs like these, most ranges came out wider. So use a range as a rough guide to how big a difference is, not as its limits.
 
 ### By prior attainment third (general maths level at the start)
 

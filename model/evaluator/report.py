@@ -22,6 +22,10 @@ BANNER = ("**Descriptive simulation on spent development seeds, not a validated 
           "largely to the literature the principles come from, so agreement with a principle is not independent "
           "evidence (roadmap section 9, circularity warning). Ranges are across plausible worlds (base, relevant "
           "ablations, parameter settings), not confidence intervals.")
+RANGE = ("**How to read a range.** We ran the comparison in several versions of the simulator, because nobody knows every setting for sure. The range runs from the smallest difference to the largest that any of them gave. It is "
+         "not a confidence interval, and it is **likely to be too narrow**: there are few versions, chosen by hand, and settings we didn't try could give a smaller or a larger difference.")
+RANGE_SKILLS = (" For example, we don't try mental load at half or at twice its usual weight, skills that are less alike, or rereading that teaches more. When we did, on many designs like these, most ranges came out wider. "
+                "So use a range as a rough guide to how big a difference is, not as its limits.")
 
 
 TIED = "same for every learner"
@@ -104,6 +108,8 @@ def render_design(agg: dict) -> str:
     if unsure:
         L += ["", "**What the unsure answers depend on.** Each holds in the simulator's default version and not in every other plausible one:", ""]
         L += [f"- {a} vs {ref} ({', '.join(os_)}): {way} by default. {says}" for (a, ref, way, says), os_ in unsure.items()]
+    if any(row["comparisons"] for row in agg["outputs"].values()):
+        L += ["", RANGE + (RANGE_SKILLS if agg["engine"] != "facts" else "")]
     notes = {}
     for o, row in agg["outputs"].items():
         for a, c in row["comparisons"].items():

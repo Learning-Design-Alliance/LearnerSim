@@ -2,7 +2,7 @@
 
 **Descriptive simulation on spent development seeds, not a validated prediction.** Mechanisms were tuned largely to the literature the principles come from, so agreement with a principle is not independent evidence (roadmap section 9, circularity warning). Ranges are across plausible worlds (base, relevant ablations, parameter settings), not confidence intervals.
 
-Design `a-spaced-retrieval`; engine component; reference arm `massed_practice`. Run: N 400 learners, spent seeds [0, 1, 2], 13 worlds, 39 jobs, 680 CPU seconds.
+Design `a-spaced-retrieval`; engine component; reference arm `massed_practice`. Run: N 400 learners, spent seeds [0, 1, 2], 13 worlds, 39 jobs, 876 CPU seconds.
 Simulated start: year 2, school day 181; target maths components [5, 6].
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).
 
@@ -68,6 +68,8 @@ Difference arm minus reference (paired, same learners). Direction is called only
 | disengaged_share | massed_restudy vs massed_practice | n/a | unclear (within 2 seed SE) | n/a to n/a | n/a | 1 |
 | misconception_errors | spaced_retrieval vs massed_practice | +0.012 | unclear (within 2 seed SE) | -0.018 to +0.012 | 55% | 2 |
 | misconception_errors | massed_restudy vs massed_practice | n/a | unclear (within 2 seed SE) | n/a to n/a | n/a | 2 |
+
+**How to read a range.** We ran the comparison in several versions of the simulator, because nobody knows every setting for sure. The range runs from the smallest difference to the largest that any of them gave. It is not a confidence interval, and it is **likely to be too narrow**: there are few versions, chosen by hand, and settings we didn't try could give a smaller or a larger difference. For example, we don't try mental load at half or at twice its usual weight, skills that are less alike, or rereading that teaches more. When we did, on many designs like these, most ranges came out wider. So use a range as a rough guide to how big a difference is, not as its limits.
 
 ### By prior attainment third (general maths level at the start)
 

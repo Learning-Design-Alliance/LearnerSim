@@ -61,6 +61,8 @@ Difference arm minus reference (paired, same learners). Direction is called only
 | delayed_30 | game_based_mastery vs one_session_drill | +0.480 | higher | +0.286 to +0.480 | 100% | 0 |
 | practice_accuracy | game_based_mastery vs one_session_drill | -0.070 | lower | -0.071 to -0.010 | 100% | 0 |
 
+**How to read a range.** We ran the comparison in several versions of the simulator, because nobody knows every setting for sure. The range runs from the smallest difference to the largest that any of them gave. It is not a confidence interval, and it is **likely to be too narrow**: there are few versions, chosen by hand, and settings we didn't try could give a smaller or a larger difference.
+
 ## Worlds
 
 | world | status | counted | per-world difference on the decision check | note |

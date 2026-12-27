@@ -146,6 +146,11 @@ the delays. `outputs:` lists what the designer wants; producible outputs are in 
 (anxiety, motivation, enjoyment, transfer) log MISSING OUTPUT. `run: {n_learners, seeds}`: seeds must be spent
 development seeds (0-31).
 
+### What the range is
+
+The range beside each number is the least and the most over the counted worlds that the design was run in. It is not a confidence interval, and it is likely to be too narrow: the worlds are few and chosen by hand. They switch
+mental load and the likeness of skills fully off for some designs, and don't try them at other strengths; what rereading teaches is moved only together with another setting. The report says this in plain words below its comparisons.
+
 ### When an answer is unsure
 
 A direction is named from the default (base) world, when the difference is beyond two seed standard errors. Where another counted world doesn't share it, the report prints "higher, unsure" or "lower, unsure", and

@@ -147,7 +147,22 @@
    2
   ],
   "jobs": 18,
-  "cpu_seconds": 25.0
+  "cpu_seconds": 31.3
+ },
+ "first_seed": {
+  "pack": {
+   "immediate": 0.4256875,
+   "delayed_7": 0.4140625,
+   "delayed_30": 0.39175,
+   "practice_accuracy": 0.677796898,
+   "time_on_task_min": 2.487613552,
+   "completion": 0.76,
+   "disengaged_share": 0.109947872,
+   "misconception_errors": 0.470911528,
+   "self_concept_change": -0.010868108,
+   "belonging_change": 0.0,
+   "curriculum_attempts": 0.0
+  }
  },
  "decision_check": "delayed_7",
  "checks": {

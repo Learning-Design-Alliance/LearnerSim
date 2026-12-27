@@ -708,6 +708,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_unsure.py
+      - name: "The evaluator's example reports are as new as the simulator (checks/test_examples_current.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_examples_current.py
       - name: "An explained answer counted as a short worked example: off, nothing changes; on, one study and marked as an assumption (checks/test_explained_as_study.py)"
         env:
           OMP_NUM_THREADS: "1"

@@ -242,6 +242,7 @@ most probable form in its family.
 
 ### Rules that every contribution keeps
 
+- **The evaluator's example reports stay as new as the simulator.** If your change moves what the default simulator gives, `python3 checks/test_examples_current.py` fails and says how to run them again.
 - **No change to a model output without saying so.** A new mechanism sits behind a switch that is off by default and
   leaves the fast tier byte-identical. A change meant to move the reference says why, regenerates it in the same
   commit, and is a release-base change that waits for the monthly validation and a D-record.

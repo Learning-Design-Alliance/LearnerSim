@@ -222,7 +222,35 @@
    2
   ],
   "jobs": 60,
-  "cpu_seconds": 277.8
+  "cpu_seconds": 332.1
+ },
+ "first_seed": {
+  "no_leaderboard": {
+   "immediate": 0.5093125,
+   "delayed_7": 0.4991875,
+   "delayed_30": 0.4741875,
+   "practice_accuracy": 0.747089043,
+   "time_on_task_min": 12.677881503,
+   "completion": 0.8935,
+   "disengaged_share": 0.102282695,
+   "misconception_errors": 0.47442781,
+   "self_concept_change": -0.090658054,
+   "belonging_change": 2.583e-06,
+   "curriculum_attempts": 108.955
+  },
+  "leaderboard": {
+   "immediate": 0.504125,
+   "delayed_7": 0.4929375,
+   "delayed_30": 0.4674375,
+   "practice_accuracy": 0.73882312,
+   "time_on_task_min": 12.685581384,
+   "completion": 0.89225,
+   "disengaged_share": 0.109220534,
+   "misconception_errors": 0.479359992,
+   "self_concept_change": -0.088555306,
+   "belonging_change": -3.8401e-05,
+   "curriculum_attempts": 107.815
+  }
  },
  "decision_check": "delayed_7",
  "checks": {
