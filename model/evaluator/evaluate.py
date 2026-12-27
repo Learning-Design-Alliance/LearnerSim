@@ -578,7 +578,7 @@ def aggregate_design(spec_path, levers=None) -> dict:
             se = dsd / np.sqrt(len(seeds))
             clear = bool(abs(dm) > 2 * se) if not np.isnan(se) else False
             sign = np.sign(dm)
-            agree = float(np.mean([np.sign(per_world_d[w]) == sign for w in counted])) \
+            agree = float(np.mean([US.shares(per_world_d[w], sign, US.least(o)) for w in counted])) \
                 if (sign != 0 and not np.isnan(dm)) else float("nan")
             positive = float(np.mean([per_world_d[w] > 0 for w in counted]))
             table[o]["comparisons"][a] = {
@@ -588,7 +588,7 @@ def aggregate_design(spec_path, levers=None) -> dict:
                 "level": plan["outputs"][o]["comparison"][a]["level"],
                 "excluded_worlds": {w: per_world_d[w] for w in plan["worlds"] if w not in counted}}
             tie = TI.find([r for w in plan["worlds"] for r in recs[w].values()], a, ref, o)
-            dep = [] if tie else US.depends_on({w: [val[(w, s, a, o, "subset")] - val[(w, s, ref, o, "subset")] for s in seeds] for w in counted})
+            dep = [] if tie else US.depends_on({w: [val[(w, s, a, o, "subset")] - val[(w, s, ref, o, "subset")] for s in seeds] for w in counted}, US.least(o))
             if dep:  # a named direction that a counted world doesn't share (unsure.py)
                 table[o]["comparisons"][a]["unsure"] = {"depends_on": dep, "says": US.sentence(dep, {w: W_[w]["plain"] for w in counted if w != "base"})}
             if tie:  # the same for every learner in every world: no size and no winner (ties.py)

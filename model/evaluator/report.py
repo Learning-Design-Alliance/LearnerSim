@@ -15,6 +15,7 @@ from pathlib import Path
 
 import compile as C
 import dont_know as DK
+import unsure as US
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
@@ -26,6 +27,11 @@ RANGE = ("**How to read a range.** We ran the comparison in several versions of 
          "not a confidence interval, and it is **likely to be too narrow**: there are few versions, chosen by hand, and settings we didn't try could give a smaller or a larger difference.")
 RANGE_SKILLS = (" For example, we don't try mental load at half or at twice its usual weight, skills that are less alike, or rereading that teaches more. When we did, on many designs like these, most ranges came out wider. "
                 "So use a range as a rough guide to how big a difference is, not as its limits.")
+
+LEAST = ("**When a test score isn't marked unsure.** Every version that we ran then puts the same design ahead by at least half a percentage point. That is a fifth of one question on a test of 40; a smaller difference is no reason to "
+         "choose a design. The other numbers have no such least size: there every version only has to point the same way.")
+AGAIN = (" **Would the same answer come again?** We made this report ten times, with other random draws, for each of 48 pairs of designs in school maths at ages 8 to 11, scored 30 days later. When one report gave a clear answer, another "
+         "gave the same one 96% of the time (95% interval 86% to 98%), and none gave a clear answer the other way. On worked examples it was 82%, from few clear answers. This tells you how steady the report is, not whether it is right about real learners.")
 
 
 TIED = "same for every learner"
@@ -86,8 +92,8 @@ def render_design(agg: dict) -> str:
                      f"{f(v['range'][1], nd)} | {v['level']} |")
     L += ["", "## Comparisons with the reference arm", "",
           "Difference arm minus reference (paired, same learners). Direction is called only when the base difference "
-          "exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign. "
-          "\"Unsure\" beside a direction: the base world names it, and at least one other counted world doesn't share it. "
+          "exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign and, on the three test scores, is at least half a percentage point (0.005). "
+          "\"Unsure\" beside a direction: the base world names it, and at least one counted world doesn't share it by that rule. "
           "Level: rows the difference rests on (the levers that differ, plus the output's own rows).", "",
           "| output | arm vs ref | base diff | direction | range | worlds agreeing | level |", "|---|---|---:|---|---|---:|:-:|"]
     for o, row in agg["outputs"].items():
@@ -106,10 +112,12 @@ def render_design(agg: dict) -> str:
             if c.get("unsure"):
                 unsure.setdefault((a, c["vs"], c["direction"], c["unsure"]["says"]), []).append(o)
     if unsure:
-        L += ["", "**What the unsure answers depend on.** Each holds in the simulator's default version and not in every other plausible one:", ""]
+        L += ["", "**What the unsure answers depend on.** The simulator's default version names each direction, and not every version that we ran bears it out:", ""]
         L += [f"- {a} vs {ref} ({', '.join(os_)}): {way} by default. {says}" for (a, ref, way, says), os_ in unsure.items()]
     if any(row["comparisons"] for row in agg["outputs"].values()):
         L += ["", RANGE + (RANGE_SKILLS if agg["engine"] != "facts" else "")]
+        if any(o in US.TESTS and row["comparisons"] for o, row in agg["outputs"].items()):
+            L += ["", LEAST + (AGAIN if agg["engine"] != "facts" else "")]
     notes = {}
     for o, row in agg["outputs"].items():
         for a, c in row["comparisons"].items():

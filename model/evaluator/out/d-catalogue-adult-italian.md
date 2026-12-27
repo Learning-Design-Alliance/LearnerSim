@@ -52,7 +52,7 @@ Base world mean (seed SD) and range across counted worlds. Level: evidence level
 
 ## Comparisons with the reference arm
 
-Difference arm minus reference (paired, same learners). Direction is called only when the base difference exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign. "Unsure" beside a direction: the base world names it, and at least one other counted world doesn't share it. Level: rows the difference rests on (the levers that differ, plus the output's own rows).
+Difference arm minus reference (paired, same learners). Direction is called only when the base difference exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign and, on the three test scores, is at least half a percentage point (0.005). "Unsure" beside a direction: the base world names it, and at least one counted world doesn't share it by that rule. Level: rows the difference rests on (the levers that differ, plus the output's own rows).
 
 | output | arm vs ref | base diff | direction | range | worlds agreeing | level |
 |---|---|---:|---|---|---:|:-:|
@@ -62,6 +62,8 @@ Difference arm minus reference (paired, same learners). Direction is called only
 | practice_accuracy | game_based_mastery vs one_session_drill | -0.070 | lower | -0.071 to -0.010 | 100% | 0 |
 
 **How to read a range.** We ran the comparison in several versions of the simulator, because nobody knows every setting for sure. The range runs from the smallest difference to the largest that any of them gave. It is not a confidence interval, and it is **likely to be too narrow**: there are few versions, chosen by hand, and settings we didn't try could give a smaller or a larger difference.
+
+**When a test score isn't marked unsure.** Every version that we ran then puts the same design ahead by at least half a percentage point. That is a fifth of one question on a test of 40; a smaller difference is no reason to choose a design. The other numbers have no such least size: there every version only has to point the same way.
 
 ## Worlds
 
