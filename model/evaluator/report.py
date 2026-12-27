@@ -31,8 +31,8 @@ RANGE_SKILLS = (" For example, we don't try mental load at half or at twice its 
 LEAST = ("**When a test score isn't marked unsure.** Every version that we ran then puts the same design ahead by at least half a percentage point. That is a fifth of one question on a test of 40; a smaller difference is no reason to "
          "choose a design. The other numbers have no such least size: there every version only has to point the same way.")
 AGAIN = (" **Would the same answer come again?** With other random draws, a clear answer came again 96% of the time (95% interval 85% to 98%), and never the other way. On worked examples it was 82% and on hints and feedback 84%, both from few "
-         "clear answers. We tried this on 48 pairs of designs in school maths at ages 8 to 11, on the test 30 days later only, and never on blocked against mixed practice. We changed the random draws and not the simulator's rules, so an answer can "
-         "come again every time and still depend on a rule that nobody has settled. It tells you how steady the report is, not whether it is right about real learners.")
+         "clear answers. We tried this on 48 pairs of designs in school maths at ages 8 to 11, on the test 30 days later only, and never on blocked against mixed practice. Only the random draws changed; "
+         "other rules in the simulator weren't tried. It tells you how steady the report is, not whether it is right about real learners.")
 
 
 TIED = "same for every learner"

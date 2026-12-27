@@ -169,5 +169,5 @@ them (50 of 59) on worked examples.
   classrooms. The report prints the widest.
 - **The gain.** With those pairs kept together, the gain over 90% could be nothing. Nearly all of it is on worked examples; elsewhere about 96% came again with or without the least size.
 - **By kind it is uneven.** Every clear answer on when to practise, and on recall against rereading, came again. On worked examples 82% did, and on hints and feedback 84%, which was 91% without the least size.
-- **What it doesn't cover.** We tried it on the test 30 days later only, with 400 learners and three seeds a report. No pair set blocked against mixed practice. We changed the random draws and not the simulator's rules, so an answer
-  can come again every time and still depend on a rule that nobody has settled. It says how steady the report is, not whether it is right about learners.
+- **What it doesn't cover.** We tried it on the test 30 days later only, with 400 learners and three seeds a report. No pair set blocked against mixed practice. Only the random draws changed; other rules in the
+  simulator weren't tried. It says how steady the report is, not whether it is right about learners.
