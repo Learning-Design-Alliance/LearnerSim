@@ -698,6 +698,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_dont_know.py
+      - name: "Every kind of feedback runs to the end, skills and word lists (checks/test_feedback_kinds_run.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_feedback_kinds_run.py
       - name: "The quit log (checks/test_quit_log.py)"
         env:
           OMP_NUM_THREADS: "1"

@@ -344,7 +344,7 @@ def _practice_body(W, b, op, targets, tau, acc, hrng, hi, gslot, n, every, stopp
                 done |= full & (np.nanmean(np.where(full[:, None], hist, 0), 1) >= m["criterion"])
     if op.get("feedback") == "refutation":
         for k in targets:
-            if k in set(b.mis_comps.tolist()):
+            if k in b.mis_comps:
                 W.refutation_lesson(b, every, k)
     return quit_
 
