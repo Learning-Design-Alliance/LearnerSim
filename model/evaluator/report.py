@@ -22,8 +22,10 @@ BANNER = ("**Descriptive simulation on spent development seeds, not a validated 
           "largely to the literature the principles come from, so agreement with a principle is not independent "
           "evidence (roadmap section 9, circularity warning). Ranges are across plausible worlds (base, relevant "
           "ablations, parameter settings), not confidence intervals.")
-RANGE = ("**How to read a range.** It is the least and the most over the versions of the simulator that were run, and no more than that: not a confidence interval, and not a bound on what could happen. The versions are few "
-         "and chosen by hand. For mental load and for how alike skills are, how far to move the setting is a judgement. For what rereading teaches, it was measured for something else, a failed recall.")
+RANGE = ("**How to read a range.** We ran the comparison in several versions of the simulator, because nobody knows every setting for sure. The range runs from the smallest difference to the largest that any of them gave. It is "
+         "not a confidence interval. There are few versions, chosen by hand. Every design for skills is run with more and with less mental load, with skills that are less alike, and with rereading that teaches more. That is because "
+         "the simulated school year before your design depends on those settings too, even when the design itself doesn't. For the first two, how far to move the setting is our judgement. For rereading, the figure was measured for "
+         "something else: what learners gain from seeing the answer after they fail to remember it.")
 
 
 TIED = "same for every learner"
