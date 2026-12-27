@@ -411,6 +411,7 @@ def main():
     check("K11 points: only leans, for adults, and says what happens to motivation once a reward stops", two["points"][adults][0]["what_you_can_do"].startswith("Lean towards") and all("once a reward for finishing was no longer on offer" in two["points"][w][0]["says"] for w in (pupils, adults)))
     check("K11 a goal: at most small for adults, open for pupils", "it is small" in two["principle:goal-setting"][adults][0]["says"] and "either way" in two["principle:goal-setting"][pupils][0]["says"])
     check("K11 a time limit: a pupils' design is told that the one experiment is with adults", two["timed"][pupils][0]["about_your_learners"] is False)
+    check("K11 feedback timing, pupils: the finding says that another way of adding up has later feedback ahead", "later feedback is ahead for pupils by 0.22 SD (0.02 to 0.42)" in two["feedback_timing"][pupils][0]["says"])
     # ---- P2
     for name in examples:
         agg = json.loads((EV / "out" / f"{name}.json").read_text())

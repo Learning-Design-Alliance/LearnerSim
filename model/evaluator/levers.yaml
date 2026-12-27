@@ -374,8 +374,8 @@ research:
       measured: practised and new questions together
       searched: 2024
       pooled_by: "two AI readers here, from a published review's table, and no person has checked it"
-      finding: "The review itself finds that pupils gain more from later feedback than adults do, by 0.23 SD (0.01 to 0.46). More than half of the pupils' results are about texts, where later feedback did better over all ages together."
-      note: "The two sides differed only in when the feedback came. The review prints no range for pupils by themselves, so their size was put together here from its 27 results with pupils."
+      finding: "Added up another way, from the difference the review prints, later feedback is ahead for pupils by 0.22 SD (0.02 to 0.42). So any difference more likely favors later feedback. Over half of the pupils' results are about texts, where later feedback did better over all ages together."
+      note: "The two sides differed only in when the feedback came. The review prints no range for pupils by themselves, only that they gain more from later feedback than adults do, by 0.23 SD (0.01 to 0.46). The size used here is from the pupils' own 27 results, because its range allows for their coming from only nine papers."
       left_open: "whether it is the age or the texts: once both are looked at together, the review shows no clear difference for either. Only three of the nine papers are about primary school."
       review: 10.1007/s10648-026-10117-8
   feedback_type:
