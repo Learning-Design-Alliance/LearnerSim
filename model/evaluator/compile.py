@@ -44,6 +44,8 @@ from pathlib import Path
 
 import yaml
 
+import dont_know as DK
+
 HERE = Path(__file__).resolve().parent
 MODEL = HERE.parent
 LEVELS = HERE / "levels.yaml"
@@ -87,7 +89,9 @@ FEATURE_LEVERS = {"timed": "timed", "public_ranking": "social.leaderboard", "poi
 
 def load_levers(path: Path = HERE / "levers.yaml") -> dict:
     with open(path) as fh:
-        return yaml.safe_load(fh)
+        levers = yaml.safe_load(fh)
+    DK.check(levers.get("research"))  # an entry whose numbers don't bear out its kind stops everything
+    return levers
 
 
 def load_levels(path: Path = LEVELS) -> dict:

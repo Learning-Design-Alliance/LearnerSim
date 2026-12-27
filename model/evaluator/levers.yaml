@@ -238,6 +238,35 @@ levers:
     where: "world.py build (sim)"
     worlds: [no_discrimination]
 
+# ---------------------------------------------------------------- what research says where the simulator has no rule
+# Read by dont_know.py, which refuses an entry whose kind its own numbers don't bear out. One entry for each pair of values and kind of learner. Whatever has no entry is reported as not looked up.
+#   values       the pair; a plus sign favours the first
+#   kind         no_difference_shown: the interval holds zero. difference_shown: it doesn't. Both need at least 4 experiments from at least 3 research groups. too_little_research: fewer than that, no size
+#   size, interval   standard deviations of the test, as in the source; the report rounds them once. The interval is the 95% interval of the average
+#   learners     how many of the papers had each kind of learner (a paper can have both)
+#   same_time    same | in_part | different | not_stated: time on task on the two sides
+#   sources      one for each paper; or review: one published review
+research:
+  self_explanation:
+    # Without one more paper that could not be opened again (Aleven & Koedinger 2002, 10.1207/s15516709cog2602_1); with it +.241 (-.061 to .544). Spread between results .422. Without the two papers
+    # by Williams & Lombrozo, in which adults look for a hidden rule: +.072 (-.194 to .337). School pupils alone: +.068 (-.606 to .742). Known and not read: Hänze & Leiß 2022 (10.1007/s11251-022-09583-8).
+    - values: ["yes", "no"]
+      kind: no_difference_shown
+      about: skills
+      size: 0.226
+      interval: [-0.093, 0.546]
+      papers: 10
+      experiments: 14
+      groups: 8
+      learners: {school_pupils: 4, adults: 7}
+      same_time: same
+      measured: new questions
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      left_open: "what it does for school pupils (with their four papers alone the range is about twice as wide), and whether anything lasts, since only two papers tested a day or more later."
+      sources: [10.3389/feduc.2018.00100, 10.1016/j.jecp.2008.08.004, "10.1207/s1532690xci1602_2", 10.1037/0022-0663.95.4.774, 10.48550/arxiv.2604.00142, 10.1016/j.learninstruc.2020.101438,
+                10.1111/j.1551-6709.2010.01113.x, "https://cognition.princeton.edu/sites/default/files/cognition/files/explaining_constrains_learning.pdf", 10.1186/s12909-015-0308-3, 10.22492/ije.5.si.03]
+
 # ---------------------------------------------------------------- population fields (intake, roadmap section 3)
 # kind: the intake kind (required, calibration, narrative, estimate). status as above. `default` by age band: the
 # value used when the designer answers "unknown"; every default is marked assumed and logged as a hole.
