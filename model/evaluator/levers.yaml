@@ -138,6 +138,37 @@ levers:
     worlds: [no_misconceptions]
     hole: {id: no-elaborated-feedback, type: APPROXIMATED LEVER, remedy_class: study, importance: 2,
            remedy: "a further independent study with school pupils at equal time on task, and an experiment that varies the number of explanations, tested at once and later on new questions; then a rule for the gain"}
+  # Three kinds of feedback a design can name and LearnerSim has no rule for. Each runs as the nearest kind there is, so what comes out is about that kind and not about them; `research.feedback_type` says what is known.
+  # The kinds, by what the learner is told after a try. Corrective: what went wrong in this answer and how to fix it (Shute 2008, 10.3102/0034654307313795, Table 1, p. 160, response contingent and bugs/misconceptions; "corrective" in print
+  # also means right or wrong, or the right answer). Epistemic: asks for the learner's own reasons, or takes them up (Espasa, Guasch & Alvarez 2013, Digital Education Review 23, p. 68). Feed forward: what to do next (Hattie & Timperley 2007,
+  # 10.3102/003465430298487, p. 86). A hint before the try is finished is `hints`; steps worked out for the learner are `assist_share`; asking to explain something other than one's own answer is `self_explanation`.
+  feedback.corrective:
+    status: approximates
+    mechanisms: [misconceptions]
+    how: "runs as feedback.immediate_correct, the nearest kind: a learner told what went wrong and how to fix it can put the answer right. The two give every learner the same result by construction, so read a comparison of them as unknown, not as a finding of no difference"
+    approximation: "what the message about the learner's own mistake adds to the right answer has no channel, and its reading time isn't simulated. LearnerSim takes the message to put the answer right for everybody who reads it"
+    where: "evaluate.py SPEC_TO_WORLD_FEEDBACK; world.py feedback_shows_answer"
+    worlds: [no_misconceptions]
+    hole: {id: no-corrective-feedback, type: APPROXIMATED LEVER, remedy_class: study, importance: 2,
+           remedy: "experiments that set a message about the learner's own mistake against the right answer, and against right or wrong only, with the same number of tries and a later test on new questions, at ages 8 to 11; then a rule for what it adds"}
+  feedback.epistemic:
+    status: approximates
+    mechanisms: [misconceptions]
+    how: "runs as feedback.kr, the nearest kind: a question about the learner's reasons shows that something is to be thought over and doesn't give the answer. For skills that is the same as saying nothing. Read a comparison with either as unknown, not as a finding of no difference"
+    approximation: "what learners gain from giving their reasons, or from a reply to them, has no channel, and the time it takes isn't simulated. A design whose question ends with the right answer is nearer to immediate_correct"
+    where: "evaluate.py SPEC_TO_WORLD_FEEDBACK; world.py feedback_shows_answer"
+    worlds: [no_misconceptions]
+    hole: {id: no-epistemic-feedback, type: APPROXIMATED LEVER, remedy_class: study, importance: 2,
+           remedy: "experiments in which learners are asked for the reasons behind their own answer, against the right answer and against right or wrong only, at the same time on task, tested later on new questions; then a rule"}
+  feedback.feed_forward:
+    status: approximates
+    mechanisms: [misconceptions]
+    how: "runs as feedback.kr, the nearest kind: advice on the next task need not give the answer to this one. For skills that is the same as saying nothing. Read a comparison with either as unknown, not as a finding of no difference"
+    approximation: "what advice does for the next task has no channel. A design that gives the right answer as well is nearer to immediate_correct"
+    where: "evaluate.py SPEC_TO_WORLD_FEEDBACK; world.py feedback_shows_answer"
+    worlds: [no_misconceptions]
+    hole: {id: no-feed-forward-feedback, type: APPROXIMATED LEVER, remedy_class: study, importance: 2,
+           remedy: "experiments that set advice on what to do next against the right answer and against right or wrong only, measured on a new task and not on the next version of the same work; then a rule"}
   social.leaderboard:
     status: approximates
     mechanisms: [peer-help-networks]
@@ -347,19 +378,22 @@ research:
       pooled_by: one AI reader; a second AI reader's sizes for two of the papers agree
       left_open: "how many explanations it takes, and whether it lasts. Six of the ten experiments are one paper's."
       sources: [10.1037/a0031026, 10.1186/s41235-024-00608-z, 10.1007/s10648-025-10103-6, 10.1016/j.cedpsych.2020.101844]
+    # School pupils. A score on the next problem of the practice is no later test, so it isn't counted. That rule was written for the entries on corrective feedback below and applied here afterwards. The kind of answer didn't change: with
+    # Patikorn & Heffernan 2020 (two trials), Prihar et al. 2021 and Worden et al. 2025 counted, there were six experiments, still by two groups. The study behind levers.feedback.explanation keeps its own rule and numbers.
     - values: [explanation, immediate_correct]
       kind: too_little_research
       about: skills
-      papers: 5
-      experiments: 6
+      papers: 2
+      experiments: 2
       groups: 2
-      learners: {school_pupils: 5}
+      learners: {school_pupils: 2}
       same_time: not_stated
       measured: new maths questions
       searched: 2026
       pooled_by: one AI reader, not yet checked by a second
-      so_far: "in three large trials by one group, one explanation made the next maths problem 1 to 4 percentage points more likely to be right; two smaller studies found no gain."
-      sources: [10.1016/j.chb.2016.05.082, 10.1145/3386527.3405912, 10.1145/3430895.3460130, 10.5281/zenodo.6853041, 10.1145/3698205.3729546]
+      so_far: "neither found a gain on a later test. In three large trials by one research group, one explanation made the next maths problem 1 to 4 percentage points more likely to be right, and a smaller one points the same way. Those four scored the next problem and gave no later test, so they aren't counted."
+      sources: [10.1016/j.chb.2016.05.082, 10.5281/zenodo.6853041]
+      also: [10.1145/3386527.3405912, 10.1145/3430895.3460130, 10.1145/3698205.3729546]
     - values: [kr, none]
       kind: too_little_research
       about: skills
@@ -391,6 +425,124 @@ research:
       note: "One try at each question. Where learners could try the same question again, one of the two found no lead for the right answer."
       sources: [ERIC ED334969, ERIC ED288521]
       also: [10.1037/edu0000764]
+    # Corrective: a message on what went wrong in the learner's own answer. Plus = corrective ahead, SD of the test. Against the right answer: Lee et al. 1991, Table 2, p. 429 (its "explanatory" feedback says why the answer is wrong and never
+    # gives the right one, p. 415), one try +.06 (-.48 to +.61) at once, -.06 (-.68 to +.56) a week later; two tries on both sides +.34 (-.19 to +.88) and +.60 (+.01 to +1.20). Not counted, because its message on the mistake came on top of
+    # an explanation and the right answer, so it is a mix: Asher, Cao & Carvalho 2026, Table S2, p. 43, +.03 (-.25 to +.30) on questions like the practised, -.13 and -.24 on two others.
+    - values: [corrective, immediate_correct]
+      outcome: "subjects other than language"
+      kind: too_little_research
+      about: skills
+      papers: 1
+      experiments: 1
+      groups: 1
+      learners: {adults: 1}
+      same_time: not_stated
+      measured: new questions of the same kind
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "with one try at each question, it showed no clear lead for either side. In another, with 201 adults, a message about the mistake was added to an explanation and the right answer, and that showed no clear lead over the right answer alone; it mixes kinds, so it isn't counted. A study of 50 fourth graders who had trouble with subtraction had messages about their own mistakes ahead, by its summary, but gave them more tries as well; it could not be opened here."
+      note: "Where learners could try the same question again, on both sides, the message was ahead a week later."
+      sources: [ERIC ED334969]
+      also: [10.48550/arxiv.2611.20061, 10.1016/j.learninstruc.2006.07.003]
+    # A second entry, told apart by the subject, because a result on grammar says nothing yet about fractions. Grammar: "which rule was broken" (a comment or a code) against the right form (a recast or a correction), on new sentences or texts.
+    # Plus = corrective ahead. Bonilla Lopez et al. 2018, Table 2: -.50 (-1.03 to +.02) in a new text at once and -1.13 (-1.69 to -.57) four weeks later with grammar corrected; -.33 (-.86 to +.20) and -.46 (-.99 to +.08) with other errors
+    # corrected too. Bozorgian & Yazdani 2021, Table 2, p. 74, the right form on both sides: -.47 (-1.69 to +.74) and +.19 (-1.01 to +1.40). Kubota 1994, Tables 7 and 16, pp. 14 and 22: -.04, +.47, -.38 and -.38, none clear.
+    # Not counted, no draw by chance: Ellis, Loewen & Erlam 2006 (classes "arbitrarily assigned", p. 351; +.79 on average), Salmi & Farvardin 2025 (+.27; its abstract and its method disagree), Rassaei & Moinzadeh 2011 (+.63), Saadi & Saadat
+    # 2015 (-.25). With the first of them there would be four experiments, and the kind would be no_difference_shown: -.20 (-1.08 to +.69). The plan asked for assignment by chance; that this wording isn't enough was settled with the sizes known.
+    - values: [corrective, immediate_correct]
+      outcome: "grammar in a foreign language"
+      kind: too_little_research
+      about: skills
+      papers: 3
+      experiments: 3
+      groups: 3
+      learners: {adults: 2, school_pupils: 1}
+      same_time: not_stated
+      measured: new sentences or new texts
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "in one, university students shown the right form made fewer mistakes in new texts than those told which rule they had broken; in the other two, no clear lead for either side. A fourth, whose classes were 'arbitrarily assigned', had the message ahead (Ellis, Loewen & Erlam 2006); if it counted, the four together still couldn't tell the two apart, with a likely range of -1.08 to +0.69 SD."
+      note: "This is about grammar only and says nothing yet about other subjects. The pupils were 15 to 18; nothing with younger children could be counted."
+      sources: [10.1111/lang.12295, "https://files.eric.ed.gov/fulltext/EJ1282285.pdf", ERIC ED386023]
+      also: [10.1017/s0272263106060141, 10.32038/ltrq.2025.47.03]
+    # Against right or wrong only. Lee et al. 1991, the same table: one try +.53 (-.02 to +1.09) and +.28 (-.31 to +.88), two tries +.33 (-.23 to +.89) and +.35 (-.25 to +.94). Clerjuste 2025, a dissertation, Table 4.1, p. 104: +.17 (-.31 to +.65)
+    # on gains, 67 pupils in grades 6 to 8. Not counted, because they score the next problem of the practice and no later test: Worden et al. 2026 (10.48550/arxiv.2612.21169, Table 3, p. 8), 20,833 seventh graders, odds ratio 1.07 (1.02 to 1.12)
+    # for pupils who got none of their last five right (42.5 against 40.8 in 100; 58.7 against 58.6 for those who got all five), and Gurung et al. 2023 (10.1145/3573051.3593390, Table 5), 1.07 (1.01 to 1.13). With both counted: no difference
+    # shown for a pupil halfway, +.004 (-.08 to +.09).
+    - values: [corrective, kr]
+      outcome: "subjects other than language"
+      kind: too_little_research
+      about: skills
+      papers: 2
+      experiments: 2
+      groups: 2
+      learners: {adults: 1, school_pupils: 1}
+      same_time: not_stated
+      measured: new questions of the same kind
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "those told what went wrong were ahead in both, but not reliably. In two very large trials of online maths practice, such a message made the very next problem slightly more likely to be right: in one, by about 2 in 100 for seventh graders who had been getting things wrong, and hardly at all for those doing well. Both scored the practice itself and gave no later test, so neither is counted."
+      sources: [ERIC ED334969, 10.58088/2zp6-y186]
+      also: [10.48550/arxiv.2612.21169, 10.1145/3573051.3593390]
+    # Grammar: Kubota 1994, the same tables, told which rule was broken against told only that it was wrong: -.43, +.08, -.58 and -.73, none clear (each about 1.2 either way).
+    - values: [corrective, kr]
+      outcome: "grammar in a foreign language"
+      kind: too_little_research
+      about: skills
+      papers: 1
+      experiments: 1
+      groups: 1
+      learners: {adults: 1}
+      same_time: not_stated
+      measured: new sentences
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "with college students, it showed no clear lead for either side."
+      note: "This is about grammar only and says nothing yet about other subjects."
+      sources: [ERIC ED386023]
+    # Epistemic: asks for the reasons behind the learner's own answer, or takes them up. The tutor of Asher et al. 2026 asks leading questions until the answer is right, so it counts as hints and more tries: .54 against .41 for the right
+    # answer (Table S2, p. 43), 13.3 against 6.8 minutes (p. 20). Moreno & Mayer 2005, Experiment 1, asked students to explain their own answers, with feedback on both sides; read as an abstract only.
+    - values: [epistemic, immediate_correct]
+      kind: too_little_research
+      about: skills
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "an online tutor that led adults to the answer with questions was ahead of showing them the answer, for twice the time. That is nearer to hints. The one study known to ask learners to explain their own answers could not be opened here; by its summary, it brought no gain in an interactive game. In one study of university students learning English, those who also explained their corrected mistakes did better than those given the same feedback alone, which is another question."
+      also: [10.48550/arxiv.2611.20061, 10.1037/0022-0663.97.1.117, 10.15858/engtea.78.1.202303.225]
+    - values: [epistemic, kr]
+      kind: too_little_research
+      about: skills
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "a study of 108 sixth graders in maths, where questions about their own thinking did better than word on the result alone, by its summary; it could not be opened here, so this may change. Studies of students writing in groups had the same text made better, which shows that the questions were used, not that something was learned for the next text."
+      also: [10.1080/09523980110041458, 10.1080/01587919.2013.835772, 10.1080/02602938.2018.1479373]
+    # Feed forward: what to do next. Nothing found that measures a new task, a later test or anything but the same work, motivation, or what learners say of themselves.
+    - values: [feed_forward, immediate_correct]
+      kind: too_little_research
+      about: skills
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "studies of what such advice does for motivation, or for what students say about their own studying. None had a test of what they learned."
+      also: [10.1177/1362168820960725, 10.1016/j.iheduc.2022.100872]
+    - values: [feed_forward, kr]
+      kind: too_little_research
+      about: skills
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: one AI reader, not yet checked by a second
+      so_far: "studies of what such advice does for motivation, or for what students say about their own studying. None had a test of what they learned."
+      also: [10.1177/1362168820960725, 10.1016/j.iheduc.2022.100872]
   # Sinha & Kapur 2021: pp. 776-777 and 783 for the sizes, Table 1 (p. 769) for the counts, Table 5 (p. 779) for the results where learners were assigned by chance, p. 782 for missing small studies. Its Tables 3 to 5 print intervals that
   # don't hold the sizes beside them, so none is quoted. Groups: at least one in each of the four parts of the world it names. What is left without one paper would need its online Table S1, which could not be opened.
   "principle:productive-failure":

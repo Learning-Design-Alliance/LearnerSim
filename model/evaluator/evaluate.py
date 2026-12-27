@@ -92,7 +92,7 @@ FACT_ACTIVITY = True
 #     EVALUATOR_EXPLAINED_AS_STUDY=1 python3 evaluate.py run designs/x.yaml      (and the same for aggregate)
 EXPLAINED_AS_STUDY = {"0": False, "1": True}[os.environ.get("EVALUATOR_EXPLAINED_AS_STUDY", "0")]
 EXPLAINED_SAYS = ("ASSUMPTION, NOT A FINDING: an explained answer is counted here as a short worked example (EVALUATOR_EXPLAINED_AS_STUDY). Every difference below that involves explained answers follows from that "
-                  "choice. It fits three large trials with school pupils on the next problem; for a whole set of explanations, or a later test, nothing was measured.")
+                  "choice. It fits three large trials with school pupils on the next problem. They tested neither a whole set of explanations nor a later day; two smaller studies with a later test found no gain.")
 OUTPUT_KEYS = ("immediate", "delayed_7", "delayed_30", "practice_accuracy", "time_on_task_min", "completion",
                "disengaged_share", "misconception_errors", "self_concept_change", "belonging_change", "curriculum_attempts")
 
@@ -352,8 +352,11 @@ def _practice_body(W, b, op, targets, tau, acc, hrng, hi, gslot, n, every, stopp
 # The design spec's feedback types (SPEC.md) -> world.py's feedback-type lever (world.FEEDBACK_TYPES). The default
 # (immediate_correct) and refutation pass nothing, so attempt() runs as before the lever (byte-identical); refutation's
 # end-of-session lesson is applied separately. explanation maps to elaborated, which the world runs as correct_answer
-# (its transfer gain is the levers.yaml hole no-elaborated-feedback).
+# (its transfer gain is the levers.yaml hole no-elaborated-feedback). corrective, epistemic and feed_forward have no rule:
+# each runs as the nearest kind there is (levers.yaml, feedback.<kind>), corrective as the right answer, the others, which
+# need not give it, as right or wrong only. What runs is therefore not about them, and the report says so (dont_know.py).
 SPEC_TO_WORLD_FEEDBACK = {"immediate_correct": None, "refutation": None, "explanation": "elaborated", "kr": "kr",
+                          "corrective": None, "epistemic": "kr", "feed_forward": "kr",
                           "none": "none"}
 
 
