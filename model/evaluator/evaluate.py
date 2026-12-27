@@ -92,7 +92,7 @@ FACT_ACTIVITY = True
 #     EVALUATOR_EXPLAINED_AS_STUDY=1 python3 evaluate.py run designs/x.yaml      (and the same for aggregate)
 EXPLAINED_AS_STUDY = {"0": False, "1": True}[os.environ.get("EVALUATOR_EXPLAINED_AS_STUDY", "0")]
 EXPLAINED_SAYS = ("ASSUMPTION, NOT A FINDING: an explained answer is counted here as a short worked example (EVALUATOR_EXPLAINED_AS_STUDY). Every difference below that involves explained answers follows from that "
-                  "choice. It fits three large trials with school pupils on the next problem; for a whole set of explanations, or a later test, nothing was measured.")
+                  "choice. It fits three large trials with school pupils on the next problem. They tested neither a whole set of explanations nor a later day; two smaller studies with a later test found no gain.")
 OUTPUT_KEYS = ("immediate", "delayed_7", "delayed_30", "practice_accuracy", "time_on_task_min", "completion",
                "disengaged_share", "misconception_errors", "self_concept_change", "belonging_change", "curriculum_attempts")
 

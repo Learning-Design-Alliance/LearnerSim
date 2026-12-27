@@ -378,19 +378,22 @@ research:
       pooled_by: one AI reader; a second AI reader's sizes for two of the papers agree
       left_open: "how many explanations it takes, and whether it lasts. Six of the ten experiments are one paper's."
       sources: [10.1037/a0031026, 10.1186/s41235-024-00608-z, 10.1007/s10648-025-10103-6, 10.1016/j.cedpsych.2020.101844]
+    # School pupils. A score on the next problem of the practice is no later test, so it isn't counted. That rule was written for the entries on corrective feedback below and applied here afterwards. The kind of answer didn't change: with
+    # Patikorn & Heffernan 2020 (two trials), Prihar et al. 2021 and Worden et al. 2025 counted, there were six experiments, still by two groups. The study behind levers.feedback.explanation keeps its own rule and numbers.
     - values: [explanation, immediate_correct]
       kind: too_little_research
       about: skills
-      papers: 5
-      experiments: 6
+      papers: 2
+      experiments: 2
       groups: 2
-      learners: {school_pupils: 5}
+      learners: {school_pupils: 2}
       same_time: not_stated
       measured: new maths questions
       searched: 2026
       pooled_by: one AI reader, not yet checked by a second
-      so_far: "in three large trials by one group, one explanation made the next maths problem 1 to 4 percentage points more likely to be right; two smaller studies found no gain."
-      sources: [10.1016/j.chb.2016.05.082, 10.1145/3386527.3405912, 10.1145/3430895.3460130, 10.5281/zenodo.6853041, 10.1145/3698205.3729546]
+      so_far: "neither found a gain on a later test. In three large trials by one research group, one explanation made the next maths problem 1 to 4 percentage points more likely to be right, and a smaller one points the same way. Those four scored the next problem and gave no later test, so they aren't counted."
+      sources: [10.1016/j.chb.2016.05.082, 10.5281/zenodo.6853041]
+      also: [10.1145/3386527.3405912, 10.1145/3430895.3460130, 10.1145/3698205.3729546]
     - values: [kr, none]
       kind: too_little_research
       about: skills
@@ -445,7 +448,7 @@ research:
     # Plus = corrective ahead. Bonilla Lopez et al. 2018, Table 2: -.50 (-1.03 to +.02) in a new text at once and -1.13 (-1.69 to -.57) four weeks later with grammar corrected; -.33 (-.86 to +.20) and -.46 (-.99 to +.08) with other errors
     # corrected too. Bozorgian & Yazdani 2021, Table 2, p. 74, the right form on both sides: -.47 (-1.69 to +.74) and +.19 (-1.01 to +1.40). Kubota 1994, Tables 7 and 16, pp. 14 and 22: -.04, +.47, -.38 and -.38, none clear.
     # Not counted, no draw by chance: Ellis, Loewen & Erlam 2006 (classes "arbitrarily assigned", p. 351; +.79 on average), Salmi & Farvardin 2025 (+.27; its abstract and its method disagree), Rassaei & Moinzadeh 2011 (+.63), Saadi & Saadat
-    # 2015 (-.25). With the first of them there would be four experiments, and the kind would be no_difference_shown: -.20 (-1.08 to +.69).
+    # 2015 (-.25). With the first of them there would be four experiments, and the kind would be no_difference_shown: -.20 (-1.08 to +.69). The plan asked for assignment by chance; that this wording isn't enough was settled with the sizes known.
     - values: [corrective, immediate_correct]
       outcome: "grammar in a foreign language"
       kind: too_little_research
@@ -458,7 +461,7 @@ research:
       measured: new sentences or new texts
       searched: 2026
       pooled_by: one AI reader, not yet checked by a second
-      so_far: "in one, university students shown the right form made fewer mistakes in new texts than those told which rule they had broken; in the other two, no clear lead for either side. Studies that didn't assign learners by chance point both ways."
+      so_far: "in one, university students shown the right form made fewer mistakes in new texts than those told which rule they had broken; in the other two, no clear lead for either side. A fourth, whose classes were 'arbitrarily assigned', had the message ahead (Ellis, Loewen & Erlam 2006); if it counted, the four together still couldn't tell the two apart, with a likely range of -1.08 to +0.69 SD."
       note: "This is about grammar only and says nothing yet about other subjects. The pupils were 15 to 18; nothing with younger children could be counted."
       sources: [10.1111/lang.12295, "https://files.eric.ed.gov/fulltext/EJ1282285.pdf", ERIC ED386023]
       also: [10.1017/s0272263106060141, 10.32038/ltrq.2025.47.03]

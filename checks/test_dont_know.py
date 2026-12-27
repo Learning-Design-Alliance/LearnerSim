@@ -195,7 +195,7 @@ def main():
 
     # ---- K3
     p = items(spec(fb(), fb("explanation")))["feedback_type"]
-    check("K3 an explained answer: too little research for pupils, a difference for adults", p["kind"] == "too_little_research" and c["kind"] == "difference_shown" and "So far, and not enough to go by" in p["says"] and "6 experiments, but by only 2 research groups" in p["says"])
+    check("K3 an explained answer: too little research for pupils, a difference for adults", p["kind"] == "too_little_research" and c["kind"] == "difference_shown" and "So far, and not enough to go by" in p["says"] and "We found only 2 experiments, by 2 research groups" in p["says"])
     kr = items(spec(fb("none"), fb("kr")))["feedback_type"]
     ch = items(spec({}, {"sequencing_control": "learner"}))["learner_choice"]
     check("K3 pupils, and research on adults: says so", kr["about_your_learners"] is False and "on others" in kr["for_whom"] and "school pupils" in kr["for_whom"])
