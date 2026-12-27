@@ -100,7 +100,7 @@ The last three change no run: the simulator has no rule for them, and each is lo
 
 Where two arms differ in something the simulator can't feel, the report opens with what research says about it: the research can't tell them apart, there is too little of it, it shows a difference that the simulator has no
 rule for, or nobody here has looked. "Too little" includes a search that found no experiment that could be read and counted, which the report says. The arms are compared by the values of the fields above, never by their names or any other free text. The entries are in `levers.yaml`, `research`; the rules they must pass are in
-`dont_know.py`. Where the research comes out differently for two outcomes, such as understanding an idea and carrying out a procedure, the report prints both, each with its own advice. It does the same for two subjects, such as grammar in a foreign language and everything else, and names each. Where a published review doesn't print how many papers or learners a size is from, the report says so. The same content is in `out/<design>.json`, `not_simulated`.
+`dont_know.py`. Where the research comes out differently for two outcomes, such as understanding an idea and carrying out a procedure, the report prints both, each with its own advice. It does the same for two subjects, such as grammar in a foreign language and everything else, and names each. Where a published review doesn't print how many papers or learners a size is from, the report says so. What a pack use waits for (`advance_when`) is free text and isn't read, so the finding on waiting opens with the kind of waiting it is about. The same content is in `out/<design>.json`, `not_simulated`.
 
 ### Packs and patterns (the base unit is one pack)
 

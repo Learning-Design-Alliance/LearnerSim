@@ -227,13 +227,13 @@ def _problem(choice, e):
 
 # ------------------------------------------------------------------------------------------------ the choices, in everyday words
 
-def _choice(title, say, side=None, runs_as=None, gap=None):
-    """gap: value -> what LearnerSim has no rule for there, where it runs the value as something that means something else. say: what a design does. side: a short name for each side, for a choice that has entries. runs_as: by engine, value -> what LearnerSim runs in its place."""
-    return {"title": title, "say": say, "side": side or say, "runs_as": runs_as or {}, "gap": gap or {}}
+def _choice(title, say, side=None, runs_as=None, gap=None, applies=None):
+    """applies: for a choice whose research is about one version of it only, and the design's own version can't be read: a sentence that opens the finding. The advice then leans at most. gap: value -> what LearnerSim has no rule for there, where it runs the value as something that means something else. say: what a design does. side: a short name for each side, for a choice that has entries. runs_as: by engine, value -> what LearnerSim runs in its place."""
+    return {"title": title, "say": say, "side": side or say, "runs_as": runs_as or {}, "gap": gap or {}, "applies": applies}
 
 
-def _onoff(title, on, off, engines=("component", "facts"), side=None):
-    return _choice(title, {"yes": on, "no": off}, side, {eng: {"yes": "no"} for eng in engines})
+def _onoff(title, on, off, engines=("component", "facts"), side=None, applies=None):
+    return _choice(title, {"yes": on, "no": off}, side, {eng: {"yes": "no"} for eng in engines}, applies=applies)
 
 
 BOTH = ("component", "facts")
@@ -263,7 +263,9 @@ CHOICES = {
     "timed": _onoff("a time limit on each try", "sets a time limit", "sets none"),
     "points": _onoff("points for finishing", "gives points", "gives none"),
     "peer_discussion": _onoff("talking it over with other learners", "has learners talk it over", "doesn't", side={"yes": "talking it over with others", "no": "working alone"}),
-    "pack_gate": _onoff("waiting until learners are ready for the next part", "waits", "goes on at a fixed day", side={"yes": "waiting until learners are ready", "no": "going on at a fixed day"}),
+    "pack_gate": _onoff("waiting until learners are ready for the next part", "waits", "goes on at a fixed day", side={"yes": "waiting until learners are ready", "no": "going on at a fixed day"},
+                        # what a design waits for is free text (advance_when), and free text is never read here: "mastery of pack 1" and "the class has finished" look the same
+                        applies="This is about waiting until learners reach a set level on a test. If your design waits for something else, it doesn't apply."),
     # principles a design names (compile.py gives them no lever)
     "principle:productive-failure": _onoff("trying a problem before being taught", "has learners try a problem before they are taught", "doesn't ask for that", side={"yes": "a problem first", "no": "teaching first"}),
     "principle:growth-mindset-messaging": _onoff("a growth-mindset message", "tells learners that ability can grow", "doesn't", side={"yes": "a growth-mindset message", "no": "none"}),
@@ -472,7 +474,8 @@ def says(e: dict | None, choice: str) -> str:
     else:
         up = e["size"] > 0
         one = (" The review doesn't say how much rests on any one paper." if e["without_one_paper"] == "not_given" else
-               " Most of this comes from one paper; without it, the others can't settle it." if e["rests_on_one_paper"] else "")
+               ("" if not e["rests_on_one_paper"] else " Most of this comes from one paper; without it, the others can't settle it." if 2 * (e["experiments"] - e["papers"] + 1) > e["experiments"] else
+                " Without one of the papers, the others can't settle it."))
         near, far = sorted(places(x) for x in e["interval"])
         out = (f"{n}: {side[e['values'][0 if up else 1]]} did better than {side[e['values'][1 if up else 0]]}, by about {_places(e['size'])} in a line of 100 on average (likely {near} to {far}). "
                f"It is in none of the numbers below.{one}")
@@ -492,7 +495,7 @@ def advice(e: dict | None, choice: str) -> str:
         return "The difference is small. Choose on time, cost or what suits your learners."
     if e["kind"] == "difference_shown":
         side = CHOICES[choice]["side"][e["values"][0 if e["size"] > 0 else 1]]
-        return f"{f'Lean towards {side}' if e.get('rests_on_one_paper', True) else 'Go by the research'}{'' if e.get('learners') == 'not_given' else ', for learners like those studied'}."
+        return f"{f'Lean towards {side}' if e.get('rests_on_one_paper', True) or CHOICES[choice]['applies'] else 'Go by the research'}{'' if e.get('learners') == 'not_given' else ', for learners like those studied'}."
     if small:
         return "Choose on time, cost or what suits your learners."
     return "If it matters to you, try both and compare. Otherwise choose on time, cost or what suits your learners."
@@ -569,6 +572,8 @@ def for_pair(plan: dict, choices: dict, research: dict, a: str, b: str, ages) ->
             by_outcome = [{"outcome": f["research"]["outcome"], "heading": KINDS[f["kind"]], **f} for f in found]
             apart = len({(f["kind"], f["kind"] == "difference_shown" and f["research"]["size"] > 0) for f in found}) > 1
             one = {"kind": "depends" if apart else one["kind"], "says": f"{DEPENDS}." if apart else None, "what_you_can_do": None, "about_your_learners": None, "for_whom": None, "research": None, "figures": None}
+        if c and c["applies"] and found[0]["research"]:
+            one["says"] = " ".join(x for x in (c["applies"], one["says"]) if x)
         say = (lambda v: c["say"].get(_reduce(d["choice"], v), v)) if c else (lambda v: {"yes": "has it", "no": "doesn't"}.get(v, v))
         on = bool(plan.get("explained_as_study"))          # the option exists for ages 8 to 11 in school maths only
         option = d["choice"] == "feedback_type" and "explanation" in d["a"] + d["b"] and plan["engine"] == "component" and plan["range_uncertainty"]["in_range"] and not plan["out_of_range"]

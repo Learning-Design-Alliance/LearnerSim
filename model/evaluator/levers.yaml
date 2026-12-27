@@ -652,30 +652,53 @@ research:
       left_open: "whether the lead lasts, since the review of learners at computers gives nothing apart for later tests; how much of it is extra time; and whether children of 8 to 11 were in it at all."
       review: 10.3102/0034654318791584
       also: [10.1037/edu0000436]
-  # Guo et al. 2020: p. 10 for the size, the spread (tau squared .07), and missing small studies; Table 2 (p. 11) for the 39 studies; Table 3 (p. 14) for the levels of schooling. Without McCrudden et al. 2009, worked out from Table 2, which gives the
-  # review's own average back (+.385, +.263 to +.508). Learners: 11 studies in elementary and 7 in secondary schools and 21 with adults; three articles have two studies each. Groups: at least 25 that share no author.
-  # Lei et al. 2025, +.232 (+.166 to +.298), 63 studies of science texts, 7,621 students: from its abstract; it could not be opened. It is later and larger, so it may change this entry.
+  # Guo et al. 2020: Table 3 (p. 14) for the sizes by level of schooling, which lead over the size for all ages (p. 10: +.39, +.26 to +.51, 36 papers), and its spread (tau squared .06); Table 1 (pp. 7-8) for the learners; Table 2 (p. 11) for the 39
+  # studies; p. 10 for missing small studies. Pupils: elementary school, grades 1 to 6, 11 studies from 10 papers. Without one paper, worked out from Table 2 with the review's spread, which gives its own sizes back (+.28, +.05 to +.50; +.51, +.34 to
+  # +.68): Holmes 1987 left out for pupils, McCrudden et al. 2009 for adults. Groups: at least 9 and 15 that share no author.
+  # Lei et al. 2025, +.232 (+.166 to +.298), 63 studies of science texts, 7,621 students: from its abstract; it could not be opened. It is later and larger, so it may change these entries.
   "principle:dual-coding":
     - values: ["yes", "no"]
       outcome: "understanding a text just read"
       kind: difference_shown
       about: skills
-      size: 0.39
-      interval: [0.26, 0.51]
-      spread: 0.26
-      without_one_paper: [0.23, 0.48]
-      rests_on_one_paper: false
-      papers: 36
-      experiments: 39
-      groups: 25
-      learners: {school_pupils: 16, adults: 20}
+      size: 0.27
+      interval: [0.05, 0.50]
+      spread: 0.24
+      without_one_paper: [-0.06, 0.42]
+      rests_on_one_paper: true
+      papers: 10
+      experiments: 11
+      groups: 9
+      learners: {school_pupils: 10}
       same_time: not_stated
       measured: understanding a text just read
       searched: 2018
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      finding: "Allowing for missing small studies leaves +0.28 SD. This says nothing about pictures in the practice of a skill. Another review, of science texts, has +0.23 by its abstract. Not all learners were assigned by chance, and the review doesn't say how many."
-      note: "Elementary school: +0.27 SD (+0.05 to +0.50). Secondary school: +0.23 (-0.03 to +0.49), 7 studies. Adults: +0.52 (+0.34 to +0.69). Allowing for missing small studies: +0.28 (+0.15 to +0.42). The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
-      left_open: "whether the lead lasts: the review doesn't say when learners were tested. It is about reading a text, not about practising a skill."
+      finding: "This is grades 1 to 6; in secondary school no difference is shown (+0.23 SD, -0.03 to +0.49). Allowing for missing small studies, the lead for all ages falls from +0.39 to +0.28. It says nothing about pictures in the practice of a skill. Not all learners were assigned by chance."
+      note: "The review doesn't say how many learners were assigned by chance. Another review, of science texts and known here from its abstract only, has +0.23 SD. The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
+      left_open: "whether the lead lasts: the review doesn't say when learners were tested."
+      review: 10.1177/2332858420901696
+      also: [10.1007/s10648-025-10053-z]
+    - values: ["yes", "no"]
+      outcome: "understanding a text just read"
+      kind: difference_shown
+      about: skills
+      size: 0.52
+      interval: [0.34, 0.69]
+      spread: 0.24
+      without_one_paper: [0.29, 0.65]
+      rests_on_one_paper: false
+      papers: 20
+      experiments: 21
+      groups: 15
+      learners: {adults: 20}
+      same_time: not_stated
+      measured: understanding a text just read
+      searched: 2018
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      finding: "Allowing for missing small studies, the lead for all ages falls from +0.39 to +0.28 SD; the review doesn't give that for adults alone. It says nothing about pictures in the practice of a skill. Not all learners were assigned by chance."
+      note: "The review doesn't say how many learners were assigned by chance. Another review, of science texts and known here from its abstract only, has +0.23 SD. The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
+      left_open: "whether the lead lasts: the review doesn't say when learners were tested."
       review: 10.1177/2332858420901696
       also: [10.1007/s10648-025-10053-z]
   # Ginns 2006, accepted manuscript: Table 2 (p. 32) for the size of spatial contiguity (37 results) and for simple material; p. 11 for assignment by chance and the end of the search; pp. 13-14 for how one result was picked for each study; Table 1
@@ -713,28 +736,52 @@ research:
   # later tests. The four assigned by chance: +.04 (-.06 to +.13). The five school studies in Kulik et al. give +.08 (+.01 to +.15).
   # Kulik et al. (pp. 288-289) dispute Gutkin 1985 and Chance 1980.
   # Fleming et al. 2018, pp. 180-183: 914 students in four groups, 24 units, 90% right needed to move on. Exam (F(3, 572) = 21.38): level and support messages 66.9, level only 59.2, messages only 55.3, ordinary classes 58.4.
+  # Pupils and the course's own test: Slavin 1987, Table 2 (pp. 194-195), the eight studies with a test at the end: +.64, +.18, +.24, +.20, +.27, +.39, +.90, and one printed only as "not clear, favoring the other side", whose -.19 is from Kulik et al.
+  # (p. 277). Each counted alike here; without Anderson et al. 1976 +.28 (-.02 to +.58). Kulik et al. have +.63 (+.42 to +.83) for 12 school studies, not all with the same time.
+  # Adults and the course's own exam: the 76 college studies of Kulik et al., Table 1, each counted alike, as the review does. It prints the size for pupils and students together only: +.57 (error .03), 88 studies.
   pack_gate:
     - values: ["yes", "no"]
       outcome: "a test made for what was taught"
       kind: difference_shown
       about: skills
-      size: 0.57
-      interval: [0.51, 0.63]
-      without_one_paper: [0.50, 0.62]
+      size: 0.33
+      interval: [0.06, 0.60]
+      without_one_paper: [-0.02, 0.58]
+      rests_on_one_paper: true
+      papers: 8
+      experiments: 8
+      groups: 8
+      learners: {school_pupils: 8}
+      same_time: same
+      measured: tests made for the study
+      searched: 2026
+      pooled_by: one AI reader from a published review's table, each study counted alike, and no person has checked it
+      finding: "The middle study has +0.26 SD. In the middle one of six later tests, 4 to 12 weeks on, nothing was left."
+      note: "In five of the eight studies, pupils, classes or teachers were assigned by chance. Another review has a larger lead in 12 school studies, +0.63 SD, but not all of them gave both sides the same time."
+      left_open: "whether the other side was taught the same things: where both sides aimed at the same test, the lead may be smaller. The studies are from 1970 to 1986, and a search in 2026 found no later one that fits."
+      review: 10.3102/00346543057002175
+      also: [10.3102/00346543060002265]
+    - values: ["yes", "no"]
+      outcome: "a test made for what was taught"
+      kind: difference_shown
+      about: skills
+      size: 0.56
+      interval: [0.49, 0.64]
+      without_one_paper: [0.48, 0.62]
       rests_on_one_paper: false
-      papers: 87
-      experiments: 88
-      groups: 60
-      learners: {school_pupils: 12, adults: 75}
+      papers: 75
+      experiments: 76
+      groups: 50
+      learners: {adults: 75}
       same_time: in_part
       measured: the course's own exam
       searched: 1990
-      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      finding: "In these studies, waiting meant until learners had reached a set level on a test, often 80 to 100% right. For school classes with the same time on both sides, another review found less: +0.26 SD in the middle study, and on average nothing left 4 to 12 weeks later."
-      note: "In the middle one of eight studies that measured it, the side that waited took 4% more teaching time. College students mostly worked at their own pace, school classes mostly moved on together after extra help. Eleven studies, mostly with college students, tested again 4 to 48 weeks later: +0.71 SD. In college courses with this rule slightly more students dropped out. In a trial of 2018 with 914 college students, those who had to get 90% right before moving on and got a supporting message each week were well ahead of those with the messages alone; without the messages, they had no clear lead over ordinary classes."
-      left_open: "whether the other side was taught the same things: where both sides aimed at the same test, the lead may be smaller. Nearly all of these studies are from 1969 to 1986."
+      pooled_by: one AI reader from a published review's table, each study counted alike, and no person has checked it
+      finding: "Slightly more students dropped out of college courses with this rule."
+      note: "The review itself prints one size for college and school together: +0.57 SD (+0.51 to +0.63), 88 studies, 76 of them in college. Eleven studies, two of them in schools, tested again 4 to 48 weeks later: +0.71. In a trial of 2018 with 914 college students, those who had to get 90% right before moving on and got a supporting message each week were well ahead of those with the messages alone; without the messages, they had no clear lead over ordinary classes."
+      left_open: "how much is extra time: in the middle one of eight studies that measured it, the side that waited took 4% more. Nearly all of these studies are from 1969 to 1986."
       review: 10.3102/00346543060002265
-      also: [10.3102/00346543057002175, 10.24059/olj.v22i3.1317]
+      also: [10.24059/olj.v22i3.1317]
     - values: ["yes", "no"]
       outcome: "a standardized test of the whole subject"
       kind: no_difference_shown
