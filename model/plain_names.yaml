@@ -2149,6 +2149,22 @@ entries:
     How much easier or harder a question can be for one learner than for others at the same level. Higher means
     bigger personal differences.
   code: resp_sd
+- id: KIND_G
+  kind: constant
+  part: fluency
+  name: What fetching a method teaches
+  text: >-
+    How much better a learner knows which method goes with a kind of question after fetching it once. Higher means fewer
+    fetches are needed. It counts only when learners can half-know which method to use.
+  code: kind_grow
+- id: KIND_KNOWN
+  kind: constant
+  part: fluency
+  name: Forgetting which method fits a question
+  text: >-
+    How often a learner goes wrong because they see what kind of question it is but can't recall its method. Higher means
+    more often, even when the question says which skill it wants. At zero it never happens.
+  code: kind_keep
 - id: KN_K
   kind: constant
   part: answer

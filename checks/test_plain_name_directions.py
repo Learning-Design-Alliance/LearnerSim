@@ -800,6 +800,16 @@ def mixed(read="discrim", switch=True, n=8):
 D("SIM_MAX", -1, lambda: test_mean(level(fresh(), .8)), on=OLD_MIX)
 D("DISC_G", +1, mixed, on=OLD_MIX)
 D("DISC_ERR", +1, mixed)
+def fetched(s=None):
+    """Right on a named test after three skills practised in turn, with links that start at 0."""
+    w = level(world(), .5)
+    for j in range(6):
+        W.attempt(w, ALL, 0, full(j % 3), full(-1), cued=np.ones(N, bool), help_ok=False)
+    return test_mean(w, select=False)
+
+
+D("KIND_KNOWN", -1, lambda: test_mean(level(fresh(), .6), select=False), lo=0.0, hi=1.0)
+D("KIND_G", +1, fetched, on=dict(KIND_KNOWN=1.0), lo=0.05, hi=0.5)
 D("HALF_KNOWN", -1, lambda: test_mean(level(fresh(), .6), select=False), lo=0.0, hi=1.0)
 D("D1_G", +1, mixed)
 D("D1_C0", -1, lambda: test_mean(able()), lo=-1.0, hi=1.0)
