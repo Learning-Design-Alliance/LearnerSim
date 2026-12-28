@@ -742,7 +742,7 @@ research:
       measured: understanding a text just read
       searched: 2018
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      so_far: "This is about grades 1 to 6. It says nothing about pictures in the practice of a skill, nor when learners were tested. The doubt is about how the tests were given, not about pictures: if they were gone by then, this would read: lean towards pictures. A later and larger review, of science texts, could not be opened here and may change this."
+      so_far: "This is about grades 1 to 6. It says nothing about pictures in the practice of a skill, nor when learners were tested. What decides it is how the tests were given: if the pictures were gone by then, this would read: lean towards pictures. A later and larger review, of science texts, could not be opened here and may change this."
       note: "The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
       trust: {assigned: mixed, minus: [help_at_hand]}
       review: 10.1177/2332858420901696
@@ -759,7 +759,7 @@ research:
       measured: understanding a text just read
       searched: 2018
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      so_far: "This is about students and other adults. It says nothing about pictures in the practice of a skill, nor when learners were tested. The doubt is about how the tests were given, not about pictures: if they were gone by then, this would read: lean towards pictures. A later and larger review, of science texts, could not be opened here and may change this."
+      so_far: "This is about students and other adults. It says nothing about pictures in the practice of a skill, nor when learners were tested. What decides it is how the tests were given: if the pictures were gone by then, this would read: lean towards pictures. A later and larger review, of science texts, could not be opened here and may change this."
       note: "The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
       trust: {assigned: mixed, minus: [help_at_hand]}
       review: 10.1177/2332858420901696
