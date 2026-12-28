@@ -5,6 +5,7 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- **Patch: a request for every test of two versions of one course** (`steward/requests/version-tests/`, `steward/requests/README.md`; no value, model output, band or target moves). It asks platforms and organizations that compare versions of their own course for a table with one row for each comparison, the ones that found nothing included. No learner records are asked for.
 - **Fix: one rule for when a published review may lead a finding, and how firm its advice may be** (`research` and the new field `trust` in `model/evaluator/levers.yaml`, `model/evaluator/dont_know.py`, `model/evaluator/SPEC.md`, `checks/test_dont_know.py`, the example reports b, c and d; no rule, default, simulated number, band or target moves). Some findings were led by reviews that don't say how learners were assigned to groups, others were held to more. Now every review is held to the same rule, written before the findings were judged by it and taken from the guidance of Cochrane, GRADE and the What Works Clearinghouse. What changes:
   - A problem before the teaching: the size is now the one for learners assigned by chance, +0.25 SD (+0.04 to +0.47), before +0.36.
   - A growth-mindset message, pupils: open, before a small lead. Not all learners were assigned by chance, and nothing may be left once missing studies are allowed for.
