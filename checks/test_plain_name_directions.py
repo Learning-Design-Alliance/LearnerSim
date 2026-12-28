@@ -287,6 +287,8 @@ D("CEIL_B", +1, lambda: by_trait("b", lambda w: np.log(w.k_tilde).mean(1)))
 D("CEIL_H", +1, lambda: by_trait("h", lambda w: np.log(w.k_tilde).mean(1)))
 D("START_H", +1, lambda: by_trait("h", lambda w: np.log(w.theta / w.k_tilde).mean(1)))
 D("START_SCALE", +1, lambda: float(fresh().theta.mean()))
+D("START_SKILL_SD", +1, lambda: float(np.log(fresh().theta).mean(0)[:8].std()), lo=0.1, hi=.8)
+D("START_SKILL_Z", +1, lambda: float(fresh().theta[:, 2].mean()), on={"START_SKILL_SD": .5}, lo=(0.,) * 8, hi=(0., 0., 1.) + (0.,) * 5)
 D("START_RHO", +1, lambda: (lambda w: corr(np.log(w.theta), np.log(w.k_tilde)))(fresh()), lo=.2, hi=.9)
 D("APT_S", -1, lambda: (lambda w: corr(np.log(w.k_tilde[:, :8]).mean(1), np.log(w.k_tilde[:, 16:24]).mean(1)))(fresh()),
   lo=.1, hi=.8)

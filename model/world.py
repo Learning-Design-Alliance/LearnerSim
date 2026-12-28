@@ -1155,6 +1155,22 @@ START_SCALE, START_H = 0.12, 0.2
 # sqrt(1 - START_RHO^2) u) exp(START_H h), u independent with log k_tilde's per-component mean and SD (learners), from its
 # own stream [seed, 4111]. 1: the code as it stands, no draw (byte-identical); 0: a start independent of the limit.
 START_RHO = 1.0
+# START_SKILL_SD (off at 0): how far the typical starting level differs from skill to skill within a subject, as an SD on the log
+# scale. Off, a learner's own skills differ by chance only (the limit's own draw), so the typical start is the same on all.
+# On, each skill k has one offset z_k, the same for every learner: its start is multiplied by exp(START_SKILL_SD z_k), then
+# each learner's starts in a subject are scaled so that their mean is what it was (spread_start). So only the unevenness
+# changes, never how much a learner knows on average. No start passes the learner's own limit k_tilde; what is cut off goes to
+# the learner's other skills. z_k: START_SKILL_Z, one number per position in a subject, where given; else standard normal from
+# a stream of its own ([seed, 4127]), so no other draw changes.
+# Prerequisites: the offset is drawn without regard to any order, so a skill can start above one it builds on, and nothing pulls
+# it down. LearnerSim has no prerequisite order by default, and no pretest found says how closely the two starts go together.
+# A low start then acts through the rules that are there: it lowers the limits of the skills coupled to it, and once practised it
+# anchors their lessons less (PREREQ_GATE: those of the skills that need it). To set an order, give START_SKILL_Z.
+# Size: published pretests in which the same pupils answered questions on several skills of one course. Booth et al. 2013
+# (Table 2, two kinds of equation) .66; Martinez et al. 2016 (Table 5, three topics) .44. Allowing for sampling and for the spread
+# this file gives questions and skills, .45, from .07 to 1.5. A pretest cannot tell a less known skill from one with harder
+# questions, so 0 is not ruled out. Not fitted.
+START_SKILL_SD, START_SKILL_Z = 0.0, ()
 # LESSON_PREP (switch, default 1; NOT REGISTERED; row 422 from row 411 K11, proposal P2): the lesson's prep (L / mean L)
 # is raised to this power in lessons() and _lesson_targeted(). 1: as it stands (not applied, byte-identical); 0: no L
 # scaling, own rate and own headroom kept.
@@ -1835,6 +1851,37 @@ def _check_fact_add():
         raise ConfigError("FACT_ADD needs 0 <= FACT_ADD_RATIO < 1 and finite gains of 0 or more")
 
 
+def spread_start(theta, m, cap):
+    """START_SKILL_SD: starts theta (learners x the skills of one subject, all above 0) multiplied by m, one number per skill,
+    then scaled for each learner so that their sum stays what it was. None passes cap (at least theta everywhere): a skill that
+    would is set to its cap, and the learner's other skills take up the rest in the same proportions."""
+    total, x = theta.sum(1), theta * m
+    full = np.zeros(theta.shape, bool)
+    while True:
+        rest = np.maximum(total - np.where(full, cap, 0.0).sum(1), 0.0)
+        free = np.where(full, 0.0, x).sum(1)
+        out = np.where(full, cap, x * (rest / np.where(free > 0, free, 1.0))[:, None])
+        over = ~full & (out > cap)
+        if not over.any():
+            return out
+        full |= over
+
+
+def start_by_skill(theta, k_tilde, seed):
+    """START_SKILL_SD: every subject's starts spread over its skills (spread_start), by START_SKILL_Z or by a draw."""
+    if not 0 <= START_SKILL_SD <= 2:  # also refuses NaN
+        raise ConfigError(f"START_SKILL_SD must be from 0 to 2, got {START_SKILL_SD}")
+    z = np.asarray(START_SKILL_Z, float)
+    if z.size and (z.shape != (PER_DOMAIN,) or not (np.abs(z) <= 5).all()):
+        raise ConfigError(f"START_SKILL_Z needs {PER_DOMAIN} numbers from -5 to 5, one per position in a subject, or none")
+    z = np.tile(z, N_DOMAINS) if z.size else np.random.default_rng([seed, 4127]).standard_normal(K)
+    out = np.empty_like(theta)
+    for d in range(N_DOMAINS):
+        ix = slice(comp(d, 0), comp(d, 0) + PER_DOMAIN)
+        out[:, ix] = spread_start(theta[:, ix], np.exp(START_SKILL_SD * z[ix]), np.maximum(k_tilde, theta)[:, ix])
+    return out
+
+
 def build(seed: int = 0) -> World:
     _check_effort_state()
     _check_memory_config()
@@ -1879,6 +1926,8 @@ def build(seed: int = 0) -> World:
         theta = START_SCALE * np.exp(START_RHO * lk + np.sqrt(1 - START_RHO ** 2) * u) * np.exp(START_H * h[:, None])
     else:
         theta = START_SCALE * k_tilde * np.exp(START_H * h[:, None])
+    if START_SKILL_SD:
+        theta = start_by_skill(theta, k_tilde, seed)
     beta = VALUE_SD_G * rng.normal(size=(n, 1)) + VALUE_SD_D * rng.normal(size=(n, N_DOMAINS))
     value = beta.copy()
 
