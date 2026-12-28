@@ -2519,7 +2519,7 @@
      "in_part_of_the_practice": true,
      "kind": "no_difference_shown",
      "heading": "The research can't tell them apart",
-     "says": "14 experiments, no difference shown. That doesn't mean they work equally well. On average, asking learners to explain could still be anywhere from 4 places behind to 21 places ahead in a line of 100: it may help by an amount that matters, and is unlikely to hurt by one. Studies differ a lot, so a single course could come out quite differently.",
+     "says": "14 experiments, no difference shown. That doesn't mean they work equally well. On average, asking learners to explain could still be anywhere from 4 places behind to 20 places ahead in a line of 100, so it may matter either way. Studies differ a lot, so a single course could come out quite differently.",
      "what_you_can_do": "If it matters to you, try both and compare. Otherwise choose on time, cost or what suits your learners.",
      "about_your_learners": true,
      "for_whom": null,
@@ -2532,12 +2532,12 @@
       ],
       "kind": "no_difference_shown",
       "about": "skills",
-      "size": 0.226,
+      "size": 0.216,
       "interval": [
-       -0.093,
-       0.546
+       -0.101,
+       0.533
       ],
-      "spread": 0.422,
+      "spread": 0.419,
       "papers": 10,
       "experiments": 14,
       "groups": 8,
@@ -2548,8 +2548,8 @@
       "same_time": "same",
       "measured": "new questions",
       "searched": 2026,
-      "pooled_by": "one AI reader; a second one read eight of the ten papers, and no person has checked it",
-      "note": "Two papers in which adults look for a hidden rule carry much of the lead: without them it is +0.07 SD (-0.19 to +0.34).",
+      "pooled_by": "one AI reader; a second one read nine of the ten papers, and no person has checked it",
+      "note": "Two papers in which adults look for a hidden rule carry much of the lead: without them it is +0.07 SD (-0.20 to +0.33).",
       "left_open": "what it does for school pupils (with their four papers alone the range is about twice as wide), and whether anything lasts, since only two papers tested a day or more later.",
       "sources": [
        "10.3389/feduc.2018.00100",
@@ -2564,7 +2564,7 @@
        "10.22492/ije.5.si.03"
       ]
      },
-     "figures": "+0.23 SD for asking learners to explain, likely range -0.09 to +0.55, spread between studies 0.42; 10 papers (4 with school pupils, 7 with adults), 14 experiments; the same time on both sides; tested on new questions; searched in 2026; put together by one AI reader; a second one read eight of the ten papers, and no person has checked it. Two papers in which adults look for a hidden rule carry much of the lead: without them it is +0.07 SD (-0.19 to +0.34). Still open: what it does for school pupils (with their four papers alone the range is about twice as wide), and whether anything lasts, since only two papers tested a day or more later. Sources: 10.3389/feduc.2018.00100, 10.1016/j.jecp.2008.08.004, 10.1207/s1532690xci1602_2, 10.1037/0022-0663.95.4.774, 10.48550/arxiv.2604.00142, 10.1016/j.learninstruc.2020.101438, 10.1111/j.1551-6709.2010.01113.x, https://cognition.princeton.edu/sites/default/files/cognition/files/explaining_constrains_learning.pdf, 10.1186/s12909-015-0308-3, 10.22492/ije.5.si.03."
+     "figures": "+0.22 SD for asking learners to explain, likely range -0.10 to +0.53, spread between studies 0.42; 10 papers (4 with school pupils, 7 with adults), 14 experiments; the same time on both sides; tested on new questions; searched in 2026; put together by one AI reader; a second one read nine of the ten papers, and no person has checked it. Two papers in which adults look for a hidden rule carry much of the lead: without them it is +0.07 SD (-0.20 to +0.33). Still open: what it does for school pupils (with their four papers alone the range is about twice as wide), and whether anything lasts, since only two papers tested a day or more later. Sources: 10.3389/feduc.2018.00100, 10.1016/j.jecp.2008.08.004, 10.1207/s1532690xci1602_2, 10.1037/0022-0663.95.4.774, 10.48550/arxiv.2604.00142, 10.1016/j.learninstruc.2020.101438, 10.1111/j.1551-6709.2010.01113.x, https://cognition.princeton.edu/sites/default/files/cognition/files/explaining_constrains_learning.pdf, 10.1186/s12909-015-0308-3, 10.22492/ije.5.si.03."
     },
     {
      "choice": "pack_gate",
@@ -2628,16 +2628,16 @@
         "same_time": "same",
         "measured": "tests made for the study",
         "searched": 2026,
-        "pooled_by": "one AI reader from a published review's table, each study counted alike, and no person has checked it",
+        "pooled_by": "two AI readers from a published review's table, each study counted alike, and no person has checked it",
         "finding": "The middle study has +0.26 SD. In the middle one of six later tests, 4 to 12 weeks on, nothing was left.",
         "note": "In five of the eight studies, pupils, classes or teachers were assigned by chance. Another review has a larger lead in 12 school studies, +0.63 SD, but not all of them gave both sides the same time.",
-        "left_open": "whether the other side was taught the same things: where both sides aimed at the same test, the lead may be smaller. The studies are from 1970 to 1986, and a search in 2026 found no later one that fits.",
+        "left_open": "whether the other side was taught the same things: where both sides aimed at the same test, the lead may be smaller. And whether the time was truly the same, which the review says was hard to tell. The studies are from 1970 to 1986, and a search in 2026 found no later one that fits.",
         "review": "10.3102/00346543057002175",
         "also": [
          "10.3102/00346543060002265"
         ]
        },
-       "figures": "+0.33 SD for waiting until learners are ready, likely range +0.06 to +0.60; 8 papers (8 with school pupils), 8 experiments; the same time on both sides; tested on tests made for the study; searched in 2026; put together by one AI reader from a published review's table, each study counted alike, and no person has checked it. Without the paper that matters most: -0.02 to +0.58 SD. In five of the eight studies, pupils, classes or teachers were assigned by chance. Another review has a larger lead in 12 school studies, +0.63 SD, but not all of them gave both sides the same time. Still open: whether the other side was taught the same things: where both sides aimed at the same test, the lead may be smaller. The studies are from 1970 to 1986, and a search in 2026 found no later one that fits. Sources: 10.3102/00346543057002175, 10.3102/00346543060002265."
+       "figures": "+0.33 SD for waiting until learners are ready, likely range +0.06 to +0.60; 8 papers (8 with school pupils), 8 experiments; the same time on both sides; tested on tests made for the study; searched in 2026; put together by two AI readers from a published review's table, each study counted alike, and no person has checked it. Without the paper that matters most: -0.02 to +0.58 SD. In five of the eight studies, pupils, classes or teachers were assigned by chance. Another review has a larger lead in 12 school studies, +0.63 SD, but not all of them gave both sides the same time. Still open: whether the other side was taught the same things: where both sides aimed at the same test, the lead may be smaller. And whether the time was truly the same, which the review says was hard to tell. The studies are from 1970 to 1986, and a search in 2026 found no later one that fits. Sources: 10.3102/00346543057002175, 10.3102/00346543060002265."
       },
       {
        "outcome": "a standardized test of the whole subject",
