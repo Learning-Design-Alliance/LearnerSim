@@ -10,8 +10,8 @@
      1,
      2
     ],
-    "jobs": 39,
-    "cpu_seconds": 876.3
+    "jobs": 42,
+    "cpu_seconds": 636.6
    }
   },
   "b-worked-examples-fading": {
@@ -23,8 +23,8 @@
      1,
      2
     ],
-    "jobs": 48,
-    "cpu_seconds": 584.3
+    "jobs": 51,
+    "cpu_seconds": 193.0
    }
   },
   "c-third-grade-leaderboard": {
@@ -36,8 +36,8 @@
      1,
      2
     ],
-    "jobs": 60,
-    "cpu_seconds": 332.1
+    "jobs": 63,
+    "cpu_seconds": 237.6
    }
   },
   "d-catalogue-adult-italian": {
@@ -50,7 +50,7 @@
      2
     ],
     "jobs": 12,
-    "cpu_seconds": 4.1
+    "cpu_seconds": 4.2
    }
   },
   "e-single-pack-retrieval": {
@@ -62,8 +62,8 @@
      1,
      2
     ],
-    "jobs": 18,
-    "cpu_seconds": 31.3
+    "jobs": 21,
+    "cpu_seconds": 10.9
    }
   }
  },
@@ -592,7 +592,7 @@
   {
    "id": "comparison-not-carried-by-its-lever",
    "type": "WEAK MECHANISM",
-   "what": "design a-spaced-retrieval: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.060 against +0.055; immediate 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.059 against +0.055; immediate 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.106 against -0.089; immediate 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.082 against -0.089; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.059 against +0.056; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.064 against +0.056; delayed_30 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.049 against -0.042; delayed_30 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.035 against -0.042",
+   "what": "design a-spaced-retrieval: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'spaced_retrieval' vs 'massed_practice' under space_off (the older of two spacing rules off, the main one on): +0.060 against +0.055; immediate 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.059 against +0.055; immediate 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.106 against -0.089; immediate 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.082 against -0.089; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_off (the older of two spacing rules off, the main one on): +0.059 against +0.056; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.064 against +0.056; delayed_30 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.049 against -0.042; delayed_30 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.035 against -0.042",
    "where": "evaluator levers.yaml worlds",
    "designs": [
     "a-spaced-retrieval"
@@ -603,7 +603,7 @@
    "importance": 3,
    "scope": "output",
    "what_by_design": {
-    "a-spaced-retrieval": "design a-spaced-retrieval: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.060 against +0.055; immediate 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.059 against +0.055; immediate 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.106 against -0.089; immediate 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.082 against -0.089; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.059 against +0.056; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.064 against +0.056; delayed_30 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.049 against -0.042; delayed_30 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.035 against -0.042"
+    "a-spaced-retrieval": "design a-spaced-retrieval: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'spaced_retrieval' vs 'massed_practice' under space_off (the older of two spacing rules off, the main one on): +0.060 against +0.055; immediate 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.059 against +0.055; immediate 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.106 against -0.089; immediate 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.082 against -0.089; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_off (the older of two spacing rules off, the main one on): +0.059 against +0.056; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.064 against +0.056; delayed_30 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.049 against -0.042; delayed_30 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.035 against -0.042"
    },
    "score": 3,
    "rank": 23
