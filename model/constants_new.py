@@ -5,6 +5,8 @@ never a value, a line or a piece of the file. It refuses:
 - a file that isn't plain YAML: a key that stands twice, an alias or a merge, a second document, anything at the top but `entries`;
 - an entry with a field that isn't in FIELDS, or in INSIDE for its source, match and range; or one that lacks one that must be there, or with a list or a date where a word belongs;
 - a switch that isn't off: its value must be its range's off_value, a number outside the range, or False. True is never off;
+- a list, with one exception: an EMPTY list, when the entry's `needs` names the switch that it depends on, and that switch stands in this file, is
+  a number or False, and is off. A filled list is refused, whatever else the entry says, and so is `needs` on anything but an empty list;
 - an entry without `off_test`, the test that shows that a short run stays the same with the switch off. The test must exist, name the switch
   and be run by GitHub (.github/workflows/ci.yml). That it really compares runs is for the reviewer to see: no loader can;
 - a held-out target's name anywhere in the file, comments included, whatever the case of its letters.
@@ -24,7 +26,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 HELD_OUT = ROOT / "checks" / "sealed-keys.json"
 MUST = ("name", "value", "role", "quantity_measured", "quantity_used", "source", "match", "verified_by", "flags", "range", "off_test")
-FIELDS = {*MUST, "line", "wiki"}
+FIELDS = {*MUST, "line", "wiki", "needs"}
 INSIDE = {"source": {"citation", "doi", "locator", "read_level"}, "match": {"verdict", "reason"},
           "range": {"low", "high", "scale", "kind", "off_value", "basis", "sources", "rival_ranges"}}
 WORDS = (("role",), ("verified_by",), ("off_test",), ("match", "verdict"), ("source", "read_level"), ("range", "kind"), ("range", "scale"))
@@ -94,6 +96,19 @@ def _switch(n: str, e: dict) -> list[str]:
     return []
 
 
+def _empty_list(n: str, e: dict, others: dict) -> list[str]:
+    """A setting that takes a list and holds none, behind a switch of this file that is off. low and high are for each number of the list."""
+    if e["value"] != []:
+        return [f"{n}: a list must be empty, and only an empty list takes `needs`"]
+    r, needs = e["range"], e.get("needs")
+    if r.get("off_value") != [] or not (_number(r.get("low")) and _number(r.get("high"))):
+        return [f"{n}: for a list the range needs low and high as numbers, and an empty list as its off_value"]
+    on = others.get(needs) if isinstance(needs, str) else None
+    if not on or not isinstance(on.get("range"), dict) or "value" not in on:
+        return [f"{n}: `needs` must name the switch it depends on, which stands in this file and is a number or False"]
+    return [f"{n}: the switch it depends on isn't off"] if _switch(needs, on) else []
+
+
 def _off_test(n: str, text: str, root: Path) -> list[str]:
     m = OFF_TEST.fullmatch(text)
     if not m:
@@ -112,7 +127,7 @@ def _off_test(n: str, text: str, root: Path) -> list[str]:
     return p
 
 
-def _entry(i: int, e, root: Path) -> list[str]:
+def _entry(i: int, e, root: Path, others: dict) -> list[str]:
     if not isinstance(e, dict) or not isinstance(e.get("name"), str) or not re.fullmatch(r"[A-Z][A-Z0-9_]*", e["name"]):
         return [f"entry {i}: its name isn't a setting's name in capitals"]
     n = e["name"]
@@ -133,7 +148,8 @@ def _entry(i: int, e, root: Path) -> list[str]:
         p.append(f"{n}: a fitted setting isn't a new switch")
     if p:
         return p
-    return _switch(n, e) + _off_test(n, e["off_test"], root)
+    off = _empty_list(n, e, others) if isinstance(e["value"], list) or "needs" in e else _switch(n, e)
+    return off + _off_test(n, e["off_test"], root)
 
 
 def read(path, held: re.Pattern | None = None, root: Path = ROOT) -> list[dict]:
@@ -159,8 +175,9 @@ def read(path, held: re.Pattern | None = None, root: Path = ROOT) -> list[dict]:
     entries = d.get("entries") or []
     if not problems and any(held.search(plain(w)) for w in _words(entries)):                              # written with escapes, so not seen in the text
         problems.append("it names a held-out target, in an entry")
+    others = {e["name"]: e for e in entries if isinstance(e, dict) and isinstance(e.get("name"), str)}
     for i, e in enumerate(entries, 1):
-        problems += _entry(i, e, root)
+        problems += _entry(i, e, root, others)
     names = [e["name"] for e in entries if isinstance(e, dict) and isinstance(e.get("name"), str)]
     problems += [f"{n}: it stands there twice" for n in sorted({n for n in names if names.count(n) > 1})]
     if problems:

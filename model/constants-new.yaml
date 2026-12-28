@@ -9,6 +9,8 @@
 # An entry looks like this. NONE is an honest source. The range is for when the switch is on, so off_value lies outside it (for a switch
 # between two rules: low 1, high 1, off_value 0). A switch whose range runs on both sides of its off value can't be entered as one: make it two
 # switches, or put an on/off switch beside it. off_test names the test that a short run stays the same while the switch is off.
+# A setting that takes a list can stand here only as an empty one: value: [], off_value: [], and needs: the switch in this file that it depends
+# on, itself off. low and high are then for each number of the list. Its off_test shows that a list changes nothing while that switch is off.
 #
 # - name: MY_SWITCH
 #   value: 0.0
