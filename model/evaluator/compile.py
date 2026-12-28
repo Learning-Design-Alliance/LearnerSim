@@ -678,7 +678,7 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
                               "study", f"see principles.yaml '{pid}' (representation and not_represented_note)", 2)
 
     intake = checker_intake(pop_in, pop, content, arms)
-    left_out = IG.find(spec, PF)  # fields nothing reads, a second try among them
+    left_out = IG.find(spec, PF, engine)  # fields nothing reads, a second try and a time limit that nothing keeps among them
     return {
         "design": name, "title": spec.get("title", name), "engine": engine, "start": start,
         "population": pop, "population_settings": psett, "assumed": assumed, "out_of_range": out_of_range,

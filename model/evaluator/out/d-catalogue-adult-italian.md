@@ -69,6 +69,8 @@ Difference arm minus reference (paired, same learners). Direction is called only
 
 **How to read a range.** We ran the comparison in several versions of the simulator, because nobody knows every setting for sure. The range runs from the smallest difference to the largest that any of them gave. It is not a confidence interval, and it is **likely to be too narrow**: there are few versions, chosen by hand, and settings we didn't try could give a smaller or a larger difference.
 
+**These designs aren't compared at equal time.** Each side does the tries it asks for. In this report in word lists nothing takes time, neither recall nor rereading. Real learners may need more time for one than for the other, so don't read a lead here as a lead for the same minutes of study.
+
 **When a test score isn't marked unsure.** Every version that we ran then puts the same design ahead by at least half a percentage point. That is a fifth of one question on a test of 40; a smaller difference is no reason to choose a design. The other numbers have no such least size: there every version only has to point the same way.
 
 ## Worlds

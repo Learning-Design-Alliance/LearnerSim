@@ -96,6 +96,8 @@ The last three change no run: the simulator has no rule for them, and each is lo
 
 A field that isn't described here is ignored, wherever it stands. The report opens with a list of them, `out/<design>.json` holds them under `ignored`, and `python3 compile.py <spec>` prints them. For a likely misspelling the line names the field that may have been meant. Nothing stops: the rest of the design runs as written. `title`, `note`, `notes`, `comment` and `description` are free text for people and are never listed. The known fields are in `ignored.py`.
 
+**Time limits and equal time.** `time_budget_min` stops a learner's tries on skills when their simulated time is used up. LearnerSim keeps no time for a lesson or for rereading, and none at all in word lists. A limit there does nothing, and the report opens by saying so. Two designs are run at the tries each asks for, not at equal time; where a design has word lists, worked examples or rereading, the report says so below its comparisons.
+
 **Two comparisons, and how to read them.**
 
 1. *Corrective against the right answer.* LearnerSim runs both the same way, so there is no simulated difference to read. That is not a finding that they work alike. The report says that one experiment, with adults, is too few to say which is better, and prints apart the three found on grammar in a foreign language, also too few. A result on grammar says nothing yet about fractions. So treat it as open: choose on what the messages

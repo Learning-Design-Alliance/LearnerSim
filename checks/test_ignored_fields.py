@@ -6,6 +6,9 @@
   G4 the report opens with it, the output holds it, and the text of compile.py says it; a design with nothing ignored has none of the three
   G5 no example design trips it, and every field that SPEC.md's own example uses is known
   G6 every field compile.py and dont_know.py read from a phase is known, so that no field in use is called ignored
+  G7 a time limit is reported where nothing keeps it: any practice with word lists, rereading, a lesson. On tries at skills, which it does stop, it isn't. The plan is otherwise the same
+  G8 the report says that designs aren't compared at equal time, for word lists, worked examples and rereading, and only there
+  PLANTED FAULT with the rule for word lists taken out, G7 sees it
   PLANTED FAULT with `order` taken off the list of known fields, G5 and G6 both see it
 
 No simulated learner is run.
@@ -118,6 +121,34 @@ def spec_example():
     return yaml.safe_load(block)
 
 
+def limits():
+    """What the plan says about a 5-minute limit on one phase: {(engine, activity): kinds}."""
+    out = {}
+    for base in ("a-spaced-retrieval", "d-catalogue-adult-italian"):
+        for act in ("retrieval", "restudy", "worked_example", "lesson"):
+            spec = copy.deepcopy(SPECS["a-spaced-retrieval"])
+            if base[0] == "d":
+                spec["content"]["content_type"] = "word_lists"
+            spec["arms"][1]["phases"] = [{"name": "Do", "activity": act, "sessions": [0], "attempts_per_skill": 3}]
+            without = plan(spec)
+            spec["arms"][1]["phases"][0]["time_budget_min"] = 5
+            p = plan(spec)
+            got = p.get("ignored") or []
+            ops = lambda q: [{k: v for k, v in o.items() if k != "budget_s"} for a in q["arms"] for s in a["sessions"] for o in s["ops"]]  # noqa: E731
+            assert ops(p) == ops(without) and p["worlds"] == without["worlds"]
+            assert all(i["field"].endswith("Do.time_budget_min") and i["value"] == 5 for i in got)
+            out[p["engine"], act] = [i["kind"] for i in got]
+    return out
+
+
+KEPT = {("component", "retrieval"), ("component", "worked_example")}      # evaluate._practice_body stops these at the limit
+
+
+def limits_right():
+    got = limits()
+    return len(got) == 8 and all(v == ([] if k in KEPT else ["time_limit"]) for k, v in got.items())
+
+
 def unknown_in_use():
     pop = LEVERS["population"]
     return [i["field"] for s in [*SPECS.values(), spec_example()] for i in I.find(s, pop)], sorted(phase_fields_read() - set(I.KNOWN["phase"]))
@@ -151,6 +182,13 @@ def main():
     check("G4 with a second try in every arm, `ignored` is all that is new", len(out2["ignored"]) == 3 and json.dumps({k: v for k, v in out2.items() if k != "ignored"}, default=float) == json.dumps(none, default=float))
     check("G4 the report of that output opens with it", head in R.render_design(out) and I.TITLE not in R.render_design(none))
 
+    check("G7 a time limit is reported where nothing keeps it, and nowhere else", limits_right(), limits())
+    words, I.LIMIT_WORDS = I.LIMIT_WORDS, None
+    blind = limits_right()
+    I.LIMIT_WORDS = words
+    check("PLANTED FAULT word lists left out of the rule is seen", not blind)
+    says = {p.stem: "aren't compared at equal time" in R.render_design(json.loads(p.read_text())) for p in sorted((EV / "out").glob("*-*.json"))}
+    check("G8 the report says that time isn't equal: word lists, examples, rereading, and only there", says == {n: n[0] in "abd" for n in SPECS}, says)
     check("G5 and G6 no field in use is called ignored", unknown_in_use() == ([], []), unknown_in_use())
     kept = I.KNOWN["phase"]
     I.KNOWN["phase"] = tuple(f for f in kept if f != "order")
