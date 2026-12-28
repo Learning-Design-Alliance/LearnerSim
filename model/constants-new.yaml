@@ -21,4 +21,16 @@
 #   flags: []
 #   range: {low: 0.1, high: 0.5, scale: linear, kind: judgement, off_value: 0.0, basis: where the range comes from}
 #   off_test: checks/test_my_switch.py::test_off
-entries: []
+entries:
+- name: UNSEEN_NO_EVENT
+  value: 0
+  line: 1235
+  role: structural
+  quantity_measured: none; it chooses what a wrong answer does to the memory of a skill when the learner never sees the right one
+  quantity_used: 0, the try refreshes the skill as if the learner had failed and then seen the answer; 1, the try is no memory event
+  source: {citation: NONE, doi: NONE, locator: NONE, read_level: NONE}
+  match: {verdict: n/a, reason: a choice between two rules and not a measured quantity}
+  verified_by: unverified
+  flags: []
+  range: {low: 1, high: 1, scale: linear, kind: judgement, off_value: 0, basis: on or off}
+  off_test: checks/test_unseen_answer.py::test_off

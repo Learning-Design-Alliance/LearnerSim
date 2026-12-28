@@ -936,6 +936,14 @@ entries:
     When on, new gains go into a short-lived memory first, and a part moves into long-lasting memory each day.
     It works only with the simpler memory model.
   code: school_day
+- id: UNSEEN_NO_EVENT
+  kind: switch
+  part: forget
+  name: Uncorrected mistakes refresh nothing
+  text: >-
+    When on, answering wrong without ever seeing the right answer leaves the memory of a skill as it was. When off, it
+    refreshes that memory as if the right answer had been seen.
+  code: attempt
 - id: US_G
   kind: constant
   part: forget

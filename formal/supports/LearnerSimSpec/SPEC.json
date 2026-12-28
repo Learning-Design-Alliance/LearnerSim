@@ -1148,6 +1148,13 @@
    "from": "e30b8ffb25c3dc9e7871d3230ac03b7f15712c9e43a00299dc571a7e19391cf1",
    "to": "c2cf983307f2ef0e918cae13b3d137c93999363391aa746a52fc24bfacca7fc2",
    "reason": "The kind known and its method half-known, one branch behind KIND_KNOWN, 0 by default: it fades a store of its own and touches neither the skill's level nor familiarity, so every line the spec covers runs as before and the outputs are byte-identical (checks/test_kind_known.py OFF)"
+  },
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "98cd2f06311d4dc0a560e05596cc21ff8b61a599af6daa138b73a771bf4e1e9e",
+   "to": "68969651e1e308b5e073236be3ae810dc6a5ddc5b4c14b7946e3f74508ecdd0b",
+   "reason": "A wrong answer whose right one is never seen, branches behind UNSEEN_NO_EVENT, 0 by default: they only add lines, so every line the spec covers runs as before and the outputs are byte-identical (checks/test_unseen_answer.py test_off). On, such a try is no memory event for the skill; the spec assumes UNSEEN_NO_EVENT 0"
   }
  ]
 }
