@@ -20,16 +20,4 @@
 #   flags: []
 #   range: {low: 0.1, high: 0.5, scale: linear, kind: judgement, off_value: 0.0, basis: where the range comes from}
 #   off_test: checks/test_my_switch.py::test_off
-entries:
-- name: FADE_SPEED_C
-  value: 0.0
-  line: 1349
-  role: judgement
-  quantity_measured: none; how alike learners and skills are in how fast fresh learning fades has not been measured
-  quantity_used: the shape of a gamma distribution with mean 1 from which each learner's speed of quick fading on each skill is drawn; 0 is off, and all speeds are 1
-  source: {citation: NONE, doi: NONE, locator: NONE, read_level: NONE}
-  match: {verdict: n/a, reason: a rival's switch with no measured counterpart; no value is proposed}
-  verified_by: unverified
-  flags: []
-  range: {low: 0.35, high: 0.65, scale: linear, kind: judgement, off_value: 0.0, basis: values to try; nobody has measured it}
-  off_test: checks/test_fade_speed.py::test_off
+entries: []
