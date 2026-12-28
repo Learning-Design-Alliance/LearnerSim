@@ -103,7 +103,7 @@ def main():
 
     said = {d: R.render_design(dict(json.loads((EV / "out" / f"{d}.json").read_text()), example_time=.5)) for d in ("b-worked-examples-fading", "e-single-pack-retrieval")}
     line = "a worked example takes: 0.5 times as long as the problem"
-    check("T5 the report says what was set, where there are examples", line in said["b-worked-examples-fading"] and all(x in said["b-worked-examples-fading"] for x in ("an assumption, not a finding", "still aren't compared at equal time", "If one teaches less", "but not what an example teaches")) and line not in said["e-single-pack-retrieval"])
+    check("T5 the report says what was set, where there are examples", line in said["b-worked-examples-fading"] and all(x in said["b-worked-examples-fading"] for x in ("an assumption, not a finding", "still aren't compared at equal time", "If one teaches less", "only if each one teaches more than its share", "but not what an example teaches")) and line not in said["e-single-pack-retrieval"])
     check("T5 runs at another time have another name", len({p["run_id"] for p in (plain, half, more)}) == 3)
     if FAILED:
         raise SystemExit(f"{len(FAILED)} failed")
