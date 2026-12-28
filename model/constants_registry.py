@@ -16,9 +16,9 @@ Modelled on data/data_sources.py --check. world.py is parsed, never imported, so
 model; OVERRIDE in the environment cannot change what it compares. Standard library + PyYAML only.
 
 Two files hold the entries. constants.yaml holds those of the model so far. constants-new.yaml takes new switches that are off by default,
-and nothing else: --check refuses there a setting that is on, a fitted one, one without a source block and a range with its kind, and one
-that names a held-out target. A name may stand in one of the two only; load() refuses it otherwise, so every page and check that reads the
-entries through load() does too. What --check and load() say names settings and files, never a value, a line or a piece of an entry.
+and nothing else; constants_new.py is its strict loader and says what it refuses. A name may stand in one of the two only. load() and
+by_file() refuse all of this, so every page and check that reads the entries through them does too. What --check and load() say names
+settings, files and an entry's position, never a value, a line or a piece of an entry.
 """
 from __future__ import annotations
 
@@ -31,11 +31,12 @@ import sys
 
 import yaml
 
+import constants_new
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORLD = os.path.join(HERE, "world.py")
 REGISTRY = os.path.join(HERE, "constants.yaml")
 NEW = os.path.join(HERE, "constants-new.yaml")  # new switches, off by default
-HELD_OUT = os.path.join(HERE, "..", "checks", "sealed-keys.json")  # the held-out targets' names
 
 ROLES = {"sourced", "fitted", "judgement", "structural"}
 READ_LEVELS = {"FULL", "PARTIAL", "ABSTRACT", "SECONDARY", "NONE"}  # PARTIAL: some sections read
@@ -90,8 +91,7 @@ def world_constants(path: str = WORLD) -> dict[str, tuple[object, int]]:
     return out
 
 
-class RegistryError(ValueError):
-    """The two files can't be read as one registry. Its text names settings and files only."""
+RegistryError = constants_new.Refused  # the two files can't be read as one registry
 
 
 def _read(path: str) -> dict:
@@ -99,7 +99,7 @@ def _read(path: str) -> dict:
     try:
         with open(path) as f:
             reg = yaml.safe_load(f)
-    except yaml.YAMLError:
+    except (yaml.YAMLError, ValueError):
         raise RegistryError(f"{os.path.basename(path)}: not valid YAML") from None
     if reg is None:
         return {}
@@ -109,7 +109,7 @@ def _read(path: str) -> dict:
 
 
 def _names(entries) -> list:
-    return [e.get("name") for e in entries if isinstance(e, dict)]
+    return [e["name"] for e in entries if isinstance(e, dict) and isinstance(e.get("name"), str)]
 
 
 def by_file(path: str | None = None, new: str | None = None) -> list[tuple[str, list]]:
@@ -118,8 +118,8 @@ def by_file(path: str | None = None, new: str | None = None) -> list[tuple[str, 
         path, new = REGISTRY, new or NEW
     out = [(os.path.basename(path), _read(path).get("entries") or [])]
     if new and os.path.exists(new):
-        out.append((os.path.basename(new), _read(new).get("entries") or []))
-        both = sorted({str(n) for n in _names(out[0][1])} & {str(n) for n in _names(out[1][1])})
+        out.append((os.path.basename(new), constants_new.read(new)))
+        both = sorted(set(_names(out[0][1])) & set(_names(out[1][1])))
         if both:
             raise RegistryError(f"in both {out[0][0]} and {out[1][0]}: {', '.join(both)}")
     return out
@@ -134,32 +134,9 @@ def load(path: str | None = None, new: str | None = None) -> dict:
     return reg
 
 
-def held_out_names(path: str | None = None) -> tuple[set, tuple]:
-    import json
-    with open(path or HELD_OUT) as f:
-        j = json.load(f)
-    return set(j["names"]), tuple(j["families"])
-
-
-def check_new(entries: list, file: str = "constants-new.yaml", held: tuple | None = None) -> list[str]:
-    """What the file of new switches may hold: see the module's docstring."""
-    problems = []
-    names, families = held_out_names() if held is None else held
-    for i, e in enumerate(entries):
-        if not isinstance(e, dict) or not isinstance(e.get("name"), str):
-            problems.append(f"{file}: entry {i} has no name")
-            continue
-        n, rng = e["name"], e.get("range")
-        if not isinstance(rng, dict) or "off_value" not in rng or "value" not in e:
-            problems.append(f"{n}: {file} takes switches only: give the value, and a range with its kind and off_value")
-        elif not _same(e["value"], rng["off_value"]):
-            problems.append(f"{n}: {file} takes switches that are off by default, and this one is on")
-        if e.get("role") == "fitted" or any(k in e for k in ("fit", "drives", "configs", "stack_values")):
-            problems.append(f"{n}: {file} takes no fitted setting, and none that a calibration reads")
-        words = set(re.findall(r"[A-Za-z][A-Za-z0-9_-]*", str(e)))
-        if any(w in names or (families and w.startswith(families)) for w in words):
-            problems.append(f"{n}: its entry in {file} names a held-out target")
-    return problems
+def _in(v, words) -> bool:
+    """v is one of the words. A list or a date in a word's place is not, and doesn't stop the check."""
+    return isinstance(v, str) and v in words
 
 
 def _same(a, b) -> bool:
@@ -205,9 +182,9 @@ def check_range(name: str, e: dict, rng) -> list[str]:
         p.append(f"{name}: range.low is above range.high")
     elif rng.get("scale") == "log" and lo <= 0:
         p.append(f"{name}: a log-scale range needs low > 0")
-    if rng.get("scale") not in RANGE_SCALES:
+    if not _in(rng.get("scale"), RANGE_SCALES):
         p.append(f"{name}: range.scale is not in {sorted(RANGE_SCALES)}")
-    if rng.get("kind") not in RANGE_KINDS:
+    if not _in(rng.get("kind"), RANGE_KINDS):
         p.append(f"{name}: range.kind is not in {sorted(RANGE_KINDS)}")
     if _empty(rng.get("basis")):
         p.append(f"{name}: range.basis is empty")
@@ -216,7 +193,7 @@ def check_range(name: str, e: dict, rng) -> list[str]:
     for s in rng.get("sources") or []:
         if not isinstance(s, dict) or any(_empty(s.get(k)) for k in SOURCE_REQUIRED):
             p.append(f"{name}: each range.sources entry needs {SOURCE_REQUIRED}")
-        elif s.get("read_level") not in READ_LEVELS:
+        elif not _in(s.get("read_level"), READ_LEVELS):
             p.append(f"{name}: a range source's read_level is not in {sorted(READ_LEVELS)}")
     for r in rng.get("rival_ranges") or []:
         if not isinstance(r, dict) or _empty(r.get("reason")) or not all(
@@ -240,8 +217,8 @@ def check(reg: dict, world: dict) -> list[str]:
     seen: dict[str, dict] = {}
     for i, e in enumerate(entries):
         name = e.get("name") if isinstance(e, dict) else None
-        if not name:
-            problems.append(f"entry {i}: no name")
+        if not name or not isinstance(name, str):
+            problems.append(f"entry {i + 1}: no name, or one that isn't text")
             continue
         if name in seen:
             problems.append(f"{name}: registered twice")
@@ -262,7 +239,7 @@ def check(reg: dict, world: dict) -> list[str]:
             if _empty(e.get(k)):
                 problems.append(f"{name}: required field '{k}' is empty")
         role = e.get("role")
-        if role not in ROLES:
+        if not _in(role, ROLES):
             problems.append(f"{name}: role is not in {sorted(ROLES)}")
         s = e.get("source")
         if not isinstance(s, dict):
@@ -271,12 +248,12 @@ def check(reg: dict, world: dict) -> list[str]:
             for k in SOURCE_REQUIRED:
                 if _empty(s.get(k)):
                     problems.append(f"{name}: source.{k} is empty (write NONE if there is none)")
-            if s.get("read_level") not in READ_LEVELS:
+            if not _in(s.get("read_level"), READ_LEVELS):
                 problems.append(f"{name}: source.read_level is not in {sorted(READ_LEVELS)}")
             if role == "sourced" and s.get("citation") in (None, "NONE"):
                 problems.append(f"{name}: role sourced but source.citation is NONE")
         m = e.get("match")
-        if not isinstance(m, dict) or m.get("verdict") not in VERDICTS or _empty(m.get("reason")):
+        if not isinstance(m, dict) or not _in(m.get("verdict"), VERDICTS) or _empty(m.get("reason")):
             problems.append(f"{name}: match needs a verdict in {sorted(VERDICTS)} and a reason")
         elif role == "sourced" and m.get("verdict") == "n/a":
             problems.append(f"{name}: a sourced constant needs a match verdict (yes/no/partial)")
@@ -308,7 +285,7 @@ def drifted(reg: dict, world: dict) -> list[str]:
     """Names whose recorded `line` is not where world.py assigns them now. Reported by --check, not a failure: any edit
     above a constant moves its line, while its name and value, which --check does test, stay the same."""
     return [e["name"] for e in reg.get("entries") or [] if isinstance(e, dict) and isinstance(e.get("line"), int)
-            and e.get("name") in world and world[e["name"]][1] != e["line"]]
+            and isinstance(e.get("name"), str) and e["name"] in world and world[e["name"]][1] != e["line"]]
 
 
 def flags_report(reg: dict) -> str:
@@ -387,13 +364,13 @@ def main(argv=None) -> int:
     ap.add_argument("--new", help="with --registry: the file of new switches to read beside it")
     a = ap.parse_args(argv)
     try:
-        files, reg = by_file(a.registry, a.new), load(a.registry, a.new)
+        reg = load(a.registry, a.new)
     except RegistryError as e:
         print(e)
         return 1
     if a.check:
         world = world_constants()
-        problems = check(reg, world) + (check_new(files[1][1], files[1][0]) if len(files) > 1 else [])
+        problems = check(reg, world)
         for p in problems:
             print(p)
         n = len(reg.get("entries") or [])
