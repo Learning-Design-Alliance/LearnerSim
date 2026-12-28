@@ -20,7 +20,7 @@ levers:
     how: "sessions run on a branch at the given calendar offsets from the design start; between sessions W.school_day runs the ordinary curriculum, whose items never touch the design's target components (they sit ahead of the taught position)"
     approximation: "a session falling on a weekend runs on the next school day (calendar() maps school days to calendar days, 5 in 7)"
     where: "world.py school_day, calendar, space (spacing rule v7h), decay_to"
-    worlds: [space_off, space_v7f, kc_half_short, kc_half_long, sp_g2_low, sp_g2_high, no_forgetting]
+    worlds: [space_off, space_v7f, kc_half_short, kc_half_long, sp_g2_low, sp_g2_high, no_forgetting, older_memory]
   phase_skills:
     status: approximates
     mechanisms: [lesson-attachment, response-and-within-task-learning]
@@ -36,7 +36,7 @@ levers:
     how: "the curriculum's lesson on every target component (evaluator workarounds.lesson: lessons()'s body targeted at the design's learners and components, tested bit-identical to W.lessons): encoding from anchors, G_UNANCHORED of the gain when unencoded, hybrid misconceptions, half-life KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), familiarity and span. Harness v1 (12 Nov); v0 used W.case_lesson('tell'), which skips all of this"
     approximation: "world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable"
     where: "world.py case_lesson vs lessons; evaluator workarounds.lesson"
-    worlds: [no_lesson_attachment, no_anchor_encoding]
+    worlds: [no_lesson_attachment, no_anchor_encoding, older_memory]
     hole: {id: lesson-path-split, type: APPROXIMATED LEVER, remedy_class: code fix, importance: 2,
            workaround: "workarounds.lesson, the curriculum path, used for every design lesson; recorded as harness.lesson_path",
            remedy: "give lessons() a targeted form (components and learners as arguments) so a design's lesson runs the attachment path the curriculum uses"}
@@ -45,14 +45,14 @@ levers:
     mechanisms: [response-and-within-task-learning, item-memory, spacing]
     how: "W.attempt on the target component, constructed response by default, help_ok True (hints, rapid guessing, gaming and attribution live), session effort drawn once as school_day does (effort(), minus .05 per slot)"
     where: "world.py attempt"
-    worlds: [no_retrieval_bonus, no_item_memory]
+    worlds: [no_retrieval_bonus, no_item_memory, older_memory]
   activity.restudy:
     status: approximates
     mechanisms: [response-and-within-task-learning, familiarity-recognition]
     how: "evaluator workarounds.restudy: W.restudy on the target component (FAIL_LEARN x G_PRACTICE x ROLE_GAIN_FAIL of the gain, familiarity), plus W.update_stability(study=True) and last_seen on one practice item per learner, as p9_testing pairs them (W.restudy alone writes no item stability: code finding restudy-split)"
     approximation: "restudy has no response time, no effort, no quitting and no attribution: its time on task and completion cannot be simulated. APPROXIMATION of the item store: which item is restudied (drawn as practice draws one) and that one restudy touches one item are the harness's choices, not a world rule"
     where: "world.py restudy (no rt, no tau)"
-    worlds: [no_retrieval_bonus]
+    worlds: [no_retrieval_bonus, older_memory]
     hole: {id: restudy-no-time, type: MISSING OUTPUT, remedy_class: code fix, importance: 2,
            remedy: "give restudy a duration and an effort draw (as attempt has) so retrieval-vs-restudy designs can be compared on time and completion"}
   activity.worked_example:
@@ -61,7 +61,7 @@ levers:
     how: "W.attempt(assist=True) for the given share of attempts: two unautomated elements removed, +.5 logit, gain halved on automated elements"
     approximation: "an assisted attempt is still an attempt the learner answers (a completion problem), not studying a worked solution; it is credited as a retrieval for spacing (space()) and item stability (update_stability) like any unguessed attempt"
     where: "world.py attempt (assist; retr does not exclude assist)"
-    worlds: [no_load]
+    worlds: [no_load, older_memory]
     hole: {id: worked-example-is-assisted-attempt, type: APPROXIMATED LEVER, remedy_class: code fix, importance: 2,
            remedy: "add a study-a-solution activity (gain with no retrieval credit, load from reading the solution) and test it against the expertise-reversal literature"}
   activity.fading:
@@ -70,7 +70,7 @@ levers:
     how: "the assisted share falls across sessions as the spec lists it"
     approximation: "fading is per session, not per step within a problem"
     where: "harness"
-    worlds: [no_load]
+    worlds: [no_load, older_memory]
   order:
     status: maps
     mechanisms: [discrimination]
@@ -1918,7 +1918,8 @@ missing_outputs:
 # `switch`, a clean_switches.py switch with its no-op and scope tests), an install of rival_coupling_cc's switches
 # (`coupling_switch`, discrimination v2's GC/AE arms), or a population setting applied to the warm world. `for` lists the levers it bears on; base runs for every design.
 # `status`: clean (changes only its mechanism), over-broad, incomplete, broken, parameter (a value inside a range
-# not ruled out by a source), or sensitivity (a lever-specific null this evaluator adds).
+# not ruled out by a source), sensitivity (a lever-specific null this evaluator adds), or rival (another rule in place of today's: neither a null nor a range).
+# `whole_class: true`: run only for designs about the whole class, and never read by thirds of it.
 worlds:
   base:                {set: {}, status: clean, for: [all], note: "world.py defaults at HEAD"}
   space_off:           {plain: "one of the two rules that make spread practice last longer is off", set: {SPACE_RULE: none}, status: clean, mechanism: spacing, off_means: "the older of two spacing rules off, the main one on", for: [schedule],
@@ -1930,6 +1931,8 @@ worlds:
   kc_half_long:        {plain: "learners forget half as fast", set: {KC_HALF: 390.0}, status: parameter, mechanism: memory-forgetting, for: [schedule], note: "KC_HALF x 2 (same caveat)"}
   sp_g2_low:           {plain: "spreading practice over days helps less", set: {SP_G2: 1.0}, status: parameter, mechanism: spacing, for: [schedule], note: "SP_G2 is unsourced (constants.yaml: judgement, citation NONE); 1 and 3 bracket the default 2 by judgement"}
   sp_g2_high:          {plain: "spreading practice over days helps more", set: {SP_G2: 3.0}, status: parameter, mechanism: spacing, for: [schedule], note: "as sp_g2_low"}
+  older_memory:        {plain: "learners forget by the older rule", set: {G9: 0}, status: rival, whole_class: true, mechanism: memory-forgetting, for: [schedule, activity.lesson, activity.retrieval, activity.restudy, activity.worked_example, activity.fading],
+                        note: "LearnerSim's memory rule before the quicker kind of forgetting was added (G9 0, nothing else changed): one kind of forgetting, and what a lesson or rereading taught doesn't fade quickly until it is recalled. Run because how learners forget isn't settled, not because this rule is thought right. For the whole class only: its results by thirds of the class are not worked out, stored or shown, and a design about part of the class doesn't run it"}
   no_forgetting:       {plain: "learners forget almost nothing", set: {KC_HALF: 1000000.0}, status: broken, mechanism: memory-forgetting, for: [schedule], exclude_from_range: true,
                         note: "ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range",
                         hole: {id: no-forgetting-broken, type: BROKEN/OVER-BROAD ABLATION, remedy_class: code fix, importance: 3,

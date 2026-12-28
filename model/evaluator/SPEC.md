@@ -176,6 +176,11 @@ development seeds (0-31).
 
 **Versions a design can ask for.** `run: {also: [no_lengthening]}` adds a version of the simulator that is otherwise not run. It is shown and never counted in a range. There is one. LearnerSim has two rules by which practice on a later day makes a skill last longer. `space_off`, which every design with several days runs, turns off the older one only. `no_lengthening` turns off both, so it is the version to look at when the question is whether spacing carries a difference.
 
+**The version with the older rule for forgetting** (`older_memory`: `G9` at 0, nothing else changed). How learners forget isn't settled. The other versions change the slower of LearnerSim's two kinds of forgetting, and none that counts
+changes the quicker one. So every design that teaches, practises or rereads skills is also run under the rule LearnerSim had before the quicker kind was added. It counts like any other version: it can make a clear answer unsure, never the
+reverse. It is there because nobody has settled the rule, not because the older one is thought right (issue #761). Word lists have their own memory rule and don't get it. It is read for the whole class only. Its results by thirds of the class
+are not worked out, stored or shown, and the report says so under that table. A design about part of a class (prior attainment novice or advanced, or a narrow spread) doesn't run it, and its report says that its answers were tried under one rule for forgetting only.
+
 ### What the range is
 
 The range beside each number is the least and the most over the counted worlds that the design was run in. It is not a confidence interval, and it is likely to be too narrow: the worlds are few and chosen by hand. They switch

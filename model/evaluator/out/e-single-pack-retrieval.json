@@ -113,6 +113,11 @@
    "note": "world.py defaults at HEAD",
    "counted": true
   },
+  "older_memory": {
+   "status": "rival",
+   "note": "LearnerSim's memory rule before the quicker kind of forgetting was added (G9 0, nothing else changed): one kind of forgetting, and what a lesson or rereading taught doesn't fade quickly until it is recalled. Run because how learners forget isn't settled, not because this rule is thought right. For the whole class only: its results by thirds of the class are not worked out, stored or shown, and a design about part of the class doesn't run it",
+   "counted": true
+  },
   "no_retrieval_bonus": {
    "status": "clean",
    "note": "ablation-specs section 1, arm (i): retrieval-independent learning (not yet in consolidate.ABLATIONS)",
@@ -146,8 +151,8 @@
    1,
    2
   ],
-  "jobs": 18,
-  "cpu_seconds": 31.3
+  "jobs": 21,
+  "cpu_seconds": 10.9
  },
  "first_seed": {
   "pack": {
@@ -188,6 +193,7 @@
      ],
      "per_world": {
       "base": 0.5063333333333334,
+      "older_memory": 0.5043333333333333,
       "no_retrieval_bonus": 0.5149583333333333,
       "no_item_memory": 0.5033958333333334,
       "no_lesson_attachment": 0.5261666666666667,
@@ -212,6 +218,7 @@
      ],
      "per_world": {
       "base": 0.4903125,
+      "older_memory": 0.499875,
       "no_retrieval_bonus": 0.4965625,
       "no_item_memory": 0.4877916666666667,
       "no_lesson_attachment": 0.5047291666666667,
@@ -232,10 +239,11 @@
      "base_seed_sd": 0.06086968448729906,
      "range": [
       0.4541458333333333,
-      0.46952083333333333
+      0.4879166666666667
      ],
      "per_world": {
       "base": 0.46058333333333334,
+      "older_memory": 0.4879166666666667,
       "no_retrieval_bonus": 0.4658541666666667,
       "no_item_memory": 0.45845833333333336,
       "no_lesson_attachment": 0.46952083333333333,
@@ -260,6 +268,7 @@
      ],
      "per_world": {
       "base": 0.6895515873015873,
+      "older_memory": 0.6786798941798943,
       "no_retrieval_bonus": 0.7008856721981722,
       "no_item_memory": 0.6728384139009139,
       "no_lesson_attachment": 0.7108189033189033,
@@ -284,6 +293,7 @@
      ],
      "per_world": {
       "base": 2.5384787815279433,
+      "older_memory": 2.516121775041024,
       "no_retrieval_bonus": 2.580602765338288,
       "no_item_memory": 2.52625991521279,
       "no_lesson_attachment": 2.4728134576910072,
@@ -303,11 +313,12 @@
      "base": 0.7725,
      "base_seed_sd": 0.01561249499599602,
      "range": [
-      0.7566666666666667,
+      0.755,
       0.7933333333333333
      ],
      "per_world": {
       "base": 0.7725,
+      "older_memory": 0.755,
       "no_retrieval_bonus": 0.7875,
       "no_item_memory": 0.7791666666666668,
       "no_lesson_attachment": 0.7933333333333333,
@@ -332,6 +343,7 @@
      ],
      "per_world": {
       "base": 0.11082882395382398,
+      "older_memory": 0.12085401635401637,
       "no_retrieval_bonus": 0.1116699134199134,
       "no_item_memory": 0.11828012265512262,
       "no_lesson_attachment": 0.1179785654160654,
@@ -356,6 +368,7 @@
      ],
      "per_world": {
       "base": 0.47737002843021625,
+      "older_memory": 0.4557351393152442,
       "no_retrieval_bonus": 0.4433158108554118,
       "no_item_memory": 0.44851132102728525,
       "no_lesson_attachment": 0.42993667766016025,

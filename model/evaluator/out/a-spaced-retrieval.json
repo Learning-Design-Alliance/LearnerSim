@@ -110,7 +110,7 @@
   },
   "space_off": {
    "status": "clean",
-   "note": "consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting)",
+   "note": "consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting). It turns off the older rule only, for the slow kind of forgetting. The main memory rule (G9, form 5) stays on: a right answer still makes a skill last longer, the more so the more had been forgotten, and a try on a later day still brings back what was forgotten. So a lead of spread practice that survives this can still be spacing: no_lengthening turns off both",
    "counted": true
   },
   "space_v7f": {
@@ -136,6 +136,11 @@
   "sp_g2_high": {
    "status": "parameter",
    "note": "as sp_g2_low",
+   "counted": true
+  },
+  "older_memory": {
+   "status": "rival",
+   "note": "LearnerSim's memory rule before the quicker kind of forgetting was added (G9 0, nothing else changed): one kind of forgetting, and what a lesson or rereading taught doesn't fade quickly until it is recalled. Run because how learners forget isn't settled, not because this rule is thought right. For the whole class only: its results by thirds of the class are not worked out, stored or shown, and a design about part of the class doesn't run it",
    "counted": true
   },
   "no_forgetting": {
@@ -176,8 +181,8 @@
    1,
    2
   ],
-  "jobs": 39,
-  "cpu_seconds": 876.3
+  "jobs": 42,
+  "cpu_seconds": 636.6
  },
  "first_seed": {
   "massed_practice": {
@@ -240,7 +245,7 @@
      "base_seed_sd": 0.06993586161321909,
      "range": [
       0.19797916666666668,
-      0.2291458333333333
+      0.24231250000000001
      ],
      "per_world": {
       "base": 0.20533333333333334,
@@ -250,6 +255,7 @@
       "kc_half_long": 0.20564583333333333,
       "sp_g2_low": 0.2015208333333333,
       "sp_g2_high": 0.20185416666666667,
+      "older_memory": 0.24231250000000001,
       "no_forgetting": 0.21204166666666668,
       "no_retrieval_bonus": 0.22466666666666665,
       "no_item_memory": 0.19929166666666664,
@@ -274,6 +280,7 @@
       "kc_half_long": 0.2660624999999999,
       "sp_g2_low": 0.2621041666666667,
       "sp_g2_high": 0.2559166666666667,
+      "older_memory": 0.26495833333333335,
       "no_forgetting": 0.2726458333333333,
       "no_retrieval_bonus": 0.2960625,
       "no_item_memory": 0.2612083333333333,
@@ -288,7 +295,7 @@
      "base_seed_sd": 0.03827771667367321,
      "range": [
       0.11499999999999999,
-      0.11981249999999999
+      0.28820833333333334
      ],
      "per_world": {
       "base": 0.11612500000000002,
@@ -298,6 +305,7 @@
       "kc_half_long": 0.11702083333333334,
       "sp_g2_low": 0.11699999999999999,
       "sp_g2_high": 0.11645833333333333,
+      "older_memory": 0.28820833333333334,
       "no_forgetting": 0.11635416666666669,
       "no_retrieval_bonus": 0.11843750000000001,
       "no_item_memory": 0.11687499999999999,
@@ -315,7 +323,7 @@
      "base_diff_seed_se": 0.010130678277445761,
      "direction": "higher",
      "range": [
-      0.05406250000000001,
+      0.022645833333333365,
       0.07139583333333334
      ],
      "share_worlds_agreeing": 1.0,
@@ -328,6 +336,7 @@
       "kc_half_long": 0.06041666666666664,
       "sp_g2_low": 0.06058333333333336,
       "sp_g2_high": 0.05406250000000001,
+      "older_memory": 0.022645833333333365,
       "no_forgetting": 0.060604166666666646,
       "no_retrieval_bonus": 0.07139583333333334,
       "no_item_memory": 0.061916666666666655,
@@ -348,10 +357,10 @@
      "direction": "lower",
      "range": [
       -0.10933333333333332,
-      -0.08185416666666666
+      0.04589583333333336
      ],
-     "share_worlds_agreeing": 1.0,
-     "share_worlds_positive": 0.0,
+     "share_worlds_agreeing": 0.9166666666666666,
+     "share_worlds_positive": 0.08333333333333333,
      "per_world": {
       "base": -0.08920833333333329,
       "space_off": -0.08527083333333334,
@@ -360,6 +369,7 @@
       "kc_half_long": -0.088625,
       "sp_g2_low": -0.08452083333333332,
       "sp_g2_high": -0.08539583333333334,
+      "older_memory": 0.04589583333333336,
       "no_forgetting": -0.09568750000000004,
       "no_retrieval_bonus": -0.10622916666666667,
       "no_item_memory": -0.08241666666666667,
@@ -371,6 +381,15 @@
      "excluded_worlds": {
       "no_forgetting": -0.09568750000000004,
       "no_quitting": -0.10883333333333334
+     },
+     "unsure": {
+      "depends_on": [
+       {
+        "world": "older_memory",
+        "says": "other way"
+       }
+      ],
+      "says": "The other design comes out ahead if learners forget by the older rule."
      }
     }
    },
@@ -431,7 +450,7 @@
      "base_seed_sd": 0.06551539458084131,
      "range": [
       0.18170833333333333,
-      0.20847916666666666
+      0.23808333333333334
      ],
      "per_world": {
       "base": 0.18839583333333332,
@@ -441,6 +460,7 @@
       "kc_half_long": 0.18900000000000003,
       "sp_g2_low": 0.18466666666666667,
       "sp_g2_high": 0.18560416666666665,
+      "older_memory": 0.23808333333333334,
       "no_forgetting": 0.19543750000000001,
       "no_retrieval_bonus": 0.20497916666666668,
       "no_item_memory": 0.18266666666666667,
@@ -465,6 +485,7 @@
       "kc_half_long": 0.25416666666666665,
       "sp_g2_low": 0.248375,
       "sp_g2_high": 0.24420833333333333,
+      "older_memory": 0.26035416666666666,
       "no_forgetting": 0.26239583333333333,
       "no_retrieval_bonus": 0.28075,
       "no_item_memory": 0.2479375,
@@ -479,7 +500,7 @@
      "base_seed_sd": 0.038191608480572445,
      "range": [
       0.11452083333333334,
-      0.11958333333333332
+      0.2829375
      ],
      "per_world": {
       "base": 0.11579166666666667,
@@ -489,6 +510,7 @@
       "kc_half_long": 0.11664583333333334,
       "sp_g2_low": 0.11658333333333333,
       "sp_g2_high": 0.11602083333333335,
+      "older_memory": 0.2829375,
       "no_forgetting": 0.1161875,
       "no_retrieval_bonus": 0.118125,
       "no_item_memory": 0.11639583333333332,
@@ -506,7 +528,7 @@
      "base_diff_seed_se": 0.010699879120552926,
      "direction": "higher",
      "range": [
-      0.058520833333333355,
+      0.02227083333333335,
       0.07656250000000005
      ],
      "share_worlds_agreeing": 1.0,
@@ -519,6 +541,7 @@
       "kc_half_long": 0.06516666666666666,
       "sp_g2_low": 0.06370833333333333,
       "sp_g2_high": 0.05860416666666666,
+      "older_memory": 0.02227083333333335,
       "no_forgetting": 0.06695833333333329,
       "no_retrieval_bonus": 0.0757708333333333,
       "no_item_memory": 0.06527083333333332,
@@ -539,10 +562,10 @@
      "direction": "lower",
      "range": [
       -0.08889583333333334,
-      -0.06622916666666667
+      0.044854166666666674
      ],
-     "share_worlds_agreeing": 1.0,
-     "share_worlds_positive": 0.0,
+     "share_worlds_agreeing": 0.9166666666666666,
+     "share_worlds_positive": 0.08333333333333333,
      "per_world": {
       "base": -0.07260416666666665,
       "space_off": -0.06891666666666667,
@@ -551,6 +574,7 @@
       "kc_half_long": -0.07235416666666668,
       "sp_g2_low": -0.06808333333333332,
       "sp_g2_high": -0.06958333333333333,
+      "older_memory": 0.044854166666666674,
       "no_forgetting": -0.07925000000000001,
       "no_retrieval_bonus": -0.08685416666666668,
       "no_item_memory": -0.06627083333333333,
@@ -562,6 +586,15 @@
      "excluded_worlds": {
       "no_forgetting": -0.07925000000000001,
       "no_quitting": -0.088625
+     },
+     "unsure": {
+      "depends_on": [
+       {
+        "world": "older_memory",
+        "says": "other way"
+       }
+      ],
+      "says": "The other design comes out ahead if learners forget by the older rule."
      }
     }
    },
@@ -622,7 +655,7 @@
      "base_seed_sd": 0.05578293356469641,
      "range": [
       0.15037499999999998,
-      0.16945833333333335
+      0.22808333333333333
      ],
      "per_world": {
       "base": 0.15727083333333333,
@@ -632,6 +665,7 @@
       "kc_half_long": 0.15858333333333333,
       "sp_g2_low": 0.15308333333333335,
       "sp_g2_high": 0.15327083333333333,
+      "older_memory": 0.22808333333333333,
       "no_forgetting": 0.16374999999999998,
       "no_retrieval_bonus": 0.16745833333333335,
       "no_item_memory": 0.15147916666666666,
@@ -646,7 +680,7 @@
      "base_seed_sd": 0.07341253121629393,
      "range": [
       0.20422916666666668,
-      0.24762499999999998
+      0.24766666666666667
      ],
      "per_world": {
       "base": 0.21316666666666664,
@@ -656,6 +690,7 @@
       "kc_half_long": 0.22479166666666664,
       "sp_g2_low": 0.21318749999999997,
       "sp_g2_high": 0.2125625,
+      "older_memory": 0.24766666666666667,
       "no_forgetting": 0.23610416666666667,
       "no_retrieval_bonus": 0.24529166666666669,
       "no_item_memory": 0.21529166666666666,
@@ -670,7 +705,7 @@
      "base_seed_sd": 0.03789666940620684,
      "range": [
       0.11397916666666667,
-      0.11939583333333333
+      0.2705208333333334
      ],
      "per_world": {
       "base": 0.11533333333333333,
@@ -680,6 +715,7 @@
       "kc_half_long": 0.11633333333333333,
       "sp_g2_low": 0.11610416666666667,
       "sp_g2_high": 0.11549999999999999,
+      "older_memory": 0.2705208333333334,
       "no_forgetting": 0.1161875,
       "no_retrieval_bonus": 0.11804166666666667,
       "no_item_memory": 0.11599999999999999,
@@ -697,7 +733,7 @@
      "base_diff_seed_se": 0.010179721809121849,
      "direction": "higher",
      "range": [
-      0.053854166666666696,
+      0.019583333333333324,
       0.07816666666666668
      ],
      "share_worlds_agreeing": 1.0,
@@ -710,6 +746,7 @@
       "kc_half_long": 0.06620833333333331,
       "sp_g2_low": 0.060104166666666646,
       "sp_g2_high": 0.059291666666666666,
+      "older_memory": 0.019583333333333324,
       "no_forgetting": 0.07235416666666668,
       "no_retrieval_bonus": 0.07783333333333335,
       "no_item_memory": 0.06381250000000001,
@@ -730,10 +767,10 @@
      "direction": "lower",
      "range": [
       -0.05006250000000001,
-      -0.03547916666666666
+      0.04243750000000002
      ],
-     "share_worlds_agreeing": 1.0,
-     "share_worlds_positive": 0.0,
+     "share_worlds_agreeing": 0.9166666666666666,
+     "share_worlds_positive": 0.08333333333333333,
      "per_world": {
       "base": -0.041937499999999996,
       "space_off": -0.04062499999999999,
@@ -742,6 +779,7 @@
       "kc_half_long": -0.04225000000000001,
       "sp_g2_low": -0.03697916666666665,
       "sp_g2_high": -0.037770833333333344,
+      "older_memory": 0.04243750000000002,
       "no_forgetting": -0.04756249999999999,
       "no_retrieval_bonus": -0.049416666666666664,
       "no_item_memory": -0.03547916666666666,
@@ -753,6 +791,15 @@
      "excluded_worlds": {
       "no_forgetting": -0.04756249999999999,
       "no_quitting": -0.051958333333333336
+     },
+     "unsure": {
+      "depends_on": [
+       {
+        "world": "older_memory",
+        "says": "other way"
+       }
+      ],
+      "says": "The other design comes out ahead if learners forget by the older rule."
      }
     }
    },
@@ -823,6 +870,7 @@
       "kc_half_long": 0.5980134493833343,
       "sp_g2_low": 0.6000424788701475,
       "sp_g2_high": 0.5917186271958238,
+      "older_memory": 0.5954815018192996,
       "no_forgetting": 0.6103639409132494,
       "no_retrieval_bonus": 0.6167319259100917,
       "no_item_memory": 0.5778743096548697,
@@ -847,6 +895,7 @@
       "kc_half_long": 0.6587333168355639,
       "sp_g2_low": 0.6604325839207804,
       "sp_g2_high": 0.6542878472803849,
+      "older_memory": 0.6680439295136807,
       "no_forgetting": 0.6641682958930275,
       "no_retrieval_bonus": 0.676998516281676,
       "no_item_memory": 0.6493595374263617,
@@ -871,6 +920,7 @@
       "kc_half_long": NaN,
       "sp_g2_low": NaN,
       "sp_g2_high": NaN,
+      "older_memory": NaN,
       "no_forgetting": NaN,
       "no_retrieval_bonus": NaN,
       "no_item_memory": NaN,
@@ -889,7 +939,7 @@
      "direction": "higher",
      "range": [
       0.04632862439629837,
-      0.07148522777149191
+      0.07256242769438111
      ],
      "share_worlds_agreeing": 1.0,
      "share_worlds_positive": 1.0,
@@ -901,6 +951,7 @@
       "kc_half_long": 0.06071986745222968,
       "sp_g2_low": 0.06039010505063295,
       "sp_g2_high": 0.06256922008456116,
+      "older_memory": 0.07256242769438111,
       "no_forgetting": 0.053804354979778125,
       "no_retrieval_bonus": 0.06026659037158429,
       "no_item_memory": 0.07148522777149191,
@@ -933,6 +984,7 @@
       "kc_half_long": NaN,
       "sp_g2_low": NaN,
       "sp_g2_high": NaN,
+      "older_memory": NaN,
       "no_forgetting": NaN,
       "no_retrieval_bonus": NaN,
       "no_item_memory": NaN,
@@ -967,6 +1019,7 @@
       "kc_half_long": 4.005259922196468,
       "sp_g2_low": 4.004896240406566,
       "sp_g2_high": 4.061745369129711,
+      "older_memory": 4.0380346186392835,
       "no_forgetting": 4.1244996754990675,
       "no_retrieval_bonus": 4.1305838623609805,
       "no_item_memory": 3.9848966971536477,
@@ -991,6 +1044,7 @@
       "kc_half_long": 5.283098726759354,
       "sp_g2_low": 5.276815753791067,
       "sp_g2_high": 5.267660687148571,
+      "older_memory": 5.312444787386393,
       "no_forgetting": 5.328553818063603,
       "no_retrieval_bonus": 5.288484975381029,
       "no_item_memory": 5.296915597220262,
@@ -1015,6 +1069,7 @@
       "kc_half_long": NaN,
       "sp_g2_low": NaN,
       "sp_g2_high": NaN,
+      "older_memory": NaN,
       "no_forgetting": NaN,
       "no_retrieval_bonus": NaN,
       "no_item_memory": NaN,
@@ -1045,6 +1100,7 @@
       "kc_half_long": 1.2778388045628868,
       "sp_g2_low": 1.271919513384501,
       "sp_g2_high": 1.2059153180188604,
+      "older_memory": 1.2744101687471083,
       "no_forgetting": 1.2040541425645348,
       "no_retrieval_bonus": 1.1579011130200492,
       "no_item_memory": 1.3120189000666143,
@@ -1077,6 +1133,7 @@
       "kc_half_long": NaN,
       "sp_g2_low": NaN,
       "sp_g2_high": NaN,
+      "older_memory": NaN,
       "no_forgetting": NaN,
       "no_retrieval_bonus": NaN,
       "no_item_memory": NaN,
@@ -1111,6 +1168,7 @@
       "kc_half_long": 0.5,
       "sp_g2_low": 0.5008333333333334,
       "sp_g2_high": 0.5175000000000001,
+      "older_memory": 0.5083333333333333,
       "no_forgetting": 0.5275,
       "no_retrieval_bonus": 0.5458333333333333,
       "no_item_memory": 0.4975,
@@ -1135,6 +1193,7 @@
       "kc_half_long": 0.848125,
       "sp_g2_low": 0.8552083333333332,
       "sp_g2_high": 0.8408333333333333,
+      "older_memory": 0.8468749999999999,
       "no_forgetting": 0.8522916666666666,
       "no_retrieval_bonus": 0.8620833333333334,
       "no_item_memory": 0.8429166666666665,
@@ -1159,6 +1218,7 @@
       "kc_half_long": NaN,
       "sp_g2_low": NaN,
       "sp_g2_high": NaN,
+      "older_memory": NaN,
       "no_forgetting": NaN,
       "no_retrieval_bonus": NaN,
       "no_item_memory": NaN,
@@ -1189,6 +1249,7 @@
       "kc_half_long": 0.348125,
       "sp_g2_low": 0.35437500000000005,
       "sp_g2_high": 0.3233333333333333,
+      "older_memory": 0.3385416666666667,
       "no_forgetting": 0.32479166666666665,
       "no_retrieval_bonus": 0.31625000000000003,
       "no_item_memory": 0.34541666666666665,
@@ -1221,6 +1282,7 @@
       "kc_half_long": NaN,
       "sp_g2_low": NaN,
       "sp_g2_high": NaN,
+      "older_memory": NaN,
       "no_forgetting": NaN,
       "no_retrieval_bonus": NaN,
       "no_item_memory": NaN,
@@ -1255,6 +1317,7 @@
       "kc_half_long": 0.12503260141418038,
       "sp_g2_low": 0.13806013804549946,
       "sp_g2_high": 0.13994168451340092,
+      "older_memory": 0.1373550652686766,
       "no_forgetting": 0.13696580202865116,
       "no_retrieval_bonus": 0.13016023770728305,
       "no_item_memory": 0.1334068848249971,
@@ -1279,6 +1342,7 @@
       "kc_half_long": 0.1089490866225664,
       "sp_g2_low": 0.10945700687434938,
       "sp_g2_high": 0.11312776873716689,
+      "older_memory": 0.11009172801213285,
       "no_forgetting": 0.10679205934786262,
       "no_retrieval_bonus": 0.10646951539966666,
       "no_item_memory": 0.10785957965559863,
@@ -1303,6 +1367,7 @@
       "kc_half_long": NaN,
       "sp_g2_low": NaN,
       "sp_g2_high": NaN,
+      "older_memory": NaN,
       "no_forgetting": NaN,
       "no_retrieval_bonus": NaN,
       "no_item_memory": NaN,
@@ -1333,6 +1398,7 @@
       "kc_half_long": -0.016083514791613972,
       "sp_g2_low": -0.028603131171150084,
       "sp_g2_high": -0.026813915776234046,
+      "older_memory": -0.02726333725654379,
       "no_forgetting": -0.03017374268078855,
       "no_retrieval_bonus": -0.023690722307616402,
       "no_item_memory": -0.025547305169398488,
@@ -1365,6 +1431,7 @@
       "kc_half_long": NaN,
       "sp_g2_low": NaN,
       "sp_g2_high": NaN,
+      "older_memory": NaN,
       "no_forgetting": NaN,
       "no_retrieval_bonus": NaN,
       "no_item_memory": NaN,
@@ -1399,6 +1466,7 @@
       "kc_half_long": 0.44731870537112944,
       "sp_g2_low": 0.41743048077556355,
       "sp_g2_high": 0.4233505337417618,
+      "older_memory": 0.4312987842334797,
       "no_forgetting": 0.43434949232192155,
       "no_retrieval_bonus": 0.4127815443893485,
       "no_item_memory": 0.4335223189958463,
@@ -1423,6 +1491,7 @@
       "kc_half_long": 0.42951504128481616,
       "sp_g2_low": 0.42863770608125445,
       "sp_g2_high": 0.4321370347396986,
+      "older_memory": 0.4216974156888385,
       "no_forgetting": 0.4335320968225905,
       "no_retrieval_bonus": 0.41624906049446936,
       "no_item_memory": 0.43168688907653224,
@@ -1447,6 +1516,7 @@
       "kc_half_long": NaN,
       "sp_g2_low": NaN,
       "sp_g2_high": NaN,
+      "older_memory": NaN,
       "no_forgetting": NaN,
       "no_retrieval_bonus": NaN,
       "no_item_memory": NaN,
@@ -1467,8 +1537,8 @@
       -0.01780366408631325,
       0.011775484175392112
      ],
-     "share_worlds_agreeing": 0.5454545454545454,
-     "share_worlds_positive": 0.5454545454545454,
+     "share_worlds_agreeing": 0.5,
+     "share_worlds_positive": 0.5,
      "per_world": {
       "base": 0.011775484175392112,
       "space_off": -0.005616337106680691,
@@ -1477,6 +1547,7 @@
       "kc_half_long": -0.01780366408631325,
       "sp_g2_low": 0.011207225305690904,
       "sp_g2_high": 0.008786500997936783,
+      "older_memory": -0.009601368544641239,
       "no_forgetting": -0.000817395499331112,
       "no_retrieval_bonus": 0.0034675161051209344,
       "no_item_memory": -0.0018354299193140318,
@@ -1509,6 +1580,7 @@
       "kc_half_long": NaN,
       "sp_g2_low": NaN,
       "sp_g2_high": NaN,
+      "older_memory": NaN,
       "no_forgetting": NaN,
       "no_retrieval_bonus": NaN,
       "no_item_memory": NaN,
@@ -2640,7 +2712,7 @@
   {
    "id": "comparison-not-carried-by-its-lever",
    "type": "WEAK MECHANISM",
-   "what": "design a-spaced-retrieval: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.060 against +0.055; immediate 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.059 against +0.055; immediate 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.106 against -0.089; immediate 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.082 against -0.089; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.059 against +0.056; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.064 against +0.056; delayed_30 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.049 against -0.042; delayed_30 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.035 against -0.042",
+   "what": "design a-spaced-retrieval: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'spaced_retrieval' vs 'massed_practice' under space_off (the older of two spacing rules off, the main one on): +0.060 against +0.055; immediate 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.059 against +0.055; immediate 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.106 against -0.089; immediate 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.082 against -0.089; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_off (the older of two spacing rules off, the main one on): +0.059 against +0.056; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.064 against +0.056; delayed_30 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.049 against -0.042; delayed_30 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.035 against -0.042",
    "where": "evaluator levers.yaml worlds",
    "designs": [
     "a-spaced-retrieval"
