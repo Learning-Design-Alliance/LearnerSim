@@ -1,4 +1,14 @@
 {
+ "ran_instead": [
+  {
+   "kind": "age",
+   "says": "These are the learners of a 9-year-old's school year. LearnerSim has no learners aged 25 to 55 for word lists."
+  },
+  {
+   "kind": "setting",
+   "says": "The course asked for is self-paced, but this ran on days fixed beforehand, the same for every learner."
+  }
+ ],
  "design": "d-catalogue-adult-italian",
  "title": "Catalogue: Game-Based Mastery Learning for adult Italian vocabulary",
  "label": "DESCRIPTIVE SIMULATION ON SPENT DEVELOPMENT SEEDS; NOT A VALIDATED PREDICTION",
@@ -129,7 +139,7 @@
    2
   ],
   "jobs": 12,
-  "cpu_seconds": 4.1
+  "cpu_seconds": 4.2
  },
  "first_seed": {
   "one_session_drill": {

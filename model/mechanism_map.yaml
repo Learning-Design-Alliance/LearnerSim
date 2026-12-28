@@ -33,6 +33,7 @@ functions:
   correct_error: misconceptions
   cue_after: misconceptions
   feedback_shows_answer: item-memory
+  unseen_wrong: memory-forgetting
   day_end: memory-forgetting
   day_start: memory-forgetting
   end_of_day: hub
@@ -2965,6 +2966,12 @@ constants:
     owner: item-memory
     read_in:
     - feedback_shows_answer
+  UNSEEN_NO_EVENT:
+    owner: memory-forgetting
+    reason: 'a wrong answer whose right one was never seen is no memory event for the skill (off); no size, not fitted;
+      byte-identical off (checks/test_unseen_answer.py)'
+    read_in:
+    - attempt
   USE_KNOWN:
     owner: known-state
     read_in:

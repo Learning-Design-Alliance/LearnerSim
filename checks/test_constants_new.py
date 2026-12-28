@@ -167,6 +167,9 @@ def test_taken():
         "0 for an off value of False": with_range(off_value=False), "off is a word": switch(value="off", range={**switch()["range"], "off_value": "off"}),
         "off is no number": switch(value=float("nan"), range={**switch()["range"], "off_value": float("nan")}), "no end to the range": with_range(high=float("inf")),
         "fitted": switch(role="fitted"), "a fit": switch(fit={}), "read by a calibration": switch(drives=["a"]), "an unknown field": switch(note="made up"),
+        "a giant number": switch(value=10 ** 400), "a giant off value": with_range(off_value=10 ** 400), "a giant range": with_range(high=10 ** 400),
+        "both sides of off": with_range(low=-.5), "an unknown field in the range": with_range(note="made up"),
+        "an unknown field in the source": switch(source={**NONE, "note": "made up"}), "an unknown field in the match": switch(match={"verdict": "n/a", "reason": "made up", "note": 1}),
         "no off value": without(switch(), "range", "off_value"), "a range that is a word": switch(range="made up"), "no kind": without(switch(), "range", "kind"),
         "no read level": without(switch(), "source", "read_level"), "a list as role": switch(role=["judgement"]), "a list as kind": with_range(kind=["judgement"]),
         "a list as read level": switch(source={**NONE, "read_level": ["NONE"]}), "a list as verdict": switch(match={"verdict": ["n/a"], "reason": "made up"}),
@@ -180,7 +183,8 @@ def test_taken():
         "a second low": good.replace("    low: 0.1\n", f"    low: {SECRET}\n    low: 0.1\n"), "an impossible date": good.replace("verified_by: unverified", "verified_by: 2026-13-45"),
         "a date": good.replace("verified_by: unverified", "verified_by: 2026-12-28"), "a merge": "entries:\n- <<: {name: MADE_UP}\n  value: 0\n",
         "an alias": "entries:\n- &a {name: MADE_UP}\n- *a\n", "an alias to itself": "entries: &a\n- *a\n", "a second document": good + "---\n" + good,
-        "something else at the top": good + "literals: []\n", "no mapping": "- made up\n", "the same switch twice": text_of(switch(), switch()), "a key that is a list": "? [made up]\n: 1\n"}
+        "something else at the top": good + "literals: []\n", "no mapping": "- made up\n", "the same switch twice": text_of(switch(), switch()), "a key that is a list": "? [made up]\n: 1\n",
+        "nested too deep": "entries: " + "[" * 700 + "]" * 700 + "\n"}
     for what, raw in {**{k: text_of(e) for k, e in bad.items()}, **raws}.items():
         assert raw != good, f"the case is empty: {what}"
         with files(raw=raw):
@@ -188,6 +192,9 @@ def test_taken():
             code, printed = run_check(WORLD)
         assert code == 1 and "constants-new.yaml" in text and "Traceback" not in printed, f"taken: {what}"
         quiet(text + printed)
+    with files(raw=good):
+        Path(R.NEW).write_bytes(good.encode("utf-16"))
+        assert "not UTF-8" in refused(R.load) and run_check(WORLD)[0] == 1
     with files(new=[switch(), switch(name=["made up"])]):
         assert "entry 2" in refused(R.load)
 
@@ -212,12 +219,13 @@ def test_held():
     rx, n = L.held_out(), 0
     for name in [*sets["names"], *(f + "x1" for f in sets["families"])]:
         quoted = json.dumps(name)
-        forms = {"as it is": name, "quoted": quoted, "lower case": name.lower(), "joined": f"a-{name}-b", "in brackets": f"({name})",
+        forms = {"as it is": name, "quoted": quoted, "lower case": name.lower(), "joined": f"a-{name}-b", "in brackets": f"({name})", "after an underscore": f"x_{name}",
                  "a comment": f"# see {name}, there", "before a colon": f"{name}: 1", "escapes": '"' + "".join(f"\\x{ord(c):02x}" for c in name) + '"'}
         if " " in name:
             forms["over two lines"] = name.replace(" ", "\n    # ", 1)
+            forms["escapes, a line break"], forms["escapes, a tab"] = (json.dumps(name).replace(" ", e, 1) for e in ("\\n", "\\t"))
         for form, t in forms.items():
-            raw = f"entries: []\n# {t}\n" if form != "escapes" else text_of(switch()).replace("quantity_used: made up", f"quantity_used: {t}")
+            raw = f"entries: []\n# {t}\n" if not form.startswith("escapes") else text_of(switch()).replace("quantity_used: made up", f"quantity_used: {t}")
             with files(raw=raw):
                 try:
                     L.read(R.NEW, rx)

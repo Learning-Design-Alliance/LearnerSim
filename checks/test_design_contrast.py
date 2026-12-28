@@ -58,7 +58,7 @@ for d, spec in DC.SPECS.items():
     plan = C.compile_design(json.loads(json.dumps(spec)), levers)
     ok &= plan["engine"] == "component" and len(plan["arms"]) == 2 and plan["run"]["n_learners"] == DC.N
 check("every design compiles to the component engine, two arms, N 400", ok)
-WORDS = {"status", "note", "plain", "for", "mechanism", "exclude_from_range"}  # read by a report or the compiler, never by a run
+WORDS = {"status", "note", "plain", "for", "mechanism", "off_means", "exclude_from_range"}  # read by a report or the compiler, never by a run
 
 
 def constants_only(world):

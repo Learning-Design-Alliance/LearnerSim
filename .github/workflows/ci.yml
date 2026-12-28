@@ -9,7 +9,7 @@ on:
   push:
     branches: [dev, main]
   pull_request:
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]  # ready_for_review: after build-page.yml has saved a page
 permissions:
   contents: read
 concurrency:
@@ -126,6 +126,10 @@ jobs:
       - name: The graph analysis runs on the public registry, held-out targets' sealed harnesses skipped (model/graph_analysis.py)
         working-directory: model
         run: python3 graph_analysis.py > /dev/null
+      - name: GitHub's job that builds one page commits that page alone and prints fixed words, on a made-up page (checks/test_save_built_page.py)
+        run: python3 checks/test_save_built_page.py
+      - name: GitHub's job that builds the website's pages hands over those pages alone, on made-up pages (checks/test_collect_built_pages.py)
+        run: python3 checks/test_collect_built_pages.py
       - name: The committed site pages, explorer and component appendix match a fresh build (tools/site/build.py, tools/build_explorer.py, model/release/component_appendix.py)
         run: |
           python3 tools/site/build.py --check
@@ -328,6 +332,13 @@ jobs:
           # the pre-switch code is read from git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 checks/test_kind_known.py
+      - name: "A wrong answer whose right one is never seen (UNSEEN_NO_EVENT), off byte-identical to the code before it, and its invariants (checks/test_unseen_answer.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the pre-switch code is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_unseen_answer.py
       - name: "Half-known methods (HALF_KNOWN), off byte-identical to the code before it, and its invariants (checks/test_half_known.py)"
         env:
           OMP_NUM_THREADS: "1"
@@ -721,6 +732,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_unsure.py
+      - name: "The report also runs the older rule for forgetting, for the whole class only, and says so (checks/test_older_memory.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_older_memory.py
       - name: "The evaluator's example reports are as new as the simulator (checks/test_examples_current.py)"
         env:
           OMP_NUM_THREADS: "1"
@@ -737,6 +752,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_ignored_fields.py
+      - name: "The report says first whose results these are when a design asks for an age, a subject or a course LearnerSim doesn't have (checks/test_ran_instead.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_ran_instead.py
       - name: "A worked example can have a time of its own, off by default, and a session keeps its time (checks/test_example_time.py)"
         env:
           OMP_NUM_THREADS: "1"

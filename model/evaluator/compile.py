@@ -46,6 +46,7 @@ import yaml
 
 import dont_know as DK
 import ignored as IG
+import ran_instead as RI
 
 HERE = Path(__file__).resolve().parent
 MODEL = HERE.parent
@@ -58,6 +59,9 @@ UNKNOWN = (None, "", "unknown", "?")
 ACTIVITIES = ("lesson", "retrieval", "problem_solving", "restudy", "worked_example", "mastery_check")
 DEFAULT_LEVER_VALUES = {"order": "blocked", "hints": "on", "feedback": "immediate_correct", "format": "cr"}
 FACT_CONTENT = ("word_lists", "verbal_facts")
+# Where a design can start: (from this mean age, the start). ran_instead.py takes the ages that LearnerSim has from here and from world.py's age().
+STARTS = ((None, {"year": 1, "day": 46, "targets_from": 2}), (9.5, {"year": 2, "day": 181, "targets_from": 5}))
+FACT_START = {"year": 1, "day": 0}  # evaluate.run_facts: word lists start on the first simulated day, whatever the age
 # Fix-queue row 57 (diag/vbc_57.patch, applied 16 Nov): log the order lever the fact engine never reads, so a contrast
 # whose arms differ only in order reads NOT EXPRESSIBLE instead of a silent exactly-0. On by default; False is the
 # code before the fix (checked: every plan identical to it with the flag off, and B9's arm records identical on/off).
@@ -434,7 +438,7 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
                       "answer shown, so it is the retrieval arm", "evaluator/evaluate.py run_facts", "arms.phases.activity",
                       "code fix", "a sourced fact-paradigm rule for the activity (a worked example of a word pair has none)", 2)
     mean_age = (lo + hi_age) / 2
-    start = {"year": 1, "day": 46, "targets_from": 2} if mean_age < 9.5 else {"year": 2, "day": 181, "targets_from": 5}
+    start = dict([s for from_age, s in STARTS if from_age is None or mean_age >= from_age][-1])
     n_sk = int(content.get("skills", 2))
     if start["targets_from"] + n_sk > 8:
         raise ValueError(f"{n_sk} skills do not fit ahead of the curriculum in year {start['year']}")
@@ -527,7 +531,8 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
     # pattern-level levers: order of packs, gaps between them, progression rules
     for a_in in arms_in:
         uses = a_in.get("pattern_uses") or []
-        if len(uses) > 1:
+        named = any("skills" in ph for ph in a_in.get("phases") or [])
+        if len(uses) > 1 and not named:  # packs that name their skills carry phase_skills's own note instead
             mapping.append({"field": f"arms.{a_in['name']}.pattern", "value": " -> ".join(
                 f"{u['pack']}@{u.get('start_day', 0)}" for u in uses), "status": "approximates",
                 "how": "packs run in the given order on the same target skills; the gaps between pack starts are "
@@ -593,14 +598,26 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
     decision_check = {"immediate": "immediate", "weeks": "delayed_7", "months": "delayed_30"}.get(horizon, "delayed_7")
 
     # ---- worlds
-    worlds = ["base"]
+    worlds, not_for_part = ["base"], []  # not_for_part: versions read for the whole class only, left out because this design is about part of it
     W_ = levers["worlds"]
+    also = (spec.get("run") or {}).get("also") or []  # versions run only when a design asks for them
+    unknown = [w for w in also if not (W_.get(w) or {}).get("asked_for")] if isinstance(also, list) else [also]
+    if also and engine == "facts":
+        raise ValueError(f"run.also {also}: these versions change the rules for skills, and a word list has none of them")
+    if unknown:
+        raise ValueError(f"run.also {unknown}: not one of the versions a design can ask for ({', '.join(w for w, ws in W_.items() if ws.get('asked_for'))})")
     if engine == "facts":
         worlds += [w for w, ws in W_.items() if "facts" in ws.get("for", [])] + ["no_item_memory"]
     else:
         bears_on = active | content_levers(content)
         for w, ws in W_.items():
             if w == "base" or "facts" in ws.get("for", []):
+                continue
+            if ws.get("asked_for"):
+                worlds += [w] if w in also else []
+                continue
+            if ws.get("whole_class") and psett["subset"] != "all" and set(ws["for"]) & bears_on:
+                not_for_part.append(w)
                 continue
             if set(ws.get("for", [])) & bears_on or ("content.difficulty_vs_population" in ws.get("for", []) and psett["above_factor"]):
                 worlds.append(w)
@@ -682,6 +699,8 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
     for op in (o for arm in arms for s in arm["sessions"] for o in s["ops"]) if own else ():
         if op.get("assist") and op["activity"] != "restudy" and not op.get("mastery"):
             op["example_time"] = own
+    began, starts = (FACT_START, [FACT_START]) if engine == "facts" else (start, [s for _, s in STARTS])
+    instead = RI.find(ages, pop_in.get("subject"), pop_in.get("setting"), engine, began, starts, maths=any(s in subject for s in PF["subject"]["in_range"]))
     left_out = IG.find(spec, PF, engine)  # fields nothing reads, a second try and a time limit that nothing keeps among them
     return {
         "design": name, "title": spec.get("title", name), "engine": engine, "start": start,
@@ -691,7 +710,7 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
         "levers_differing": differs, "levers_active": sorted(active),
         "checks": {"end_day": end_day, "delayed_days": delayed, "format": fmt,
                    "mc_options": int(content.get("mc_options", 4)), "decision_check": decision_check},
-        "worlds": worlds, "run": {"n_learners": int((spec.get("run") or {}).get("n_learners", 400)),
+        "worlds": worlds, "not_for_part_of_class": not_for_part, "run": {"n_learners": int((spec.get("run") or {}).get("n_learners", 400)),
                                   "seeds": [int(s) for s in (spec.get("run") or {}).get("seeds", [0, 1, 2])],
                                   **({"example_time": own} if own else {})},
         "product_safe": product_safe, "run_id": name + (f"-example-time-{own:g}" if own else "") + ("-product-safe" if product_safe else ""),
@@ -699,6 +718,7 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
         "outputs": out_levels, "requested_outputs": requested, "mapping": mapping, "intake": intake,
         "holes": holes.list(),
         **({"ignored": left_out} if left_out else {}),
+        **({"ran_instead": instead} if instead else {}),
     }
 
 
@@ -742,6 +762,20 @@ def content_levers(content) -> set:
         | ({"content.element_interactivity"} if str(content.get("element_interactivity")).lower() == "high" else set())
 
 
+def phase_skills(ph, n_skills: int, engine: str, field: str) -> list | None:
+    """The skills a phase names, numbered from 1 in the order of content.skills; None when it names none (it is then on every skill)."""
+    if "skills" not in ph:
+        return None
+    s = ph["skills"]
+    if engine != "component":
+        raise ValueError(f"{field}: skills names skills, and a word list has none")
+    if not isinstance(s, list) or not s or any(isinstance(k, bool) or not isinstance(k, int) for k in s):
+        raise ValueError(f"{field}: skills {s!r} is not a list of skill numbers, such as [1] or [2, 3]")
+    if len(set(s)) < len(s) or min(s) < 1 or max(s) > n_skills:
+        raise ValueError(f"{field}: skills {s} must be different numbers from 1 to {n_skills} (content.skills)")
+    return sorted(s)
+
+
 def compile_arm(arm, engine, fmt, LV, holes: HoleLog, mapping, n_skills=2) -> tuple[list, dict]:
     """Phases -> sessions [{day, ops}]; returns (sessions, levers used {key: value})."""
     by_day: dict[int, list] = {}
@@ -764,6 +798,10 @@ def compile_arm(arm, engine, fmt, LV, holes: HoleLog, mapping, n_skills=2) -> tu
         if act not in ACTIVITIES:
             raise ValueError(f"{field}: activity {act!r} not in {ACTIVITIES}")
         days = [int(d) for d in ph.get("sessions", [0])]
+        named = phase_skills(ph, n_skills, engine, field)
+        only = {} if named is None else {"skills": named}  # written into the plan only when named: any other plan is what it was
+        if named is not None:
+            use("phase_skills", f"skills {named} of {n_skills}", field + ".skills")
         if len(days) > 1:
             use("schedule", f"days {days}", field + ".sessions")
         feats = list(ph.get("features") or [])
@@ -797,7 +835,7 @@ def compile_arm(arm, engine, fmt, LV, holes: HoleLog, mapping, n_skills=2) -> tu
             if engine == "component":
                 use("activity.lesson", "tell", field)
             for d in days:
-                by_day.setdefault(d, []).append({"op": "lesson"})
+                by_day.setdefault(d, []).append({"op": "lesson", **only})
             continue
         n = len(days)
         kind = {"problem_solving": "retrieval", "mastery_check": "retrieval"}.get(act, act)
@@ -826,9 +864,10 @@ def compile_arm(arm, engine, fmt, LV, holes: HoleLog, mapping, n_skills=2) -> tu
             use("feedback.none", "none", field + ".feedback")
         elif ftype != "immediate_correct":
             use(f"feedback.{ftype}", ftype, field + ".feedback.type")
-        slots = int(ph.get("attempts_per_skill", 6)) * n_skills
+        n_here = n_skills if named is None else len(named)
+        slots = int(ph.get("attempts_per_skill", 6)) * n_here
         if engine == "component" and kind != "restudy" and (slots > 8 or ph.get("mastery")):
-            use("session_length", f"up to {int(ph['mastery']['max_attempts']) * n_skills if ph.get('mastery') else slots} "
+            use("session_length", f"up to {int(ph['mastery']['max_attempts']) * n_here if ph.get('mastery') else slots} "
                                   "attempts in one session", field + ".attempts_per_skill")
         mastery = ph.get("mastery")
         if mastery and engine == "component":
@@ -847,8 +886,15 @@ def compile_arm(arm, engine, fmt, LV, holes: HoleLog, mapping, n_skills=2) -> tu
                 "assist": float(assist[i]), "order": order, "hints": hints, "feedback": ftype if ftime != "none" else "none",
                 "mastery": mastery, "budget_s": (float(budget) * 60 if budget else None), "fmt": fmt,
                 "leaderboard": bool(social.get("leaderboard")), "phase": ph["name"],
-                **({"presentation": pres} if pres is not None else {})})
+                **({"presentation": pres} if pres is not None else {}), **only})
     sessions = [{"day": d, "ops": by_day[d]} for d in sorted(by_day)]
+    if "phase_skills" in used and "session_length" not in used:  # phases that share out the skills can add up to a long day
+        def most(op):
+            each = op["mastery"]["max_attempts"] if op["mastery"] else op["attempts_per_skill"]
+            return int(each) * len(op.get("skills") or range(n_skills))
+        longest = max((sum(most(op) for op in s["ops"] if op["op"] == "practice" and op["activity"] != "restudy") for s in sessions), default=0)
+        if longest > 8:
+            use("session_length", f"up to {longest} attempts in one session, over its phases", f"arms.{an}.sessions")
     if any(op.get("leaderboard") for s in sessions for op in s["ops"]):
         for s in sessions:
             for op in s["ops"]:
@@ -888,7 +934,8 @@ def checker_intake(pop_in, pop, content, arms) -> dict:
 # ------------------------------------------------------------------------------------------------ main
 
 def as_text(plan: dict) -> str:
-    L = [f"Design: {plan['title']} ({plan['design']}); engine {plan['engine']}; reference arm {plan['reference']}",
+    L = [*([RI.text(plan["ran_instead"])] if plan.get("ran_instead") else []),
+         f"Design: {plan['title']} ({plan['design']}); engine {plan['engine']}; reference arm {plan['reference']}",
          f"Start: year {plan['start']['year']}, school day {plan['start']['day']}, target maths components "
          f"{plan['start']['targets']}" if plan["engine"] == "component" else "Start: fact paradigm",
          f"Worlds ({len(plan['worlds'])}): {', '.join(plan['worlds'])}",

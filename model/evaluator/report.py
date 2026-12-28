@@ -16,6 +16,7 @@ from pathlib import Path
 import compile as C
 import dont_know as DK
 import ignored as IG
+import ran_instead as RI  # noqa: E402
 import unsure as US
 
 HERE = Path(__file__).resolve().parent
@@ -32,8 +33,13 @@ RANGE_SKILLS = (" For example, we don't try mental load at half or at twice its 
 LEAST = ("**When a test score isn't marked unsure.** Every version that we ran then puts the same design ahead by at least half a percentage point. That is a fifth of one question on a test of 40; a smaller difference is no reason to "
          "choose a design. The other numbers have no such least size: there every version only has to point the same way.")
 AGAIN = (" **Would the same answer come again?** With other random draws, a clear answer came again 96% of the time (95% interval 85% to 98%), and never the other way. On worked examples it was 82% and on hints and feedback 84%, both from few "
-         "clear answers. We tried this on 48 pairs of designs in school maths at ages 8 to 11, on the test 30 days later only, and never on blocked against mixed practice. Only the random draws changed; "
+         "clear answers. We tried this on 48 pairs of designs in school maths at ages 8 to 11, on the test 30 days later only, never on blocked against mixed practice, and before the version with the older rule for forgetting was added. Only the random draws changed; "
          "other rules in the simulator weren't tried. It tells you how steady the report is, not whether it is right about real learners.")
+
+FORGETTING = ("**How learners forget isn't settled.** So one version uses LearnerSim's older rule for it, which has one kind of forgetting where today's has two. An answer that is clear here holds under both rules. "
+              "Running the older rule doesn't mean that we think it is right.")
+FORGETTING_PART = ("**How learners forget isn't settled, and these answers were tried under one rule for it only.** This design is about part of a class. The version with LearnerSim's older rule is run for whole classes only.")
+THIRDS = "The version with the older rule for forgetting is not in this table: it is run for the whole class only."
 
 
 def equal_tries(agg) -> list:
@@ -73,7 +79,8 @@ def nd_for(o):
 
 
 def render_design(agg: dict) -> str:
-    L = [f"# {agg['title']}", "", BANNER, "", *IG.render(agg.get("ignored") or []), *DK.render(agg.get("not_simulated") or [])]
+    whose = RI.render(agg.get("ran_instead"))  # the first sentence, and again over every table of numbers
+    L = [f"# {agg['title']}", "", *whose, BANNER, "", *IG.render(agg.get("ignored") or []), *DK.render(agg.get("not_simulated") or [])]
     r = agg["run"]
     L.append(f"Design `{agg['design']}`; engine {agg['engine']}; reference arm `{agg['reference']}`. "
              f"Run: N {r['n_learners']} learners, spent seeds {r['seeds']}, {len(agg['worlds'])} worlds, {r['jobs']} jobs, "
@@ -101,7 +108,7 @@ def render_design(agg: dict) -> str:
         L += ["", "Assumed (defaults, each in the hole log):"]
         L += [f"- {a['field']} = {a['value']} ({a['source']})" for a in agg["assumed"]]
     L += ["", f"Decision check (from the goal horizon): **{agg['decision_check']}**.", "", "## Outputs by arm",
-          "", "Base world mean (seed SD) and range across counted worlds. Level: evidence level of the rows the absolute "
+          "", *whose, "Base world mean (seed SD) and range across counted worlds. Level: evidence level of the rows the absolute "
           "value rests on (evaluator/levels.yaml).", "",
           "| output | arm | base | seed SD | range | level |", "|---|---|---:|---:|---|:-:|"]
     for o, row in agg["outputs"].items():
@@ -109,7 +116,7 @@ def render_design(agg: dict) -> str:
         for a, v in row["arms"].items():
             L.append(f"| {o} | {a} | {f(v['base'], nd)} | {f(v['base_seed_sd'], nd)} | {f(v['range'][0], nd)} to "
                      f"{f(v['range'][1], nd)} | {v['level']} |")
-    L += ["", "## Comparisons with the reference arm", "",
+    L += ["", "## Comparisons with the reference arm", "", *whose,
           "Difference arm minus reference (paired, same learners). Direction is called only when the base difference "
           "exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign and, on the three test scores, is at least half a percentage point (0.005). "
           "\"Unsure\" beside a direction: the base world names it, and at least one counted world doesn't share it by that rule. "
@@ -135,6 +142,10 @@ def render_design(agg: dict) -> str:
         L += [f"- {a} vs {ref} ({', '.join(os_)}): {way} by default. {says}" for (a, ref, way, says), os_ in unsure.items()]
     if any(row["comparisons"] for row in agg["outputs"].values()):
         L += ["", RANGE + (RANGE_SKILLS if agg["engine"] != "facts" else "")]
+        if "older_memory" in agg["worlds"]:
+            L += ["", FORGETTING]
+        elif "older_memory" in (agg.get("not_for_part_of_class") or []):
+            L += ["", FORGETTING_PART]
         L += equal_tries(agg)
         if any(o in US.TESTS and row["comparisons"] for o, row in agg["outputs"].items()):
             L += ["", LEAST + (AGAIN if agg["engine"] != "facts" else "")]
@@ -150,7 +161,7 @@ def render_design(agg: dict) -> str:
     tied = {(o, a) for o, row in agg["outputs"].items() for a, c in row["comparisons"].items() if c.get("tie")}
     terc = {o: row["by_prior_tercile"] for o, row in agg["outputs"].items() if row.get("by_prior_tercile")}
     if terc:
-        L += ["", "### By prior attainment third (general maths level at the start)", "",
+        L += ["", "### By prior attainment third (general maths level at the start)", "", *whose,
               "Base difference arm minus reference, and range across counted worlds. Shown for every design so the answer's "
               "dependence on prior attainment is visible (roadmap section 3, rule 2).", "",
               "| output | arm | bottom third | middle third | top third |", "|---|---|---|---|---|"]
@@ -158,7 +169,9 @@ def render_design(agg: dict) -> str:
             for a, g in by.items():
                 cells = [TIED] * 3 if (o, a) in tied else [f"{sf(g[t]['base_diff'])} ({sf(g[t]['range'][0])} to {sf(g[t]['range'][1])})" for t in ("t1", "t2", "t3")]
                 L.append(f"| {o} | {a} | " + " | ".join(cells) + " |")
-    L += ["", "## Worlds", "", "| world | status | counted | per-world difference on the decision check | note |", "|---|---|:-:|---|---|"]
+        if "older_memory" in agg["worlds"]:
+            L += ["", THIRDS]
+    L += ["", "## Worlds", "", *whose, "| world | status | counted | per-world difference on the decision check | note |", "|---|---|:-:|---|---|"]
     dc = agg["decision_check"] if agg["decision_check"] in agg["outputs"] else next(iter(agg["outputs"]))
     for w, ws in agg["worlds"].items():
         diffs = "; ".join(f"{a}: {TIED if (dc, a) in tied else sf(c['per_world'][w])}" for a, c in agg["outputs"][dc]["comparisons"].items())

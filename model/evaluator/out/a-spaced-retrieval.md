@@ -2,7 +2,7 @@
 
 **Descriptive simulation on spent development seeds, not a validated prediction.** Mechanisms were tuned largely to the literature the principles come from, so agreement with a principle is not independent evidence (roadmap section 9, circularity warning). Ranges are across plausible worlds (base, relevant ablations, parameter settings), not confidence intervals.
 
-Design `a-spaced-retrieval`; engine component; reference arm `massed_practice`. Run: N 400 learners, spent seeds [0, 1, 2], 13 worlds, 39 jobs, 876 CPU seconds.
+Design `a-spaced-retrieval`; engine component; reference arm `massed_practice`. Run: N 400 learners, spent seeds [0, 1, 2], 14 worlds, 42 jobs, 637 CPU seconds.
 Simulated start: year 2, school day 181; target maths components [5, 6].
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).
 
@@ -21,15 +21,15 @@ Base world mean (seed SD) and range across counted worlds. Level: evidence level
 
 | output | arm | base | seed SD | range | level |
 |---|---|---:|---:|---|:-:|
-| immediate | massed_practice | 0.205 | 0.070 | 0.198 to 0.229 | 1 |
+| immediate | massed_practice | 0.205 | 0.070 | 0.198 to 0.242 | 1 |
 | immediate | spaced_retrieval | 0.260 | 0.087 | 0.256 to 0.299 | 1 |
-| immediate | massed_restudy | 0.116 | 0.038 | 0.115 to 0.120 | 1 |
-| delayed_7 | massed_practice | 0.188 | 0.066 | 0.182 to 0.208 | 1 |
+| immediate | massed_restudy | 0.116 | 0.038 | 0.115 to 0.288 | 1 |
+| delayed_7 | massed_practice | 0.188 | 0.066 | 0.182 to 0.238 | 1 |
 | delayed_7 | spaced_retrieval | 0.247 | 0.084 | 0.241 to 0.285 | 1 |
-| delayed_7 | massed_restudy | 0.116 | 0.038 | 0.115 to 0.120 | 1 |
-| delayed_30 | massed_practice | 0.157 | 0.056 | 0.150 to 0.169 | 1 |
+| delayed_7 | massed_restudy | 0.116 | 0.038 | 0.115 to 0.283 | 1 |
+| delayed_30 | massed_practice | 0.157 | 0.056 | 0.150 to 0.228 | 1 |
 | delayed_30 | spaced_retrieval | 0.213 | 0.073 | 0.204 to 0.248 | 1 |
-| delayed_30 | massed_restudy | 0.115 | 0.038 | 0.114 to 0.119 | 1 |
+| delayed_30 | massed_restudy | 0.115 | 0.038 | 0.114 to 0.271 | 1 |
 | practice_accuracy | massed_practice | 0.610 | 0.030 | 0.578 to 0.632 | 1 |
 | practice_accuracy | spaced_retrieval | 0.656 | 0.025 | 0.649 to 0.692 | 1 |
 | practice_accuracy | massed_restudy | n/a | n/a | n/a to n/a | 1 |
@@ -52,13 +52,13 @@ Difference arm minus reference (paired, same learners). Direction is called only
 
 | output | arm vs ref | base diff | direction | range | worlds agreeing | level |
 |---|---|---:|---|---|---:|:-:|
-| immediate | spaced_retrieval vs massed_practice | +0.055 | higher | +0.054 to +0.071 | 100% | 1 |
-| immediate | massed_restudy vs massed_practice | -0.089 | lower | -0.109 to -0.082 | 100% | 1 |
-| delayed_7 | spaced_retrieval vs massed_practice | +0.059 | higher | +0.059 to +0.077 | 100% | 1 |
-| delayed_7 | massed_restudy vs massed_practice | -0.073 | lower | -0.089 to -0.066 | 100% | 1 |
-| delayed_30 | spaced_retrieval vs massed_practice | +0.056 | higher | +0.054 to +0.078 | 100% | 1 |
-| delayed_30 | massed_restudy vs massed_practice | -0.042 | lower | -0.050 to -0.035 | 100% | 1 |
-| practice_accuracy | spaced_retrieval vs massed_practice | +0.046 | higher | +0.046 to +0.071 | 100% | 1 |
+| immediate | spaced_retrieval vs massed_practice | +0.055 | higher | +0.023 to +0.071 | 100% | 1 |
+| immediate | massed_restudy vs massed_practice | -0.089 | lower, unsure (see below) | -0.109 to +0.046 | 92% | 1 |
+| delayed_7 | spaced_retrieval vs massed_practice | +0.059 | higher | +0.022 to +0.077 | 100% | 1 |
+| delayed_7 | massed_restudy vs massed_practice | -0.073 | lower, unsure (see below) | -0.089 to +0.045 | 92% | 1 |
+| delayed_30 | spaced_retrieval vs massed_practice | +0.056 | higher | +0.020 to +0.078 | 100% | 1 |
+| delayed_30 | massed_restudy vs massed_practice | -0.042 | lower, unsure (see below) | -0.050 to +0.042 | 92% | 1 |
+| practice_accuracy | spaced_retrieval vs massed_practice | +0.046 | higher | +0.046 to +0.073 | 100% | 1 |
 | practice_accuracy | massed_restudy vs massed_practice | n/a | unclear (within 2 seed SE) | n/a to n/a | n/a | 1 |
 | time_on_task_min | spaced_retrieval vs massed_practice | +1.1 | higher | +1.1 to +1.3 | 100% | 1 |
 | time_on_task_min | massed_restudy vs massed_practice | n/a | unclear (within 2 seed SE) | n/a to n/a | n/a | 1 |
@@ -66,14 +66,20 @@ Difference arm minus reference (paired, same learners). Direction is called only
 | completion | massed_restudy vs massed_practice | n/a | unclear (within 2 seed SE) | n/a to n/a | n/a | 1 |
 | disengaged_share | spaced_retrieval vs massed_practice | -0.028 | lower | -0.029 to -0.016 | 100% | 1 |
 | disengaged_share | massed_restudy vs massed_practice | n/a | unclear (within 2 seed SE) | n/a to n/a | n/a | 1 |
-| misconception_errors | spaced_retrieval vs massed_practice | +0.012 | unclear (within 2 seed SE) | -0.018 to +0.012 | 55% | 2 |
+| misconception_errors | spaced_retrieval vs massed_practice | +0.012 | unclear (within 2 seed SE) | -0.018 to +0.012 | 50% | 2 |
 | misconception_errors | massed_restudy vs massed_practice | n/a | unclear (within 2 seed SE) | n/a to n/a | n/a | 2 |
+
+**What the unsure answers depend on.** The simulator's default version names each direction, and not every version that we ran bears it out:
+
+- massed_restudy vs massed_practice (immediate, delayed_7, delayed_30): lower by default. The other design comes out ahead if learners forget by the older rule.
 
 **How to read a range.** We ran the comparison in several versions of the simulator, because nobody knows every setting for sure. The range runs from the smallest difference to the largest that any of them gave. It is not a confidence interval, and it is **likely to be too narrow**: there are few versions, chosen by hand, and settings we didn't try could give a smaller or a larger difference. For example, we don't try mental load at half or at twice its usual weight, skills that are less alike, or rereading that teaches more. When we did, on many designs like these, most ranges came out wider. So use a range as a rough guide to how big a difference is, not as its limits.
 
+**How learners forget isn't settled.** So one version uses LearnerSim's older rule for it, which has one kind of forgetting where today's has two. An answer that is clear here holds under both rules. Running the older rule doesn't mean that we think it is right.
+
 **These designs aren't compared at equal time.** Each side does the tries it asks for. In this report rereading takes no time. Real learners may need more time for one than for the other, so don't read a lead here as a lead for the same minutes of study.
 
-**When a test score isn't marked unsure.** Every version that we ran then puts the same design ahead by at least half a percentage point. That is a fifth of one question on a test of 40; a smaller difference is no reason to choose a design. The other numbers have no such least size: there every version only has to point the same way. **Would the same answer come again?** With other random draws, a clear answer came again 96% of the time (95% interval 85% to 98%), and never the other way. On worked examples it was 82% and on hints and feedback 84%, both from few clear answers. We tried this on 48 pairs of designs in school maths at ages 8 to 11, on the test 30 days later only, and never on blocked against mixed practice. Only the random draws changed; other rules in the simulator weren't tried. It tells you how steady the report is, not whether it is right about real learners.
+**When a test score isn't marked unsure.** Every version that we ran then puts the same design ahead by at least half a percentage point. That is a fifth of one question on a test of 40; a smaller difference is no reason to choose a design. The other numbers have no such least size: there every version only has to point the same way. **Would the same answer come again?** With other random draws, a clear answer came again 96% of the time (95% interval 85% to 98%), and never the other way. On worked examples it was 82% and on hints and feedback 84%, both from few clear answers. We tried this on 48 pairs of designs in school maths at ages 8 to 11, on the test 30 days later only, never on blocked against mixed practice, and before the version with the older rule for forgetting was added. Only the random draws changed; other rules in the simulator weren't tried. It tells you how steady the report is, not whether it is right about real learners.
 
 ### By prior attainment third (general maths level at the start)
 
@@ -88,17 +94,20 @@ Base difference arm minus reference, and range across counted worlds. Shown for 
 | delayed_30 | spaced_retrieval | +0.033 (+0.024 to +0.042) | +0.056 (+0.056 to +0.084) | +0.079 (+0.078 to +0.112) |
 | delayed_30 | massed_restudy | -0.010 (-0.020 to -0.009) | -0.038 (-0.047 to -0.029) | -0.078 (-0.086 to -0.064) |
 
+The version with the older rule for forgetting is not in this table: it is run for the whole class only.
+
 ## Worlds
 
 | world | status | counted | per-world difference on the decision check | note |
 |---|---|:-:|---|---|
 | base | clean | yes | spaced_retrieval: +0.056; massed_restudy: -0.042 | world.py defaults at HEAD |
-| space_off | clean | yes | spaced_retrieval: +0.059; massed_restudy: -0.041 | consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting) |
+| space_off | clean | yes | spaced_retrieval: +0.059; massed_restudy: -0.041 | consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting). It turns off the older rule only, for the slow kind of forgetting. The main memory rule (G9, form 5) stays on: a right answer still makes a skill last longer, the more so the more had been forgotten, and a try on a later day still brings back what was forgotten. So a lead of spread practice that survives this can still be spacing: no_lengthening turns off both |
 | space_v7f | clean | yes | spaced_retrieval: +0.064; massed_restudy: -0.041 | the v7f rival spacing rule (consolidate.ABLATIONS) |
 | kc_half_short | parameter | yes | spaced_retrieval: +0.054; massed_restudy: -0.036 | KC_HALF / 2. constants.yaml flags KC_HALF wrong-quantity, abstract-only, off-population; the halving is a judgement, not a range from a source |
 | kc_half_long | parameter | yes | spaced_retrieval: +0.066; massed_restudy: -0.042 | KC_HALF x 2 (same caveat) |
 | sp_g2_low | parameter | yes | spaced_retrieval: +0.060; massed_restudy: -0.037 | SP_G2 is unsourced (constants.yaml: judgement, citation NONE); 1 and 3 bracket the default 2 by judgement |
 | sp_g2_high | parameter | yes | spaced_retrieval: +0.059; massed_restudy: -0.038 | as sp_g2_low |
+| older_memory | rival | yes | spaced_retrieval: +0.020; massed_restudy: +0.042 | LearnerSim's memory rule before the quicker kind of forgetting was added (G9 0, nothing else changed): one kind of forgetting, and what a lesson or rereading taught doesn't fade quickly until it is recalled. Run because how learners forget isn't settled, not because this rule is thought right. For the whole class only: its results by thirds of the class are not worked out, stored or shown, and a design about part of the class doesn't run it |
 | no_forgetting | broken | NO | spaced_retrieval: +0.072; massed_restudy: -0.048 | ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range |
 | no_retrieval_bonus | clean | yes | spaced_retrieval: +0.078; massed_restudy: -0.049 | ablation-specs section 1, arm (i): retrieval-independent learning (not yet in consolidate.ABLATIONS) |
 | no_item_memory | clean | yes | spaced_retrieval: +0.064; massed_restudy: -0.035 | clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost |
@@ -173,7 +182,7 @@ One AI coder, no second coder: flags are prompts for a designer, not predictions
 
 ### output (6)
 
-- **[WEAK MECHANISM] comparison-not-carried-by-its-lever** (importance 3; study): design a-spaced-retrieval: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.060 against +0.055; immediate 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.059 against +0.055; immediate 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.106 against -0.089; immediate 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.082 against -0.089; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.059 against +0.056; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.064 against +0.056; delayed_30 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.049 against -0.042; delayed_30 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.035 against -0.042 Where: evaluator levers.yaml worlds. Remedy: decompose the difference (dose, effort, item memory, the lever's mechanism) before quoting its level; then test the carrying path, not the named one
+- **[WEAK MECHANISM] comparison-not-carried-by-its-lever** (importance 3; study): design a-spaced-retrieval: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'spaced_retrieval' vs 'massed_practice' under space_off (the older of two spacing rules off, the main one on): +0.060 against +0.055; immediate 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.059 against +0.055; immediate 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.106 against -0.089; immediate 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.082 against -0.089; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_off (the older of two spacing rules off, the main one on): +0.059 against +0.056; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.064 against +0.056; delayed_30 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): -0.049 against -0.042; delayed_30 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): -0.035 against -0.042 Where: evaluator levers.yaml worlds. Remedy: decompose the difference (dose, effort, item memory, the lever's mechanism) before quoting its level; then test the carrying path, not the named one
 - **[WEAK MECHANISM] weak:mech-effort-state** (importance 3; study): mech-effort-state (level 1) caps the evidence level of outputs that rest on it Where: evaluator/levels.yaml. Remedy: a firmer effort target and rivals
 - **[WEAK MECHANISM] weak:mech-memory-forgetting** (importance 3; study): mech-memory-forgetting (level 1) caps the evidence level of outputs that rest on it Where: evaluator/levels.yaml. Remedy: a target separating memory-forgetting from spacing (flight 2 retention, half B)
 - **[WEAK MECHANISM] weak:mech-observation-measurement** (importance 3; study): mech-observation-measurement (level 1) caps the evidence level of outputs that rest on it Where: evaluator/levels.yaml. Remedy: an ablation; TIMSS G4 item-response study

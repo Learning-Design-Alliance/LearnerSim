@@ -156,6 +156,9 @@ def run_component(plan, world_name, seed, levers) -> dict:
             for a in ("theta", "peak"):
                 getattr(w, a)[:, k] = np.minimum(getattr(w, a)[:, k] * ps["below_factor"], 0.95 * L[:, k])
     masks = group_masks(W, w, ps["subset"])
+    if ws.get("whole_class"):  # nothing by thirds of the class is stored for this version
+        assert ps["subset"] == "all", f"{world_name} is run for the whole class only"
+        masks = {"subset": masks["subset"]}
     res, state = {}, {}
     for arm in plan["arms"]:
         b = W.branch(w)
@@ -181,10 +184,11 @@ def run_arm(W, b, arm, plan, targets, seed) -> dict:
         quit_s = np.zeros(n, bool)
         gslot = [0]
         for op in sess["ops"]:
+            on = [targets[k - 1] for k in op["skills"]] if "skills" in op else targets  # the skills the phase names, or all
             if op["op"] == "lesson":  # the curriculum's lesson path, targeted (workarounds.lesson; harness v1)
-                WA.lesson(W, b, every, targets)
+                WA.lesson(W, b, every, on)
                 continue
-            quit_s |= practice(W, b, op, targets, tau, acc, hrng, hi, gslot)
+            quit_s |= practice(W, b, op, on, tau, acc, hrng, hi, gslot)
         acc["sess"] += 1
         acc["quit"] += quit_s
     while W.calendar(b.day) < cal0 + plan["checks"]["end_day"]:
@@ -571,13 +575,14 @@ def aggregate_design(spec_path, levers=None) -> dict:
                 for o in outs:
                     practised = ~np.isnan(np.asarray(r["arms"][a]["practice_accuracy"], float)) \
                         if "practice_accuracy" in r["arms"][a] else True
-                    for g in groups:
+                    for g in groups if not W_[w].get("whole_class") else ["subset"]:
                         m = np.asarray(r["masks"][g], bool)
                         if o in NOT_SIMULATED_WITHOUT_ATTEMPTS:  # restudy-only learners: not simulated, not zero
                             m = m & practised
                         val[(w, s, a, o, g)] = _mean(r["arms"][a][o], m)
     seeds = plan["run"]["seeds"]
     counted = [w for w in plan["worlds"] if not W_[w].get("exclude_from_range")]
+    by_third = [w for w in counted if not W_[w].get("whole_class")]
 
     def wmean(w, a, o, g, diff=False):
         xs = [val[(w, s, a, o, g)] - (val[(w, s, ref, o, g)] if diff else 0) for s in seeds]
@@ -617,8 +622,8 @@ def aggregate_design(spec_path, levers=None) -> dict:
             if plan["engine"] == "component" and o in ("immediate", "delayed_7", "delayed_30"):
                 table[o]["by_prior_tercile"][a] = {
                     g: {"base_diff": wmean("base", a, o, g, diff=True)[0],
-                        "range": [min(wmean(w, a, o, g, diff=True)[0] for w in counted),
-                                  max(wmean(w, a, o, g, diff=True)[0] for w in counted)]} for g in ("t1", "t2", "t3")}
+                        "range": [min(wmean(w, a, o, g, diff=True)[0] for w in by_third),
+                                  max(wmean(w, a, o, g, diff=True)[0] for w in by_third)]} for g in ("t1", "t2", "t3")}
     secs = sum(r["seconds"] for w in recs for r in recs[w].values())
     checker = alignment(plan)
     runtime_holes = runtime_findings(plan, table, levers)
@@ -630,7 +635,8 @@ def aggregate_design(spec_path, levers=None) -> dict:
             for c in row["comparisons"].values():
                 if not c.get("tie"):
                     c.update(direction=f"{c['direction']} (by assumption)", level=0, by_assumption=True)
-    agg = {"design": plan["run_id"], "title": plan["title"] + (" [product-safe]" if plan["product_safe"] else ""),
+    agg = {**({"ran_instead": plan["ran_instead"]} if plan.get("ran_instead") else {}),  # first: whose results these are
+           "design": plan["run_id"], "title": plan["title"] + (" [product-safe]" if plan["product_safe"] else ""),
            "label": label, "product_safe": plan["product_safe"], "harness": WA.HARNESS,
            "engine": plan["engine"], "reference": ref, "start": plan["start"],
            "population": plan["population"], "assumed": plan["assumed"], "out_of_range": plan["out_of_range"],
@@ -643,6 +649,8 @@ def aggregate_design(spec_path, levers=None) -> dict:
            "outputs": table, "levels": plan["outputs"], "mapping": plan["mapping"], "alignment": checker,
            "levers_used": plan["levers_used"], "levers_differing": plan["levers_differing"],
            "holes": plan["holes"] + runtime_holes}
+    if plan["not_for_part_of_class"]:
+        agg["not_for_part_of_class"] = plan["not_for_part_of_class"]
     if plan["run"].get("example_time"):
         agg["example_time"] = plan["run"]["example_time"]
     if plan.get("explained_as_study"):
@@ -713,7 +721,7 @@ def runtime_findings(plan, table, levers) -> list:
                                         "check the lever's path to the outcome; if none is meant, say so in levers.yaml", 2,
                                         scope="world"))
                 elif abs(d0) > tol and np.sign(d1) == np.sign(d0) and abs(d1) >= 0.75 * abs(d0):
-                    survive.append(f"{o} '{a}' vs '{c['vs']}' under {w} ({ws.get('mechanism', w)} off): {d1:+.3f} "
+                    survive.append(f"{o} '{a}' vs '{c['vs']}' under {w} ({ws.get('off_means') or ws.get('mechanism', w) + ' off'}): {d1:+.3f} "
                                    f"against {d0:+.3f}")
         nq = row["comparisons"]
         for a, c in nq.items():

@@ -17,15 +17,15 @@ studies, external data or code fixes (David).
 
 ## What came back
 
-Five example designs, N 400 learners, spent seeds 0-2, 4-20 worlds each (177 jobs, about 26 CPU minutes), harness v1 (12 Nov; below). **Run again on 27 December 2026.** The reports had not been simulated again since November,
+Five example designs, N 400 learners, spent seeds 0-2, 4-21 worlds each (189 jobs, about 18 CPU minutes), harness v1 (12 Nov; below). **Run again on 27 and 28 December 2026.** The reports had not been simulated again since November,
 and the simulator's defaults have changed since then, so several answers are new. Proportions are proportion correct on 40 items on the design's two target skills. "Level" is the evidence level of the weakest row the
 number rests on (`levels.yaml`). "Unsure": the default world names a direction, and at least one counted world doesn't put that side ahead, by half a percentage point or more on a test score (`unsure.py`).
 
 | design | what the simulator says | level |
 |---|---|:-:|
-| (a) spaced retrieval vs massed practice, ages 8-11 | spaced beats massed at 30 days by +0.056 (range +0.054 to +0.078, all 11 counted worlds agree), and massed restudy is behind both (−0.042 against massed practice, −0.050 to −0.035). Switching the spacing rule off leaves the spaced advantage in place (+0.059), and so does switching quitting off (+0.057): neither carries it. In November massed restudy was ahead of both, and the spaced advantage was practice lost to quitting. | 1 |
-| (b) worked examples then fading vs problem solving, mixed class, ages 9-10 (a pattern of 3 packs) | better overall by +0.020 at the end, **unsure** (range −0.009 to +0.024, 71% of worlds): with mental load playing no part there is no difference (−0.001), nor is one shown if learners forget twice as fast. Every third of the class gains about the same (+0.017 to +0.023). In November it was slightly worse. Self-explanation is in the design and not represented. | 1 |
-| (c) third graders, above-grade content, leaderboard, timed checks | the leaderboard changes nothing the designer asked about (immediate −0.003, worlds split; self-concept −0.001); it lowers ordinary optional practice by about 1.4 attempts per learner over the window (94% of worlds: not where a leaderboard is taken to leave optional practice alone). Timing, points and anxiety are not represented; the "above grade" content is an approximation. | 1 |
+| (a) spaced retrieval vs massed practice, ages 8-11 | spaced beats massed at 30 days by +0.056 (range +0.020 to +0.078, all 12 counted worlds agree). Massed restudy is behind both, but **unsure** against massed practice (−0.042, range −0.050 to +0.042): under the older rule for forgetting it is ahead. Switching the older of two spacing rules off (`space_off`) leaves the spaced advantage in place (+0.059), and so does switching quitting off (+0.057): neither carries it. The main memory rule, which also makes learning last longer after a gap, is on in every version here but `older_memory`; `no_lengthening` turns both off, when a design asks for it. In November massed restudy was ahead of both, and the spaced advantage was practice lost to quitting. | 1 |
+| (b) worked examples then fading vs problem solving, mixed class, ages 9-10 (a pattern of 3 packs) | better overall by +0.020 at the end, **unsure** (range −0.009 to +0.024, 73% of worlds): with mental load playing no part there is no difference (−0.001), nor is one shown if learners forget twice as fast. Every third of the class gains about the same (+0.017 to +0.023). In November it was slightly worse. Self-explanation is in the design and not represented. | 1 |
+| (c) third graders, above-grade content, leaderboard, timed checks | the leaderboard changes nothing the designer asked about (immediate −0.003, worlds split; self-concept −0.001); it lowers ordinary optional practice by about 1.4 attempts per learner over the window (95% of worlds: not where a leaderboard is taken to leave optional practice alone). Timing, points and anxiety are not represented; the "above grade" content is an approximation. | 1 |
 | (d) catalogue "Game-Based Mastery Learning" for adult Italian vocabulary | OUT OF RANGE (age and domain): run as an extrapolation in the fact paradigm. The pattern's spaced mastery rounds beat one drill session at the end (+0.55) and at 30 days (+0.48, +0.29 to +0.48). Shows what the machinery does, not what adults would do. | 0 |
 | (e) single pack: teaching page plus six checks per skill, one sitting | 0.506 at the end, 0.461 at 30 days; completion 0.77 (23% of sittings end in quitting). Elaborated feedback has no rule of its own; items per skill (6) is not settable. | 1 |
 
@@ -53,8 +53,8 @@ reads +0.014 and +0.060: no conclusion depends on the dataset-derived item-memor
    the evaluator, and labelled so in the log).
 5. Anxiety: a measured moderator (PISA, level 3) with no state in the simulator, and no anxiety output (code fix).
 6. The leaderboard acts only on optional practice volume (study).
-7. A design comparison not carried by the lever named: (a)'s spaced advantage survives switching the spacing rule off
-   (study).
+7. A design comparison not carried by the lever named: (a)'s spaced advantage survives switching the older spacing rule off
+   (study). That doesn't show that something other than spacing carries it: see `space_off` and `no_lengthening` in `levers.yaml`.
 
 **Code findings** (`levers.yaml` `code_findings`): `help_ok=False` turns off hints *and* rapid guessing, gaming and
 attribution, so five patterns.py harnesses simulate learners who never disengage; `case_lesson` and `lessons()` set

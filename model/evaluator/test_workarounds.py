@@ -168,5 +168,43 @@ class Lesson(unittest.TestCase):
         self.assertTrue(np.array_equal(b.half[:, ks], h0))
 
 
+class PhaseSkills(unittest.TestCase):
+    """evaluate.run_arm with phases that name their skills (skills: [1], the first of the design's)."""
+    TARGETS = [2, 3]
+
+    def run_arm(self, *phases):
+        """phases: (skills or None, what). Everything on day 0. Returns the class after it and what run_arm gives."""
+        import evaluate as E
+        op = {"op": "practice", "activity": "retrieval", "attempts_per_skill": 3, "assist": 0.0, "order": "blocked", "hints": "on", "feedback": "immediate_correct", "mastery": None,
+              "budget_s": None, "fmt": "cr", "leaderboard": False, "phase": "p"}
+        ops = [({"op": "lesson"} if what == "lesson" else dict(op)) | ({} if s is None else {"skills": s}) for s, what in phases]
+        b = warm(46)
+        out = E.run_arm(W, b, {"name": "a", "leaderboard": False, "sessions": [{"day": 0, "ops": ops}]},
+                        {"checks": {"end_day": 0, "delayed_days": [7], "format": "cr", "mc_options": 4}}, [W.comp(W.MATHS, q) for q in self.TARGETS], 0)
+        return b, out
+
+    def test_naming_every_skill_is_naming_none(self):
+        (b0, o0), (b1, o1) = self.run_arm((None, "lesson"), (None, "try")), self.run_arm(([1, 2], "lesson"), ([1, 2], "try"))
+        self.assertTrue(same(b0, b1))
+        self.assertEqual({k: repr(v) for k, v in o0.items()}, {k: repr(v) for k, v in o1.items()})
+
+    def test_a_phase_leaves_the_skills_it_does_not_name_alone(self):
+        k1, k2 = (W.comp(W.MATHS, q) for q in self.TARGETS)
+        for what in ("lesson", "try"):
+            start = warm(46)
+            for named, on, off in (([1], k1, k2), ([2], k2, k1)):
+                b, _ = self.run_arm((named, what))
+                self.assertTrue((b.theta[:, on] > start.theta[:, on]).any(), (what, named))
+                self.assertTrue(np.array_equal(b.theta[:, off], start.theta[:, off]), (what, named))
+                self.assertTrue(np.array_equal(b.fam[:, off], start.fam[:, off]), (what, named))
+
+    def test_a_learner_who_stops_in_one_phase_starts_again_in_the_next(self):
+        """As with any two phases on one day. So the same tries told as a phase for each skill are not fewer, and here they are more."""
+        before = sum(len(x) for x in warm(46).log["learner"])
+        one, two = (sum(len(x) for x in self.run_arm(*ph)[0].log["learner"]) - before for ph in (((None, "try"),), (([1], "try"), ([2], "try"))))
+        self.assertGreater(two, one)
+        self.assertLessEqual(two, 2 * 3 * W.N_LEARNERS)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
