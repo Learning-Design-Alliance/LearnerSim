@@ -176,6 +176,7 @@ functions:
   _g9_tt_chain: memory-forgetting
   _g9_m1_event: memory-forgetting
   _g9_m1_init: memory-forgetting
+  fade_speed: memory-forgetting
   _g9_m1_ret: memory-forgetting
   init_wd: memory-forgetting
   _wd_now: memory-forgetting
@@ -3857,6 +3858,15 @@ constants:
     reason: G9 form 5, M1 multiplicative stability (D0062; checks/test_g9_m1.py)
     read_in:
     - _g9_m1_event
+  FADE_SPEED_C:
+    owner: memory-forgetting
+    reason: 'G9 form 5, M1: a speed of quick fading for each learner and skill, gamma with this shape and mean 1 (a rival; 0 off,
+      byte-identical; checks/test_fade_speed.py)'
+    read_in:
+    - _check_memory_config
+    - _g9_m1_event
+    - _g9_m1_ret (dead)
+    - fade_speed (dead)
   G9_M1_FB:
     owner: memory-forgetting
     reason: 'G9 form 5, M1: a failure followed by the answer gets a multiplicative stability gain (a rival to the study

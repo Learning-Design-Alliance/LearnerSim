@@ -1155,6 +1155,20 @@
    "from": "98cd2f06311d4dc0a560e05596cc21ff8b61a599af6daa138b73a771bf4e1e9e",
    "to": "68969651e1e308b5e073236be3ae810dc6a5ddc5b4c14b7946e3f74508ecdd0b",
    "reason": "A wrong answer whose right one is never seen, branches behind UNSEEN_NO_EVENT, 0 by default: they only add lines, so every line the spec covers runs as before and the outputs are byte-identical (checks/test_unseen_answer.py test_off). On, such a try is no memory event for the skill; the spec assumes UNSEEN_NO_EVENT 0"
+  },
+  {
+   "file": "model/world.py",
+   "function": "_g9_m1_ret",
+   "from": "dc83f05e5ff670acd2f349df11d134e9cbb7a67dd845217c8aa75b0baee0b6f1",
+   "to": "160b5bf013c8dba86254541bc2584ecd40a9726b969dacead0511a01554dee76",
+   "reason": "A speed of quick fading for each learner and skill, a branch behind FADE_SPEED_C, 0 by default: off, the line the spec covers runs as before and every output is byte-identical (checks/test_fade_speed.py test_off). On, the exponent is multiplied by the speed; the spec assumes FADE_SPEED_C 0"
+  },
+  {
+   "file": "model/world.py",
+   "function": "_g9_m1_event",
+   "from": "410b9f8d71758347ff534f08d84a24b88da832d0eaf7526cedfbc583fe4de564",
+   "to": "53179beb6e915ae5f294b83eac16ec3fde321d736ed7d4c785ab7dddfaa292a2",
+   "reason": "The share kept at an event reads the learner's own speed of fading, a branch behind FADE_SPEED_C, 0 by default: off, every line the spec covers runs as before and every output is byte-identical (checks/test_fade_speed.py test_off); the spec assumes FADE_SPEED_C 0"
   }
  ]
 }
