@@ -18,6 +18,8 @@
   K11 the same for concrete first, goals, points, time limits, a growth-mindset message and when feedback comes: pupils and adults apart
   K12 the same for practice that counts toward the grade, a leaderboard, a belonging message and learners choosing. A design that names a feature is compared with one that doesn't, and a leaderboard has an entry
      in word lists only, because the engine for skills has a rule for it
+  K13 the same for an AI helper that gives answers or only prompts, hints in word lists, spoken or printed words, print that repeats the voice, and asking why. Spoken or printed depends on who sets the pace, and
+     the report says so. The rule against repeating the voice says the same as printing the words, read from the other side
   P1 the plan and the records of a run are the same with the entries as with every entry taken out, for the example designs and this file's, word lists too
   P2 the committed example reports hold this module's part as it is worked out today, and render from their own numbers
   N1 the three new fields change nothing in a plan but where they are listed (holes, mapping, levers), and nothing in the records, word lists too; a wrong value is refused
@@ -181,7 +183,7 @@ def main():
     check("K1 no experiment that counts: says so, and what came nearest", g["kind"] == "too_little_research" and g["says"].startswith("We looked and found no experiment on these two") and "weren't assigned by chance" in g["says"] and " SD, likely" not in g["figures"])
     c = items(spec(fb(), fb("explanation"), ADULT))["feedback_type"]
     check("K1 a difference without a rule: which side, how large, and in none of the numbers", c["kind"] == "difference_shown" and "an explained answer did better than the bare answer" in c["says"] and "none of the numbers" in c["says"])
-    d = items(spec({}, {"principles": ["elaboration"]}))["principle:elaboration"]
+    d = items(spec({}, {"principles": ["generation"]}))["principle:generation"]
     check("K1 not looked up: no figures, no research", d["kind"] == "not_looked_up" and d["figures"] is None and d["research"] is None)
 
     def sentence(lo, hi):
@@ -220,7 +222,7 @@ def main():
     check("K3 children under 6: on others", items(spec({}, EXPLAIN, {"age_years": [4, 5]}))["self_explanation"]["about_your_learners"] is False)
 
     # ---- K4
-    unsaid = {"an unknown field": ({}, {"background_music": True}), "a principle without a rule": ({}, {"principles": ["elaboration"]}), "a feature without a rule": ({}, {"features": ["streaks"]}),
+    unsaid = {"an unknown field": ({}, {"background_music": True}), "a principle without a rule": ({}, {"principles": ["generation"]}), "a feature without a rule": ({}, {"features": ["streaks"]}),
               "two gaps of minutes, one longer": ({"gap_minutes": 5}, {"gap_minutes": 45}), "a pair nobody compared": (fb("explanation"), fb("kr"))}
     for name, (x, y) in unsaid.items():
         i = items(spec(x, y))
@@ -432,6 +434,26 @@ def main():
             got = items(spec({}, more, {**(who or {}), **(WORDS if words else {})}, words))
             check(f"K12 a design that names it gets the entry, against one that doesn't: {c}, {'adults' if who else 'pupils'}", got[c]["kind"] == few and (about is None or got[c]["says"].startswith("This is about " + about)))
     check("K12 a leaderboard in skills practice: LearnerSim has a rule, so it isn't listed", "leaderboard" not in items(spec({"attempts_per_skill": 3}, {"features": ["public_ranking", "graded"]})))
+    # ---- K13: help during practice: an AI helper, hints, a voice, asking why
+    help_ = {c: {w: one(c, pair, w) for w in (pupils, adults)} for c, pair in {"feature:ai_answers": yes, "feature:ai_prompts": yes, "feature:narration_with_full_text": yes, "principle:redundancy": yes, "principle:elaboration": yes}.items()}
+    check("K13 one answer for pupils and one for adults", all(len(v) == 1 for c in help_.values() for v in c.values()))
+    check("K13 can't tell apart and too little research are kept apart, and no size where there is too little", {c: [v[w][0]["kind"] for w in (pupils, adults)] for c, v in help_.items()} == {"feature:ai_answers": [few, none], "feature:ai_prompts": [none, few],
+          "feature:narration_with_full_text": [few, none], "principle:redundancy": [few, none], "principle:elaboration": [few, few]} and all(f["research"].get("size") is None for c in help_.values() for v in c.values() for f in v if f["kind"] == few))
+    check("K13 an AI helper that gives answers: better work with it isn't learning, and it may matter either way", "that isn't learning" in help_["feature:ai_answers"][adults][0]["says"] and "either way" in help_["feature:ai_answers"][adults][0]["says"])
+    check("K13 an AI helper that only prompts, pupils: any difference is small, and which grades it was tried in", "it is small" in help_["feature:ai_prompts"][pupils][0]["says"] and "grades 6 to 11" in help_["feature:ai_prompts"][pupils][0]["says"])
+    check("K13 leaving out print that repeats the voice is the same finding, from the other side", all(help_["principle:redundancy"][w][0]["says"] == help_["feature:narration_with_full_text"][w][0]["says"] for w in (pupils, adults)))
+    voice = items(spec({}, {"features": ["narration"]}))["feature:narration"]
+    check("K13 a voice or print: depends on who sets the pace, not on what learners should be able to do", voice["kind"] == "depends" and "It depends on who sets the pace" in voice["says"] and DK.DEPENDS not in voice["says"]
+          and [(f["outcome"], f["kind"]) for f in voice["by_outcome"]] == [("where the lesson sets the pace", ahead), ("where learners set the pace", none)])
+    check("K13 a voice: leans at most, for learners the review doesn't name", voice["by_outcome"][0]["what_you_can_do"] == "Lean towards a voice." and all(f["about_your_learners"] is None for f in voice["by_outcome"]))
+    check("K13 asking why, adults: a review of papers we couldn't open has a lead, and the finding names it", "+0.58 SD" in help_["principle:elaboration"][adults][0]["says"] and "this may well change" in help_["principle:elaboration"][adults][0]["says"])
+    hint = items(spec({}, {"hints": "off"}, WORDS, True))["hints"]
+    check("K13 hints in a word list: no experiment on asking for them, and what came nearest; in skills they have a rule", hint["kind"] == few and hint["research"]["papers"] == 0 and "the hint came unasked" in hint["says"] and blocks(RUNS["hints"]) == [])
+    for more, c, about in (({"features": ["ai_answers"]}, "feature:ai_answers", "a chatbot or other AI that gives full answers"), ({"features": ["ai_prompts"]}, "feature:ai_prompts", "a chatbot or other AI set up to ask questions"),
+                           ({"features": ["narration_with_full_text"]}, "feature:narration_with_full_text", "pictures or animations explained by a voice"), ({"principles": ["elaboration"]}, "principle:elaboration", "asking why a stated fact is so")):
+        got = [items(spec({}, more, who))[c] for who in (None, ADULT)]
+        check(f"K13 a design that names it gets the entry, and what it is about comes first: {c}", all(g["says"].startswith("This is about " + about) and not g["what_you_can_do"].startswith("Go by") for g in got))
+    check("K13 a helper that answers against one that only prompts: each stands against practice without that helper", set(items(spec({"features": ["ai_answers"]}, {"features": ["ai_prompts"]}))) == {"feature:ai_answers", "feature:ai_prompts"})
     # ---- P2
     for name in examples:
         agg = json.loads((EV / "out" / f"{name}.json").read_text())
