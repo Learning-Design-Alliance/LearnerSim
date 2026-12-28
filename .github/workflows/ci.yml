@@ -516,6 +516,10 @@ jobs:
           python-version: "3.13"
       - name: Install the pinned versions, hypothesis and pytest
         run: python3 -m pip install -r model/requirements.txt -r checks/requirements-spec.txt -r checks/requirements-unit.txt
+      - name: "The design comparisons, without the real units; weekly.yml runs those (checks/test_design_contrast.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_design_contrast.py --no-runs
       - name: "The same-day failure rule (R401_SDF), off byte-identical to the code without it, forms 1 and 2 as 1.0.0 had them, form 3's floor (checks/test_r401sdf_identity.py; D0082)"
         env:
           OMP_NUM_THREADS: "1"
