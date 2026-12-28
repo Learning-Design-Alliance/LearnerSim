@@ -18,10 +18,21 @@ calls it, so nothing runs on a bad entry):
                         came nearest, and `also` holds the papers it speaks of
   not_looked_up         nothing but the pair
                         A review of at least MANY papers that prints no result for each paper may say `without_one_paper: not_given` instead. Not knowing costs it the firm advice: the report says so, and only leans
-A COUNT THE REVIEW DOESN'T PRINT is written `not_given`, never guessed and never left out. Only for a published review of at least MANY experiments whose papers can't be counted: then papers, groups and learners are all not_given, the number
-of experiments stands as the review prints it, and the report says what the review doesn't say. LEAST can't be checked for groups there; MANY experiments stand in for it.
+A COUNT THE REVIEW DOESN'T PRINT is written `not_given`, never guessed and never left out. Only for a published review of at least MANY experiments whose papers can't be counted, or for its part assigned by chance: then papers, groups and learners are all
+not_given, the number of experiments (or of results, where it prints only those) stands as the review prints it, and the report says what the review doesn't say. LEAST can't be checked for groups there; MANY experiments stand in for it.
 
 LEAST (four experiments, three groups that share no author) asks for an amount of research, not for good research: what is weak goes in `left_open`.
+
+WHEN A PUBLISHED REVIEW MAY LEAD, AND HOW FIRMLY. One rule for every entry with a `review`. `trust` says what the review states, and the points follow from it (points):
+  assigned: all, chance_part or a mixture. All studies behind the size assigned learners, classes or schools by chance, or the size is the one for those that did: 4 points. A mixture with more than half by chance (mostly): 3.
+            A mixture with half or less, or with no shares given (mixed), no study by chance (none), and a review that says nothing (not_said): 2. No comparison group (before_after): 1. A review that gives a size for the part by chance leads with that one.
+  minus:    one point for each of MINUS: nobody looked for missing studies, or the size doesn't survive allowing for them; it isn't said who the learners were; some tests may have been taken with the help at hand; part of it compares something else.
+            A no_difference_shown entry never loses the point for missing studies: missing null results can't have made it.
+3 or 4 points allow "go by the research", 2 allow "lean towards" or no difference shown, fewer allow neither: such an entry is too_little_research, however many studies the review has, prints no size, and says why. The other rules here still
+hold, and the lower of the two counts. The report says how learners were assigned wherever that isn't all by chance, and why a point came off. Trials all assigned by chance and put together here lead over a review that starts lower, however large.
+The half, and pooling the two kinds only at a cost, are from the What Works Clearinghouse's handbook 5.0 (table 23, appendix F), GRADE and the Cochrane Handbook (24.6.2.1). Counting silence like no chance, and firm advice from 3 points, are our own.
+The rule was written before any entry was held to it.
+WHOSE ANSWER IT IS. `answers_for` names the one kind of learner an entry is for, where the size is for all ages together and the review doesn't split it. The report then says so, and never counts the design's learners as covered.
 
 TWO OUTCOMES. `outcome` names what was tested ("carrying out procedures"), so that one pair can have an entry for each where they come out differently. Either every entry for a pair and its learners names one, or none does.
 It can also name the subject ("grammar in a foreign language", "subjects other than language"), so that a result on one subject is never read as one on another.
@@ -68,6 +79,13 @@ CLEAR = .1          # an end of the likely range this close to zero makes a diff
 LEARNERS = {"school_pupils": "school pupils", "adults": "adults", "under_6": "children under 6"}
 TIMES = {"same": "the same time on both sides", "in_part": "the same time on both sides in some papers only", "different": "more time on one side", "not_stated": "time on the two sides not stated"}
 ABOUT = {"skills": ("component",), "facts": ("facts",), "both": ("component", "facts")}
+START = {"all": 4, "chance_part": 4, "mostly": 3, "mixed": 2, "none": 2, "not_said": 2, "before_after": 1}          # points by how a review's learners were assigned
+FIRM, LEAD = 3, 2                                                                                       # points for "go by the research", and for leading at all
+ASSIGNED = {"mostly": "Not all of the review's studies assigned learners by chance.", "mixed": "Not all of the review's studies assigned learners by chance, and it doesn't say how many of these did.",
+            "none": "None of these studies assigned learners by chance.", "not_said": "The review doesn't say whether learners were assigned by chance.", "before_after": "The review's studies had no comparison group."}
+MINUS = {"missing_not_checked": "Whether studies that found nothing are missing wasn't checked, as far as we know.", "missing_matters": "Once missing small studies are allowed for, nothing may be left of it.",
+       "learners_not_said": "The review doesn't say who the learners were.", "help_at_hand": "Learners may still have had this in front of them during the test, and the review doesn't say.",
+       "other_comparisons": "Part of the review compares something else."}
 TEXTS = ("left_open", "note", "so_far", "pooled_by", "measured", "outcome", "finding")
 # What an entry's own words may not say: that the two are equal, or that nothing is there. The report says it can't tell.
 # Plain text and not compiled patterns: start_worlds.py describes every loaded module exactly before it shares a classroom, and it can't describe a compiled one.
@@ -93,7 +111,7 @@ def check(research: dict | None) -> dict:
             problem = _problem(choice, e)
             if problem:
                 raise Refused(f"{where}: {problem}")
-            for who in LEARNERS if e.get("learners") == "not_given" else e.get("learners") or {"everybody": 0}:
+            for who in [e["answers_for"]] if "answers_for" in e else LEARNERS if e.get("learners") == "not_given" else e.get("learners") or {"everybody": 0}:
                 for about in ABOUT[e.get("about", "both")]:
                     same = (frozenset(e["values"]), who, about)
                     if (*same, e.get("outcome")) in taken:
@@ -113,6 +131,32 @@ def _number(x):
 
 
 LEAST_AND_PAPERS = ("papers", "experiments", "groups")
+
+
+def points(e: dict) -> int:
+    """How far a review can be trusted on this, 0 to 4."""
+    return max(0, START[e["trust"]["assigned"]] - len(e["trust"].get("minus", [])))
+
+
+def why(e: dict) -> list:
+    """What the reader has to know about it, in sentences."""
+    return [s for s in [ASSIGNED.get(e["trust"]["assigned"]), *(MINUS[x] for x in e["trust"].get("minus", []))] if s] if "trust" in e else []
+
+
+def _trust_problem(e):
+    x = e.get("trust")
+    if not e.get("review"):
+        return "trust is for an entry that a review leads" if x is not None else None
+    if not (isinstance(x, dict) and set(x) <= {"assigned", "minus"} and x.get("assigned") in START):
+        return f"an entry that a review leads needs trust: assigned, one of {list(START)}, and minus, a list"
+    minus = x.get("minus", [])
+    if not (isinstance(minus, list) and set(minus) <= set(MINUS) and len(set(minus)) == len(minus)):
+        return f"trust.minus lists some of {list(MINUS)}, once each"
+    if e["kind"] == "no_difference_shown" and {"missing_not_checked", "missing_matters"} & set(minus):
+        return "missing studies can't have made a no_difference_shown"
+    if e["kind"] != "too_little_research" and points(e) < LEAD:
+        return f"{points(e)} points are too few for a review to lead ({LEAD}): too_little_research, without a size"
+    return None
 
 
 def _none_found(e):
@@ -143,15 +187,21 @@ def _problem(choice, e):
         return f"kind {kind!r} is not one of {list(KINDS)}"
     if kind == "not_looked_up":
         return "not_looked_up carries nothing but the pair" if set(e) - {"values", "kind"} else None
-    unknown = set(e) - {"values", "kind", "about", "learners", "papers", "experiments", "groups", "same_time", "searched", "sources", "review", "size", "interval", "spread", "also", "without_one_paper", "rests_on_one_paper", "results", *TEXTS}
+    unknown = set(e) - {"values", "kind", "about", "learners", "papers", "experiments", "groups", "same_time", "searched", "sources", "review", "size", "interval", "spread", "also", "without_one_paper", "rests_on_one_paper", "results", "trust", "answers_for", *TEXTS}
     if unknown:
         return f"unknown fields {sorted(unknown)}"
     if kind == "too_little_research" and all(_count(e.get(k), 0) and e[k] == 0 for k in LEAST_AND_PAPERS):
         return _none_found(e)
+    if problem := _trust_problem(e):
+        return problem
+    part = bool(e.get("review")) and e["trust"]["assigned"] == "chance_part"          # the size is for the part of a review that was assigned by chance, which it seldom describes further
     unprinted = e.get("papers") == "not_given"
-    if unprinted and not (e.get("groups") == e.get("learners") == "not_given" and e.get("review") and _count(e.get("experiments"), MANY) and "results" not in e and kind != "too_little_research"):
-        return f"papers: not_given is only for a published review of at least {MANY} experiments, and then groups and learners are not_given too"
-    for k in ("experiments",) if unprinted else LEAST_AND_PAPERS:
+    only_results = unprinted and bool(e.get("review")) and e.get("experiments") == "not_given" and _count(e.get("results"), MANY)
+    if unprinted and not (e.get("groups") == e.get("learners") == "not_given" and e.get("review") and (only_results or _count(e.get("experiments"), LEAST["experiments"] if part else MANY) and "results" not in e) and kind != "too_little_research"):
+        return f"papers: not_given is only for a published review of at least {MANY} experiments or results, or for its part assigned by chance ({LEAST['experiments']} experiments), and then groups and learners are not_given too"
+    if "answers_for" in e and not (e["answers_for"] in LEARNERS and e.get("review") and e.get("learners") == "not_given"):
+        return f"answers_for is one of {list(LEARNERS)}, for a review whose learners are not_given"
+    for k in () if only_results else ("experiments",) if unprinted else LEAST_AND_PAPERS:
         if not _count(e.get(k)):
             return f"{k} must be a count of 1 or more" + ("" if k == "experiments" else ", or all three of papers, groups and learners not_given where a review doesn't print them")
     if not unprinted and (e["experiments"] < e["papers"] or e["groups"] > e["papers"]):
@@ -164,7 +214,7 @@ def _problem(choice, e):
         return "searched must be the year of the search"
     if len(e.get("finding") or "") > LONGEST:
         return f"finding is one or two sentences, {LONGEST} characters at most"
-    if "results" in e and not (_count(e["results"], e["papers"]) and e.get("review")):
+    if "results" in e and not only_results and not (_count(e["results"], e["papers"]) and e.get("review")):
         return "results is for a review, and there can't be fewer of them than papers"
     who, counted = e.get("learners"), e.get("results", e["papers"])
     if who == "not_given" and not unprinted:
@@ -193,7 +243,7 @@ def _problem(choice, e):
         return "pooled_by and measured are required"
     enough = unprinted or all(e[k] >= n for k, n in LEAST.items())
     if kind == "too_little_research":
-        if enough:
+        if enough and not (e.get("review") and points(e) < LEAD):
             return f"{e['experiments']} experiments from {e['groups']} groups are not too few (the least is {LEAST})"
         return "too_little_research prints no size: say in so_far what single papers found" if {"size", "interval", "spread", "without_one_paper", "rests_on_one_paper"} & set(e) else None
     if not enough:
@@ -213,8 +263,8 @@ def _problem(choice, e):
     if kind == "difference_shown":
         out = e.get("without_one_paper")
         if out == "not_given":
-            if not (e.get("review") and (unprinted or e["papers"] >= MANY) and "rests_on_one_paper" not in e):
-                return f"without_one_paper: not_given is only for a published review of at least {MANY} papers, and then rests_on_one_paper stays away"
+            if not (e.get("review") and (unprinted or part or e["papers"] >= MANY) and "rests_on_one_paper" not in e):
+                return f"without_one_paper: not_given is only for a published review of at least {MANY} papers, or for its part assigned by chance, and then rests_on_one_paper stays away"
             return None if e.get("left_open") else "left_open is required: what the numbers leave open"
         if not (isinstance(out, list) and len(out) == 2 and all(map(_number, out)) and out[0] < out[1]):
             return "difference_shown needs without_one_paper: the interval with the paper left out that matters most"
@@ -443,7 +493,7 @@ def population_groups(ages) -> list:
 
 def _had(e, group) -> int:
     """How many papers or results had this kind of learner. 0 where the review doesn't say."""
-    return 0 if e.get("learners") == "not_given" else (e.get("learners") or {}).get(group, 0)
+    return int(e["answers_for"] == group) if "answers_for" in e else 0 if e.get("learners") == "not_given" else (e.get("learners") or {}).get(group, 0)
 
 
 def find(research: dict, diff: dict, engine: str, groups: list) -> list:
@@ -460,7 +510,9 @@ def _whom(e, groups):
     """(does the research cover the design's learners, a sentence where it doesn't)"""
     if not e["papers"]:
         return None, None
-    if e["papers"] == "not_given":
+    if "answers_for" in e:
+        return None, f"These studies are of all ages together, and the review doesn't say how many had {LEARNERS[e['answers_for']]}."
+    if e["papers"] == "not_given" and e["experiments"] != "not_given":
         return None, "The review doesn't say how many papers these studies are from, how many learners they had, or how old those were."
     if e["learners"] == "not_given":
         return None, "The review doesn't say which learners these results are from."
@@ -491,13 +543,17 @@ def says(e: dict | None, choice: str) -> str:
     """The finding, in a few sentences. The figures stand apart."""
     if e is None or e["kind"] == "not_looked_up":
         return "Nobody here has looked."
-    side, n = CHOICES[choice]["side"], f"{e['results']} results from a review of {e['papers']} papers" if "results" in e else _plural(e["experiments"], "study", "studies") if e["papers"] == "not_given" else _plural(e["experiments"], "experiment")
+    chance = " that assigned learners by chance" if (e.get("trust") or {}).get("assigned") == "chance_part" else ""
+    side, n = CHOICES[choice]["side"], f"{e['results']} results from the studies in a review{chance}" if e["experiments"] == "not_given" else f"{e['results']} results from a review of {e['papers']} papers" if "results" in e else _plural(e["experiments"], "study", "studies") + chance if e["papers"] == "not_given" else _plural(e["experiments"], "experiment") + chance
     if e["kind"] == "too_little_research" and not e["papers"]:
         return f"We looked and found no experiment on these two that we could read and count. Nearest, and not enough to go by: {e['so_far']}"
+    told = "".join(f" {s}" for s in why(e))
+    if e["kind"] == "too_little_research" and all(e[k] >= x for k, x in LEAST.items()):
+        return f"A review has {_plural(e['papers'], 'paper')} on these two, but it isn't enough to go by.{told}" + (f" {e['so_far']}" if e.get("so_far") else "")
     if e["kind"] == "too_little_research":
         groups = _plural(e["groups"], "research group")
         few = f"We found only {n}, by {groups}: too few" if e["experiments"] < LEAST["experiments"] else f"We found {n}, but by only {groups}: too little"
-        return f"{few} to say which is better." + (f" So far, and not enough to go by: {e['so_far']}" if e.get("so_far") else "")
+        return f"{few} to say which is better." + told + (f" So far, and not enough to go by: {e['so_far']}" if e.get("so_far") else "")
     if e["kind"] == "no_difference_shown":
         out = f"{n}, no difference shown. That doesn't mean they work equally well. {_still(e, side[e['values'][0]])}"
     else:
@@ -510,7 +566,7 @@ def says(e: dict | None, choice: str) -> str:
                f"It is in none of the numbers below.{one}")
     if e.get("spread", 0) >= SMALL:
         out += " Studies differ a lot, so a single course could come out quite differently."
-    return out + (f" {e['finding']}" if e.get("finding") else "")
+    return out + told + (f" {e['finding']}" if e.get("finding") else "")
 
 
 def advice(e: dict | None, choice: str) -> str:
@@ -524,7 +580,7 @@ def advice(e: dict | None, choice: str) -> str:
         return "The difference is small. Choose on time, cost or what suits your learners."
     if e["kind"] == "difference_shown":
         side = CHOICES[choice]["side"][e["values"][0 if e["size"] > 0 else 1]]
-        return f"{f'Lean towards {side}' if e.get('rests_on_one_paper', True) or CHOICES[choice]['applies'] else 'Go by the research'}{'' if e.get('learners') == 'not_given' else ', for learners like those studied'}."
+        return f"{f'Lean towards {side}' if e.get('rests_on_one_paper', True) or CHOICES[choice]['applies'] or 'trust' in e and points(e) < FIRM else 'Go by the research'}{'' if e.get('learners') == 'not_given' else ', for learners like those studied'}."
     if small:
         return "Choose on time, cost or what suits your learners."
     return "If it matters to you, try both and compare. Otherwise choose on time, cost or what suits your learners."
@@ -538,7 +594,7 @@ def figures(e: dict, choice: str) -> str:
         return f"none; searched in {e['searched']} by {e['pooled_by']}." + (f" Named above: {', '.join(e['also'])}." if e.get("also") else "")
     size = "" if "size" not in e else f"{e['size']:+.2f} SD for {CHOICES[choice]['side'][e['values'][0]]}, likely range {e['interval'][0]:+.2f} to {e['interval'][1]:+.2f}" + (f", spread between studies {e['spread']:.2f}" if "spread" in e else "") + "; "
     whom = "learners not given" if e["learners"] == "not_given" else ", ".join(f"{n} with {LEARNERS[g]}" for g, n in e["learners"].items())
-    count = f"{_plural(e['experiments'], 'study', 'studies')} (papers, research groups and learners not given)" if e["papers"] == "not_given" else f"{e['results']} results ({whom}) from {e['papers']} papers; several results can come from the same study" if "results" in e else f"{_plural(e['papers'], 'paper')} ({whom}), {_plural(e['experiments'], 'experiment')}"
+    count = f"{e['results']} results (studies, papers, research groups and learners not given); several results can come from the same study" if e["experiments"] == "not_given" else f"{_plural(e['experiments'], 'study', 'studies')} (papers, research groups and learners not given)" if e["papers"] == "not_given" else f"{e['results']} results ({whom}) from {e['papers']} papers; several results can come from the same study" if "results" in e else f"{_plural(e['papers'], 'paper')} ({whom}), {_plural(e['experiments'], 'experiment')}"
     out = f"{size}{count}; {TIMES[e['same_time']]}; tested on {e['measured']}; searched in {e['searched']}; put together by {e['pooled_by']}."
     out += f" Without the paper that matters most: {e['without_one_paper'][0]:+.2f} to {e['without_one_paper'][1]:+.2f} SD." if isinstance(e.get("without_one_paper"), list) else ""
     out += f" {e['note']}" if e.get("note") else ""
