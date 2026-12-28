@@ -41,8 +41,9 @@ def equal_tries(agg) -> list:
     used = {k for arm in agg["levers_used"].values() for k in arm}
     if agg.get("example_time") and "activity.worked_example" in used:
         reread = " Rereading takes no time in this report." if "activity.restudy" in used else ""
-        return ["", f"**This design sets how long a worked example takes: {agg['example_time']:g} times as long as the problem.** A session keeps the time of the tries it asks for, and holds as many examples as fit.{reread} Each example teaches by the same rule, "
-                "however many there are. That is an assumption, not a finding."]
+        return ["", f"**This design sets how long a worked example takes: {agg['example_time']:g} times as long as the problem.** A session keeps the time of the tries it asks for, and holds as many examples as fit.{reread} **The designs still aren't compared at equal time:** "
+                "learners who stop early leave time unused, and more of them stop where there are more items. Each example is taken to teach as much as a problem with help, however many there are. That is an assumption, not a finding. If one teaches less, "
+                "a lead from fitting in more examples shrinks or goes."]
     if agg["engine"] == "facts":
         why = "in word lists nothing takes time, neither recall nor rereading"
     else:
