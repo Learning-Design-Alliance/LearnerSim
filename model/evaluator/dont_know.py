@@ -26,7 +26,7 @@ LEAST (four experiments, three groups that share no author) asks for an amount o
 
 WHEN A PUBLISHED REVIEW MAY LEAD, AND HOW FIRMLY. One rule for every entry with a `review`. `trust` says what the review states, and the points follow from it (points):
   assigned: all, chance_part or a mixture. All studies behind the size assigned learners, classes or schools by chance, or the size is the one for those that did: 4 points. A mixture with more than half by chance (mostly): 3.
-            A mixture with half or less, or with no shares given (mixed), no study by chance (none), and a review that says nothing (not_said): 2. No comparison group (before_after): 1. A review that gives a size for the part by chance leads with that one.
+            A mixture with half or less (few), or with no shares given (mixed), no study by chance (none), and a review that says nothing (not_said): 2. No comparison group (before_after): 1. A review that gives a size for the part by chance leads with that one.
   minus:    one point for each of MINUS: nobody looked for missing studies, or the size doesn't survive allowing for them; it isn't said who the learners were; some tests may have been taken with the help at hand; part of it compares something else; it can't be told how it
             counted several results of the same learners. What a lesson looks like (pictures, a voice, the layout) counts as help at hand like a hint does: the rule doesn't tell them apart, so all are read the cautious way.
             A no_difference_shown entry never loses the point for missing studies: missing null results can't have made it.
@@ -34,6 +34,9 @@ WHEN A PUBLISHED REVIEW MAY LEAD, AND HOW FIRMLY. One rule for every entry with 
 hold, and the lower of the two counts. The report says how learners were assigned wherever that isn't all by chance, and why a point came off. Trials all assigned by chance and put together here lead over a review that starts lower, however large.
 The half, and pooling the two kinds only at a cost, are from the What Works Clearinghouse's handbook 5.0 (table 23, appendix F), GRADE and the Cochrane Handbook (24.6.2.1). Counting silence like no chance, and firm advice from 3 points, are our own.
 The rule was written before any entry was held to it.
+
+BOOKS OPEN IN THE TESTS. Many sources don't say, and a test with the book open can miss what was learned. That is a doubt about the measure, so it belongs in the range. How large it is nobody has measured: OPEN_BOOKS
+says what it could be, by our judgement, once for the whole report. `open_books` on an entry says why that line isn't about it: `closed`, the tests were standardized; `counted`, the doubt is already in its range or its points.
 
 TWO OUTCOMES. `outcome` names what was tested ("carrying out procedures"), so that one pair can have an entry for each where they come out differently. Either every entry for a pair and its learners names one, or none does.
 It can also name the subject ("grammar in a foreign language", "subjects other than language"), so that a result on one subject is never read as one on another.
@@ -81,9 +84,9 @@ LEARNERS = {"school_pupils": "school pupils", "adults": "adults", "under_6": "ch
 TIMES = {"same": "the same time on both sides", "in_part": "the same time on both sides in some papers only", "different": "more time on one side", "not_stated": "time on the two sides not stated"}
 UNSOUND = "The research we could read doesn't settle it"          # the heading where a review has papers enough, and too few points
 ABOUT = {"skills": ("component",), "facts": ("facts",), "both": ("component", "facts")}
-START = {"all": 4, "chance_part": 4, "mostly": 3, "mixed": 2, "none": 2, "not_said": 2, "before_after": 1}          # points by how a review's learners were assigned
+START = {"all": 4, "chance_part": 4, "mostly": 3, "few": 2, "mixed": 2, "none": 2, "not_said": 2, "before_after": 1}          # points by how a review's learners were assigned
 FIRM, LEAD = 3, 2                                                                                       # points for "go by the research", and for leading at all
-ASSIGNED = {"mostly": "Not all of the review's studies assigned learners by chance.", "mixed": "Not all of the review's studies assigned learners by chance, and it doesn't say how many of these did.",
+ASSIGNED = {"mostly": "Not all of the review's studies assigned learners by chance.", "few": "Fewer than half of the review's studies are known to have assigned learners by chance.", "mixed": "Not all of the review's studies assigned learners by chance, and it doesn't say how many of these did.",
             "none": "None of these studies assigned learners by chance.", "not_said": "The review doesn't say whether learners were assigned by chance.", "before_after": "The review's studies had no comparison group."}
 MINUS = {"missing_not_checked": "Whether studies that found nothing are missing wasn't checked, as far as we know.", "missing_matters": "Once missing small studies are allowed for, nothing may be left of it.",
        "learners_not_said": "The review doesn't say who the learners were.", "help_at_hand": "Learners may still have had this in front of them during the test, and the review doesn't say.",
@@ -195,7 +198,7 @@ def _problem(choice, e):
         return f"kind {kind!r} is not one of {list(KINDS)}"
     if kind == "not_looked_up":
         return "not_looked_up carries nothing but the pair" if set(e) - {"values", "kind"} else None
-    unknown = set(e) - {"values", "kind", "about", "learners", "papers", "experiments", "groups", "same_time", "searched", "sources", "review", "size", "interval", "spread", "also", "without_one_paper", "rests_on_one_paper", "results", "trust", "all_learners", *TEXTS}
+    unknown = set(e) - {"values", "kind", "about", "learners", "papers", "experiments", "groups", "same_time", "searched", "sources", "review", "size", "interval", "spread", "also", "without_one_paper", "rests_on_one_paper", "results", "trust", "all_learners", "open_books", *TEXTS}
     if unknown:
         return f"unknown fields {sorted(unknown)}"
     if kind == "too_little_research" and all(_count(e.get(k), 0) and e[k] == 0 for k in LEAST_AND_PAPERS):
@@ -213,6 +216,8 @@ def _problem(choice, e):
         return "there can't be fewer experiments than papers, or more groups than papers"
     if "all_learners" in e and not (e["all_learners"] in LEARNERS and unprinted):
         return f"all_learners is one of {list(LEARNERS)}, and only for a published review that doesn't print its papers; elsewhere learners counts them"
+    if "open_books" in e and not (e["open_books"] in ("closed", "counted") and kind != "too_little_research"):
+        return "open_books is closed or counted, and only for an entry with a size"
     if e.get("about") not in ABOUT:
         return f"about must be one of {list(ABOUT)}"
     if e.get("same_time") not in TIMES:
@@ -369,6 +374,8 @@ CHOICES = {
                                        applies="This is about quizzes or tests during a course that also cover earlier units, against ones on the latest unit only."),
     "feature:retakes": _onoff("a second try at a test", "lets learners take a test again", "gives one try", side={"yes": "a second try", "no": "one try"},
                               applies="This is about letting learners take a test again, with nothing else added. It isn't about having to pass before going on."),
+    "feature:class_activities": _onoff("activities in class instead of a lecture", "has learners answer, discuss or solve problems in class", "doesn't", side={"yes": "activities in class", "no": "lectures"},
+                                       applies="This is about class time in which students answer, discuss or solve problems, against class time spent mostly listening."),
     "feature:lessons_at_home": _onoff("lessons at home and practice in class", "gives lessons at home and practice in class", "gives lessons in class", side={"yes": "lessons at home", "no": "lessons in class"},
                                       applies="This is about meeting new material at home, mostly by video, and practising in class, against being taught it in class."),
     # words with pictures: spoken or printed, and both at once
@@ -712,6 +719,8 @@ def for_pair(plan: dict, choices: dict, research: dict, a: str, b: str, ages) ->
 
 GLOSS = ("*How to read the figures.* A line of 100: picture 100 learners in order of their score; 9 places ahead means that the learner in the middle moves up past 9 others. This is worked out from SD (standard deviation), the "
          "scale researchers use, and assumes bell-shaped scores. 0.2 SD is often called small, 0.5 middling, 0.8 large. Likely range: where the real average probably lies (a 95% interval).")
+OPEN_BOOKS = ("*Were books open in the tests?* Many sources don't say, and then the average is a little less sure than its likely range shows. Allowing for that would move the ends of a range by no more than about 0.02 SD, "
+              "and by up to about 0.13 SD on the least kind assumptions. These numbers are our judgement: nobody has measured them.")
 TITLE = "What LearnerSim can't tell you here, and what the research says"
 
 
@@ -740,4 +749,6 @@ def render(blocks: list) -> list:
             L += [f"**{KINDS['not_looked_up']}:** {'; '.join(x['title'] for x in rest)}. {rest[0]['says']} {rest[0]['what_you_can_do']}{gaps}", ""]
     if any(i["figures"] or i.get("by_outcome") for b in blocks for i in b["not_simulated"]):
         L += [GLOSS, ""]
+    if any("size" in e and "open_books" not in e for b in blocks for i in b["not_simulated"] for f in i.get("by_outcome") or [i] if (e := f["research"])):
+        L += [OPEN_BOOKS, ""]
     return L
