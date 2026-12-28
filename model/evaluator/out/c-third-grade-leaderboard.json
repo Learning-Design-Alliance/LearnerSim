@@ -3042,7 +3042,7 @@
      "in_part_of_the_practice": false,
      "kind": "too_little_research",
      "heading": "Too little research to say",
-     "says": "This is about points, badges, ranking lists and other game elements together. No review was found on points for finishing alone. We found only 3 experiments, by 3 research groups: too few to say which is better. So far, and not enough to go by: in all three, classes with game elements were ahead. A later review counts nine studies with pupils, also ahead, but the range it prints for them can't be right, and it doesn't say how they were assigned. Second graders who were paid for each book they read showed no clear lead in reading. Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies, adults among them).",
+     "says": "This is about points, badges, ranking lists and other game elements together. No review was found on points for finishing alone. We found only 3 experiments, by 3 research groups: too few to say which is better. None of these studies assigned learners by chance. Learners may still have had this in front of them during the test, and the review doesn't say. So far, and not enough to go by: in all three, classes with game elements were ahead. A later review counts nine studies with pupils, also ahead, but the range it prints for them can't be right, and it doesn't say how they were assigned. Second graders who were paid for each book they read showed no clear lead in reading. Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies, adults among them).",
      "what_you_can_do": "Treat it as open. If it matters to you, try both and compare.",
      "about_your_learners": true,
      "for_whom": null,
@@ -3066,6 +3066,12 @@
       "searched": 2017,
       "pooled_by": "a published review, whose numbers two AI readers read here and no person has checked",
       "so_far": "in all three, classes with game elements were ahead. A later review counts nine studies with pupils, also ahead, but the range it prints for them can't be right, and it doesn't say how they were assigned. Second graders who were paid for each book they read showed no clear lead in reading. Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies, adults among them).",
+      "trust": {
+       "assigned": "none",
+       "minus": [
+        "help_at_hand"
+       ]
+      },
       "review": "10.1007/s10648-019-09498-w",
       "also": [
        "10.23095/ETI.2022.23.2.207",

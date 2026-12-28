@@ -386,6 +386,7 @@ research:
       pooled_by: a published review
       note: "The two sides differed only in when the feedback came. All ages together: +0.03 SD (-0.08 to +0.13), and +0.04 (-0.10 to +0.18) on questions other than the practised ones; single results differ a lot (0.35 SD)."
       left_open: "delays of a day or more (seven studies, leaning to later feedback, -0.78 to +0.07 SD). For remembering a text, later feedback did better (18 results, -0.30 SD)."
+      trust: {assigned: all}
       review: 10.1007/s10648-026-10117-8
     - values: [immediate, delayed]
       kind: no_difference_shown
@@ -404,6 +405,7 @@ research:
       finding: "Added up another way, from the difference the review prints, later feedback is ahead for pupils by 0.22 SD (0.02 to 0.42). So any difference more likely favors later feedback. Over half of the pupils' results are about texts, where later feedback did better over all ages together."
       note: "The two sides differed only in when the feedback came. The review prints no range for pupils by themselves, only that they gain more from later feedback than adults do, by 0.23 SD (0.01 to 0.46). The size used here is from the pupils' own 27 results, because its range allows for their coming from only nine papers."
       left_open: "whether it is the age or the texts: once both are looked at together, the review shows no clear difference for either. Only three of the nine papers are about primary school."
+      trust: {assigned: all}
       review: 10.1007/s10648-026-10117-8
   feedback_type:
     # The papers, with page or table: the comment above levers.feedback.explanation.
@@ -592,6 +594,7 @@ research:
       pooled_by: "two AI readers here, but for what is known by its summary only, and no person has checked it"
       so_far: "studies of what such advice does for motivation, or for what students say about their own studying. In one of them, students who got a message each day for a month, about how they were doing, what to do next, or both, also reported better exam grades than students who got none."
       also: [10.1177/1362168820960725, 10.1016/j.iheduc.2022.100872]
+  # The size for learners assigned by chance leads (Table 5, p. 779), 81 of the 166 comparisons by the review's count of experimental ones.
   # Sinha & Kapur 2021: pp. 776-777 and 783 for the sizes, Table 1 (p. 769) for the counts, Table 5 (p. 779) for the results where learners were assigned by chance, p. 782 for missing small studies. Its Tables 3 to 5 print intervals that
   # don't hold the sizes beside them, so none is quoted. Groups: at least one in each of the four parts of the world it names. What is left without one paper would need its online Table S1, which could not be opened.
   "principle:productive-failure":
@@ -599,21 +602,22 @@ research:
       outcome: "understanding the idea, and new kinds of problem"
       kind: difference_shown
       about: skills
-      size: 0.36
-      interval: [0.20, 0.51]
+      size: 0.25
+      interval: [0.04, 0.47]
       without_one_paper: not_given
-      papers: 45
-      experiments: 53
-      results: 166
-      groups: 4
-      learners: {school_pupils: 100, adults: 66}
+      papers: not_given
+      experiments: not_given
+      results: 81
+      groups: not_given
+      learners: not_given
       same_time: not_stated
       measured: understanding and transfer
       searched: 2019
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
       finding: "In grades 2 to 5 the review found no such lead, and its printed figures for them don't agree with each other."
-      note: "Where learners were assigned by chance: +0.25 SD (+0.04 to +0.47). The review found no sign that small studies are missing. Its authors lead the research on this design."
+      note: "All 166 results together, however learners were assigned: +0.36 SD (+0.20 to +0.51), from 45 papers. The review found no sign that small studies are missing. Its authors lead the research on this design."
       left_open: "what it does for children of 7 to 11. A study with 228 fifth graders in nine classes, assigned by chance as whole classes, found no gain in understanding."
+      trust: {assigned: chance_part}
       review: 10.3102/00346543211019105
       also: [10.1038/s41539-019-0041-5]
     - values: ["yes", "no"]
@@ -632,19 +636,17 @@ research:
       searched: 2019
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
       left_open: "whether it differs by age or by subject: the review gives this result for all learners together."
+      trust: {assigned: mixed}
       review: 10.3102/00346543211019105
   # Macnamara & Burgoyne 2023: the sizes by age (moderator results of the first meta-analysis, "Developmental Stage"), which lead over the size for everybody (p. 152: +.05, +.02 to +.09): adults +.07 (-.01 to +.14), 34 results; teenagers +.04 (+.002 to
   # +.09), 47; children in primary school +.09 (-.06 to +.23), 11; no difference between them shown, p = .79. p. 153 (Figure 5) for the 79 samples of 61 reports, Table 8 (p. 155) for missing small studies, pp. 158-160 for the best studies. Without
   # Peterson 2018, worked out from Figure 5's samples with school pupils: +.03 (-.01 to +.07); all of them give +.04 (+.001 to +.08), and those with college students +.07 (-.01 to +.14), as printed. Counts: reports
   # and samples in Figure 5 with school pupils (28 and 43, primary school among them) and with college students (27 and 30); six reports whose learners are mixed or not clear are in neither. Groups: at least the 7 and 13 reports by one author each. Burnette et al. 2023 could not be opened: it can't lead.
+  # Teenagers: 1 point (dont_know.py, `trust`), so no size is printed. 51% of the samples, with 33% of the students, were assigned one by one by chance (Table 2); not told for teenagers. Allowing for missing small studies: +.03 (-.01 to +.07) and +.01 (-.03 to +.05).
   "principle:growth-mindset-messaging":
     - values: ["yes", "no"]
-      kind: difference_shown
+      kind: too_little_research
       about: both
-      size: 0.04
-      interval: [0.002, 0.09]
-      without_one_paper: [-0.007, 0.067]
-      rests_on_one_paper: true
       papers: 28
       experiments: 43
       results: 47
@@ -654,9 +656,9 @@ research:
       measured: grades and test scores
       searched: 2019
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      finding: "This is for teenagers; in primary school none is shown (+0.09 SD, -0.06 to +0.23). In the review's best studies no difference is shown, and it may be nothing once missing small studies are allowed for. In half of the samples, learners weren't assigned by chance one by one."
-      note: "All ages: +0.05 SD (+0.02 to +0.09); the six best studies +0.02 (-0.06 to +0.10); allowing for missing small studies +0.01 to +0.03. Another review, known here from its abstract only, is more hopeful: +0.14 (+0.06 to +0.22) for the learners expected to gain most, where the message was given as planned."
-      left_open: "whether learners who are behind gain more. The largest trial since, 108,345 pupils in Brazil who got text messages (not yet reviewed by other researchers), found +0.05 to +0.09 while the messages ran, and no clear lead once they had stopped."
+      so_far: "If there is an effect, it is likely very small. In the review's best studies, all ages together, no difference is shown. In the largest trial since, 108,345 pupils in Brazil got text messages or none. Those who got them were ahead while the messages ran, with no clear lead once they had stopped. Other researchers haven't reviewed that trial yet."
+      note: "In about half of the review's samples, learners were assigned by chance one by one. Another review, known here from its abstract only, is more hopeful for the learners expected to gain most."
+      trust: {assigned: mixed, minus: [missing_matters]}
       review: 10.1037/bul0000352
       also: [10.1037/bul0000368, 10.21203/rs.3.rs-6683253/v1]
     - values: ["yes", "no"]
@@ -676,6 +678,7 @@ research:
       finding: "All ages together there is a small lead, which may be nothing once missing small studies are allowed for."
       note: "All ages: +0.05 SD (+0.02 to +0.09); the six best studies +0.02 (-0.06 to +0.10); allowing for missing small studies +0.01 to +0.03. In about half of the samples, learners weren't assigned by chance one by one. Another review, known here from its abstract only, is more hopeful: +0.14 (+0.06 to +0.22) for the learners expected to gain most, where the message was given as planned."
       left_open: "whether learners who are behind gain more."
+      trust: {assigned: mixed}
       review: 10.1037/bul0000352
       also: [10.1037/bul0000368]
   # Hausman & Kornell 2014, sections 3.2, 4.2, 5 and 6.2. Brunmair & Richter 2019, p. 1041: words, one kind at a time ahead by +.39 SD (+.14 to +.64); without one of its three papers +.27 (-.19 to +.73). In two of the three, learners look for a
@@ -718,22 +721,19 @@ research:
       finding: "Everybody was at a computer, together or alone. Another review, of children and teenagers of 4 to 18, has a larger lead, +0.45 SD, but doesn't say if they were assigned by chance. Told to agree on an answer, they were further ahead (+0.61) than when not told (+0.17)."
       note: "These are the studies that assigned learners by chance; all 73 together have +0.42 SD (+0.32 to +0.53), and the review found no difference between levels of education. Where a study had several tests, the review averaged them. The other review: +0.45 (+0.32 to +0.58), 68 comparisons with children working alone, some tested while still together, many on puzzles. Tested at once afterwards it has +0.10 (-0.26 to +0.46), and half an hour or more later +0.41 (+0.25 to +0.58); both also count some comparisons with an adult as the partner."
       left_open: "whether the lead lasts, since the review of learners at computers gives nothing apart for later tests; how much of it is extra time; and whether children of 8 to 11 were in it at all."
+      trust: {assigned: chance_part, minus: [learners_not_said]}
       review: 10.3102/0034654318791584
       also: [10.1037/edu0000436]
   # Guo et al. 2020: Table 3 (p. 14) for the sizes by level of schooling, which lead over the size for all ages (p. 10: +.39, +.26 to +.51, 36 papers), and its spread (tau squared .06); Table 1 (pp. 7-8) for the learners; Table 2 (p. 11) for the 39
   # studies; p. 10 for missing small studies. Pupils: elementary school, grades 1 to 6, 11 studies from 10 papers. Without one paper, worked out from Table 2 with the review's spread, which gives its own sizes back (+.28, +.05 to +.50; +.51, +.34 to
   # +.68): Holmes 1987 left out for pupils, McCrudden et al. 2009 for adults. Groups: at least 9 and 15 that share no author.
   # Lei et al. 2025, +.232 (+.166 to +.298), 63 studies of science texts, 7,621 students: from its abstract; it could not be opened. It is later and larger, so it may change these entries.
+  # 1 point each (dont_know.py, `trust`), so no size is printed: "an experimental or quasi-experimental design" (p. 5), no shares, and not told whether learners still had text and pictures when they answered.
   "principle:dual-coding":
     - values: ["yes", "no"]
       outcome: "understanding a text just read"
-      kind: difference_shown
+      kind: too_little_research
       about: skills
-      size: 0.27
-      interval: [0.05, 0.50]
-      spread: 0.24
-      without_one_paper: [-0.06, 0.42]
-      rests_on_one_paper: true
       papers: 10
       experiments: 11
       groups: 9
@@ -742,20 +742,15 @@ research:
       measured: understanding a text just read
       searched: 2018
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      finding: "This is grades 1 to 6; in secondary school no difference is shown (+0.23 SD, -0.03 to +0.49). Allowing for missing small studies, the lead for all ages falls from +0.39 to +0.28. It says nothing about pictures in the practice of a skill. Not all learners were assigned by chance."
-      note: "The review doesn't say how many learners were assigned by chance. Another review, of science texts and known here from its abstract only, has +0.23 SD. The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
-      left_open: "whether the lead lasts: the review doesn't say when learners were tested."
+      so_far: "This is about grades 1 to 6. It says nothing about pictures in the practice of a skill, nor when learners were tested. What decides it is how the tests were given: if the pictures were gone by then, this would read: lean towards pictures. A later and larger review, of science texts, could not be opened here and may change this."
+      note: "The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
+      trust: {assigned: mixed, minus: [help_at_hand]}
       review: 10.1177/2332858420901696
       also: [10.1007/s10648-025-10053-z]
     - values: ["yes", "no"]
       outcome: "understanding a text just read"
-      kind: difference_shown
+      kind: too_little_research
       about: skills
-      size: 0.52
-      interval: [0.34, 0.69]
-      spread: 0.24
-      without_one_paper: [0.29, 0.65]
-      rests_on_one_paper: false
       papers: 20
       experiments: 21
       groups: 15
@@ -764,9 +759,9 @@ research:
       measured: understanding a text just read
       searched: 2018
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      finding: "Allowing for missing small studies, the lead for all ages falls from +0.39 to +0.28 SD; the review doesn't give that for adults alone. It says nothing about pictures in the practice of a skill. Not all learners were assigned by chance."
-      note: "The review doesn't say how many learners were assigned by chance. Another review, of science texts and known here from its abstract only, has +0.23 SD. The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
-      left_open: "whether the lead lasts: the review doesn't say when learners were tested."
+      so_far: "This is about students and other adults. It says nothing about pictures in the practice of a skill, nor when learners were tested. What decides it is how the tests were given: if the pictures were gone by then, this would read: lean towards pictures. A later and larger review, of science texts, could not be opened here and may change this."
+      note: "The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
+      trust: {assigned: mixed, minus: [help_at_hand]}
       review: 10.1177/2332858420901696
       also: [10.1007/s10648-025-10053-z]
   # Ginns 2006, accepted manuscript: Table 2 (p. 32) for the size of spatial contiguity (37 results) and for simple material; p. 11 for assignment by chance and the end of the search; pp. 13-14 for how one result was picked for each study; Table 1
@@ -793,6 +788,7 @@ research:
       finding: "The real lead is probably smaller: two groups who developed this idea ran 28 of the 37 experiments, and where one had several results, the review mostly took a clear one. For simple material no lead is shown."
       note: "Learners were assigned by chance. The printed range looks too narrow: with each of the seven research groups counted once, it is +0.38 to +1.05. Simple material: +0.28 SD (-0.03 to +0.58), 7 results; complex material: +0.78 (+0.69 to +0.87). Both figures also count words and pictures shown at the same time or one after the other. A later review of 58 comparisons, known here from its abstract only, has +0.63. A repeat in 2020 of an earlier experiment, with adults, showed no clear lead."
       left_open: "how large the lead is where nobody picked the result, whether it lasts, and what it is for children under 12, who were in two of the papers. All learners were new to the subject; those who know it already may not need the help."
+      trust: {assigned: all, minus: [missing_not_checked, help_at_hand]}
       review: 10.1016/j.learninstruc.2006.10.001
       also: [10.1007/s10648-018-9435-9, 10.1016/j.chb.2019.106203]
   "principle:split-attention":
@@ -807,26 +803,27 @@ research:
   # Pupils and the course's own test: Slavin 1987, Table 2 (pp. 194-195), the eight studies with a test at the end: +.64, +.18, +.24, +.20, +.27, +.39, +.90, and one printed only as "not clear, favoring the other side", whose -.19 is from Kulik et al.
   # (p. 277). Each counted alike here; without Anderson et al. 1976 +.28 (-.02 to +.58). Kulik et al. have +.63 (+.42 to +.83) for 12 school studies, not all with the same time.
   # Adults and the course's own exam: the 76 college studies of Kulik et al., Table 1, each counted alike, as the review does. It prints the size for pupils and students together only: +.57 (error .03), 88 studies.
+  # Kulik et al.: the 28 studies by chance (+.52, error .05) are of college and school and of any test, the 76 are of college exams alone. The rule asks for the closest fit and for the part by chance, and doesn't say which goes first, so the one with fewer points leads. Slavin, by chance: Kersh -.19, Wyckoff +.24, Fuchs +.20, Lueckemeyer & Chiappetta +.39, Mevarech +.90 on tests made for the study; Kersh 0, Gutkin +.12, Slavin & Karweit +.02,
+  # Chance 0 on standardized tests; each counted alike. The review doesn't say which of its nine college studies with a standardized test were by chance. It searched for dissertations and reports and counted them.
   pack_gate:
     - values: ["yes", "no"]
       outcome: "a test made for what was taught"
-      kind: difference_shown
+      kind: no_difference_shown
       about: skills
-      size: 0.33
-      interval: [0.06, 0.60]
-      without_one_paper: [-0.02, 0.58]
-      rests_on_one_paper: true
-      papers: 8
-      experiments: 8
-      groups: 8
-      learners: {school_pupils: 8}
+      size: 0.308
+      interval: [-0.181, 0.797]
+      papers: 5
+      experiments: 5
+      groups: 5
+      learners: {school_pupils: 5}
       same_time: same
       measured: tests made for the study
       searched: 2026
       pooled_by: two AI readers from a published review's table, each study counted alike, and no person has checked it
-      finding: "The middle study has +0.26 SD. In the middle one of six later tests, 4 to 12 weeks on, nothing was left."
-      note: "In five of the eight studies, pupils, classes or teachers were assigned by chance. Another review has a larger lead in 12 school studies, +0.63 SD, but not all of them gave both sides the same time."
+      finding: "The average is on the side of waiting, and four of the five are too. In the middle one of six later tests, 4 to 12 weeks on, nothing was left."
+      note: "The review prints only the direction of one of the five; its size (-0.19) is from another review. A different version of the review has +0.66 for the study that has +0.90 here. With that size and without the first study it would be a lead, +0.37 (+0.04 to +0.70); neither alone changes the answer. All eight studies, however classes were assigned: +0.33 SD (+0.06 to +0.60). Seven studies by chance, four of which gave the side that waited more time: +0.30 (+0.08 to +0.52). Another review has a larger lead in 12 school studies, +0.63 SD, but not all of them gave both sides the same time."
       left_open: "whether the other side was taught the same things: where both sides aimed at the same test, the lead may be smaller. And whether the time was truly the same, which the review says was hard to tell. The studies are from 1970 to 1986, and a search in 2026 found no later one that fits."
+      trust: {assigned: chance_part}
       review: 10.3102/00346543057002175
       also: [10.3102/00346543060002265]
     - values: ["yes", "no"]
@@ -846,27 +843,30 @@ research:
       searched: 1990
       pooled_by: two AI readers from a published review's table, each study counted alike, and no person has checked it
       finding: "Slightly more students dropped out of college courses with this rule."
-      note: "The review itself prints one size for college and school together: +0.57 SD (+0.51 to +0.63), 88 studies, 76 of them in college. Eleven studies, two of them in schools, tested again 4 to 48 weeks later: +0.71. In a trial of 2018 with 914 college students, those who had to get 90% right before moving on and got a supporting message each week were well ahead of those with the messages alone; without the messages, they had no clear lead over ordinary classes."
+      note: "The 28 studies of the review that assigned learners by chance, in college and school and on any test: +0.52 SD (+0.42 to +0.62). Eleven studies, two of them in schools, tested again 4 to 48 weeks later: +0.71. In a trial of 2018 with 914 college students, those who had to get 90% right before moving on and got a supporting message each week were well ahead of those with the messages alone; without the messages, they had no clear lead over ordinary classes."
       left_open: "how much is extra time: in the middle one of eight studies that measured it, the side that waited took 4% more. Nearly all of these studies are from 1969 to 1986."
+      trust: {assigned: mixed}
       review: 10.3102/00346543060002265
       also: [10.24059/olj.v22i3.1317]
     - values: ["yes", "no"]
       outcome: "a standardized test of the whole subject"
       kind: no_difference_shown
       about: skills
-      size: 0.07
-      interval: [-0.01, 0.16]
-      papers: 7
-      experiments: 7
-      groups: 6
-      learners: {school_pupils: 7}
+      size: 0.035
+      interval: [-0.056, 0.126]
+      papers: 4
+      experiments: 4
+      groups: 4
+      learners: {school_pupils: 4}
       same_time: same
       measured: standardized tests of maths or reading
       searched: 2026
       pooled_by: two AI readers from a published review's table, each study counted alike, and no person has checked it
-      note: "The four studies that assigned classes, schools or pupils by chance: +0.04 SD (-0.06 to +0.13). The authors of the other review say that two of the seven don't compare this kind of teaching with ordinary teaching; without them it is +0.08 (-0.05 to +0.21)."
+      note: "All seven studies, however classes were assigned: +0.07 SD (-0.01 to +0.16). The authors of another review say that two of the four don't compare this kind of teaching with ordinary teaching; without them two are left, too few to say."
       left_open: "whether it would show after more than a year, since such a test asks much that the classes weren't taught. The studies are from 1970 to 1985, and a search in 2026 found no later one that fits."
+      trust: {assigned: chance_part}
       review: 10.3102/00346543057002175
+      also: [10.3102/00346543060002265]
     - values: ["yes", "no"]
       outcome: "a standardized test of the whole subject"
       kind: difference_shown
@@ -883,8 +883,9 @@ research:
       measured: standardized tests in college courses
       searched: 1990
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      note: "All nine are college courses in which students worked at their own pace and had to pass a test on each unit."
+      note: "All nine are college courses in which students worked at their own pace and had to pass a test on each unit. Over the whole review, 28 of 103 studies assigned learners by chance."
       left_open: "whether it holds today: the studies are from 1971 to 1976. The results run from -0.22 to +0.82 SD."
+      trust: {assigned: mixed}
       review: 10.3102/00346543060002265
   difficulty_order:
     # Levkina 2012, two experiments, Tables 38, 39, 57 and 58. Daniels et al. 2022, section 3.1.1: Rubik's cubes, then a larger one, d = 0.11, p = .558, 88 adults.
@@ -1022,15 +1023,11 @@ research:
   # Sailer & Homner 2020: Table 2, p. 95, for the size in higher education (13 studies) and in school (3), and for assignment by chance (+.29, +.07 to +.51, 6 studies; +.56, +.26 to +.88, 11 without; difference not shown, p = .28). It leads because it is the
   # review that gives a size for learners assigned by chance. Put together again from its Figure 2a (p. 88): the 13 give +.41 (+.23 to +.58), spread .22, and without Krause et al. 2015 +.38 (+.19 to +.58). No review was found on rewards for finishing alone.
   # Kim & Lee 2022, badges alone, +.33 (+.04 to +.62), 14 studies (Table 3, p. 219): it doesn't say how learners were assigned, and its tables contradict each other. Deci, Koestner & Ryan 1999, "Completion-Contingent Rewards", for motivation.
+  # Adults: +.29 is by chance and of all ages (388 learners; none in a school, by its Table 1), +.41 of higher education and mixed. The rule asks for both and doesn't say which goes first, so the one with fewer points leads: open, no size.
   points:
     - values: ["yes", "no"]
-      kind: difference_shown
+      kind: too_little_research
       about: both
-      size: 0.41
-      interval: [0.25, 0.57]
-      spread: 0.222
-      without_one_paper: [0.19, 0.58]
-      rests_on_one_paper: false
       papers: 13
       experiments: 13
       groups: 11
@@ -1039,9 +1036,9 @@ research:
       measured: tests of knowledge
       searched: 2017
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      finding: "Where learners were assigned by chance, the lead is +0.29 SD (+0.07 to +0.51; six studies, all ages). Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies)."
-      note: "Another review has badges alone ahead by +0.33 SD (+0.04 to +0.62), but doesn't say how learners were assigned. In a trial with 82 students, all the game elements together were clearly ahead; by its own tests, neither points alone nor badges alone were. On motivation: the likely range is -0.50 to -0.22; what learners said of their interest hardly differed (-0.03, -0.18 to +0.13). Most of those rewards were money or things, and other researchers find no such harm for tasks that learners don't care for to begin with."
-      left_open: "what points for finishing do by themselves, and whether the lead lasts once the game elements are familiar."
+      so_far: "If the game elements were gone by then, this would read: lean towards them. Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies)."
+      note: "Six of the review's studies, of all ages together, assigned learners by chance; it gives no such size for adults. Another review, of badges alone, doesn't say how learners were assigned. In a trial with 82 students, all the game elements together were clearly ahead; by its own tests, neither points alone nor badges alone were. On motivation: the likely range is -0.50 to -0.22; what learners said of their interest hardly differed (-0.03, -0.18 to +0.13). Most of those rewards were money or things, and other researchers find no such harm for tasks that learners don't care for to begin with."
+      trust: {assigned: mixed, minus: [help_at_hand]}
       review: 10.1007/s10648-019-09498-w
       also: [10.23095/ETI.2022.23.2.207, 10.1007/s40692-025-00366-x, 10.1037/0033-2909.125.6.627, 10.1007/BF03392017]
     - values: ["yes", "no"]
@@ -1056,6 +1053,7 @@ research:
       searched: 2017
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
       so_far: "in all three, classes with game elements were ahead. A later review counts nine studies with pupils, also ahead, but the range it prints for them can't be right, and it doesn't say how they were assigned. Second graders who were paid for each book they read showed no clear lead in reading. Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies, adults among them)."
+      trust: {assigned: none, minus: [help_at_hand]}
       review: 10.1007/s10648-019-09498-w
       also: [10.23095/ETI.2022.23.2.207, 10.1093/qje/qjr045, 10.1037/0033-2909.125.6.627]
   # Jazbutis et al. 2023, pp. 314-315: sets of 20 questions in 30 seconds, or no word of time. Right answers on later tests, F(1, 186) = 1.98, the direction against the limit; on another kind of question, F(1, 207) = 4.12, for it.
@@ -1265,62 +1263,51 @@ research:
       also: [10.1186/s41235-019-0187-y, 10.1037/xap0000212, 10.1016/j.compedu.2021.104366]
   # Spoken instead of printed words, with pictures. Wang, Xie & Li 2016 (in Chinese), Table 4: transfer +.25 (+.12 to +.39), 83 results, 68 papers; the lesson sets the pace +.44, learners do +.01; the test of the difference Q = 12.20, p < .001.
   # Both averages, the ranges without one paper and the counts of papers were worked out again from its Table 1, which gives its own averages back; so are the spreads, and the lead without Mayer's and Moreno's papers. Groups: at least 31 and 32 different first authors. Mayer's own papers run about twice as high (Cromley & Chen 2025, +.82).
-  # Children of about 11, one group, learners setting the pace: +.06, -.06, -.06 (its Table 1) and Knoop-van Campen et al. 2018, Table 3. Not opened: Ginns 2005 (+.72), Reinwein 2012 (+.27).
+  # Children of about 11, one group, learners setting the pace: +.06, -.06, -.06 (its Table 1) and Knoop-van Campen et al. 2018, Table 3. Not opened: Ginns 2005 (+.72).
+  # Reinwein 2012, read 28 Dec 2026, leads both, with 1 point (dont_know.py, `trust`) against 0, because Wang et al. say nothing about their learners either; so both are open. Its Table 4: transfer, the lesson sets the pace +.92 (+.70 to +1.14), 25 comparisons; learners do +.14
+  # (-.08 to +.37), 20. Table 3: all tests +.59 (+.44 to +.74), 43, and +.14 (-.04 to +.32), 27; primary +.24 (-.09 to +.57), 11. p. 23: allowing for missing studies +.20 (+.07 to +.32), before +.38. Its newest studies are from 2009.
   "feature:narration":
     - values: ["yes", "no"]
       outcome: "where the lesson sets the pace"
-      kind: difference_shown
+      kind: too_little_research
       about: skills
-      size: 0.44
-      interval: [0.24, 0.64]
-      spread: 0.64
-      without_one_paper: [0.18, 0.57]
-      rests_on_one_paper: false
-      papers: 41
-      results: 45
-      experiments: 45
-      groups: 31
+      papers: not_given
+      experiments: not_given
+      results: 25
+      groups: not_given
       learners: not_given
       same_time: not_stated
       measured: "new questions on what was explained"
-      searched: 2015
+      searched: 2009
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      finding: "This is for a video or animation that runs on by itself. The review doesn't say whether learners were assigned by chance. In 12 of the 45 results print is ahead. Without the papers led by the two people behind the idea the lead is +0.36 SD (+0.16 to +0.57), so expect less than this."
-      note: "The results run from -0.78 to +2.69 SD; by our own sum, a new lesson could land anywhere from about -0.85 to +1.73. A critical review that could not be opened here has +0.27 over all lessons, as another paper quotes it."
-      left_open: "what it does for children under 12, for learners of the language and for weak readers."
-      review: 10.3724/sp.j.1042.2016.00335
-      also: [10.1016/j.edurev.2025.100730, 10.1007/s10936-011-9180-4]
+      so_far: "This is for a video or animation that runs on by itself. If the voice or print was gone by the test, this would read: lean towards a voice, though the lead is probably smaller than the first studies found."
+      trust: {assigned: not_said, minus: [help_at_hand]}
+      review: 10.1007/s10936-011-9180-4
+      also: [10.3724/sp.j.1042.2016.00335]
     - values: ["yes", "no"]
       outcome: "where learners set the pace"
-      kind: no_difference_shown
+      kind: too_little_research
       about: skills
-      size: 0.01
-      interval: [-0.13, 0.14]
-      spread: 0.34
-      papers: 38
-      results: 38
-      experiments: 38
-      groups: 32
+      papers: not_given
+      experiments: not_given
+      results: 20
+      groups: not_given
       learners: not_given
       same_time: not_stated
       measured: "new questions on what was explained"
-      searched: 2015
+      searched: 2009
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      finding: "This is for pages that learners turn themselves, or a video they can stop and play again."
-      note: "The review doesn't say whether learners were assigned by chance. Four small studies by one group, with children of about 11 who set the pace, show no clear lead either way."
-      left_open: "learners of the language and weak readers."
-      review: 10.3724/sp.j.1042.2016.00335
-      also: [10.1002/dys.1585]
+      so_far: "This is for pages that learners turn themselves, or a video they can stop and play again. If the voice or print was gone by the test, this would read: the research can't tell them apart."
+      trust: {assigned: not_said, minus: [help_at_hand]}
+      review: 10.1007/s10936-011-9180-4
+      also: [10.3724/sp.j.1042.2016.00335]
   # The same words printed while they are spoken, against speech alone, with pictures and word for word. Plus = added print ahead. Adults: put together here from Table 2 (pp. 53-56) of Adesope's thesis of 2010, the base of Adesope & Nesbit 2012, which couldn't be
   # opened. The thesis's own average is over all kinds, with and without pictures: +.34 (+.23 to +.45), 16 results, added up as if studies didn't differ (I2 = 86%). Without pictures, adults: +.22 (-1.13 to +1.58), 4 papers. Later: Yue et al. 2013, experiment 1, remembering -.48, new questions +.07.
   "feature:narration_with_full_text":
     - &print_added
       values: ["yes", "no"]
-      kind: no_difference_shown
+      kind: too_little_research
       about: skills
-      size: 0.107
-      interval: [-0.551, 0.766]
-      spread: 0.619
       papers: 5
       experiments: 6
       groups: 5
@@ -1329,9 +1316,9 @@ research:
       measured: "what was explained: remembering it, or using it"
       searched: 2009
       pooled_by: "two AI readers here, from the table of a thesis; no person has checked it"
-      finding: "The study that is most in favour of the print had learners who were still learning the language. Without it the average is -0.07 SD (-0.76 to +0.62)."
-      note: "The thesis took in some studies whose learners weren't assigned by chance, and doesn't say which. A later experiment with college students had print and speech together behind in remembering, not beyond doubt, and about level on new questions."
-      left_open: "a few key words on the screen instead of every word, which is another question."
+      so_far: "Its results point both ways. If the print was gone by then, this would read: the research can't tell them apart. A few key words on the screen instead of every word is another question."
+      note: "In the study that is most in favour of the print, learners were still learning the language. A later experiment with college students had print and speech together behind in remembering, not beyond doubt, and about level on new questions."
+      trust: {assigned: mixed, minus: [help_at_hand]}
       review: "https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/9947/etd5852.pdf"
       also: [10.1037/a0031971]
     - &print_added_pupils
