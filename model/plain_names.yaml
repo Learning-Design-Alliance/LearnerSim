@@ -618,6 +618,14 @@ entries:
     In the earlier fresh-learning memory form, how many attempts on a skill in one day can strengthen memory.
     Higher means more of them count. At zero there is no limit.
   code: _g9_f1_event
+- id: FADE_SPEED_C
+  kind: constant
+  part: forget
+  name: How alike fading speeds are
+  text: >-
+    How alike learners and skills are in how fast fresh learning fades. Higher means more alike; low values mean that some of it is
+    gone within days while some lasts for months. At zero this is off, and the speed is the same for all.
+  code: fade_speed
 - id: G9_GFIX
   kind: switch
   part: forget
@@ -936,6 +944,14 @@ entries:
     When on, new gains go into a short-lived memory first, and a part moves into long-lasting memory each day.
     It works only with the simpler memory model.
   code: school_day
+- id: UNSEEN_NO_EVENT
+  kind: switch
+  part: forget
+  name: Uncorrected mistakes refresh nothing
+  text: >-
+    When on, answering wrong without ever seeing the right answer leaves the memory of a skill as it was. When off, it
+    refreshes that memory as if the right answer had been seen.
+  code: attempt
 - id: US_G
   kind: constant
   part: forget

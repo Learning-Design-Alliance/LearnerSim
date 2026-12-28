@@ -2,7 +2,7 @@
 
 **Descriptive simulation on spent development seeds, not a validated prediction.** Mechanisms were tuned largely to the literature the principles come from, so agreement with a principle is not independent evidence (roadmap section 9, circularity warning). Ranges are across plausible worlds (base, relevant ablations, parameter settings), not confidence intervals.
 
-Design `e-single-pack-retrieval`; engine component; reference arm `pack`. Run: N 400 learners, spent seeds [0, 1, 2], 6 worlds, 18 jobs, 31 CPU seconds.
+Design `e-single-pack-retrieval`; engine component; reference arm `pack`. Run: N 400 learners, spent seeds [0, 1, 2], 7 worlds, 21 jobs, 11 CPU seconds.
 Simulated start: year 2, school day 181; target maths components [5, 6].
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).
 
@@ -24,10 +24,10 @@ Base world mean (seed SD) and range across counted worlds. Level: evidence level
 |---|---|---:|---:|---|:-:|
 | immediate | pack | 0.506 | 0.072 | 0.500 to 0.526 | 1 |
 | delayed_7 | pack | 0.490 | 0.068 | 0.482 to 0.505 | 1 |
-| delayed_30 | pack | 0.461 | 0.061 | 0.454 to 0.470 | 1 |
+| delayed_30 | pack | 0.461 | 0.061 | 0.454 to 0.488 | 1 |
 | practice_accuracy | pack | 0.690 | 0.022 | 0.668 to 0.711 | 1 |
 | time_on_task_min | pack | 2.5 | 0.1 | 2.5 to 2.6 | 1 |
-| completion | pack | 0.772 | 0.016 | 0.757 to 0.793 | 1 |
+| completion | pack | 0.772 | 0.016 | 0.755 to 0.793 | 1 |
 | disengaged_share | pack | 0.111 | 0.002 | 0.111 to 0.129 | 1 |
 | misconception_errors | pack | 0.477 | 0.013 | 0.430 to 0.477 | 2 |
 
@@ -43,6 +43,7 @@ Difference arm minus reference (paired, same learners). Direction is called only
 | world | status | counted | per-world difference on the decision check | note |
 |---|---|:-:|---|---|
 | base | clean | yes |  | world.py defaults at HEAD |
+| older_memory | rival | yes |  | LearnerSim's memory rule before the quicker kind of forgetting was added (G9 0, nothing else changed): one kind of forgetting, and what a lesson or rereading taught doesn't fade quickly until it is recalled. Run because how learners forget isn't settled, not because this rule is thought right. For the whole class only: its results by thirds of the class are not worked out, stored or shown, and a design about part of the class doesn't run it |
 | no_retrieval_bonus | clean | yes |  | ablation-specs section 1, arm (i): retrieval-independent learning (not yet in consolidate.ABLATIONS) |
 | no_item_memory | clean | yes |  | clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost |
 | no_lesson_attachment | clean | yes |  | clean_switches.py (ENC_FLOOR 1, BETA_LAMBDA 0): every lesson encoded, every half-life KC_HALF |
