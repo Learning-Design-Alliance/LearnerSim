@@ -804,7 +804,7 @@ research:
   # (p. 277). Each counted alike here; without Anderson et al. 1976 +.28 (-.02 to +.58). Kulik et al. have +.63 (+.42 to +.83) for 12 school studies, not all with the same time.
   # Adults and the course's own exam: the 76 college studies of Kulik et al., Table 1, each counted alike, as the review does. It prints the size for pupils and students together only: +.57 (error .03), 88 studies.
   # What leads is what was assigned by chance. Kulik et al.: +.52, error .05, 28 studies. Slavin: Kersh -.19, Wyckoff +.24, Fuchs +.20, Lueckemeyer & Chiappetta +.39, Mevarech +.90 on tests made for the study; Kersh 0, Gutkin +.12, Slavin & Karweit +.02,
-  # Chance 0 on standardized tests; each counted alike. The nine college studies with a standardized test: which were by chance isn't known here, 1 point; their average is +.33 (+.08 to +.59).
+  # Chance 0 on standardized tests; each counted alike. The review doesn't say which of its nine college studies with a standardized test were by chance. It searched for dissertations and reports and counted them.
   pack_gate:
     - values: ["yes", "no"]
       outcome: "a test made for what was taught"
@@ -845,7 +845,7 @@ research:
       finding: "Most of the review's studies are college courses. Slightly more students dropped out of college courses with this rule."
       note: "Its 76 college studies with the course's own exam, however students were assigned: +0.56 SD (+0.49 to +0.64). Eleven studies, two of them in schools, tested again 4 to 48 weeks later: +0.71. In a trial of 2018 with 914 college students, those who had to get 90% right before moving on and got a supporting message each week were well ahead of those with the messages alone; without the messages, they had no clear lead over ordinary classes."
       left_open: "how much is extra time: in the middle one of eight studies that measured it, the side that waited took 4% more. Nearly all of these studies are from 1969 to 1986."
-      trust: {assigned: chance_part, minus: [missing_not_checked]}
+      trust: {assigned: chance_part}
       review: 10.3102/00346543060002265
       also: [10.24059/olj.v22i3.1317]
     - values: ["yes", "no"]
@@ -869,8 +869,12 @@ research:
       also: [10.3102/00346543060002265]
     - values: ["yes", "no"]
       outcome: "a standardized test of the whole subject"
-      kind: too_little_research
+      kind: difference_shown
       about: skills
+      size: 0.33
+      interval: [0.08, 0.59]
+      without_one_paper: [0.02, 0.53]
+      rests_on_one_paper: false
       papers: 9
       experiments: 9
       groups: 9
@@ -879,9 +883,9 @@ research:
       measured: standardized tests in college courses
       searched: 1990
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      so_far: "All nine are college courses of 1971 to 1976 in which students worked at their own pace and had to pass a test on each unit, and their results point both ways."
-      note: "Judged from our notes on the review, which don't say which of the nine were by chance. Over the whole review it was 28 studies of 103."
-      trust: {assigned: mixed, minus: [missing_not_checked]}
+      note: "All nine are college courses in which students worked at their own pace and had to pass a test on each unit. Over the whole review, 28 of 103 studies assigned learners by chance."
+      left_open: "whether it holds today: the studies are from 1971 to 1976. The results run from -0.22 to +0.82 SD."
+      trust: {assigned: mixed}
       review: 10.3102/00346543060002265
   difficulty_order:
     # Levkina 2012, two experiments, Tables 38, 39, 57 and 58. Daniels et al. 2022, section 3.1.1: Rubik's cubes, then a larger one, d = 0.11, p = .558, 88 adults.

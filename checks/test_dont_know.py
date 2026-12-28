@@ -405,7 +405,7 @@ def main():
     gate = {w: one("pack_gate", yes, w) for w in ("school_pupils", "adults")}
     check("K10 waiting until ready, pupils: no difference shown on either test, and at most a small one on a standardized one", [f["kind"] for f in gate["school_pupils"]] == ["no_difference_shown"] * 2
           and "it is small" in gate["school_pupils"][1]["says"])
-    check("K10 waiting until ready, adults: ahead on the course's own exam, open on a standardized test", [f["kind"] for f in gate["adults"]] == ["difference_shown", "too_little_research"])
+    check("K10 waiting until ready, adults: ahead on both tests, and the second says that not all were assigned by chance", [f["kind"] for f in gate["adults"]] == ["difference_shown"] * 2 and "Not all of the review's studies" in gate["adults"][1]["says"])
     check("K10 waiting until ready: leans at most, for pupils and for adults", not any(f["what_you_can_do"].startswith("Go by") for w in gate for f in gate[w]) and gate["adults"][0]["what_you_can_do"].startswith("Lean"))
     check("K10 waiting until ready: each entry is about one kind of learner, and later college tests stand in the adults' only", all(f["about_your_learners"] for f in gate["school_pupils"]) and gate["adults"][0]["about_your_learners"] is None and "how many had adults" in gate["adults"][0]["for_whom"]
           and "+0.71" in gate["adults"][0]["figures"] and "+0.71" not in "".join(f["figures"] for f in gate["school_pupils"]))
