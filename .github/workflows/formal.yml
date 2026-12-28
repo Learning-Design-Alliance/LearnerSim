@@ -8,6 +8,7 @@ on:
     branches: [dev, main]
     paths: ["formal/**", ".github/workflows/formal.yml"]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]  # ready_for_review: after build-page.yml has saved a page
     paths: ["formal/**", ".github/workflows/formal.yml"]
 permissions:
   contents: read

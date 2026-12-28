@@ -7,7 +7,8 @@
 # of a held-out target. constants_new.py refuses these; `python3 model/constants_registry.py --check` says which.
 #
 # An entry looks like this. NONE is an honest source. The range is for when the switch is on, so off_value lies outside it (for a switch
-# between two rules: low 1, high 1, off_value 0). off_test names the test that a short run stays the same while the switch is off.
+# between two rules: low 1, high 1, off_value 0). A switch whose range runs on both sides of its off value can't be entered as one: make it two
+# switches, or put an on/off switch beside it. off_test names the test that a short run stays the same while the switch is off.
 #
 # - name: MY_SWITCH
 #   value: 0.0

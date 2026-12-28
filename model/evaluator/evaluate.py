@@ -181,10 +181,11 @@ def run_arm(W, b, arm, plan, targets, seed) -> dict:
         quit_s = np.zeros(n, bool)
         gslot = [0]
         for op in sess["ops"]:
+            on = [targets[k - 1] for k in op["skills"]] if "skills" in op else targets  # the skills the phase names, or all
             if op["op"] == "lesson":  # the curriculum's lesson path, targeted (workarounds.lesson; harness v1)
-                WA.lesson(W, b, every, targets)
+                WA.lesson(W, b, every, on)
                 continue
-            quit_s |= practice(W, b, op, targets, tau, acc, hrng, hi, gslot)
+            quit_s |= practice(W, b, op, on, tau, acc, hrng, hi, gslot)
         acc["sess"] += 1
         acc["quit"] += quit_s
     while W.calendar(b.day) < cal0 + plan["checks"]["end_day"]:
@@ -630,7 +631,8 @@ def aggregate_design(spec_path, levers=None) -> dict:
             for c in row["comparisons"].values():
                 if not c.get("tie"):
                     c.update(direction=f"{c['direction']} (by assumption)", level=0, by_assumption=True)
-    agg = {"design": plan["run_id"], "title": plan["title"] + (" [product-safe]" if plan["product_safe"] else ""),
+    agg = {**({"ran_instead": plan["ran_instead"]} if plan.get("ran_instead") else {}),  # first: whose results these are
+           "design": plan["run_id"], "title": plan["title"] + (" [product-safe]" if plan["product_safe"] else ""),
            "label": label, "product_safe": plan["product_safe"], "harness": WA.HARNESS,
            "engine": plan["engine"], "reference": ref, "start": plan["start"],
            "population": plan["population"], "assumed": plan["assumed"], "out_of_range": plan["out_of_range"],
@@ -713,7 +715,7 @@ def runtime_findings(plan, table, levers) -> list:
                                         "check the lever's path to the outcome; if none is meant, say so in levers.yaml", 2,
                                         scope="world"))
                 elif abs(d0) > tol and np.sign(d1) == np.sign(d0) and abs(d1) >= 0.75 * abs(d0):
-                    survive.append(f"{o} '{a}' vs '{c['vs']}' under {w} ({ws.get('mechanism', w)} off): {d1:+.3f} "
+                    survive.append(f"{o} '{a}' vs '{c['vs']}' under {w} ({ws.get('off_means') or ws.get('mechanism', w) + ' off'}): {d1:+.3f} "
                                    f"against {d0:+.3f}")
         nq = row["comparisons"]
         for a, c in nq.items():

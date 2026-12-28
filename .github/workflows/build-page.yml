@@ -1,0 +1,61 @@
+# GitHub's own machine builds the component appendix (model/out/release/component-appendix.md) and commits it to a pull request's branch. The page is made
+# from files that some of the people and programs working here must not read, because they name held-out tests. With this job nobody has to open the page,
+# or a diff of it, to keep it current. Everybody else can still build it: python3 model/release/component_appendix.py.
+#
+# How to use it, on a draft pull request to dev from a branch of this repository:
+#   1. Take dev in, so that the page is built from what will be merged. A pull request with a merge conflict starts no job.
+#   2. Add the label `build-page`, and WAIT for the job's one fixed line, shown as a note on the check: "built", "unchanged" or "stopped: ...".
+#      A check that was skipped is not a check that passed: the job is skipped when one of the conditions below doesn't hold.
+#   3. Only after "built" or "unchanged": take the label off, and mark the pull request ready for review. That starts every check on the commit with
+#      the page in it. A commit made with the job's own token starts no checks. So the job runs on drafts only, and asks GitHub again just before it
+#      pushes; if somebody marked the pull request ready in the meantime it saves nothing ("stopped: no longer a draft").
+#   Another change afterwards that touches the page: back to draft, and from 1.
+#
+# What it may write: one commit that changes that one file, on the branch of that pull request (tools/save_built_page.py stops at anything else).
+# `contents: write` is GitHub's smallest right that allows it. GitHub gives it for the whole repository, so the limits are here and in that script, and
+# both are read from the pull request's own branch. dev has no rule on GitHub that would stop a push, so "never dev" rests on these two files as well.
+#   - in this workflow only this job has the right (release.yml has it too, for releases). A pull request from a fork never
+#     starts the job, and GitHub gives such a pull request a token that can only read;
+#   - only somebody with rights in this repository can add a label or push to a branch of it, so no outsider's code runs here;
+#   - the build runs without the token: the checkout doesn't keep it, and only the last step is given it;
+#   - never dev or main, never forced, no secret, no artifact, and nothing of the build's or git's own output is printed.
+name: build-page
+on:
+  pull_request:
+    types: [labeled]
+permissions: {}
+concurrency:
+  group: build-page-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  build-page:
+    if: >-
+      github.event.label.name == 'build-page'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.base.ref == 'dev'
+      && github.event.pull_request.head.ref != 'dev'
+      && github.event.pull_request.head.ref != 'main'
+      && github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install PyYAML (the pinned version)
+        run: python3 -m pip install -q "$(grep -i '^pyyaml==' model/requirements.txt)" > /dev/null 2>&1
+      - name: Build the page, without the token and without a word
+        run: python3 model/release/component_appendix.py > /dev/null 2>&1 || python3 tools/save_built_page.py --failed
+      - name: Commit that one file, or stop
+        env:
+          PAGE_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          START: ${{ github.event.pull_request.head.sha }}
+          PULL: ${{ github.event.pull_request.number }}
+        run: python3 tools/save_built_page.py --branch="$BRANCH" --start="$START" --to="https://github.com/$GITHUB_REPOSITORY.git" --pull="$PULL"

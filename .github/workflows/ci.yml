@@ -9,7 +9,7 @@ on:
   push:
     branches: [dev, main]
   pull_request:
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]  # ready_for_review: after build-page.yml has saved a page
 permissions:
   contents: read
 concurrency:
@@ -126,6 +126,8 @@ jobs:
       - name: The graph analysis runs on the public registry, held-out targets' sealed harnesses skipped (model/graph_analysis.py)
         working-directory: model
         run: python3 graph_analysis.py > /dev/null
+      - name: GitHub's job that builds one page commits that page alone and prints fixed words, on a made-up page (checks/test_save_built_page.py)
+        run: python3 checks/test_save_built_page.py
       - name: The committed site pages, explorer and component appendix match a fresh build (tools/site/build.py, tools/build_explorer.py, model/release/component_appendix.py)
         run: |
           python3 tools/site/build.py --check
@@ -737,6 +739,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_ignored_fields.py
+      - name: "The report says first whose results these are when a design asks for an age, a subject or a course LearnerSim doesn't have (checks/test_ran_instead.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_ran_instead.py
       - name: "A worked example can have a time of its own, off by default, and a session keeps its time (checks/test_example_time.py)"
         env:
           OMP_NUM_THREADS: "1"
