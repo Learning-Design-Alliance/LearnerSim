@@ -1419,7 +1419,9 @@ research:
   # Worked steps taken out one by one, inside a set of problems. Against problems all the way, pupils: ter Vrugte et al. 2017, Table 1, +.50 on proportions like those practised, .00 on new kinds (93, ages 12 to 15); Salden et al. 2009, pp. 209-210, two
   # experiments, grades 9 and 10: fixed plan .00, .00 and about +.24, by the learner's progress +.60, +.57 and about +.88; Miller-Cotto & Medrano 2025, Table 4, +.57 (.26) with the start allowed for, +.19 without (grade 6). By a fixed plan only: +0.26 SD (-0.39 to +0.91).
   # Against the steps all the way, pupils: Grosse 2015, Table 3, -.34, -.02, +.02 (grade 8); Miller-Cotto & Medrano +.49 (.28); Ozcan 2018, Table 1, +.56, +.46, +.10, +.60 (.35 each; grade 6). Students: Miller-Cotto & Auxter 2019, p. 11.
-  # Not opened: Renkl et al. 2002 and 2004, Atkinson et al. 2003, Reisslein et al. 2006 and 2007, Moreno et al. 2009. A paper with one class on each side isn't counted.
+  # Students, against the steps all the way: also Atkinson et al. 2003, experiment 1, Table 2, start allowed for, +.60 and +.58 without prompts to name the principle, +.25 and +.36 with them (78); Reisslein, Atkinson et al. 2006, Table 2, pairs in both orders together, know little -.12, -.39,
+  # know more +.10, -.22 (185). Against problems: also Reisslein et al. 2007, Table 1, slow and fast together, by what they knew +.40, +.21, -.31 on problems like those practised and -.02, +.08, -.18 on new ones (235); Moreno et al. 2009, Table 1, -.43 and -.20 (139 in the arms with the same
+  # feedback). These four papers share authors: one group. Adaptive against fixed, pupils: Reisslein, Reisslein & Seeling 2006, 65 pupils, f .36 and .38. Not opened: Renkl et al. 2002 and 2004. A paper with one class on each side isn't counted.
   "feature:fading_steps":
     - values: ["yes", "no"]
       outcome: "against problems with no steps shown"
@@ -1437,23 +1439,24 @@ research:
       searched: 2026
       pooled_by: *two_here
       finding: "Each paper on its own reports a lead for taking steps out; three papers are too few to be sure of an average. In one, only taking steps out by each learner's own progress was ahead, and a fixed plan was not."
-      note: "Two of the papers lost many learners, 41 of 114 and 16 of 51, and one of them filled in missing results by calculation. Where the pupils' uneven start isn't allowed for, the average is +0.29 SD (-0.24 to +0.83). By a fixed plan only: +0.26 SD (-0.39 to +0.91)."
-      left_open: "children under 11, and what happens after a month. The best-known papers on this, mostly with college students, could not be opened."
+      note: "Two of the papers lost many learners, 41 of 114 and 16 of 51, and one of them filled in missing results by calculation. Where the pupils' uneven start isn't allowed for, the average is +0.29 SD (-0.24 to +0.83). By a fixed plan only: +0.26 SD (-0.39 to +0.91). In another trial, with 65 pupils of 13 to 16, taking steps out by each learner's own progress was ahead of a fixed plan."
+      left_open: "children under 11, and what happens after a month."
       sources: [10.1016/j.learninstruc.2016.11.007, 10.1111/j.1756-8765.2008.01011.x, 10.1111/bjep.12781]
+      also: [10.1002/j.2168-9830.2006.tb00894.x]
     - values: ["yes", "no"]
       outcome: "against problems with no steps shown"
       kind: too_little_research
       about: skills
-      papers: 1
-      experiments: 1
-      groups: 1
-      learners: {adults: 1}
-      same_time: not_stated
-      measured: "a course test in algebra"
+      papers: 3
+      experiments: 3
+      groups: 2
+      learners: {adults: 3}
+      same_time: in_part
+      measured: "new problems in algebra or on electrical circuits, two of the three straight after"
       searched: 2026
       pooled_by: *two_here
-      so_far: "over four weeks of algebra homework, students who solved whole problems scored higher (74 against 64 of 100) than those whose worked steps were taken out one by one, but not clearly so."
-      sources: [10.1080/01443410.2019.1646411]
+      so_far: "in none of three studies was taking steps out clearly ahead of whole problems. In algebra homework it was a little behind. In one of two studies on circuits, taking out the last steps first did worse, and the first steps first did not. In the other, taking steps out slowly went better for those who knew least and worse for those who knew most, on one of two tests."
+      sources: [10.1080/01443410.2019.1646411, 10.1002/j.2168-9830.2007.tb00914.x, 10.1002/j.2168-9830.2009.tb01007.x]
     - values: ["yes", "no"]
       outcome: "against examples that keep every step"
       kind: too_little_research
@@ -1472,17 +1475,17 @@ research:
       outcome: "against examples that keep every step"
       kind: too_little_research
       about: skills
-      papers: 1
-      experiments: 1
-      groups: 1
-      learners: {adults: 1}
-      same_time: not_stated
-      measured: "a course test in algebra"
+      papers: 3
+      experiments: 3
+      groups: 2
+      learners: {adults: 3}
+      same_time: in_part
+      measured: "new problems in algebra, on chance or on electrical circuits, two of the three straight after"
       searched: 2026
       pooled_by: *two_here
-      so_far: "in one course neither side was clearly ahead (54 against 58 of 100). Several older papers with college students could not be opened; by their summaries, some have taking steps out ahead and one has it depend on what learners knew."
-      sources: [10.1080/01443410.2019.1646411]
-      also: [10.1080/00220970209599510, 10.1016/j.learninstruc.2006.02.008]
+      so_far: "three studies with students point both ways. In problems on chance, taking steps out was ahead, on problems like those studied and on new kinds. On electrical circuits it was not, and on new kinds it leaned behind. In algebra homework neither side was clearly ahead. An older paper that we couldn't open has taking steps out ahead on problems like those studied, by its summary."
+      sources: [10.1080/01443410.2019.1646411, 10.1037/0022-0663.95.4.774, 10.1016/j.learninstruc.2006.02.008]
+      also: [10.1080/00220970209599510]
   # Finley et al. 2011, experiments 1 and 2: +.37 (t = 2.99) and +.56 (t = 4.90), 80 students each, every learner on both sides. Fiechter & Benjamin 2018 and 2019 not opened.
   "feature:shrinking_cues":
     - values: ["yes", "no"]
@@ -1496,7 +1499,7 @@ research:
       measured: "the words practised, on the same day"
       searched: 2026
       pooled_by: *two_here
-      so_far: "students recalled more words of a new language after cues that lost letters from try to try than after seeing the whole word each time: 40 against 29 in 100, and 58 against 40 where the answer was shown after each try. That is one team, tested the same day; no study with children was found."
+      so_far: "students recalled more words of a new language after cues that lost letters from try to try than after seeing the whole word each time: 40 against 29 in 100, and 58 against 40 where the answer was shown after each try. That is one team, tested the same day. A second paper by one of the same authors, read here only in part, points the same way. No study with children was found."
       sources: [10.1016/j.jml.2011.01.006]
       also: [10.3758/s13423-017-1366-9]
   # Own examples. Against given ones: Steininger et al. 2022, Table 1, -.27, -.34, -.36, -.07 (52 student teachers); Krause-Wichmann et al. 2025, Table 2, +.81 and +.59 (70), right after the second of two sessions a week apart; the d's it prints are smaller than its means and spreads give (.66 and .51). Against studying again: the same, +1.44 and +1.41.
