@@ -203,13 +203,13 @@ BROKEN = [
     ("a right answer is no event either", RULE, "~np.asarray(given, bool) & (not shown)", right),
     ("an answer that was shown is ignored", RULE, "~np.asarray(right, bool) & ~np.asarray(given, bool)", shown),
     ("the last hint and a supplied answer are ignored", RULE, "~np.asarray(right, bool) & (not shown)", another_way),
-    ("the quick part still sees an event", "ev = r & ~guess[is_short]", "ev = r_all & ~guess[is_short]", left),
+    ("the quick part still sees an event", "ev = r & ~guess[is_short]", "ev = retr[is_short] & ~guess[is_short]", left),
     ("the days since practice still start again", "w.last_prac[ir, kr] = cal\n            w.prac_n",
-     "w.last_prac[i[r_all], k[r_all]] = cal\n            w.prac_n", left),
+     "w.last_prac[i[retr[is_short]], k[retr[is_short]]] = cal\n            w.prac_n", left),
     ("the half-life still changes", "space(w, ir, kr, cal, yr, g[r])",
-     "space(w, i[r_all], k[r_all], cal, y[is_short][r_all], g[r_all])", left),
-    ("the try is not counted", "w.prac_n[i[r_all], k[r_all]] += 1", "w.prac_n[ir, kr] += 1", counted),
-    ("the next study no longer gains from the try", "f_ = r_all & ~y", "f_ = r & ~y", counted),
+     "r_ = retr[is_short]; space(w, i[r_], k[r_], cal, y[is_short][r_], g[r_])", left),
+    ("the try is not counted", "w.prac_n[i[left], k[left]] += 1", "pass", counted),
+    ("the next study no longer gains from the try", "f_ = f_ | (left & ~guess[is_short] & ~assist[is_short])", "pass", counted),
 ]
 
 

@@ -3972,9 +3972,10 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
                 g = g * w.slope_mult[i, k]
             g9_dg = g * np.maximum(0, 1 - w.theta[i, k] / L[i, k])
             w.theta[i, k] += g9_dg
-            r = r_all = retr[is_short]
+            r = retr[is_short]
             if UNSEEN_NO_EVENT:  # a wrong answer whose right one was never seen leaves the skill's memory alone
-                r = r_all & ~unseen_wrong(y, shown, bottom | (support == ANSWER_AI) | (assist & (R55_WE >= 2)))[is_short]
+                left = r & unseen_wrong(y, shown, bottom | (support == ANSWER_AI) | (assist & (R55_WE >= 2)))[is_short]
+                r = r & ~left
             ir, kr, yr = i[r], k[r], y[is_short][r]
             if R55_WE >= 2:  # row 55: a studied worked example earns no spacing credit
                 sp_ = ~assist[is_short][r]
@@ -3992,7 +3993,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             w.day_tried[ir, kr] = True
             w.day_succ[ir[yr], kr[yr]] = True
             w.last_prac[ir, kr] = cal
-            w.prac_n[i[r_all], k[r_all]] += 1
+            w.prac_n[ir, kr] += 1
+            if UNSEEN_NO_EVENT:  # it still counts as a try
+                w.prac_n[i[left], k[left]] += 1
             if G9:  # the level: retrieval events (not guessed, gamed or copied), then this attempt's gains
                 ev = r & ~guess[is_short]
                 g9_kind = via_recall[is_short][ev].astype(int)
@@ -4008,7 +4011,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
                 w.fam[i[ys_], k[ys_]] += FAM_G * (1 - w.fam[i[ys_], k[ys_]])
             w.fam_peak[i, k] = np.maximum(w.fam_peak[i, k], w.fam[i, k])
             if R56_POT:  # row 56: a failed, unassisted retrieval attempt marks the component for today
-                f_ = r_all & ~y[is_short] & ~guess[is_short] & ~assist[is_short]
+                f_ = r & ~y[is_short] & ~guess[is_short] & ~assist[is_short]
+                if UNSEEN_NO_EVENT:  # and still readies the next study
+                    f_ = f_ | (left & ~guess[is_short] & ~assist[is_short])
                 _r56_mark(w, i[f_], k[f_], cal)
             far = y[is_short] & r & (w.item_dist[item[is_short]] > 0)
             w.span[i[far], k[far]] += SPAN_G * w.item_dist[item[is_short]][far] * (1 - w.span[i[far], k[far]])

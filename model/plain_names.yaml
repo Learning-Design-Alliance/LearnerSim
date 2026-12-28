@@ -939,7 +939,7 @@ entries:
 - id: UNSEEN_NO_EVENT
   kind: switch
   part: forget
-  name: A mistake never put right brings nothing back
+  name: Uncorrected mistakes refresh nothing
   text: >-
     When on, answering wrong without ever seeing the right answer leaves the memory of a skill as it was. When off, it
     refreshes that memory as if the right answer had been seen.
