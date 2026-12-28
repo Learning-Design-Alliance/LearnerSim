@@ -178,8 +178,9 @@ def test_quiet():
         assert "constants-new.yaml" in refused(R.load)
 
 
-# Old studies and fits that read constants.yaml by itself, on purpose: what they read was settled before there were new switches.
-ALONE = {"model/constants_registry.py", "model/target_registry.py"}   # the second reads fitted settings only, which the new file refuses
+# These read constants.yaml by itself, on purpose. target_registry.py reads fitted settings only, which the new file refuses. graph_analysis.py wants
+# names only, and takes those of new switches from world.py. (Old studies and fits do too: what they read was settled before there were new switches.)
+ALONE = {"model/constants_registry.py", "model/target_registry.py", "model/graph_analysis.py"}
 READERS = ("model/plain_names.py", "model/mechanisms_registry.py", "model/graph_analysis.py", "model/release/component_appendix.py",
            "model/target_registry.py", "model/constants_registry.py", "tools/build_explorer.py", "tools/issue_list.py", "tools/check_wiki_refs.py",
            "tools/site/progress_gen.py", "tools/site/build.py")
