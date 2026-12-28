@@ -625,6 +625,8 @@ def aggregate_design(spec_path, levers=None) -> dict:
     if plan.get("explained_as_study"):
         agg["assumption"] = EXPLAINED_SAYS
     agg["not_simulated"] = not_simulated(spec, plan, levers)
+    if plan.get("ignored"):
+        agg.update({"ignored": plan["ignored"]})
     return agg
 
 

@@ -90,7 +90,11 @@ The last three change no run: the simulator has no rule for them, and each is lo
 
 - **Four of these have no rule for skills:** `kr`, `corrective`, `epistemic` and `feed_forward`. `explanation` runs as the bare answer too, with an option described in `levers.yaml`. A number for one of them is about what runs in its place. The report says so on every such side.
 - **Choose by what the learner sees, not by the name.** In print, "corrective feedback" can also mean right or wrong, or the right answer. Where feedback does two things, name the one that matters most to the comparison.
-- **Hints** (`hints`) help before the try is finished, and **worked steps** (`assist_share`) don't depend on what the learner wrote. Trying the same question again can't be set.
+- **Hints** (`hints`) help before the try is finished, and **worked steps** (`assist_share`) don't depend on what the learner wrote. Trying the same question again can't be set: LearnerSim has no rule for a second try. A design that asks for one (`tries: 2`, say) runs with one try at each question, and the report opens by saying so.
+
+### Fields LearnerSim doesn't know
+
+A field that isn't described here is ignored, wherever it stands. The report opens with a list of them, `out/<design>.json` holds them under `ignored`, and `python3 compile.py <spec>` prints them. For a likely misspelling the line names the field that may have been meant. Nothing stops: the rest of the design runs as written. `title`, `note`, `notes`, `comment` and `description` are free text for people and are never listed. The known fields are in `ignored.py`.
 
 **Two comparisons, and how to read them.**
 
