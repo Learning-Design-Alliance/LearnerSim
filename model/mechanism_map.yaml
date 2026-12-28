@@ -143,6 +143,7 @@ functions:
   _who_pick: peer-help-networks
   who_knows: peer-help-networks
   _explain_record: infra:harness
+  split_share: memory-forgetting
   _g9_add: memory-forgetting
   _g9_decay: memory-forgetting
   _g9_event: memory-forgetting
@@ -4610,6 +4611,21 @@ constants:
       memory''s labile-to-durable split, as G9 and G9_M1_* are memory-forgetting''s'
     read_in:
     - _g9_add
+    - split_share
+  G9_TT_RHO_A:
+    owner: memory-forgetting
+    reason: 'SPLIT''s durable share for what is gained from answering with the answer shown (a rival; -1 off, byte-identical;
+      checks/test_split_shares.py)'
+    read_in:
+    - _check_memory_config
+    - split_share
+  G9_TT_RHO_U:
+    owner: memory-forgetting
+    reason: 'SPLIT''s durable share for what is gained from answering with no answer shown (a rival; -1 off, byte-identical;
+      checks/test_split_shares.py)'
+    read_in:
+    - _check_memory_config
+    - split_share
   G9_DL:
     owner: memory-forgetting
     reason: 'G9 form 5''s degree-of-learning floor (C6, permastore; off): a permanent share of a component''s gain after

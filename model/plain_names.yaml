@@ -706,6 +706,22 @@ entries:
     The share of every gain that is lasting from the start. Higher means more is kept. It counts only with the
     second way of keeping part of fresh learning.
   code: _g9_add
+- id: G9_TT_RHO_A
+  kind: constant
+  part: forget
+  name: Lasting share, answering with answers shown
+  text: >-
+    The share of what learners gain from answering that is lasting from the start, when the answer is shown afterwards. Higher means
+    more is kept. It counts only with the second way of keeping part of fresh learning. At minus one it is the same as for all gains.
+  code: split_share
+- id: G9_TT_RHO_U
+  kind: constant
+  part: forget
+  name: Lasting share, answering without answers
+  text: >-
+    The share of what learners gain from answering that is lasting from the start, when no answer is shown. Higher means more is
+    kept. It counts only with the second way of keeping part of fresh learning. At minus one it is the same as for all gains.
+  code: split_share
 - id: GAP_DOSE
   kind: constant
   part: forget

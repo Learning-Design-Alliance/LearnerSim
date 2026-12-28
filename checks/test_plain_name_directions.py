@@ -553,6 +553,18 @@ D("G9_F1_SESS", +1, lambda: labile([(0, 1)] * 6, 400), on=F1, lo=1, hi=5)
 D("G9_F1_BLOCK", -1, lambda: labile([(0, 1)], 400), on=F1, lo=1, hi=5)
 D("G9_TT_MU", +1, lambda: labile([(0, 1)], read="theta"), on={"G9_TT": 1}, lo=.002, hi=.01)
 D("G9_TT_RHO", +1, lambda: labile([(0, 1)], read="theta"), on={"G9_TT": 2}, lo=.1, hi=.6)
+
+
+def after_answering(shown):
+    """The level of a skill 60 days after everybody answered one question on it."""
+    w = world()
+    W.attempt(w, ALL, 0, full(0), full(-1), help_ok=False, fmt="cr", feedback="correct_answer" if shown else "none")
+    W.decay_to(w, W.calendar(w.day) + 60)
+    return float(w.theta[:, 0].mean())
+
+
+D("G9_TT_RHO_A", +1, lambda: after_answering(True), on={"G9_TT": 2}, lo=.1, hi=.9)
+D("G9_TT_RHO_U", +1, lambda: after_answering(False), on={"G9_TT": 2}, lo=.1, hi=.9)
 D("G9_DL_PHI", +1, lambda: labile([(0, 1), (20, 1)], 400, "theta"), on={"G9_DL": 1}, lo=.1, hi=.6)
 D("G9_DL_GAP", -1, lambda: labile([(0, 1), (10, 1)], 400, "theta"), on={"G9_DL": 1, "G9_DL_PHI": .5}, lo=5.0, hi=14.0)
 D("G9_CONS_K", +1, lambda: labile([(0, 1)], read="theta"), on={"G9_CONS": 4}, lo=.002, hi=.01)

@@ -1350,6 +1350,11 @@ G9_M1_FB = 0.0
 # 2 SPLIT (two rates at the gain; Smith, Ghazizadeh & Shadmehr 2006): a share G9_TT_RHO of every gain is durable from the
 #   start (it never enters G); the rest is M1's labile trace.
 G9_TT, G9_TT_MU, G9_TT_RHO = 0, 0.0, 0.0
+# Two more shares for SPLIT, so that the share can depend on the kind of event (each -1 = off = G9_TT_RHO for every gain, byte-identical):
+# G9_TT_RHO_A for what is gained from answering when the answer is shown afterwards, G9_TT_RHO_U when it isn't. G9_TT_RHO is then the share
+# for lessons, rereading and worked examples that are studied (R55_WE 2). Only the new gain is split: a recall moves nothing of what was
+# gained before (G9_CONS 2 does that). A wrong answer with nothing shown gains nothing, so it has nothing to split. A rival, not fitted.
+G9_TT_RHO_A, G9_TT_RHO_U = -1.0, -1.0
 # G9_DL, a degree-of-learning floor (C6; permastore: Bahrick 1984 pp. 1, 23; Bahrick et al. 1993 pp. 316, 320; 0 = off =
 #   the release; built on G9 5 only; no draws; combinable with G9_TT). Per learner and component, a session is a day with a
 #   G9 event at least G9_DL_GAP days after the last counted session (the first event counts). After n sessions a share
@@ -1793,6 +1798,9 @@ def _check_memory_config():
                               f"recalled: leave R30_LAB_DAYS at 0")
     if G9_TT and (G9 != 5 or G9_TT not in (1, 2)):
         raise ConfigError(f'G9_TT {G9_TT}: 1 (CHAIN) and 2 (SPLIT) are built, on G9 5 (M1) only (G9 is {G9})')
+    for name, rho in (("G9_TT_RHO_A", G9_TT_RHO_A), ("G9_TT_RHO_U", G9_TT_RHO_U)):
+        if rho != -1 and not (0 <= rho <= 1 and G9_TT == 2):
+            raise ConfigError(f'{name} {rho}: -1 (off) or a share from 0 to 1, with G9_TT 2 (SPLIT; G9_TT is {G9_TT})')
     if G9_DL and (G9 != 5 or G9_DL != 1 or R30_FLOOR_GAIN or SUMMER_USE):
         raise ConfigError(f'G9_DL {G9_DL}: 1 is built, on G9 5 (M1), without R30_FLOOR_GAIN or SUMMER_USE')
     if G9_CONS and (G9 != 5 or G9_CONS not in (1, 2, 3, 4) or G9_TT or G9_DL):
@@ -3984,7 +3992,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
                 if R55_WE >= 2:  # row 55: a studied worked example is a study event (kind 3)
                     g9_kind = np.where(assist[is_short][ev], 3, g9_kind)
                 _g9_event(w, i[ev], k[ev], g9_kind, p[is_short][ev], cal)
-                _g9_add(w, i, k, g9_dg)
+                _g9_add(w, i, k, g9_dg, split_share(shown, assist[is_short] & (R55_WE >= 2)))
                 _g9_tick(w, i, cal)
             if shown:
                 w.fam[i, k] += FAM_G * (1 - w.fam[i, k])  # seeing the answer still builds familiarity
@@ -4023,7 +4031,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
                     if R55_WE >= 2:  # row 55: a studied worked example is a study event (kind 3)
                         g9_kind = np.where(assist[m][ev], 3, g9_kind)
                     _g9_event(w, i[ev], np.full(ev.sum(), kc), g9_kind, p[m][ev], cal)
-                    _g9_add(w, i, np.full(len(i), kc), w.theta[i, kc] - th[:, c_])
+                    _g9_add(w, i, np.full(len(i), kc), w.theta[i, kc] - th[:, c_], split_share(shown, assist[m] & (R55_WE >= 2)))
                 _g9_tick(w, i, cal)
             w.together[i, e] += 1
             ir = i[retr[m]]
@@ -5558,12 +5566,21 @@ def _g9_event(w: World, i, k, kind, R, cal):
         _g9_cons_dol_mark(w, i, k)
 
 
-def _g9_add(w: World, i, k, dg):
+def split_share(shown, studied):
+    """G9_TT 2: the durable share of what is gained from answering, one entry a learner. shown: the answer is shown afterwards;
+    studied: who studied a worked example instead, and gets the share for reading."""
+    own = G9_TT_RHO_A if shown else G9_TT_RHO_U
+    return np.where(studied, G9_TT_RHO, own if own != -1 else G9_TT_RHO)
+
+
+def _g9_add(w: World, i, k, dg, rho=None):
+    """Put the gains dg into the labile trace, less the durable share rho under G9_TT 2 (none given: G9_TT_RHO)."""
     up = dg > 0
     if up.any():
         _g9_init(w)
         i, k = i[up], k[up]
-        share = 1.0 - G9_TT_RHO if G9_TT == 2 else 1.0  # G9_TT 2: the durable share never enters the labile trace
+        rho = np.broadcast_to(G9_TT_RHO if rho is None else rho, np.shape(dg))[up]
+        share = 1.0 - rho if G9_TT == 2 else 1.0  # G9_TT 2: the durable share never enters the labile trace
         w.g9_G[i, k] += share * dg[up] / np.maximum(w.g9_ret[i, k], 1e-6)
         if G9_DL:
             w.dl_top[i, k] = np.maximum(w.dl_top[i, k], w.theta[i, k])
