@@ -16,7 +16,7 @@ KNOWN = {
     "the design": ("name", "title", "population", "content", "packs", "arms", "checks", "outputs", "run"),
     "content": ("skills", "items_per_skill", "content_type", "content_confusable", "element_interactivity", "format", "mc_options"),
     "checks": ("end_day", "delayed_days"),
-    "run": ("n_learners", "seeds", "product_safe"),
+    "run": ("n_learners", "seeds", "product_safe", "example_time"),
     "pack": ("phases",),
     "arm": ("name", "reference", "phases", "catalogue", "pack", "pattern", "start_day"),
     "pattern": ("pack", "start_day", "advance_when"),
@@ -97,6 +97,9 @@ def find(spec: dict, population_fields, engine=None) -> list:
     _look(spec.get("population"), "population", "population", out, tuple(population_fields))
     for part in ("content", "checks", "run"):
         _look(spec.get(part), part, part, out)
+    own = (spec.get("run") or {}).get("example_time")
+    if own is not None and engine == "facts":
+        out.append({"field": "run.example_time", "value": own, "kind": "example_time", "says": "sets the time of a worked example. In word lists nothing takes time, so it was ignored."})
     for name, pack in (spec.get("packs") or {}).items():
         _look(pack, "pack", f"packs.{name}", out)
         _phases(pack.get("phases"), f"packs.{name}", out, engine)
