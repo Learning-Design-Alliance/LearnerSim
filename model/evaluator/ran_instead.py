@@ -12,24 +12,19 @@ from __future__ import annotations
 
 import ast
 import math
-from functools import lru_cache
+import re
 from pathlib import Path
 from types import SimpleNamespace
 
 WORLD = Path(__file__).resolve().parent.parent / "world.py"
 
 
-@lru_cache(maxsize=None)
 def _world_age():
-    """world.py's age() and the length of a school year in its days, read from its text: evaluate.install must be the first to import world.py."""
-    ns = {}
-    for node in ast.parse(WORLD.read_text()).body:
-        name = getattr(node, "name", None) or (node.targets[0].id if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) else None)
-        if name in ("SCHOOL_DAYS", "NO_AGE_INPUT"):
-            ns[name] = ast.literal_eval(node.value)
-        elif name == "age":
-            node.args.args[0].annotation = None
-            exec(compile(ast.Module([node], []), str(WORLD), "exec"), ns)  # noqa: S102 (this repository's own function)
+    """world.py's age() and the length of a school year in its days, read from its text: evaluate.install must be the first to import world.py.
+    Nothing is kept between calls: start_worlds.py describes every module of the repository in its key, and it can't describe a cache."""
+    text = WORLD.read_text()
+    ns = {name: ast.literal_eval(re.search(rf"^{name} = (\d+)", text, re.M)[1]) for name in ("SCHOOL_DAYS", "NO_AGE_INPUT")}
+    exec("from __future__ import annotations\n" + re.search(r"^def age\(.*?(?=^\S)", text, re.M | re.S)[0], ns)  # noqa: S102 (this repository's own function)
     return ns["age"], ns["SCHOOL_DAYS"] // 2  # SCHOOL_DAYS is the two years of one cycle
 
 
