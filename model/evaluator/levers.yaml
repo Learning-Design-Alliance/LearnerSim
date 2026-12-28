@@ -1384,7 +1384,7 @@ research:
       measured: "the subject taught and, in one, the skill prompted; without the prompts"
       searched: 2026
       pooled_by: *two_here
-      so_far: "in grade 6 science, pupils whose prompts on the subject stayed knew more at the end than those whose prompts thinned out; with general prompts no clear difference. In grade 9 biology, those whose steps for searching the web stayed knew more of the topic, and searching itself showed no difference. A trial in grade 7 that we couldn't open has thinning out ahead on one part of writing explanations, by its summary."
+      so_far: "in grade 6 science and in grade 9 biology, pupils whose prompts stayed were ahead on the subject, but not clearly once it is allowed for that whole classes were assigned, in biology only two to a side. In science, the side whose prompts stayed also lost the most pupils (29 of 103, against 10 of 76). General prompts, and searching the web itself, showed no clear difference. A trial in grade 7 that we couldn't open has thinning out ahead on one part of writing explanations, by its summary."
       sources: [10.1007/s11423-010-9150-9, 10.22318/icls2010.1.810]
       also: [10.1207/s15327809jls1502_1]
     - values: ["yes", "no"]
@@ -1414,7 +1414,7 @@ research:
       measured: "the subject taught and the skill prompted, without the prompts"
       searched: 2026
       pooled_by: *two_here
-      so_far: "in grade 9 biology, pupils whose steps for searching the web thinned out described a search better than those who never had any, and knew no more of the topic."
+      so_far: "in grade 9 biology, with two classes on each side, pupils whose steps for searching the web thinned out were ahead of those who never had any at describing a search, but not clearly once whole classes are allowed for, and they knew no more of the topic."
       sources: [10.22318/icls2010.1.810]
   # Worked steps taken out one by one, inside a set of problems. Against problems all the way, pupils: ter Vrugte et al. 2017, Table 1, +.50 on proportions like those practised, .00 on new kinds (93, ages 12 to 15); Salden et al. 2009, pp. 209-210, two
   # experiments, grades 9 and 10: fixed plan .00, .00 and about +.24, by the learner's progress +.60, +.57 and about +.88; Miller-Cotto & Medrano 2025, Table 4, +.57 (.26) with the start allowed for, +.19 without (grade 6). By a fixed plan only: +0.26 SD (-0.39 to +0.91).
@@ -1438,7 +1438,7 @@ research:
       measured: "new problems in maths, in one of them after three weeks"
       searched: 2026
       pooled_by: *two_here
-      finding: "Each paper on its own reports a lead for taking steps out; three papers are too few to be sure of an average. In one, only taking steps out by each learner's own progress was ahead, and a fixed plan was not."
+      finding: "Each paper on its own reports a lead for taking steps out, but one found none on new kinds of problem. In another, only taking steps out by each learner's own progress was ahead, and a fixed plan was not. Three papers are too few to be sure of an average."
       note: "Two of the papers lost many learners, 41 of 114 and 16 of 51, and one of them filled in missing results by calculation. Where the pupils' uneven start isn't allowed for, the average is +0.29 SD (-0.24 to +0.83). By a fixed plan only: +0.26 SD (-0.39 to +0.91). In another trial, with 65 pupils of 13 to 16, taking steps out by each learner's own progress was ahead of a fixed plan."
       left_open: "children under 11, and what happens after a month."
       sources: [10.1016/j.learninstruc.2016.11.007, 10.1111/j.1756-8765.2008.01011.x, 10.1111/bjep.12781]
@@ -1535,7 +1535,7 @@ research:
       so_far: "70 student teachers: those who made up examples did far better than those who studied the text again. The test came right after studying, so nobody can say how long that lasts."
       sources: [10.1007/s11251-024-09694-4]
   # Own questions against reading or studying again. Students: Myers et al. 2023, experiments 2 and 3, facts -.51 and -.31, ideas -.30 and about 0; Hoogerheide et al. 2018, -.94; Ebersbach, Feierabend & Nazari 2020, Table 1, about +.62; Ebersbach 2020, Table 1, +.55 with the start taken off;
-  # Bugg & McDaniel 2012, Figure 1, facts -.09, ideas +.37 (both kinds of question together); Olde Bekkink et al. 2015, +.24. Pupils: Andre & Anderson 1978 (ERIC ED157037), experiment 2, about +.52 in twice the time; Burdick 1991 (ERIC ED328904), Table 2, +.29.
+  # Bugg & McDaniel 2012, Figure 1, facts -.09, ideas +.37 (both kinds of question together); Olde Bekkink et al. 2015, +.24. Pupils: Andre & Anderson 1978 (ERIC ED157037), experiment 2, about +.52, the same time given and about twice as much of it spent; Burdick 1991 (ERIC ED328904), Table 2, +.29.
   # Against given questions: Myers et al., facts -.54 and -.58, ideas -.09 and -.17; Ebersbach et al. 2020, level. Not opened: Weinstein et al. 2010, by its abstract both ahead of reading again.
   "feature:own_questions":
     - values: ["yes", "no"]
@@ -1554,7 +1554,7 @@ research:
       searched: 2026
       pooled_by: *two_here
       finding: "The papers clearly disagree. In one, students who read again did far better than those who wrote questions, and in another a little better. In two led by one author, writing questions was clearly ahead a week later. In one, reading again had no lead on what the learners' own questions had covered."
-      note: "All were college students. In one paper the others kept their usual group discussion. Without the paper that has the largest loss the average is +0.21 SD (-0.29 to +0.71). A paper we couldn't open has both kinds of question ahead of reading again, and own questions taking twice as long."
+      note: "All were college students. In one paper the others kept their usual group discussion. Without the paper that has the largest loss the average is +0.21 SD (-0.29 to +0.71); without the two by one author that have the clear gains it is -0.22 SD (-1.03 to +0.60). A paper we couldn't open has both kinds of question ahead of reading again, and own questions taking twice as long."
       left_open: "which way of doing it works. In one paper only learners told to ask about ideas did better, and only on ideas."
       sources: [10.1037/xap0000487, 10.1016/j.learninstruc.2017.12.006, 10.1002/acp.3639, 10.1016/j.tine.2020.100130, 10.1037/a0028661, 10.1186/s12909-015-0336-z]
       also: [10.1037/a0020992]
@@ -1566,11 +1566,11 @@ research:
       experiments: 3
       groups: 2
       learners: {school_pupils: 2}
-      same_time: different
+      same_time: in_part
       measured: "the text studied"
       searched: 2026
       pooled_by: *two_here
-      so_far: "pupils of 14 to 18 who wrote questions were ahead in both papers, clearly in only one, and there they spent twice as long. In one experiment only the weaker readers gained. For younger children we found no study that we could count."
+      so_far: "pupils of 14 to 18 who wrote questions were ahead in both papers, clearly in only one. There every group was given the same time, and those who wrote questions reported studying for about twice as much of it. In one experiment only the weaker readers gained. For younger children we found no study that we could count."
       sources: [ERIC ED157037, ERIC ED328904]
     - values: ["yes", "no"]
       outcome: "against questions they are given"
