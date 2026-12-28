@@ -598,7 +598,7 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
     decision_check = {"immediate": "immediate", "weeks": "delayed_7", "months": "delayed_30"}.get(horizon, "delayed_7")
 
     # ---- worlds
-    worlds = ["base"]
+    worlds, not_for_part = ["base"], []  # not_for_part: versions read for the whole class only, left out because this design is about part of it
     W_ = levers["worlds"]
     also = (spec.get("run") or {}).get("also") or []  # versions run only when a design asks for them
     unknown = [w for w in also if not (W_.get(w) or {}).get("asked_for")] if isinstance(also, list) else [also]
@@ -615,6 +615,9 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
                 continue
             if ws.get("asked_for"):
                 worlds += [w] if w in also else []
+                continue
+            if ws.get("whole_class") and psett["subset"] != "all" and set(ws["for"]) & bears_on:
+                not_for_part.append(w)
                 continue
             if set(ws.get("for", [])) & bears_on or ("content.difficulty_vs_population" in ws.get("for", []) and psett["above_factor"]):
                 worlds.append(w)
@@ -707,7 +710,7 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
         "levers_differing": differs, "levers_active": sorted(active),
         "checks": {"end_day": end_day, "delayed_days": delayed, "format": fmt,
                    "mc_options": int(content.get("mc_options", 4)), "decision_check": decision_check},
-        "worlds": worlds, "run": {"n_learners": int((spec.get("run") or {}).get("n_learners", 400)),
+        "worlds": worlds, "not_for_part_of_class": not_for_part, "run": {"n_learners": int((spec.get("run") or {}).get("n_learners", 400)),
                                   "seeds": [int(s) for s in (spec.get("run") or {}).get("seeds", [0, 1, 2])],
                                   **({"example_time": own} if own else {})},
         "product_safe": product_safe, "run_id": name + (f"-example-time-{own:g}" if own else "") + ("-product-safe" if product_safe else ""),

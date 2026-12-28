@@ -36,7 +36,7 @@ This is about waiting until learners reach a set level on a test. If your design
 
 *Were books open in the tests?* Many sources don't say, and then the average is a little less sure than its likely range shows. Allowing for that would move the ends of a range by no more than about 0.02 SD, and by up to about 0.13 SD on the least kind assumptions. These numbers are our judgement: nobody has measured them.
 
-Design `b-worked-examples-fading`; engine component; reference arm `problem_solving`. Run: N 400 learners, spent seeds [0, 1, 2], 16 worlds, 48 jobs, 584 CPU seconds.
+Design `b-worked-examples-fading`; engine component; reference arm `problem_solving`. Run: N 400 learners, spent seeds [0, 1, 2], 17 worlds, 51 jobs, 193 CPU seconds.
 Simulated start: year 2, school day 181; target maths components [5, 6].
 Harness v1 (12 Nov 2026): lesson path curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used; checks workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table; restudy workarounds.restudy: W.restudy plus one practice item's study stability (approximation); hints off workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True. Each works around a world.py defect (hole log: worked around in evaluator, fix belongs in world.py).
 
@@ -77,13 +77,13 @@ Difference arm minus reference (paired, same learners). Direction is called only
 
 | output | arm vs ref | base diff | direction | range | worlds agreeing | level |
 |---|---|---:|---|---|---:|:-:|
-| immediate | worked_then_faded vs problem_solving | +0.020 | higher, unsure (see below) | -0.009 to +0.024 | 71% | 1 |
-| delayed_7 | worked_then_faded vs problem_solving | +0.020 | higher, unsure (see below) | -0.008 to +0.023 | 71% | 1 |
-| delayed_30 | worked_then_faded vs problem_solving | +0.017 | higher, unsure (see below) | -0.003 to +0.020 | 71% | 1 |
+| immediate | worked_then_faded vs problem_solving | +0.020 | higher, unsure (see below) | -0.009 to +0.024 | 73% | 1 |
+| delayed_7 | worked_then_faded vs problem_solving | +0.020 | higher, unsure (see below) | -0.008 to +0.023 | 73% | 1 |
+| delayed_30 | worked_then_faded vs problem_solving | +0.017 | higher, unsure (see below) | -0.003 to +0.020 | 73% | 1 |
 | practice_accuracy | worked_then_faded vs problem_solving | +0.037 | higher | +0.009 to +0.043 | 100% | 1 |
 | time_on_task_min | worked_then_faded vs problem_solving | -0.1 | unclear (within 2 seed SE) | -0.2 to +0.0 | 93% | 1 |
 | completion | worked_then_faded vs problem_solving | +0.022 | higher | +0.008 to +0.025 | 100% | 1 |
-| disengaged_share | worked_then_faded vs problem_solving | -0.004 | unclear (within 2 seed SE) | -0.009 to +0.002 | 86% | 1 |
+| disengaged_share | worked_then_faded vs problem_solving | -0.004 | unclear (within 2 seed SE) | -0.009 to +0.002 | 87% | 1 |
 | misconception_errors | worked_then_faded vs problem_solving | -0.017 | lower | -0.022 to -0.004 | 100% | 2 |
 
 **What the unsure answers depend on.** The simulator's default version names each direction, and not every version that we ran bears it out:
@@ -93,9 +93,11 @@ Difference arm minus reference (paired, same learners). Direction is called only
 
 **How to read a range.** We ran the comparison in several versions of the simulator, because nobody knows every setting for sure. The range runs from the smallest difference to the largest that any of them gave. It is not a confidence interval, and it is **likely to be too narrow**: there are few versions, chosen by hand, and settings we didn't try could give a smaller or a larger difference. For example, we don't try mental load at half or at twice its usual weight, skills that are less alike, or rereading that teaches more. When we did, on many designs like these, most ranges came out wider. So use a range as a rough guide to how big a difference is, not as its limits.
 
+**How learners forget isn't settled.** So one version uses LearnerSim's older rule for it, which has one kind of forgetting where today's has two. An answer that is clear here holds under both rules. Running the older rule doesn't mean that we think it is right.
+
 **These designs aren't compared at equal time.** Each side does the tries it asks for. In this report a worked example takes as long as solving the same problem. Real learners may need more time for one than for the other, so don't read a lead here as a lead for the same minutes of study.
 
-**When a test score isn't marked unsure.** Every version that we ran then puts the same design ahead by at least half a percentage point. That is a fifth of one question on a test of 40; a smaller difference is no reason to choose a design. The other numbers have no such least size: there every version only has to point the same way. **Would the same answer come again?** With other random draws, a clear answer came again 96% of the time (95% interval 85% to 98%), and never the other way. On worked examples it was 82% and on hints and feedback 84%, both from few clear answers. We tried this on 48 pairs of designs in school maths at ages 8 to 11, on the test 30 days later only, and never on blocked against mixed practice. Only the random draws changed; other rules in the simulator weren't tried. It tells you how steady the report is, not whether it is right about real learners.
+**When a test score isn't marked unsure.** Every version that we ran then puts the same design ahead by at least half a percentage point. That is a fifth of one question on a test of 40; a smaller difference is no reason to choose a design. The other numbers have no such least size: there every version only has to point the same way. **Would the same answer come again?** With other random draws, a clear answer came again 96% of the time (95% interval 85% to 98%), and never the other way. On worked examples it was 82% and on hints and feedback 84%, both from few clear answers. We tried this on 48 pairs of designs in school maths at ages 8 to 11, on the test 30 days later only, never on blocked against mixed practice, and before the version with the older rule for forgetting was added. Only the random draws changed; other rules in the simulator weren't tried. It tells you how steady the report is, not whether it is right about real learners.
 
 ### By prior attainment third (general maths level at the start)
 
@@ -107,17 +109,20 @@ Base difference arm minus reference, and range across counted worlds. Shown for 
 | delayed_7 | worked_then_faded | +0.020 (-0.000 to +0.030) | +0.017 (-0.006 to +0.026) | +0.022 (-0.022 to +0.028) |
 | delayed_30 | worked_then_faded | +0.018 (+0.002 to +0.024) | +0.009 (-0.004 to +0.024) | +0.024 (-0.016 to +0.027) |
 
+The version with the older rule for forgetting is not in this table: it is run for the whole class only.
+
 ## Worlds
 
 | world | status | counted | per-world difference on the decision check | note |
 |---|---|:-:|---|---|
 | base | clean | yes | worked_then_faded: +0.020 | world.py defaults at HEAD |
-| space_off | clean | yes | worked_then_faded: +0.022 | consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting) |
+| space_off | clean | yes | worked_then_faded: +0.022 | consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting). It turns off the older rule only, for the slow kind of forgetting. The main memory rule (G9, form 5) stays on: a right answer still makes a skill last longer, the more so the more had been forgotten, and a try on a later day still brings back what was forgotten. So a lead of spread practice that survives this can still be spacing: no_lengthening turns off both |
 | space_v7f | clean | yes | worked_then_faded: +0.003 | the v7f rival spacing rule (consolidate.ABLATIONS) |
 | kc_half_short | parameter | yes | worked_then_faded: +0.001 | KC_HALF / 2. constants.yaml flags KC_HALF wrong-quantity, abstract-only, off-population; the halving is a judgement, not a range from a source |
 | kc_half_long | parameter | yes | worked_then_faded: +0.023 | KC_HALF x 2 (same caveat) |
 | sp_g2_low | parameter | yes | worked_then_faded: +0.010 | SP_G2 is unsourced (constants.yaml: judgement, citation NONE); 1 and 3 bracket the default 2 by judgement |
 | sp_g2_high | parameter | yes | worked_then_faded: +0.019 | as sp_g2_low |
+| older_memory | rival | yes | worked_then_faded: +0.020 | LearnerSim's memory rule before the quicker kind of forgetting was added (G9 0, nothing else changed): one kind of forgetting, and what a lesson or rereading taught doesn't fade quickly until it is recalled. Run because how learners forget isn't settled, not because this rule is thought right. For the whole class only: its results by thirds of the class are not worked out, stored or shown, and a design about part of the class doesn't run it |
 | no_forgetting | broken | NO | worked_then_faded: +0.025 | ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range |
 | no_retrieval_bonus | clean | yes | worked_then_faded: +0.009 | ablation-specs section 1, arm (i): retrieval-independent learning (not yet in consolidate.ABLATIONS) |
 | no_item_memory | clean | yes | worked_then_faded: +0.015 | clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost |
