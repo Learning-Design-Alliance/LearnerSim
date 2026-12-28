@@ -18,8 +18,8 @@
   K11 the same for concrete first, goals, points, time limits, a growth-mindset message and when feedback comes: pupils and adults apart
   K12 the same for practice that counts toward the grade, a leaderboard, a belonging message and learners choosing. A design that names a feature is compared with one that doesn't, and a leaderboard has an entry
      in word lists only, because the engine for skills has a rule for it
-  K13 the same for an AI helper that gives answers or only prompts, hints in word lists, spoken or printed words, print that repeats the voice, and asking why. Spoken or printed depends on who sets the pace, and
-     the report says so. The rule against repeating the voice says the same as printing the words, read from the other side
+  K13 the same for an AI helper that gives answers or only prompts, hints in word lists, spoken or printed words, print that repeats the voice, and asking why. A review that doesn't say
+     whether learners were assigned by chance gives no size. The rule against repeating the voice says the same as printing the words, read from the other side
   P1 the plan and the records of a run are the same with the entries as with every entry taken out, for the example designs and this file's, word lists too
   P2 the committed example reports hold this module's part as it is worked out today, and render from their own numbers
   N1 the three new fields change nothing in a plan but where they are listed (holes, mapping, levers), and nothing in the records, word lists too; a wrong value is refused
@@ -438,16 +438,13 @@ def main():
     help_ = {c: {w: one(c, pair, w) for w in (pupils, adults)} for c, pair in {"feature:ai_answers": yes, "feature:ai_prompts": yes, "feature:narration_with_full_text": yes, "principle:redundancy": yes, "principle:elaboration": yes}.items()}
     check("K13 one answer for pupils and one for adults", all(len(v) == 1 for c in help_.values() for v in c.values()))
     check("K13 can't tell apart and too little research are kept apart, and no size where there is too little", {c: [v[w][0]["kind"] for w in (pupils, adults)] for c, v in help_.items()} == {"feature:ai_answers": [few, none], "feature:ai_prompts": [none, few],
-          "feature:narration_with_full_text": [few, none], "principle:redundancy": [few, none], "principle:elaboration": [few, few]} and all(f["research"].get("size") is None for c in help_.values() for v in c.values() for f in v if f["kind"] == few))
+          "feature:narration_with_full_text": [few, few], "principle:redundancy": [few, few], "principle:elaboration": [few, few]} and all(f["research"].get("size") is None for c in help_.values() for v in c.values() for f in v if f["kind"] == few))
     check("K13 an AI helper that gives answers: better work with it isn't learning, and it may matter either way", "that isn't learning" in help_["feature:ai_answers"][adults][0]["says"] and "either way" in help_["feature:ai_answers"][adults][0]["says"])
     check("K13 an AI helper that only prompts, pupils: any difference is small, and which grades it was tried in", "it is small" in help_["feature:ai_prompts"][pupils][0]["says"] and "grades 6 to 11" in help_["feature:ai_prompts"][pupils][0]["says"])
     check("K13 leaving out print that repeats the voice is the same finding, from the other side", all(help_["principle:redundancy"][w][0]["says"] == help_["feature:narration_with_full_text"][w][0]["says"] for w in (pupils, adults)))
-    voice = items(spec({}, {"features": ["narration"]}))["feature:narration"]
-    check("K13 a voice or print: depends on who sets the pace, not on what learners should be able to do", voice["kind"] == "depends" and "It depends on who sets the pace" in voice["says"] and DK.DEPENDS not in voice["says"]
-          and [(f["outcome"], f["kind"]) for f in voice["by_outcome"]] == [("where the lesson sets the pace", ahead), ("where learners set the pace", none)])
-    check("K13 a voice: leans at most, for learners the review doesn't name", voice["by_outcome"][0]["what_you_can_do"] == "Lean towards a voice." and all(f["about_your_learners"] is None for f in voice["by_outcome"]))
-    check("K13 asking why, adults: a review of papers we couldn't open has a lead, and the finding names it", "+0.58 SD" in help_["principle:elaboration"][adults][0]["says"] and "this may well change" in help_["principle:elaboration"][adults][0]["says"])
-    check("K13 a voice: the finding says that chance isn't stated, that print was ahead in some, and that studies differ a lot", all(x in voice["by_outcome"][0]["says"] for x in ("doesn't say whether learners were assigned by chance", "In 12 of the 45 results print is ahead", "Studies differ a lot")))
+    voice = [items(spec({}, {"features": ["narration"]}, who))["feature:narration"] for who in (None, ADULT)]
+    check("K13 a voice or print: a review that doesn't say whether chance assigned learners gives no size and no advice to lean, and what it has on who sets the pace is named", all(v["kind"] == few and "size" not in v["research"] and "where the lesson sets the pace" in v["says"]
+          and "doesn't say whether learners were assigned by chance" in v["says"] and v["what_you_can_do"].startswith("Treat it as open") for v in voice))
     hint = items(spec({}, {"hints": "off"}, WORDS, True))["hints"]
     check("K13 hints in a word list: no experiment on asking for them, and what came nearest; in skills they have a rule", hint["kind"] == few and hint["research"]["papers"] == 0 and "the hint came unasked" in hint["says"] and blocks(RUNS["hints"]) == [])
     for more, c, about in (({"features": ["ai_answers"]}, "feature:ai_answers", "a chatbot or other AI that gives full answers"), ({"features": ["ai_prompts"]}, "feature:ai_prompts", "a chatbot or other AI set up to ask questions"),

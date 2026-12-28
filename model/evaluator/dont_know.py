@@ -227,13 +227,13 @@ def _problem(choice, e):
 
 # ------------------------------------------------------------------------------------------------ the choices, in everyday words
 
-def _choice(title, say, side=None, runs_as=None, gap=None, applies=None, depends=None):
-    """depends: what the answer depends on, for a choice whose entries differ by something else than what learners should be able to do. applies: for a choice whose research is about one version of it only, and the design's own version can't be read: a sentence that opens the finding. The advice then leans at most. gap: value -> what LearnerSim has no rule for there, where it runs the value as something that means something else. say: what a design does. side: a short name for each side, for a choice that has entries. runs_as: by engine, value -> what LearnerSim runs in its place."""
-    return {"title": title, "say": say, "side": side or say, "runs_as": runs_as or {}, "gap": gap or {}, "applies": applies, "depends": depends}
+def _choice(title, say, side=None, runs_as=None, gap=None, applies=None):
+    """applies: for a choice whose research is about one version of it only, and the design's own version can't be read: a sentence that opens the finding. The advice then leans at most. gap: value -> what LearnerSim has no rule for there, where it runs the value as something that means something else. say: what a design does. side: a short name for each side, for a choice that has entries. runs_as: by engine, value -> what LearnerSim runs in its place."""
+    return {"title": title, "say": say, "side": side or say, "runs_as": runs_as or {}, "gap": gap or {}, "applies": applies}
 
 
-def _onoff(title, on, off, engines=("component", "facts"), side=None, applies=None, depends=None):
-    return _choice(title, {"yes": on, "no": off}, side, {eng: {"yes": "no"} for eng in engines}, applies=applies, depends=depends)
+def _onoff(title, on, off, engines=("component", "facts"), side=None, applies=None):
+    return _choice(title, {"yes": on, "no": off}, side, {eng: {"yes": "no"} for eng in engines}, applies=applies)
 
 
 BOTH = ("component", "facts")
@@ -290,7 +290,7 @@ CHOICES = {
                                  applies="This is about a chatbot or other AI set up to ask questions or give hints and to hold the answer back, at hand during practice and not in the test."),
     # words with pictures: spoken or printed, and both at once
     "feature:narration": _onoff("spoken words instead of printed ones", "speaks the words", "doesn't", side={"yes": "a voice", "no": "print"},
-                                applies="This is about pictures or animations explained by a voice, against the same words in print.", depends="It depends on who sets the pace, the lesson or the learner"),
+                                applies="This is about pictures or animations explained by a voice, against the same words in print."),
     "feature:narration_with_full_text": _onoff("printing the words a voice is speaking", "prints them too", "doesn't", side={"yes": "speech with the same words in print", "no": "speech alone"},
                                                applies="This is about pictures or animations explained by a voice, with every word also printed on the screen or not."),
     "principle:redundancy": _onoff("leaving out print that repeats the voice", "leaves it out", "doesn't ask for that", side={"yes": "speech alone", "no": "speech with the same words in print"},
@@ -597,7 +597,7 @@ def for_pair(plan: dict, choices: dict, research: dict, a: str, b: str, ages) ->
         if one["research"] and one["research"].get("outcome"):
             by_outcome = [{"outcome": f["research"]["outcome"], "heading": KINDS[f["kind"]], **f} for f in found]
             apart = len({(f["kind"], f["kind"] == "difference_shown" and f["research"]["size"] > 0) for f in found}) > 1
-            one = {"kind": "depends" if apart else one["kind"], "says": f"{(c and c['depends']) or DEPENDS}." if apart else None, "what_you_can_do": None, "about_your_learners": None, "for_whom": None, "research": None, "figures": None}
+            one = {"kind": "depends" if apart else one["kind"], "says": f"{DEPENDS}." if apart else None, "what_you_can_do": None, "about_your_learners": None, "for_whom": None, "research": None, "figures": None}
         if c and c["applies"] and found[0]["research"]:
             one["says"] = " ".join(x for x in (c["applies"], one["says"]) if x)
         say = (lambda v: c["say"].get(_reduce(d["choice"], v), v)) if c else (lambda v: {"yes": "has it", "no": "doesn't"}.get(v, v))
