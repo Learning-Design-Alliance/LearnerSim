@@ -40,7 +40,7 @@ request. `check_my_change.py` tells you which one is missing.
 | file | what to add |
 |---|---|
 | `model/world.py` | A setting with your rule's off value, such as `ITEM_LASTING = 0.0`, and the rule behind `if ITEM_LASTING:`. **Add lines; do not edit the lines already there**, since proofs and records point at them. Draw random numbers from a stream of your own (`np.random.default_rng([seed, <a new number>])`), so that nobody else's move. |
-| `model/constants.yaml` | An entry for the setting. Copy a neighbour. `NONE` is an honest source. |
+| `model/constants-new.yaml` | An entry for the setting, which must be off by default. Its first lines show one. `NONE` is an honest source. |
 | `model/plain_names.yaml` | A plain name and a sentence for it. |
 | `model/mechanism_map.yaml` | Under `constants`, the mechanism that owns it; for a new function, a line under `functions`. Then `python3 model/mechanism_map.py --refresh`. |
 | `checks/test_<your_rule>.py` | Your property tests, now on the simulator's own function. `checks/test_quit_after_success.py` is a short one to copy. |

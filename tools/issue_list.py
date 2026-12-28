@@ -131,9 +131,10 @@ def constant_issues() -> list:
     effects = json.loads(EFFECTS.read_text(encoding="utf-8"))["constants"] if EFFECTS.exists() else {}
     names = [x for x in ORDER.read_text(encoding="utf-8").split("\n") if x and x[0] != "#"] if ORDER.exists() else []
     place = {n: k for k, n in enumerate(names)}
-    C = yaml.safe_load((MODEL / "constants.yaml").read_text(encoding="utf-8"))["entries"]
+    sys.path.insert(0, str(MODEL))
+    import constants_registry as CR
     out = []
-    for c in C:
+    for file, c in [(f, c) for f, entries in CR.by_file() for c in entries]:
         flags = c.get("flags") or []
         if "unsourced" not in flags or c.get("role") == "structural":
             continue
@@ -143,7 +144,7 @@ def constant_issues() -> list:
             "title": f"Source {c['name']} ({c['role']})",
             "labels": ["kind:source", "kind:unsourced-constant"] + (["load-bearing"] if "load-bearing" in flags else []),
             "template": "add-source.yml",
-            "entry": {"file": "model/constants.yaml", "id": c["name"]},
+            "entry": {"file": f"model/{file}", "id": c["name"]},
             "role": c["role"], "value": short(c.get("value"), 80), "drives": len(drives),
             "load_bearing": "load-bearing" in flags,
             "used_as": short(c.get("quantity_used"), 200), "line": c.get("line"),

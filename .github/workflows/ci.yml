@@ -117,6 +117,8 @@ jobs:
       - name: Every constant in world.py is registered at its value (model/constants_registry.py)
         working-directory: model
         run: python3 constants_registry.py --check
+      - name: New switches in a file of their own, on made-up files; nothing else is taken there, and no message shows a value (checks/test_constants_new.py)
+        run: python3 checks/test_constants_new.py
       - name: How far a source was read takes five words and no others, PARTIAL included (checks/test_constants_read_level.py)
         run: python3 checks/test_constants_read_level.py
       - name: The evidence claims and principles pass their checker, and planted faults fail it (checks/test_ontology.py, #624)

@@ -100,8 +100,8 @@ def dois(x) -> set[str]:
 
 def sourced_entries() -> list[tuple[str, str, dict]]:
     out = []
-    C = yaml.safe_load((MODEL / "constants.yaml").read_text(encoding="utf-8"))["entries"]
-    out += [("model/constants.yaml", c["name"], c) for c in C if c.get("role") == "sourced"]
+    import constants_registry as CR
+    out += [(f"model/{f}", c["name"], c) for f, entries in CR.by_file() for c in entries if c.get("role") == "sourced"]
     import targets_files
     for e in targets_files.load(MODEL)["entries"]:
         cite = (e.get("source") or {}).get("citation")
@@ -206,7 +206,7 @@ def flat(x) -> list:
 
 def entry_number(f: str, e: dict, path: str | None):
     if not path:
-        path = {"model/constants.yaml": "value", "model/targets.yaml": "band",
+        path = {"model/constants.yaml": "value", "model/constants-new.yaml": "value", "model/targets.yaml": "band",
                 "model/ontology/claims.yaml": "size.value"}.get(f)
     x = e
     for part in (path or "").split("."):
@@ -405,7 +405,7 @@ def main() -> int:
             if "pending" in r:
                 state[f"pending: {r['pending']}"] += 1
                 continue
-            if "simulator_doc" in r and f not in ("model/constants.yaml", "model/kt_mechanisms.yaml"):
+            if "simulator_doc" in r and f not in ("model/constants.yaml", "model/constants-new.yaml", "model/kt_mechanisms.yaml"):
                 broken.append(f"{f} {k}: simulator_doc is for source-model parameters (constants, kt_mechanisms) only")
                 continue
             if "simulator_doc" in r:

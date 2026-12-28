@@ -45,6 +45,7 @@ import yaml
 MODEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODEL))
 import code_anchors  # noqa: E402
+import constants_registry  # noqa: E402
 
 sys.path.insert(0, str(MODEL.parent / "checks"))
 import sealed_keys  # noqa: E402
@@ -93,7 +94,7 @@ def load():
     mechs = yaml.safe_load(MECH.read_text())["mechanisms"]
     anchors = yaml.safe_load(ANCHORS.read_text())["mechanisms"]
     spans = code_anchors.resolve(WORLD.read_text(), anchors)
-    consts = {c["name"]: c for c in yaml.safe_load(CONSTANTS.read_text())["entries"]}
+    consts = {c["name"]: c for c in constants_registry.load()["entries"]}  # constants.yaml and the new switches
     return mechs, anchors, spans, consts
 
 
@@ -223,7 +224,8 @@ def build() -> str:
         "Inputs (SHA-256):",
         "",
     ]
-    for p in (MECH, ANCHORS, CONSTANTS, WORLD):
+    new = [MODEL / f for f, entries in constants_registry.by_file()[1:] if entries]  # named only once it holds a switch
+    for p in (MECH, ANCHORS, CONSTANTS, *new, WORLD):
         head.append(f"- `model/{p.name}` {sha(p)}")
     head += [
         "",

@@ -101,10 +101,10 @@ def registry_ids() -> dict:
     """{id: (kind, file, line)} for every id a registry holds, and every constant world.py assigns. Target files are scanned for their `key:` lines alone, so
     nothing else in them is read here. A held-out target's kind is "held-out"."""
     out = {}
-    for i, l in enumerate(_lines("constants.yaml"), 1):
+    for file, i, l in [(f, i, l) for f in ("constants.yaml", "constants-new.yaml") for i, l in enumerate(_lines(f), 1)]:
         m = re.match(r"^\s*(?:- )?[{]?\s*['\"]?name['\"]?: ['\"]?([A-Z][A-Z0-9_]*)['\"]?(?:,.*)?\s*$", l)
         if m:
-            out[m.group(1)] = ("constant", "constants.yaml", i)
+            out[m.group(1)] = ("constant", file, i)
     for n, i in _assigned().items():  # a constant the code assigns before the registry holds it needs a name too
         out.setdefault(n, ("constant", "world.py", i))
     for f in TARGETS:
