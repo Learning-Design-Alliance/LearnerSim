@@ -83,7 +83,7 @@ each: on GitHub's machine, and on one core of a four-core container with other w
 | `formal/supports/tests/test_open_proofs_signs.py` | 1 min | 3 min |
 | `checks/test_precision_subrun.py` | 42 s | 5 min |
 | `model/test_switches.py` | 57 s | 8 min |
-| `checks/test_design_contrast.py` | 2 min | 11 min |
+| `checks/test_design_contrast.py` (CI runs all but its real units on every pull request: `--no-runs`) | 2 min | 11 min |
 | `formal/supports/tests/test_fingerprints5.py` | 4 min | 12 min |
 | `model/test_clean_switches.py` | 3 min | 15 min |
 | `model/emulator/test_ensemble_switches.py` | 1 min | 5 min |
