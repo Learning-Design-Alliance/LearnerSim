@@ -1250,53 +1250,77 @@ research:
       pooled_by: two AI readers, and no person has checked it
       so_far: "in two papers the hint came unasked. Adults who saw some letters of a word while recalling it did no better and no worse later than those who saw none, minutes afterwards. High-school pupils who got a hint and a second try after a wrong answer remembered no more words some days later than when they were shown the answer; in one of three experiments they leaned towards fewer. On skills, not words, one maths game let pupils ask for hints, and also gave them messages about common mistakes. At school, those who could did worse a week later, but whole classes were assigned and theirs had started lower. At home, with pupils assigned one by one, no lead or loss is shown."
       also: [10.1186/s41235-019-0187-y, 10.1037/xap0000212, 10.1016/j.compedu.2021.104366]
-  # Spoken instead of printed words, with pictures. No size leads: the review that has one doesn't say whether learners were assigned by chance or who they were, and a single paper isn't counted here without that. Wang, Xie & Li 2016 (in Chinese), Table 4: new
-  # questions, +.25 (+.12 to +.39), 83 results, 68 papers; the lesson sets the pace +.44 (+.24 to +.64), learners do +.01 (-.13 to +.14); Q = 12.20, p < .001. Worked out from its Table 1: 12 of the 45 results at the lesson's pace have print ahead, from -.78 to +2.69,
-  # spread .64; without the papers led by Mayer or Moreno +.36 (+.16 to +.57). Reinwein 2012, +.27, is known from Cromley & Chen 2025 only. Counted: Knoop-van Campen et al. 2018, Table 3, each child in all three ways: print 4.33, voice 4.08; a week later 3.69 and 4.00.
-  # The entry on adults stands first: a design whose learners are in neither gets the first.
+  # Spoken instead of printed words, with pictures. Wang, Xie & Li 2016 (in Chinese), Table 4: transfer +.25 (+.12 to +.39), 83 results, 68 papers; the lesson sets the pace +.44, learners do +.01; the test of the difference Q = 12.20, p < .001.
+  # Both averages, the ranges without one paper and the counts of papers were worked out again from its Table 1, which gives its own averages back; so are the spreads, and the lead without Mayer's and Moreno's papers. Groups: at least 31 and 32 different first authors. Mayer's own papers run about twice as high (Cromley & Chen 2025, +.82).
+  # Children of about 11, one group, learners setting the pace: +.06, -.06, -.06 (its Table 1) and Knoop-van Campen et al. 2018, Table 3. Not opened: Ginns 2005 (+.72), Reinwein 2012 (+.27).
   "feature:narration":
     - values: ["yes", "no"]
-      kind: too_little_research
+      outcome: "where the lesson sets the pace"
+      kind: difference_shown
       about: skills
-      papers: 0
-      experiments: 0
-      groups: 0
-      searched: 2026
-      pooled_by: two AI readers, and no person has checked it
-      so_far: "a review of 68 papers has a voice ahead of print where the lesson sets the pace (+0.44 SD, +0.24 to +0.64), and next to nothing between them where learners do (+0.01, -0.13 to +0.14). It doesn't say whether learners were assigned by chance or who they were, so it isn't counted. Its studies differ very much: at the lesson's pace, print is ahead in 12 of 45 results. Without the papers led by the two people behind the idea, the lead there is +0.36 (+0.16 to +0.57). A critical review that could not be opened has +0.27 over all lessons, as another paper quotes it."
-      also: [10.3724/sp.j.1042.2016.00335, 10.1016/j.edurev.2025.100730, 10.1007/s10936-011-9180-4]
+      size: 0.44
+      interval: [0.24, 0.64]
+      spread: 0.64
+      without_one_paper: [0.18, 0.57]
+      rests_on_one_paper: false
+      papers: 41
+      results: 45
+      experiments: 45
+      groups: 31
+      learners: not_given
+      same_time: not_stated
+      measured: "new questions on what was explained"
+      searched: 2015
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      finding: "This is for a video or animation that runs on by itself. The review doesn't say whether learners were assigned by chance. In 12 of the 45 results print is ahead. Without the papers led by the two people behind the idea the lead is +0.36 SD (+0.16 to +0.57), so expect less than this."
+      note: "The results run from -0.78 to +2.69 SD; by our own sum, a new lesson could land anywhere from about -0.85 to +1.73. A critical review that could not be opened here has +0.27 over all lessons, as another paper quotes it."
+      left_open: "what it does for children under 12, for learners of the language and for weak readers."
+      review: 10.3724/sp.j.1042.2016.00335
+      also: [10.1016/j.edurev.2025.100730, 10.1007/s10936-011-9180-4]
     - values: ["yes", "no"]
-      kind: too_little_research
+      outcome: "where learners set the pace"
+      kind: no_difference_shown
       about: skills
-      papers: 1
-      experiments: 1
-      groups: 1
-      learners: {school_pupils: 1}
-      same_time: different
-      measured: "what was explained: remembering it, and using it"
-      searched: 2026
-      pooled_by: two AI readers here, and no person has checked it
-      so_far: "64 children of about 11 set the pace themselves. On new questions neither a voice nor print was shown to be ahead, right away or a week later. A review of 68 papers, on learners whose age it doesn't give, has a voice ahead where the lesson sets the pace (+0.44 SD) and next to nothing between them where learners do (+0.01). It doesn't say whether learners were assigned by chance, so it isn't counted, and its studies differ very much."
-      sources: [10.1002/dys.1585]
-      also: [10.3724/sp.j.1042.2016.00335]
-  # The same words printed while they are spoken, against speech alone, with pictures and word for word. Adults: Yue et al. 2013, experiment 1, by chance: remembering -.48 (p = .06), new questions +.07 (Table 1). Not counted: the studies in Table 2 of Adesope's thesis of 2010, the base
-  # of Adesope & Nesbit 2012, which couldn't be opened. It let in studies assigned by chance or with a pretest, and doesn't say which are which. With pictures, adults: +.11 (-.55 to +.77), 5 papers; without Markham 1999, learners of the language, -.07 (-.76 to +.62).
+      size: 0.01
+      interval: [-0.13, 0.14]
+      spread: 0.34
+      papers: 38
+      results: 38
+      experiments: 38
+      groups: 32
+      learners: not_given
+      same_time: not_stated
+      measured: "new questions on what was explained"
+      searched: 2015
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      finding: "This is for pages that learners turn themselves, or a video they can stop and play again."
+      note: "The review doesn't say whether learners were assigned by chance. Four small studies by one group, with children of about 11 who set the pace, show no clear lead either way."
+      left_open: "learners of the language and weak readers."
+      review: 10.3724/sp.j.1042.2016.00335
+      also: [10.1002/dys.1585]
+  # The same words printed while they are spoken, against speech alone, with pictures and word for word. Plus = added print ahead. Adults: put together here from Table 2 (pp. 53-56) of Adesope's thesis of 2010, the base of Adesope & Nesbit 2012, which couldn't be
+  # opened. The thesis's own average is over all kinds, with and without pictures: +.34 (+.23 to +.45), 16 results, added up as if studies didn't differ (I2 = 86%). Without pictures, adults: +.22 (-1.13 to +1.58), 4 papers. Later: Yue et al. 2013, experiment 1, remembering -.48, new questions +.07.
   "feature:narration_with_full_text":
     - &print_added
       values: ["yes", "no"]
-      kind: too_little_research
+      kind: no_difference_shown
       about: skills
-      papers: 1
-      experiments: 1
-      groups: 1
-      learners: {adults: 1}
-      same_time: same
-      measured: "what was explained: remembering it, and using it"
-      searched: 2026
-      pooled_by: two AI readers here, and no person has checked it
-      so_far: "college students who also saw every word in print remembered less, though that could still be luck, and stood about level on new questions. Five more papers, in the table of a thesis, point both ways: from far behind to far ahead, and furthest ahead for learners of the language. The thesis doesn't say which of them assigned learners by chance, so they aren't counted."
-      sources: [10.1037/a0031971]
-      also: ["https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/9947/etd5852.pdf"]
+      size: 0.107
+      interval: [-0.551, 0.766]
+      spread: 0.619
+      papers: 5
+      experiments: 6
+      groups: 5
+      learners: {adults: 5}
+      same_time: not_stated
+      measured: "what was explained: remembering it, or using it"
+      searched: 2009
+      pooled_by: "two AI readers here, from the table of a thesis; no person has checked it"
+      finding: "The study that is most in favour of the print had learners who were still learning the language. Without it the average is -0.07 SD (-0.76 to +0.62)."
+      note: "The thesis took in some studies whose learners weren't assigned by chance, and doesn't say which. A later experiment with college students had print and speech together behind in remembering, not beyond doubt, and about level on new questions."
+      left_open: "a few key words on the screen instead of every word, which is another question."
+      review: "https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/9947/etd5852.pdf"
+      also: [10.1037/a0031971]
     - &print_added_pupils
       values: ["yes", "no"]
       kind: too_little_research
