@@ -45,6 +45,7 @@ from pathlib import Path
 import yaml
 
 import dont_know as DK
+import ignored as IG
 
 HERE = Path(__file__).resolve().parent
 MODEL = HERE.parent
@@ -677,6 +678,7 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
                               "study", f"see principles.yaml '{pid}' (representation and not_represented_note)", 2)
 
     intake = checker_intake(pop_in, pop, content, arms)
+    left_out = IG.find(spec, PF)  # fields nothing reads, a second try among them
     return {
         "design": name, "title": spec.get("title", name), "engine": engine, "start": start,
         "population": pop, "population_settings": psett, "assumed": assumed, "out_of_range": out_of_range,
@@ -691,6 +693,7 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
         "product_safe_label": PRODUCT_SAFE_LABEL if product_safe else None,
         "outputs": out_levels, "requested_outputs": requested, "mapping": mapping, "intake": intake,
         "holes": holes.list(),
+        **({"ignored": left_out} if left_out else {}),
     }
 
 
@@ -877,7 +880,7 @@ def as_text(plan: dict) -> str:
          f"Out of range: {', '.join(plan['out_of_range']) or 'no'}"
          + ("" if plan["range_uncertainty"]["in_range"] else
             f" (age: {plan['range_uncertainty']['age']['text']}; {plan['range_uncertainty']['domain']['text']})"),
-         "", "MAPPING"]
+         "", *([IG.TITLE.upper(), *IG.lines(plan["ignored"]), ""] if plan.get("ignored") else []), "MAPPING"]
     for m in plan["mapping"]:
         a = " [assumed]" if m.get("assumed") else ""
         L.append(f"- {m['field']} = {m['value']}{a}: {m['status']}. {m.get('how', '')}"

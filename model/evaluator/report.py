@@ -15,6 +15,7 @@ from pathlib import Path
 
 import compile as C
 import dont_know as DK
+import ignored as IG
 import unsure as US
 
 HERE = Path(__file__).resolve().parent
@@ -55,7 +56,7 @@ def nd_for(o):
 
 
 def render_design(agg: dict) -> str:
-    L = [f"# {agg['title']}", "", BANNER, "", *DK.render(agg.get("not_simulated") or [])]
+    L = [f"# {agg['title']}", "", BANNER, "", *IG.render(agg.get("ignored") or []), *DK.render(agg.get("not_simulated") or [])]
     r = agg["run"]
     L.append(f"Design `{agg['design']}`; engine {agg['engine']}; reference arm `{agg['reference']}`. "
              f"Run: N {r['n_learners']} learners, spent seeds {r['seeds']}, {len(agg['worlds'])} worlds, {r['jobs']} jobs, "
