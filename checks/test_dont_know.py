@@ -483,6 +483,25 @@ def main():
     check("K14 very easy practice: says that this isn't a full search, that who kept going may explain part, and that maths points both ways", all(x in v[0]["says"] for v in easy.values() for x in ("isn't from a full search", "part of this may come from who kept going", "easier practice went with more practice and more improvement", "gave the slowest learning", "Both are known here by their summaries only","doesn't settle it for maths either way")))
     got = [items(spec({}, {"features": ["very_easy_practice"]}, who))["feature:very_easy_practice"] for who in (None, ADULT)]
     check("K14 a design that names it gets the entry, what it is about comes first, and neither side is advised", all(g["says"].startswith("This is about practice set so that learners get nearly every answer right") and not g["what_you_can_do"].startswith(("Go by", "Lean")) for g in got))
+    # ---- K15: help that thins out, the order of difficulty, learners' own examples and questions
+    AGAINST = {"feature:fading_prompts": ("against prompts that stay", "against no prompts"), "feature:fading_steps": ("against problems with no steps shown", "against examples that keep every step"),
+               "feature:own_examples": ("against examples they are given", "against studying the same again"), "feature:own_questions": ("against reading or studying again", "against questions they are given")}
+    kinds = {c: {w: {f["research"]["outcome"]: f["kind"] for f in one(c, yes, w)} for w in (pupils, adults)} for c in AGAINST}
+    check("K15 each has an answer for each thing that the others may get", all(set(kinds[c][w]) == set(AGAINST[c]) for c in AGAINST for w in (pupils, adults)))
+    check("K15 two that can't be told apart, every other one too little research", {(c, w, o) for c in kinds for w in kinds[c] for o, k in kinds[c][w].items() if k != few} == {("feature:fading_steps", pupils, "against problems with no steps shown"), ("feature:own_questions", adults, "against reading or studying again")}
+          and kinds["feature:fading_steps"][pupils]["against problems with no steps shown"] == kinds["feature:own_questions"][adults]["against reading or studying again"] == none)
+    steps, asked = (next(f for f in one(c, yes, w) if f["kind"] == none) for c, w in (("feature:fading_steps", pupils), ("feature:own_questions", adults)))
+    check("K15 worked steps taken out: each paper's own lead is named, and that a fixed plan wasn't ahead in one", all(x in steps["says"] for x in ("Each paper on its own reports a lead", "a fixed plan was not", "either way")))
+    check("K15 own questions: the papers disagree, both sides named, and they differ a lot", all(x in asked["says"] for x in ("The papers clearly disagree", "read again did far better", "clearly ahead a week later", "Studies differ a lot")))
+    for f, c, about in (("fading_prompts", "feature:fading_prompts", "written prompts, question frames"), ("fading_steps", "feature:fading_steps", "worked steps taken out one by one"), ("own_examples", "feature:own_examples", "learners who make up examples"), ("own_questions", "feature:own_questions", "learners who write questions")):
+        got = [items(spec({}, {"features": [f]}, who))[c] for who in (None, ADULT)]
+        check(f"K15 a design that names it gets both, what it is about comes first, and no side is advised: {f}", all(g["says"].startswith("This is about " + about) and len(g["by_outcome"]) == 2 and not any(x["what_you_can_do"].startswith(("Go by", "Lean")) for x in g["by_outcome"]) for g in got))
+    cue = items(spec({}, {"features": ["shrinking_cues"]}, WORDS, True))["feature:shrinking_cues"]
+    check("K15 word cues that get shorter: one team, adults, the same day; no size; in skills nobody has looked", cue["kind"] == few and "one team, tested the same day" in cue["says"] and cue["research"].get("size") is None and items(spec({}, {"features": ["shrinking_cues"]}))["feature:shrinking_cues"]["kind"] == "not_looked_up")
+    order = {o: items(spec({"difficulty_order": o[0]}, {"difficulty_order": o[1]}))["difficulty_order"] for o in (("easy_first", "mixed"), ("easy_first", "hard_first"), ("hard_first", "mixed"))}
+    check("K15 the order of difficulty: all three pairs looked up, none settled, and one class against one other class isn't counted", all(v["kind"] == few for v in order.values()) and [v["research"]["papers"] for v in order.values()] == [2, 2, 0] and "can't tell the order from the class" in order[("easy_first", "hard_first")]["says"]
+          and "doesn't say whether learners were assigned by chance" in order[("hard_first", "mixed")]["says"])
+    check("K15 fewer worked steps from session to session still has a rule, and isn't listed", blocks(spec({"assist_share": 1.0}, {"assist_share": [1.0, 0.5, 0.0]})) == [])
     # ---- P2
     for name in examples:
         agg = json.loads((EV / "out" / f"{name}.json").read_text())

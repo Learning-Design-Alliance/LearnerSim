@@ -341,6 +341,18 @@ CHOICES = {
     # how hard practice is aimed to be: no field sets it, so a design names it
     "feature:very_easy_practice": _onoff("very easy practice", "keeps practice very easy", "doesn't", side={"yes": "very easy practice", "no": "harder practice"},
                                          applies="This is about practice set so that learners get nearly every answer right, against practice where they get more of them wrong."),
+    # help that thins out. Worked steps that get fewer from session to session have a field and a rule (assist_share); these three are what that rule doesn't cover. What the other side gets decides, so each has an entry for each
+    "feature:fading_prompts": _onoff("prompts that thin out", "takes its prompts away bit by bit", "doesn't", side={"yes": "prompts that thin out", "no": "the other side"},
+                                     applies="This is about written prompts, question frames or steps for working that get fewer as learners go on. It isn't about worked examples.", depends="It depends on what the others get"),
+    "feature:fading_steps": _onoff("worked steps taken out one by one", "takes out one step after another from problem to problem", "doesn't", side={"yes": "steps taken out one by one", "no": "the other side"},
+                                   applies="This is about worked steps taken out one by one within a set of problems. LearnerSim itself only gives fewer worked steps from one session to the next.", depends="It depends on what the others get"),
+    "feature:shrinking_cues": _onoff("word cues that get shorter", "shows less of the word at each try", "doesn't", side={"yes": "cues that get shorter", "no": "the whole word each time"},
+                                     applies="This is about learning words with a cue that loses letters from try to try, against seeing the whole word each time."),
+    # learners who make up the material
+    "feature:own_examples": _onoff("learners making up their own examples", "has learners make up examples", "doesn't", side={"yes": "their own examples", "no": "the other side"},
+                                   applies="This is about learners who make up examples of an idea or a definition they are studying.", depends="It depends on what the others get"),
+    "feature:own_questions": _onoff("learners writing their own questions", "has learners write questions", "doesn't", side={"yes": "writing questions", "no": "the other side"},
+                                    applies="This is about learners who write questions about a text or a lecture, and mostly answer them too.", depends="It depends on what the others do"),
     # words with pictures: spoken or printed, and both at once
     "feature:narration": _onoff("spoken words instead of printed ones", "speaks the words", "doesn't", side={"yes": "a voice", "no": "print"},
                                 applies="This is about pictures or animations explained by a voice, against the same words in print.", depends="It depends on who sets the pace, the lesson or the learner"),

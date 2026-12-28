@@ -884,33 +884,46 @@ research:
       trust: {assigned: mixed, minus: [missing_not_checked]}
       review: 10.3102/00346543060002265
   difficulty_order:
+    # Levkina 2012, two experiments, Tables 38, 39, 57 and 58. Daniels et al. 2022, section 3.1.1: Rubik's cubes, then a larger one, d = 0.11, p = .558, 88 adults.
     - values: [easy_first, mixed]
       kind: too_little_research
       about: skills
-      papers: 1
-      experiments: 2
-      groups: 1
-      learners: {adults: 1}
-      same_time: not_stated
+      papers: 2
+      experiments: 3
+      groups: 2
+      learners: {adults: 2}
+      same_time: in_part
       measured: new tasks
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
-      so_far: "in one thesis on speaking a second language, easy first was ahead in the laboratory, where the groups already differed before practice, and not in the classroom."
-      sources: ["https://hdl.handle.net/10803/135002"]
-    # Roads et al. 2018 print no size (62 students). Allaw 2016 has one class on each side, so the order and the class can't be told apart.
+      pooled_by: "one AI reader for one of the papers and two for the other; no person has checked it"
+      so_far: "in one thesis on speaking a second language, easy first was ahead in the laboratory, where the groups already differed before practice, and not in the classroom. With adults and puzzle cubes, no clear difference on a larger cube. For school pupils we found nothing."
+      sources: ["https://hdl.handle.net/10803/135002", 10.3390/jintelligence10040085]
+    # Roads et al. 2018 print no size (62 adults). Edmunds et al. 2018, experiment 4, t(50) = 1.71, d = .48, the same discs as in practice. Allaw 2016 has one class on each side, so the order and the class can't be told apart: named, not counted.
     - values: [easy_first, hard_first]
       kind: too_little_research
       about: skills
       papers: 2
       experiments: 2
       groups: 2
-      learners: {school_pupils: 1, adults: 1}
+      learners: {adults: 2}
       same_time: same
-      measured: new questions
+      measured: "telling two kinds of picture apart, in one of them the pictures practised"
       searched: 2026
-      pooled_by: "one AI reader; a second one read one of the two papers, and no person has checked it"
-      so_far: "sorting pictures of skin marks, 62 students showed no clear difference between the orders; in French lessons one class with easy tasks first did better than one other class."
-      sources: ["https://spectrum.library.concordia.ca/id/eprint/982096/", 10.1186/s41235-018-0131-6]
+      pooled_by: &two_here "two AI readers here, from the papers; no person has checked it"
+      so_far: "sorting pictures of skin marks, 62 adults showed no clear difference between the orders, though the authors see a modest advantage for easy first after two weeks. With striped discs, hard first was a little ahead, but not clearly so. For pupils we found only one class against one other class, in French lessons, with easy first ahead; that can't tell the order from the class."
+      sources: [10.1186/s41235-018-0131-6, 10.1080/17470218.2017.1370477]
+      also: ["https://spectrum.library.concordia.ca/id/eprint/982096/"]
+    # Spiering & Ashby 2008, experiment 1: hard first ahead of a mix, F(1, 55) = 19.23; experiment 2, no difference. The article doesn't say how learners were assigned. Edmunds et al. 2018 repeated it without a mix.
+    - values: [hard_first, mixed]
+      kind: too_little_research
+      about: skills
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "one paper had adults sort striped discs. Hard first was clearly ahead of a mix where the kinds are hard to put in words, and no different where a simple rule tells them apart. It doesn't say whether learners were assigned by chance, and another team that repeated it could not find the lead over easy first. Nothing was found on school subjects."
+      also: [10.1111/j.1467-9280.2008.02219.x, 10.1080/17470218.2017.1370477]
   gap_minutes:
     # Suzuki & Hanzawa 2021, Table 4 and pp. 551-552: 43 students in two of four whole classes, 45 minutes. A quasi-experiment, by its own words; random assignment "was not feasible", so it isn't counted, as the plan for this choice says. At once on a new
     # story, the break ahead on speed (.88) and on fewer repeats (1.13), behind on pauses within and between clauses (.62 and .64). Donovan & Radosevich 1999, pp. 799-801.
@@ -1356,6 +1369,224 @@ research:
       pooled_by: one AI reader, from one trial and two papers it names, and no person has checked it
       so_far: "this isn't from a full search. A free geography site gave about 37,000 people practice at one of four levels of difficulty, chosen by lot. Among people who kept going, those with harder practice did better on questions that everybody was asked, but its authors warn that part of this may come from who kept going. The very easy practice also often had just two options, and those questions had none. The hardest practice lost more people in the first ten questions (19 in 100 against 11 with the easiest); after a hundred questions about 26 in 100 were left in every group. That is place names, on one website, and ages weren't recorded. Maths points both ways. In two large online trials of a maths game, people went on longer when it was easier, and the versions that held them most gave the slowest learning. In a small trial with children in grades 3 to 6, easier practice went with more practice and more improvement. Both are known here by their summaries only. So this doesn't settle it for maths either way."
       also: [10.1007/978-3-319-39583-8_28, "https://www.fi.muni.cz/reports/files/2016/FIMU-RS-2016-02.pdf", 10.1145/2470654.2470668, 10.1016/j.lindif.2012.12.014]
+  # Help that thins out. Pupils, prompts that stay: Bulu 2008 (dissertation, Table 3.5; printed as Bulu & Pedersen 2010), 267 pupils of grade 6, 19 classes by chance, content test, behind .02 and .65; Wecker et al. 2010, Table 3, grade 9, six classes by
+  # chance, how to search the web -.15 (+.07 on the raw scores), the topic -.80. Against no steps: +.43 and -.32. Students: Wecker & Fischer 2011, Figure 2 and p. 18: about -.09 with nobody checking, +1.03 with a partner who did.
+  # Not opened: McNeill et al. 2006, Nueckles et al. 2010, by their abstracts prompts that thin out ahead of prompts that stay, in both.
+  "feature:fading_prompts":
+    - values: ["yes", "no"]
+      outcome: "against prompts that stay"
+      kind: too_little_research
+      about: skills
+      papers: 2
+      experiments: 2
+      groups: 2
+      learners: {school_pupils: 2}
+      same_time: same
+      measured: "the subject taught and, in one, the skill prompted; without the prompts"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "in grade 6 science and in grade 9 biology, pupils whose prompts stayed were ahead on the subject, but not clearly once it is allowed for that whole classes were assigned, in biology only two to a side. In science, the side whose prompts stayed also lost the most pupils (29 of 103, against 10 of 76). General prompts, and searching the web itself, showed no clear difference. A trial in grade 7 that we couldn't open has thinning out ahead on one part of writing explanations, by its summary."
+      sources: [10.1007/s11423-010-9150-9, 10.22318/icls2010.1.810]
+      also: [10.1207/s15327809jls1502_1]
+    - values: ["yes", "no"]
+      outcome: "against prompts that stay"
+      kind: too_little_research
+      about: skills
+      papers: 1
+      experiments: 1
+      groups: 1
+      learners: {adults: 1}
+      same_time: same
+      measured: "describing the way of working that was prompted, without the prompts"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "63 students learned steps for criticising an argument. Thinning the steps out helped only those whose partner checked that they still followed them. A trial with learning journals over a term that we couldn't open has thinning out ahead, by its summary."
+      sources: [10.1016/j.learninstruc.2011.05.001]
+      also: [10.1007/s11251-009-9106-9]
+    - values: ["yes", "no"]
+      outcome: "against no prompts"
+      kind: too_little_research
+      about: skills
+      papers: 1
+      experiments: 1
+      groups: 1
+      learners: {school_pupils: 1}
+      same_time: same
+      measured: "the subject taught and the skill prompted, without the prompts"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "in grade 9 biology, with two classes on each side, pupils whose steps for searching the web thinned out were ahead of those who never had any at describing a search, but not clearly once whole classes are allowed for, and they knew no more of the topic."
+      sources: [10.22318/icls2010.1.810]
+  # Worked steps taken out one by one, inside a set of problems. Against problems all the way, pupils: ter Vrugte et al. 2017, Table 1, +.50 on proportions like those practised, .00 on new kinds (93, ages 12 to 15); Salden et al. 2009, pp. 209-210, two
+  # experiments, grades 9 and 10: fixed plan .00, .00 and about +.24, by the learner's progress +.60, +.57 and about +.88; Miller-Cotto & Medrano 2025, Table 4, +.57 (.26) with the start allowed for, +.19 without (grade 6). By a fixed plan only: +0.26 SD (-0.39 to +0.91).
+  # Against the steps all the way, pupils: Grosse 2015, Table 3, -.34, -.02, +.02 (grade 8); Miller-Cotto & Medrano +.49 (.28); Ozcan 2018, Table 1, +.56, +.46, +.10, +.60 (.35 each; grade 6). Students: Miller-Cotto & Auxter 2019, p. 11.
+  # Students, against the steps all the way: also Atkinson et al. 2003, experiment 1, Table 2, start allowed for, +.60 and +.58 without prompts to name the principle, +.25 and +.36 with them (78); Reisslein, Atkinson et al. 2006, Table 2, pairs in both orders together, know little -.12, -.39,
+  # know more +.10, -.22 (185). Against problems: also Reisslein et al. 2007, Table 1, slow and fast together, by what they knew +.40, +.21, -.31 on problems like those practised and -.02, +.08, -.18 on new ones (235); Moreno et al. 2009, Table 1, -.43 and -.20 (139 in the arms with the same
+  # feedback). These four papers share authors: one group. Adaptive against fixed, pupils: Reisslein, Reisslein & Seeling 2006, 65 pupils, f .36 and .38. Not opened: Renkl et al. 2002 and 2004. A paper with one class on each side isn't counted.
+  "feature:fading_steps":
+    - values: ["yes", "no"]
+      outcome: "against problems with no steps shown"
+      kind: no_difference_shown
+      about: skills
+      size: 0.358
+      interval: [-0.182, 0.899]
+      spread: 0.162
+      papers: 3
+      experiments: 4
+      groups: 3
+      learners: {school_pupils: 3}
+      same_time: in_part
+      measured: "new problems in maths, in one of them after three weeks"
+      searched: 2026
+      pooled_by: *two_here
+      finding: "Each paper on its own reports a lead for taking steps out, but one found none on new kinds of problem. In another, only taking steps out by each learner's own progress was ahead, and a fixed plan was not. Three papers are too few to be sure of an average."
+      note: "Two of the papers lost many learners, 41 of 114 and 16 of 51, and one of them filled in missing results by calculation. Where the pupils' uneven start isn't allowed for, the average is +0.29 SD (-0.24 to +0.83). By a fixed plan only: +0.26 SD (-0.39 to +0.91). In another trial, with 65 pupils of 13 to 16, taking steps out by each learner's own progress was ahead of a fixed plan."
+      left_open: "children under 11, and what happens after a month."
+      sources: [10.1016/j.learninstruc.2016.11.007, 10.1111/j.1756-8765.2008.01011.x, 10.1111/bjep.12781]
+      also: [10.1002/j.2168-9830.2006.tb00894.x]
+    - values: ["yes", "no"]
+      outcome: "against problems with no steps shown"
+      kind: too_little_research
+      about: skills
+      papers: 3
+      experiments: 3
+      groups: 2
+      learners: {adults: 3}
+      same_time: in_part
+      measured: "new problems in algebra or on electrical circuits, two of the three straight after"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "in none of three studies was taking steps out clearly ahead of whole problems. In algebra homework it was a little behind. In one of two studies on circuits, taking out the last steps first did worse, and the first steps first did not. In the other, taking steps out slowly went better for those who knew least and worse for those who knew most, on one of two tests."
+      sources: [10.1080/01443410.2019.1646411, 10.1002/j.2168-9830.2007.tb00914.x, 10.1002/j.2168-9830.2009.tb01007.x]
+    - values: ["yes", "no"]
+      outcome: "against examples that keep every step"
+      kind: too_little_research
+      about: skills
+      papers: 3
+      experiments: 3
+      groups: 3
+      learners: {school_pupils: 3}
+      same_time: in_part
+      measured: "new problems in maths, in one of them also a week later"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "in grade 8 algebra, whole examples and problems in turn did a little better on one of three parts of the test. In two small trials in grade 6, on fractions and on geometry, taking steps out was ahead, but not clearly so."
+      sources: [10.30935/scimath/9444, 10.1111/bjep.12781, 10.23863/kalem.2017.82]
+    - values: ["yes", "no"]
+      outcome: "against examples that keep every step"
+      kind: too_little_research
+      about: skills
+      papers: 3
+      experiments: 3
+      groups: 2
+      learners: {adults: 3}
+      same_time: in_part
+      measured: "new problems in algebra, on chance or on electrical circuits, two of the three straight after"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "three studies with students point both ways. In problems on chance, taking steps out was ahead, on problems like those studied and on new kinds. On electrical circuits it was not, and on new kinds it leaned behind. In algebra homework neither side was clearly ahead. An older paper that we couldn't open has taking steps out ahead on problems like those studied, by its summary."
+      sources: [10.1080/01443410.2019.1646411, 10.1037/0022-0663.95.4.774, 10.1016/j.learninstruc.2006.02.008]
+      also: [10.1080/00220970209599510]
+  # Finley et al. 2011, experiments 1 and 2: +.37 (t = 2.99) and +.56 (t = 4.90), 80 students each, every learner on both sides. Fiechter & Benjamin 2018 and 2019 not opened.
+  "feature:shrinking_cues":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: facts
+      papers: 1
+      experiments: 2
+      groups: 1
+      learners: {adults: 1}
+      same_time: same
+      measured: "the words practised, on the same day"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "students recalled more words of a new language after cues that lost letters from try to try than after seeing the whole word each time: 40 against 29 in 100, and 58 against 40 where the answer was shown after each try. That is one team, tested the same day. A second paper by one of the same authors, read here only in part, points the same way. No study with children was found."
+      sources: [10.1016/j.jml.2011.01.006]
+      also: [10.3758/s13423-017-1366-9]
+  # Own examples. Against given ones: Steininger et al. 2022, Table 1, -.27, -.34, -.36, -.07 (52 student teachers); Krause-Wichmann et al. 2025, Table 2, +.81 and +.59 (70), right after the second of two sessions a week apart; the d's it prints are smaller than its means and spreads give (.66 and .51). Against studying again: the same, +1.44 and +1.41.
+  # Not opened: Zamary & Rawson 2018, Goodboy et al. 2019: by their summaries given examples ahead. Children: Gorrell et al. 1989 (ERIC ED306095), 26 fifth graders; the ideas weren't assigned by chance, so it isn't counted.
+  "feature:own_examples":
+    - values: ["yes", "no"]
+      outcome: "against examples they are given"
+      kind: too_little_research
+      about: both
+      papers: 2
+      experiments: 2
+      groups: 2
+      learners: {adults: 2}
+      same_time: in_part
+      measured: "new cases of the ideas studied, and the ideas themselves"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "two trials with student teachers point opposite ways. In one, own examples were behind on three of four tests, but not clearly so; in the other they were clearly ahead, tested right after studying. Two larger papers that we couldn't open have given examples ahead, by their summaries. For children we found one small study, in fifth grade, that didn't assign by chance."
+      sources: [10.1007/s11251-022-09584-7, 10.1007/s11251-024-09694-4]
+      also: [10.1007/s10648-016-9396-9, 10.1080/03634523.2019.1602275, ERIC ED306095]
+    - values: ["yes", "no"]
+      outcome: "against studying the same again"
+      kind: too_little_research
+      about: both
+      papers: 1
+      experiments: 1
+      groups: 1
+      learners: {adults: 1}
+      same_time: same
+      measured: "new cases of the ideas studied, and the ideas themselves, right after studying"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "70 student teachers: those who made up examples did far better than those who studied the text again. The test came right after studying, so nobody can say how long that lasts."
+      sources: [10.1007/s11251-024-09694-4]
+  # Own questions against reading or studying again. Students: Myers et al. 2023, experiments 2 and 3, facts -.51 and -.31, ideas -.30 and about 0; Hoogerheide et al. 2018, -.94; Ebersbach, Feierabend & Nazari 2020, Table 1, about +.62; Ebersbach 2020, Table 1, +.55 with the start taken off;
+  # Bugg & McDaniel 2012, Figure 1, facts -.09, ideas +.37 (both kinds of question together); Olde Bekkink et al. 2015, +.24. Pupils: Andre & Anderson 1978 (ERIC ED157037), experiment 2, about +.52, the same time given and about twice as much of it spent; Burdick 1991 (ERIC ED328904), Table 2, +.29.
+  # Against given questions: Myers et al., facts -.54 and -.58, ideas -.09 and -.17; Ebersbach et al. 2020, level. Not opened: Weinstein et al. 2010, by its abstract both ahead of reading again.
+  "feature:own_questions":
+    - values: ["yes", "no"]
+      outcome: "against reading or studying again"
+      kind: no_difference_shown
+      about: both
+      size: 0.038
+      interval: [-0.567, 0.644]
+      spread: 0.547
+      papers: 6
+      experiments: 7
+      groups: 5
+      learners: {adults: 6}
+      same_time: in_part
+      measured: "the text or lecture studied"
+      searched: 2026
+      pooled_by: *two_here
+      finding: "The papers clearly disagree. In one, students who read again did far better than those who wrote questions, and in another a little better. In two led by one author, writing questions was clearly ahead a week later. In one, reading again had no lead on what the learners' own questions had covered."
+      note: "All were college students. In one paper the others kept their usual group discussion. Without the paper that has the largest loss the average is +0.21 SD (-0.29 to +0.71); without the two by one author that have the clear gains it is -0.22 SD (-1.03 to +0.60). A paper we couldn't open has both kinds of question ahead of reading again, and own questions taking twice as long."
+      left_open: "which way of doing it works. In one paper only learners told to ask about ideas did better, and only on ideas."
+      sources: [10.1037/xap0000487, 10.1016/j.learninstruc.2017.12.006, 10.1002/acp.3639, 10.1016/j.tine.2020.100130, 10.1037/a0028661, 10.1186/s12909-015-0336-z]
+      also: [10.1037/a0020992]
+    - values: ["yes", "no"]
+      outcome: "against reading or studying again"
+      kind: too_little_research
+      about: both
+      papers: 2
+      experiments: 3
+      groups: 2
+      learners: {school_pupils: 2}
+      same_time: in_part
+      measured: "the text studied"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "pupils of 14 to 18 who wrote questions were ahead in both papers, clearly in only one. There every group was given the same time, and those who wrote questions reported studying for about twice as much of it. In one experiment only the weaker readers gained. For younger children we found no study that we could count."
+      sources: [ERIC ED157037, ERIC ED328904]
+    - values: ["yes", "no"]
+      outcome: "against questions they are given"
+      kind: too_little_research
+      about: both
+      papers: 2
+      experiments: 3
+      groups: 2
+      learners: {adults: 2}
+      same_time: same
+      measured: "the text or lecture studied"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "in two experiments students who answered given questions knew more facts than those who wrote and answered their own, with no clear difference on ideas; in a third, after a lecture, no clear difference showed."
+      sources: [10.1037/xap0000487, 10.1002/acp.3639]
   # Asking why a stated fact is so, while learning facts or reading a text, against reading it. Adults: Boudreau et al. 1999, Tables 2 and 3; Hanson-Tafel & Dretzke 1996, Table 1. Only papers with an open copy; at least 20 more are closed.
   # Not counted: Kuhl & Bertrams 2019 and Navratil et al. 2018, whose asking side was never told what the reading side read (p. 4 and p. 5); neither side is shown to be ahead there. A procedure, apart: Clinton et al. 2016, asking behind reading twice, about -.64, from a
   # test statistic (13.81). Donoghue & Hattie 2021, Table 3: primary +.38 (.14), secondary +.71 (.06), college +.58 (.09); it doesn't say how many papers those are or how learners were assigned, so it can't lead.
