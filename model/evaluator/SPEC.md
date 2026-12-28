@@ -51,6 +51,7 @@ arms:
       - name: Teach
         activity: lesson       # lesson | retrieval | problem_solving | restudy | worked_example | mastery_check
         sessions: [0]          # calendar days from the design's start
+        skills: [1]            # which of content.skills it is on, numbered from 1; default: all of them
       - name: Practice
         principles: [retrieval-practice]   # principles.yaml ids, for the checker and the principle->lever check
         features: [timed]                  # checker features (timed, public_ranking, points_for_completion, ...)
@@ -71,7 +72,16 @@ arms:
     catalogue: "Game-Based Mastery Learning (e.g., Duolingo Pattern)"   # a catalogue pattern by name
 ```
 
-The last three change no run: the simulator has no rule for them, and each is logged as a hole. They let a design say what it does, so that the report can say what the research knows about it.
+`skills` lets a course teach one skill on one day and another on the next, and come back to the first. Skills are numbered from 1 to `content.skills`. A phase that names none is on all of them. Every arm is tested on all the skills, whether it taught them or not. Phases on one day run in the order written, and a learner who stops in one starts again in the next. No skill builds on another in the simulator, so it can't say that one order of skills is better because of what rests on what. Up to 3 skills fit in a design whose ages centre on 9.5 or more, and up to 6 below that.
+
+    phases:
+      - {name: Teach the first, activity: lesson, sessions: [0], skills: [1]}
+      - {name: Practise it, activity: retrieval, sessions: [0], attempts_per_skill: 6, skills: [1]}
+      - {name: Teach the second, activity: lesson, sessions: [2], skills: [2]}
+      - {name: Practise it, activity: retrieval, sessions: [2], attempts_per_skill: 6, skills: [2]}
+      - {name: Come back to the first, activity: retrieval, sessions: [2, 7], attempts_per_skill: 2, skills: [1]}
+
+The last three fields of the first example change no run: the simulator has no rule for them, and each is logged as a hole. They let a design say what it does, so that the report can say what the research knows about it.
 
 ### Kinds of feedback
 

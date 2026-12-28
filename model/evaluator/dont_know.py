@@ -308,7 +308,7 @@ CHOICES = {
     "time_budget": _onoff("a limit on practice time", "limits it", "doesn't", ("facts",)),
 }
 KNOWN = {"name", "pack", "principles", "features", "activity", "sessions", "attempts_per_skill", "assist_share", "order", "hints", "feedback", "mastery", "time_budget_min", "social", "self_explanation",
-         "presentation", "difficulty_order", "gap_minutes", "sequencing_control"}
+         "presentation", "difficulty_order", "gap_minutes", "sequencing_control", "skills"}
 
 
 def read(arm: dict, population: dict, principle_levers: dict) -> dict:
@@ -404,6 +404,8 @@ def covered(plan: dict, a: str, b: str) -> list:
              "how much they practise in a session": each(lambda o: (o["attempts_per_skill"] if not o["mastery"] else None, o["mastery"])),
              "what learners are told after a try": each(lambda o: told(o["feedback"]), True),
              "reading why an answer is right (by assumption)": each(lambda o: bool(o.get("explained_as_study")), True)}
+        if any("skills" in o for x in plan["arms"] if x["name"] in (a, b) for s in x["sessions"] for o in s["ops"]):
+            d["which skills they work on, and when"] = [[o.get("skills") for o in s] for s in ops]
         if not facts:
             d |= {"steps worked out for the learner": each(lambda o: o["assist"]), "mixing skills or doing one at a time": each(lambda o: o["order"]), "hints": each(lambda o: o["hints"]),
                   "a limit on practice time": each(lambda o: o["budget_s"]), "a public leaderboard": [next(x for x in plan["arms"] if x["name"] == name)["leaderboard"]]}

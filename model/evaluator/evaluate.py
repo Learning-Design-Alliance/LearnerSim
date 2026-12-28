@@ -181,10 +181,11 @@ def run_arm(W, b, arm, plan, targets, seed) -> dict:
         quit_s = np.zeros(n, bool)
         gslot = [0]
         for op in sess["ops"]:
+            on = [targets[k - 1] for k in op["skills"]] if "skills" in op else targets  # the skills the phase names, or all
             if op["op"] == "lesson":  # the curriculum's lesson path, targeted (workarounds.lesson; harness v1)
-                WA.lesson(W, b, every, targets)
+                WA.lesson(W, b, every, on)
                 continue
-            quit_s |= practice(W, b, op, targets, tau, acc, hrng, hi, gslot)
+            quit_s |= practice(W, b, op, on, tau, acc, hrng, hi, gslot)
         acc["sess"] += 1
         acc["quit"] += quit_s
     while W.calendar(b.day) < cal0 + plan["checks"]["end_day"]:
