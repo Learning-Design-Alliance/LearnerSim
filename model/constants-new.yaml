@@ -21,4 +21,36 @@
 #   flags: []
 #   range: {low: 0.1, high: 0.5, scale: linear, kind: judgement, off_value: 0.0, basis: where the range comes from}
 #   off_test: checks/test_my_switch.py::test_off
-entries: []
+entries:
+- name: START_SKILL_SD
+  value: 0.0
+  role: judgement
+  quantity_measured: the share right on two or more skills of one course by the same pupils before teaching, guessing taken out, as levels on this model's scale; the SD of their logs over the skills
+  quantity_used: the SD, on the log scale, of the typical starting level over the eight skills of a subject; each learner's mean start in the subject is kept; 0 is off, and all skills typically start alike
+  source:
+    citation: 'Booth, J. L., Lange, K. E., Koedinger, K. R., & Newton, K. J. (2013). Using example problems to improve student learning in algebra: Differentiating between correct and incorrect examples. Learning and Instruction, 25, 24-34'
+    doi: 10.1016/j.learninstruc.2012.11.002
+    locator: 'experiment 1, Table 2: 116 pupils, four equations of the kind the unit teaches (.32 to .43 right) and four of another kind (.16 to .23)'
+    read_level: PARTIAL
+  match:
+    verdict: partial
+    reason: a pretest cannot tell a less known skill from one with harder questions, and the second kind of equation was not one the unit teaches; two courses only
+  verified_by: unverified
+  flags: [definition-mismatch]
+  range:
+    low: 0.2
+    high: 0.7
+    scale: linear
+    kind: analogue
+    off_value: 0.0
+    basis: 'seen SD of the log level over skills: .66 (Booth 2013) and .44 (Martinez 2016, three topics); with sampling and this model''s spread of question and skill difficulty taken out .45, 95% interval .07 to 1.5; if skills'' questions differ by a logit, 0'
+    sources:
+    - citation: Booth et al. (2013), Learning and Instruction, 25, 24-34
+      doi: 10.1016/j.learninstruc.2012.11.002
+      locator: Table 2
+      read_level: PARTIAL
+    - citation: 'Martinez, M. V., Bragelman, J., & Stoelinga, T. (2016). Underprepared students'' performance on algebra in a double-period high school mathematics program. The Mathematics Educator, 25(1), 3-31'
+      doi: none found (openjournals.libs.uga.edu/tme/article/download/2010/1915/3181)
+      locator: Table 5, p. 19
+      read_level: PARTIAL
+  off_test: checks/test_start_by_skill.py::test_off
