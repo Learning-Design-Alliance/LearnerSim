@@ -4,7 +4,7 @@
   T2 a session keeps its time: whole items plus the share of learners who do one more, each at its own time, add up to the tries asked for (any number of tries, any share worked, any time)
   T3 run on made-up learners: more examples are done at three quarters and more again at a half, and each is charged its own time; problems, rereading and practice until mastered score as before
   T4 word lists ignore the field, and the report says so. A time that isn't a share from 0.05 to 20 is refused
-  T5 the report says what the design set and that it is an assumption, only where there are examples; runs at another time have another name
+  T5 the report says what the design set, that it is an assumption and that the sides still aren't at equal time, only where there are examples; runs at another time have another name
   PLANTED FAULTS a session that isn't filled up, and one that drops the part left over: T2 sees both
 
     python3 checks/test_example_time.py          # seconds; exit 1 if any check fails
@@ -103,7 +103,7 @@ def main():
 
     said = {d: R.render_design(dict(json.loads((EV / "out" / f"{d}.json").read_text()), example_time=.5)) for d in ("b-worked-examples-fading", "e-single-pack-retrieval")}
     line = "a worked example takes: 0.5 times as long as the problem"
-    check("T5 the report says what was set, where there are examples", line in said["b-worked-examples-fading"] and "an assumption, not a finding" in said["b-worked-examples-fading"] and line not in said["e-single-pack-retrieval"])
+    check("T5 the report says what was set, where there are examples", line in said["b-worked-examples-fading"] and all(x in said["b-worked-examples-fading"] for x in ("an assumption, not a finding", "still aren't compared at equal time", "If one teaches less")) and line not in said["e-single-pack-retrieval"])
     check("T5 runs at another time have another name", len({p["run_id"] for p in (plain, half, more)}) == 3)
     if FAILED:
         raise SystemExit(f"{len(FAILED)} failed")
