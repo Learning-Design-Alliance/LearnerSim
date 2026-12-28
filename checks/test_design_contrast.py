@@ -1,6 +1,7 @@
 """Design contrasts at a run's own constants (D0056; model/evaluator/design_contrast.py).
 
-    python3 checks/test_design_contrast.py
+    python3 checks/test_design_contrast.py            # everything (weekly)
+    python3 checks/test_design_contrast.py --no-runs  # stops before the real units (every pull request, about a second)
 
 Checks: the interleaving contrast is refused by name and has no spec; every design compiles to the component engine
 with its arms, and its worlds exist and set constants only (a coupling world would re-assert defaults over the unit's
@@ -114,6 +115,17 @@ with tempfile.TemporaryDirectory() as tmp:
     check("dc-keys.json is written", (Path(tmp) / "dc-keys.json").exists())
 
 
+def finish():
+    failed = [n for n, ok in RESULTS if not ok]
+    print(f"{len(RESULTS) - len(failed)} of {len(RESULTS)} passed")
+    sys.exit(1 if failed else 0)
+
+
+if "--no-runs" in sys.argv[1:]:
+    print("stopped before the real units (--no-runs)")
+    finish()
+
+
 # ---- real units
 def run_unit(design, world, out, override=""):
     env = {**os.environ, "OVERRIDE": override}
@@ -144,6 +156,4 @@ with tempfile.TemporaryDirectory() as tmp:
         check("the mastery arm records its re-taught count, the control arm none",
               isinstance(m["arms"]["mastery"]["n_retaught"], int) and m["arms"]["control"]["n_retaught"] is None)
 
-failed = [n for n, ok in RESULTS if not ok]
-print(f"{len(RESULTS) - len(failed)} of {len(RESULTS)} passed")
-sys.exit(1 if failed else 0)
+finish()
