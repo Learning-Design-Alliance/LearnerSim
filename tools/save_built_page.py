@@ -2,24 +2,27 @@
 """Commit one page that GitHub's own machine has just built, and nothing else, to the branch of a pull request.
 
 .github/workflows/build-page.yml runs this after the page's build. It may commit exactly one path, PAGE. If the build changed, added or removed
-any other file, it stops and commits nothing. It prints one of the lines in WORDS and never a line of git's, of the page or of a diff: the page is
+any other file, it stops and commits nothing. It asks GitHub first, and again just before the push, whether the pull request is still an open draft: the
+checks start when a draft is marked ready, so a page saved after that would never be checked. It prints one of the lines in WORDS and never a line of git's, of the page or of a diff: the page is
 made from files that some readers must not see, so nobody should have to open a log to learn how the job went.
 
-    python3 tools/save_built_page.py --branch <branch> --start <the commit that was built from> --to <address>     # the job's own call
-    python3 checks/test_save_built_page.py                                                                         # every stop, on a made-up page
+    python3 tools/save_built_page.py --branch=<branch> --start=<the commit built from> --to=<address> --pull=<number>     # the job's own call
+    python3 checks/test_save_built_page.py                                                                                # every stop, on a made-up page
 
-The token comes from the environment (PAGE_TOKEN) and goes to git the same way, so it stands in no command line and no file. The push is never forced.
+The token comes from the environment (PAGE_TOKEN) and goes to git the same way, so it stands in no command line and no file. The push is never forced, in any form.
 Standard library only. Exit 0 when built or unchanged, 1 when stopped.
 """
 from __future__ import annotations
 
 import argparse
 import base64
+import json
 import os
 import re
 import stat
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,6 +37,8 @@ WORDS = {
     "kind": "stopped: the page is missing or isn't an ordinary file",
     "branch": "stopped: not a branch this job may write to",
     "moved": "stopped: the branch has moved since the build",
+    "ready": "stopped: no longer a draft",
+    "silent": "stopped: GitHub didn't say whether it is still a draft",
     "refused": "stopped: git refused the commit",
 }
 WHO = {f"GIT_{role}_{part}": value for role in ("AUTHOR", "COMMITTER")
@@ -69,10 +74,30 @@ def changed(root) -> list:
     return sorted(p[3:] for p in parts if p)
 
 
-def save(root, branch: str, start: str, to: str, token=None, page: str = PAGE) -> str:
-    """Commit and push the page. Returns a key of WORDS."""
+def still_a_draft(repository: str, pull: str, token=None) -> bool:
+    """Is the pull request open and a draft, by GitHub's word at this moment?"""
+    ask = urllib.request.Request(f"https://api.github.com/repos/{repository}/pulls/{int(pull)}", headers={"Accept": "application/vnd.github+json"})
+    if token:
+        ask.add_unredirected_header("Authorization", f"Bearer {token}")
+    with urllib.request.urlopen(ask, timeout=30) as answer:
+        said = json.load(answer)
+    return said["state"] == "open" and said["draft"] is True
+
+
+def not_a_draft(draft):
+    """A key of WORDS when the page may not be saved, None when it may. No answer is no."""
+    try:
+        return None if draft() is True else "ready"
+    except Exception:
+        return "silent"
+
+
+def save(root, branch: str, start: str, to: str, draft, token=None, page: str = PAGE) -> str:
+    """Commit and push the page. draft: asks whether the pull request is still an open draft. Returns a key of WORDS, whatever goes wrong."""
     if not may_write(branch):
         return "branch"
+    if no := not_a_draft(draft):
+        return no
     try:
         if git(root, "rev-parse", "HEAD").strip() != start:
             return "other"  # the build made a commit
@@ -91,9 +116,11 @@ def save(root, branch: str, start: str, to: str, token=None, page: str = PAGE) -
         git(root, "commit", "-q", "-m", MESSAGE)
         if git(root, "diff", "--name-only", "--no-renames", "-z", start, "HEAD").split("\0") != [page, ""] or git(root, "rev-parse", "HEAD^").strip() != start:
             return "other"
+        if no := not_a_draft(draft):  # the last thing before the push
+            return no
         git(root, "push", "-q", to, f"HEAD:refs/heads/{branch}", token=token)
         return "built"
-    except Refused:
+    except Exception:  # Refused, or a file name that isn't text: no traceback, which would print it
         return "refused"
 
 
@@ -106,10 +133,13 @@ def say(key: str) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--failed", action="store_true", help="only say that the build failed")
-    for name in ("--branch", "--start", "--to"):
+    for name in ("--branch", "--start", "--to", "--pull"):
         ap.add_argument(name, default="")
     a = ap.parse_args(argv)
-    return say("failed" if a.failed else save(ROOT, a.branch, a.start, a.to, os.environ.get("PAGE_TOKEN")))
+    if a.failed:
+        return say("failed")
+    token = os.environ.get("PAGE_TOKEN")
+    return say(save(ROOT, a.branch, a.start, a.to, lambda: still_a_draft(os.environ["GITHUB_REPOSITORY"], a.pull, token), token))
 
 
 if __name__ == "__main__":

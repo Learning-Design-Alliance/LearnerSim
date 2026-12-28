@@ -4,14 +4,18 @@
 #
 # How to use it, on a draft pull request to dev from a branch of this repository:
 #   1. Take dev in, so that the page is built from what will be merged. A pull request with a merge conflict starts no job.
-#   2. Add the label `build-page`. The job ends with one fixed line, shown as a note on the check: "built", "unchanged" or "stopped: ...".
-#   3. Take the label off, and mark the pull request ready for review. That starts every check on the commit with the page in it.
-#      A commit made with the job's own token starts no checks, which is why the job runs on drafts only: the checks always come after it.
+#   2. Add the label `build-page`, and WAIT for the job's one fixed line, shown as a note on the check: "built", "unchanged" or "stopped: ...".
+#      A check that was skipped is not a check that passed: the job is skipped when one of the conditions below doesn't hold.
+#   3. Only after "built" or "unchanged": take the label off, and mark the pull request ready for review. That starts every check on the commit with
+#      the page in it. A commit made with the job's own token starts no checks. So the job runs on drafts only, and asks GitHub again just before it
+#      pushes; if somebody marked the pull request ready in the meantime it saves nothing ("stopped: no longer a draft").
 #   Another change afterwards that touches the page: back to draft, and from 1.
 #
 # What it may write: one commit that changes that one file, on the branch of that pull request (tools/save_built_page.py stops at anything else).
-# `contents: write` is GitHub's smallest right that allows it. GitHub gives it for the whole repository, so the limits are here and in that script:
-#   - only this job has it. A pull request from a fork never starts the job, and GitHub gives such a pull request a token that can only read;
+# `contents: write` is GitHub's smallest right that allows it. GitHub gives it for the whole repository, so the limits are here and in that script, and
+# both are read from the pull request's own branch. dev has no rule on GitHub that would stop a push, so "never dev" rests on these two files as well.
+#   - in this workflow only this job has the right (release.yml has it too, for releases). A pull request from a fork never
+#     starts the job, and GitHub gives such a pull request a token that can only read;
 #   - only somebody with rights in this repository can add a label or push to a branch of it, so no outsider's code runs here;
 #   - the build runs without the token: the checkout doesn't keep it, and only the last step is given it;
 #   - never dev or main, never forced, no secret, no artifact, and nothing of the build's or git's own output is printed.
@@ -53,4 +57,5 @@ jobs:
           PAGE_TOKEN: ${{ github.token }}
           BRANCH: ${{ github.event.pull_request.head.ref }}
           START: ${{ github.event.pull_request.head.sha }}
-        run: python3 tools/save_built_page.py --branch "$BRANCH" --start "$START" --to "https://github.com/$GITHUB_REPOSITORY.git"
+          PULL: ${{ github.event.pull_request.number }}
+        run: python3 tools/save_built_page.py --branch="$BRANCH" --start="$START" --to="https://github.com/$GITHUB_REPOSITORY.git" --pull="$PULL"
