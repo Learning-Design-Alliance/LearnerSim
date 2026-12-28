@@ -155,7 +155,7 @@ def main():
     # one rule for when a review may lead: the points follow from what it says, and they limit the kind and the advice
     trust = lambda how, *minus: {**big, "trust": {"assigned": how, "minus": list(minus)}}
     alone = lambda e: {k: v for k, v in e.items() if v is not None}
-    check("R2 points: 4 for chance, 3 for mostly, 2 for a mixture, none or not said, 1 without a comparison group; one off for each doubt", [DK.points(trust(x)) for x in DK.START] == [4, 4, 3, 2, 2, 2, 1] and DK.points(trust("all", *DK.MINUS)) == 0
+    check("R2 points: 4 for chance, 3 for mostly, 2 for a mixture, none or not said, 1 without a comparison group; one off for each doubt", [DK.points(trust(x)) for x in DK.START] == [4, 4, 3, 2, 2, 2, 1] and DK.heading(None) == "Not looked up" and DK.points(trust("all", *DK.MINUS)) == 0
           and DK.points(trust("all", "missing_matters")) == 3)
     for name, change in {"no word on assignment": {**big, "trust": None}, "an unknown word": {**big, "trust": {"assigned": "probably"}}, "an unknown doubt": trust("all", "old"), "the same doubt twice": trust("all", "help_at_hand", "help_at_hand"),
                          "trust without a review": dict(trust={"assigned": "all"}), "a difference on 1 point": trust("mixed", "learners_not_said"), "a difference without a comparison group": trust("before_after"),
@@ -166,12 +166,11 @@ def main():
     open_ = {**few, "sources": None, "review": good["sources"][0], "papers": 20, "experiments": 20, "learners": {"adults": 20}, "without_one_paper": None, "rests_on_one_paper": None, "so_far": "Made up.", "left_open": None}
     weak = {**open_, "trust": {"assigned": "not_said", "minus": ["learners_not_said"]}}
     check("R2 a review with too few points is open however large it is, says why and prints no size; one with enough points isn't called too little", not refused(**weak) and refused(**{**open_, "trust": {"assigned": "all"}}) and refused(**{**weak, "size": .3})
-          and all(x in DK.says(alone({**good, **weak}), "self_explanation") for x in ("isn't enough to go by", "doesn't say whether learners were assigned by chance", "doesn't say who the learners were")) and DK.advice(alone({**good, **weak}), "self_explanation").startswith("Treat it as open"))
-    by_chance = {**unprinted, "experiments": 6, "trust": {"assigned": "chance_part"}, "answers_for": "adults"}
-    check("R2 the part of a review assigned by chance may be small and not described; whose answer it is, is named, and never counts as covering", not refused(**by_chance) and refused(**{**by_chance, "experiments": 3}) and refused(**{**by_chance, "answers_for": "teachers"})
-          and "6 studies that assigned learners by chance" in DK.says(alone({**good, **by_chance}), "self_explanation") and DK._whom(alone({**good, **by_chance}), ["adults"])[0] is None and refused(**{**big, "answers_for": "adults"}))
+          and all(x in DK.says(alone({**good, **weak}), "self_explanation") for x in ("isn't sound enough", "doesn't say whether learners were assigned by chance", "doesn't say who the learners were")) and DK.advice(alone({**good, **weak}), "self_explanation").startswith("Treat it as open"))
     check("R2 every entry says how its learners were assigned where a review leads it and that wasn't all by chance", all(all(s in DK.says(e, c) for s in DK.why(e)) and (e["trust"]["assigned"] in ("all", "chance_part") or "chance" in DK.says(e, c))
           for c, es in research.items() for e in es if e.get("review")))
+    lesson = {"principle:dual-coding", "presentation", "principle:split-attention", "feature:narration", "feature:narration_with_full_text", "principle:redundancy", "points"}
+    check("R2 help at hand is held against every choice about how a lesson looks or sounds, not against some", all("help_at_hand" in e["trust"].get("minus", []) for c in lesson for e in research[c] if e.get("review")))
     check("R1 refused: papers counted and groups not_given", refused(**{**big, "groups": "not_given"}))
     check("R1 a search that found no experiment passes, with what came nearest", not refused(**nothing) and not refused(**{**nothing, "also": good["sources"][:2]}))
     for name, change in {"counts": dict(experiments=1), "learners": dict(learners={"adults": 1}), "sources": dict(sources=good["sources"][:1]), "a size": dict(size=.2), "nothing that came nearest": dict(so_far=None), "no year": dict(searched=None),
@@ -407,7 +406,7 @@ def main():
           and "it is small" in gate["school_pupils"][1]["says"])
     check("K10 waiting until ready, adults: ahead on both tests, and the second says that not all were assigned by chance", [f["kind"] for f in gate["adults"]] == ["difference_shown"] * 2 and "Not all of the review's studies" in gate["adults"][1]["says"])
     check("K10 waiting until ready: leans at most, for pupils and for adults", not any(f["what_you_can_do"].startswith("Go by") for w in gate for f in gate[w]) and gate["adults"][0]["what_you_can_do"].startswith("Lean"))
-    check("K10 waiting until ready: each entry is about one kind of learner, and later college tests stand in the adults' only", all(f["about_your_learners"] for f in gate["school_pupils"]) and gate["adults"][0]["about_your_learners"] is None and "how many had adults" in gate["adults"][0]["for_whom"]
+    check("K10 waiting until ready: each entry is about one kind of learner, and later college tests stand in the adults' only", all(f["about_your_learners"] for f in gate["school_pupils"]) and all(f["about_your_learners"] for f in gate["adults"])
           and "+0.71" in gate["adults"][0]["figures"] and "+0.71" not in "".join(f["figures"] for f in gate["school_pupils"]))
     waits = C.load_spec(EV / "designs" / "b-worked-examples-fading.yaml")
     for what in ("mastery of pack 1", "the class has finished mixed practice"):
@@ -432,14 +431,14 @@ def main():
     check("K11 one answer for pupils and one for adults", all(len(v) == 1 for c in two.values() for v in c.values()))
     kinds = {c: [v[w][0]["kind"] for w in (pupils, adults)] for c, v in two.items()}
     none, few, ahead = "no_difference_shown", "too_little_research", "difference_shown"
-    check("K11 can't tell apart, too little research and a difference shown are kept apart", kinds == {"principle:concrete-to-abstract": [none, few], "principle:goal-setting": [none, none], "points": [few, ahead], "timed": [few, few],
+    check("K11 can't tell apart, too little research and a difference shown are kept apart", kinds == {"principle:concrete-to-abstract": [none, few], "principle:goal-setting": [none, none], "points": [few, few], "timed": [few, few],
           "principle:growth-mindset-messaging": [few, none], "feedback_timing": [none, none]})
     check("K11 where there is too little research, no size is given", all(f["research"].get("size") is None for c in two.values() for v in c.values() for f in v if f["kind"] == few))
     check("K11 what the research is about comes first", all(items(spec({}, more, who))[c]["says"].startswith("This is about " + about) for who in (None, ADULT) for c, more, about in [
         ("principle:concrete-to-abstract", {"principles": ["concrete-to-abstract"]}, "meeting an idea first in things"), ("principle:goal-setting", {"principles": ["goal-setting"]}, "a goal for marks or for work"),
         ("points", {"features": ["points_for_completion"]}, "points, badges, ranking lists and other game elements together"), ("timed", {"features": ["timed"]}, "a time limit while practising")]))
     check("K11 none of them says to go by the research", not any(f["what_you_can_do"].startswith("Go by") for c in two.values() for v in c.values() for f in v))
-    check("K11 points: only leans, for adults, and says what happens to motivation once a reward stops", two["points"][adults][0]["what_you_can_do"].startswith("Lean towards") and all("once a reward for finishing was no longer on offer" in two["points"][w][0]["says"] for w in (pupils, adults)))
+    check("K11 points: open, for pupils and adults, and says what happens to motivation once a reward stops", all(two["points"][w][0]["what_you_can_do"].startswith("Treat it as open") for w in (pupils, adults)) and all("once a reward for finishing was no longer on offer" in two["points"][w][0]["says"] for w in (pupils, adults)))
     check("K11 a goal: at most small for adults, open for pupils", "it is small" in two["principle:goal-setting"][adults][0]["says"] and "either way" in two["principle:goal-setting"][pupils][0]["says"])
     check("K11 a time limit: a pupils' design is told that the one experiment is with adults", two["timed"][pupils][0]["about_your_learners"] is False)
     check("K11 feedback timing, pupils: the finding says that another way of adding up has later feedback ahead", "later feedback is ahead for pupils by 0.22 SD (0.02 to 0.42)" in two["feedback_timing"][pupils][0]["says"])
@@ -460,16 +459,16 @@ def main():
     help_ = {c: {w: one(c, pair, w) for w in (pupils, adults)} for c, pair in {"feature:ai_answers": yes, "feature:ai_prompts": yes, "feature:narration_with_full_text": yes, "principle:redundancy": yes, "principle:elaboration": yes}.items()}
     check("K13 one answer for pupils and one for adults", all(len(v) == 1 for c in help_.values() for v in c.values()))
     check("K13 can't tell apart and too little research are kept apart, and no size where there is too little", {c: [v[w][0]["kind"] for w in (pupils, adults)] for c, v in help_.items()} == {"feature:ai_answers": [few, none], "feature:ai_prompts": [none, few],
-          "feature:narration_with_full_text": [few, none], "principle:redundancy": [few, none], "principle:elaboration": [few, few]} and all(f["research"].get("size") is None for c in help_.values() for v in c.values() for f in v if f["kind"] == few))
+          "feature:narration_with_full_text": [few, few], "principle:redundancy": [few, few], "principle:elaboration": [few, few]} and all(f["research"].get("size") is None for c in help_.values() for v in c.values() for f in v if f["kind"] == few))
     check("K13 an AI helper that gives answers: better work with it isn't learning, and it may matter either way", "that isn't learning" in help_["feature:ai_answers"][adults][0]["says"] and "either way" in help_["feature:ai_answers"][adults][0]["says"])
     check("K13 an AI helper that only prompts, pupils: any difference is small, and which grades it was tried in", "it is small" in help_["feature:ai_prompts"][pupils][0]["says"] and "grades 6 to 11" in help_["feature:ai_prompts"][pupils][0]["says"])
     check("K13 leaving out print that repeats the voice is the same finding, from the other side", all(help_["principle:redundancy"][w][0]["says"] == help_["feature:narration_with_full_text"][w][0]["says"] for w in (pupils, adults)))
     voice = items(spec({}, {"features": ["narration"]}))["feature:narration"]
-    check("K13 a voice or print: depends on who sets the pace, not on what learners should be able to do", voice["kind"] == "depends" and "It depends on who sets the pace" in voice["says"] and DK.DEPENDS not in voice["says"]
-          and [(f["outcome"], f["kind"]) for f in voice["by_outcome"]] == [("where the lesson sets the pace", ahead), ("where learners set the pace", none)])
-    check("K13 a voice: leans at most, for learners the review doesn't name", voice["by_outcome"][0]["what_you_can_do"] == "Lean towards a voice." and all(f["about_your_learners"] is None for f in voice["by_outcome"]))
+    check("K13 a voice or print: one finding for each pace, both open, under a heading that doesn't blame the amount", voice["kind"] == few and voice["heading"] == DK.UNSOUND
+          and [(f["outcome"], f["kind"]) for f in voice["by_outcome"]] == [("where the lesson sets the pace", few), ("where learners set the pace", few)])
+    check("K13 a voice: open, for learners the review doesn't name", all(f["what_you_can_do"].startswith("Treat it as open") for f in voice["by_outcome"]) and all(f["about_your_learners"] is None for f in voice["by_outcome"]))
     check("K13 asking why, adults: a review of papers we couldn't open has a lead, and the finding names it", "+0.58 SD" in help_["principle:elaboration"][adults][0]["says"] and "this may well change" in help_["principle:elaboration"][adults][0]["says"])
-    check("K13 a voice: the finding says that chance isn't stated, that print was ahead in some, and to expect much less", all(x in voice["by_outcome"][0]["says"] for x in ("doesn't say whether learners were assigned by chance", "print ahead in 12 of 45 results", "Expect much less")))
+    check("K13 a voice: no size, the reasons, and what it would read if the material was gone by the test", all(" SD" not in f["says"] + f["figures"] and all(x in f["says"] for x in ("doesn't say whether learners were assigned by chance", "in front of them during the test", "If the voice or print was gone by the test")) for f in voice["by_outcome"]))
     hint = items(spec({}, {"hints": "off"}, WORDS, True))["hints"]
     check("K13 hints in a word list: no experiment on asking for them, and what came nearest; in skills they have a rule", hint["kind"] == few and hint["research"]["papers"] == 0 and "the hint came unasked" in hint["says"] and blocks(RUNS["hints"]) == [])
     for more, c, about in (({"features": ["ai_answers"]}, "feature:ai_answers", "a chatbot or other AI that gives full answers"), ({"features": ["ai_prompts"]}, "feature:ai_prompts", "a chatbot or other AI set up to ask questions"),
