@@ -455,6 +455,12 @@ def main():
         got = [items(spec({}, more, who))[c] for who in (None, ADULT)]
         check(f"K13 a design that names it gets the entry, and what it is about comes first: {c}", all(g["says"].startswith("This is about " + about) and not g["what_you_can_do"].startswith("Go by") for g in got))
     check("K13 a helper that answers against one that only prompts: each stands against practice without that helper", set(items(spec({"features": ["ai_answers"]}, {"features": ["ai_prompts"]}))) == {"feature:ai_answers", "feature:ai_prompts"})
+    # ---- K14: how hard practice is
+    easy = {w: one("feature:very_easy_practice", yes, w) for w in (pupils, adults)}
+    check("K14 very easy practice: too little research, no experiment counted, no size, for pupils and for adults", all(len(v) == 1 and v[0]["kind"] == few and v[0]["research"]["papers"] == 0 and v[0]["research"].get("size") is None for v in easy.values()))
+    check("K14 very easy practice: says that this isn't a full search, that who kept going may explain part, and that maths points both ways", all(x in v[0]["says"] for v in easy.values() for x in ("isn't from a full search", "part of this may come from who kept going", "easier practice went with more practice and more improvement", "gave the slowest learning", "Both are known here by their summaries only","doesn't settle it for maths either way")))
+    got = [items(spec({}, {"features": ["very_easy_practice"]}, who))["feature:very_easy_practice"] for who in (None, ADULT)]
+    check("K14 a design that names it gets the entry, what it is about comes first, and neither side is advised", all(g["says"].startswith("This is about practice set so that learners get nearly every answer right") and not g["what_you_can_do"].startswith(("Go by", "Lean")) for g in got))
     # ---- P2
     for name in examples:
         agg = json.loads((EV / "out" / f"{name}.json").read_text())

@@ -288,6 +288,9 @@ CHOICES = {
                                  applies="This is about a chatbot or other AI that gives full answers when asked, at hand during practice and not in the test."),
     "feature:ai_prompts": _onoff("an AI helper that only prompts", "has one", "has none", side={"yes": "practice with the helper", "no": "practice without it"},
                                  applies="This is about a chatbot or other AI set up to ask questions or give hints and to hold the answer back, at hand during practice and not in the test."),
+    # how hard practice is aimed to be: no field sets it, so a design names it
+    "feature:very_easy_practice": _onoff("very easy practice", "keeps practice very easy", "doesn't", side={"yes": "very easy practice", "no": "harder practice"},
+                                         applies="This is about practice set so that learners get nearly every answer right, against practice where they get more of them wrong."),
     # words with pictures: spoken or printed, and both at once
     "feature:narration": _onoff("spoken words instead of printed ones", "speaks the words", "doesn't", side={"yes": "a voice", "no": "print"},
                                 applies="This is about pictures or animations explained by a voice, against the same words in print.", depends="It depends on who sets the pace, the lesson or the learner"),
