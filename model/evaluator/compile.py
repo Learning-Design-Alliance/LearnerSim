@@ -595,12 +595,21 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
     # ---- worlds
     worlds = ["base"]
     W_ = levers["worlds"]
+    also = (spec.get("run") or {}).get("also") or []  # versions run only when a design asks for them
+    unknown = [w for w in also if not (W_.get(w) or {}).get("asked_for")] if isinstance(also, list) else [also]
+    if also and engine == "facts":
+        raise ValueError(f"run.also {also}: these versions change the rules for skills, and a word list has none of them")
+    if unknown:
+        raise ValueError(f"run.also {unknown}: not one of the versions a design can ask for ({', '.join(w for w, ws in W_.items() if ws.get('asked_for'))})")
     if engine == "facts":
         worlds += [w for w, ws in W_.items() if "facts" in ws.get("for", [])] + ["no_item_memory"]
     else:
         bears_on = active | content_levers(content)
         for w, ws in W_.items():
             if w == "base" or "facts" in ws.get("for", []):
+                continue
+            if ws.get("asked_for"):
+                worlds += [w] if w in also else []
                 continue
             if set(ws.get("for", [])) & bears_on or ("content.difficulty_vs_population" in ws.get("for", []) and psett["above_factor"]):
                 worlds.append(w)

@@ -690,7 +690,7 @@ def runtime_findings(plan, table, levers) -> list:
                                         "check the lever's path to the outcome; if none is meant, say so in levers.yaml", 2,
                                         scope="world"))
                 elif abs(d0) > tol and np.sign(d1) == np.sign(d0) and abs(d1) >= 0.75 * abs(d0):
-                    survive.append(f"{o} '{a}' vs '{c['vs']}' under {w} ({ws.get('mechanism', w)} off): {d1:+.3f} "
+                    survive.append(f"{o} '{a}' vs '{c['vs']}' under {w} ({ws.get('off_means') or ws.get('mechanism', w) + ' off'}): {d1:+.3f} "
                                    f"against {d0:+.3f}")
         nq = row["comparisons"]
         for a, c in nq.items():
