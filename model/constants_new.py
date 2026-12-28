@@ -3,7 +3,7 @@
 read(path) gives the entries, or raises Refused with everything that is wrong. What it says names settings, files and an entry's position,
 never a value, a line or a piece of the file. It refuses:
 - a file that isn't plain YAML: a key that stands twice, an alias or a merge, a second document, anything at the top but `entries`;
-- an entry with a field that isn't in FIELDS or lacks one that must be there, or with a list or a date where a word belongs;
+- an entry with a field that isn't in FIELDS, or in INSIDE for its source, match and range; or one that lacks one that must be there, or with a list or a date where a word belongs;
 - a switch that isn't off: its value must be its range's off_value, a number outside the range, or False. True is never off;
 - an entry without `off_test`, the test that shows that a short run stays the same with the switch off. The test must exist, name the switch
   and be run by GitHub (.github/workflows/ci.yml). That it really compares runs is for the reviewer to see: no loader can;
@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 HELD_OUT = ROOT / "checks" / "sealed-keys.json"
 MUST = ("name", "value", "role", "quantity_measured", "quantity_used", "source", "match", "verified_by", "flags", "range", "off_test")
 FIELDS = {*MUST, "line", "wiki"}
+INSIDE = {"source": {"citation", "doi", "locator", "read_level"}, "match": {"verdict", "reason"},
+          "range": {"low", "high", "scale", "kind", "off_value", "basis", "sources", "rival_ranges"}}
 WORDS = (("role",), ("verified_by",), ("off_test",), ("match", "verdict"), ("source", "read_level"), ("range", "kind"), ("range", "scale"))
 OFF_TEST = re.compile(r"(checks/test_[a-z0-9_]+\.py)::(test_[a-z0-9_]+)")
 
@@ -34,11 +36,11 @@ class Refused(ValueError):
 
 
 def held_out(path: Path = HELD_OUT) -> re.Pattern:
-    """Any held-out name as a whole, or the start of one of a family, in text that plain() has been through."""
+    """Any held-out name as a whole, or the start of one of a family, in text that plain() has been through. An underscore before it hides nothing."""
     j = json.loads(Path(path).read_text(encoding="utf-8"))
     names = "|".join(re.escape(plain(n)) for n in sorted(j["names"], key=len, reverse=True))
     families = "|".join(re.escape(plain(f)) for f in j["families"])
-    return re.compile(rf"(?<![a-z0-9_])(?:(?:{names})(?![a-z0-9_])|(?:{families}))")
+    return re.compile(rf"(?<![a-z0-9])(?:(?:{names})(?![a-z0-9_])|(?:{families}))")
 
 
 def plain(text: str) -> str:
@@ -66,7 +68,17 @@ def _twice(node, where="at the top") -> list[str]:
 
 
 def _number(v) -> bool:
-    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    try:
+        return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    except OverflowError:                                     # a whole number too long for a float
+        return False
+
+
+def _words(x) -> list[str]:
+    """Every key and value as text, however deep, as YAML read them: an escaped line break is a line break here."""
+    if isinstance(x, dict):
+        return [w for k, v in x.items() for w in (*_words(k), *_words(v))]
+    return [w for v in x for w in _words(v)] if isinstance(x, (list, tuple, set)) else [str(x)] if not isinstance(x, int) else []
 
 
 def _switch(n: str, e: dict) -> list[str]:
@@ -107,7 +119,8 @@ def _entry(i: int, e, root: Path) -> list[str]:
     p = [f"{n}: it lacks {k}" for k in MUST if k not in e]
     if set(e) - FIELDS:
         p.append(f"{n}: it has a field that new switches don't take, such as a fit")
-    p += [f"{n}: {k} must be a mapping" for k in ("source", "match", "range") if k in e and not isinstance(e[k], dict)]
+    p += [f"{n}: {k} must be a mapping" for k in INSIDE if k in e and not isinstance(e[k], dict)]
+    p += [f"{n}: its {k} has a field that isn't known" for k, known in INSIDE.items() if isinstance(e.get(k), dict) and set(e[k]) - known]
     if p:
         return p
     for path in WORDS:
@@ -124,7 +137,11 @@ def _entry(i: int, e, root: Path) -> list[str]:
 
 
 def read(path, held: re.Pattern | None = None, root: Path = ROOT) -> list[dict]:
-    file, text = Path(path).name, Path(path).read_text(encoding="utf-8")
+    file = Path(path).name
+    try:
+        text = Path(path).read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        raise Refused(f"{file}: not UTF-8") from None
     problems, held = [], held or held_out()
     if held.search(plain(text)):
         problems.append("it names a held-out target, in an entry or a comment")
@@ -134,13 +151,13 @@ def read(path, held: re.Pattern | None = None, root: Path = ROOT) -> list[dict]:
         node = yaml.compose(text, Loader=yaml.SafeLoader)
         problems += _twice(node)
         d = yaml.safe_load(text)
-    except (yaml.YAMLError, ValueError, OverflowError) as e:
-        raise (e if isinstance(e, Refused) else Refused(f"{file}: not valid YAML, or a date or number that can't be")) from None
+    except (yaml.YAMLError, ValueError, OverflowError, RecursionError) as e:
+        raise (e if isinstance(e, Refused) else Refused(f"{file}: not valid YAML, nested too deep, or a date or number that can't be")) from None
     d = {} if d is None else d
     if not isinstance(d, dict) or set(d) - {"entries"} or not isinstance(d.get("entries") or [], list):
         raise Refused(f"{file}: must hold a list under `entries` and nothing else")
     entries = d.get("entries") or []
-    if not problems and held.search(plain(repr(entries))):                              # written with escapes, so not seen in the text
+    if not problems and any(held.search(plain(w)) for w in _words(entries)):                              # written with escapes, so not seen in the text
         problems.append("it names a held-out target, in an entry")
     for i, e in enumerate(entries, 1):
         problems += _entry(i, e, root)
