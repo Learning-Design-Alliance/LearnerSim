@@ -1,0 +1,52 @@
+# GitHub's own machine builds the website's pages (site/*.html) for a pull request and hands them over as an artifact, for somebody who can't build them:
+# they are made from files that some of the people and programs working here must not read. Whoever fetches them commits them as they are. Everybody else
+# can still build them: python3 tools/site/build.py --offline && python3 tools/build_explorer.py.
+#
+# How to use it, on a pull request to dev from a branch of this repository:
+#   1. Take dev in, so that the pages are built from what will be merged. A pull request with a merge conflict starts no job.
+#   2. Add the label `build-site`, and wait for the job's one line, shown as a note on the check: "built: <names>", "unchanged" or "stopped: ...".
+#      It names every built page that is out of date. The component appendix is only named; the label `build-page` saves that one (build-page.yml).
+#   3. Take the label off, fetch the artifact `built-pages` within a day, commit exactly the pages in it, and push. That push starts every check.
+#
+# This job can only read. It commits nothing, has no secret, never runs for a fork, and prints nothing of the builds' own output. The artifact holds the
+# changed pages out of a fixed list and nothing else (tools/collect_built_pages.py), and is gone after a day. The pages are public once merged, as is it.
+name: build-site
+on:
+  pull_request:
+    types: [labeled]
+permissions: {}
+concurrency:
+  group: build-site-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  build-site:
+    if: >-
+      github.event.label.name == 'build-site'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.base.ref == 'dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned versions
+        run: python3 -m pip install -q -r model/requirements.txt > /dev/null 2>&1
+      - name: Build the pages, without a word
+        run: (python3 tools/site/build.py --offline && python3 tools/build_explorer.py && python3 model/release/component_appendix.py) > /dev/null 2>&1 || python3 tools/collect_built_pages.py --failed
+      - name: Collect the changed pages, or stop
+        env:
+          START: ${{ github.event.pull_request.head.sha }}
+        run: python3 tools/collect_built_pages.py --start="$START" --into="$RUNNER_TEMP/built-pages"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: built-pages
+          path: ${{ runner.temp }}/built-pages
+          if-no-files-found: ignore
+          retention-days: 1

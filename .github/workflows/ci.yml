@@ -128,6 +128,8 @@ jobs:
         run: python3 graph_analysis.py > /dev/null
       - name: GitHub's job that builds one page commits that page alone and prints fixed words, on a made-up page (checks/test_save_built_page.py)
         run: python3 checks/test_save_built_page.py
+      - name: GitHub's job that builds the website's pages hands over those pages alone, on made-up pages (checks/test_collect_built_pages.py)
+        run: python3 checks/test_collect_built_pages.py
       - name: The committed site pages, explorer and component appendix match a fresh build (tools/site/build.py, tools/build_explorer.py, model/release/component_appendix.py)
         run: |
           python3 tools/site/build.py --check
