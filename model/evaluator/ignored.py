@@ -21,7 +21,7 @@ KNOWN = {
     "arm": ("name", "reference", "phases", "catalogue", "pack", "pattern", "start_day"),
     "pattern": ("pack", "start_day", "advance_when"),
     "phase": ("name", "principles", "features", "activity", "sessions", "attempts_per_skill", "assist_share", "order", "hints", "feedback", "mastery",
-              "time_budget_min", "social", "difficulty_order", "gap_minutes", "sequencing_control", "self_explanation", "presentation"),
+              "time_budget_min", "social", "difficulty_order", "gap_minutes", "sequencing_control", "self_explanation", "presentation", "skills"),
     "feedback": ("type", "timing"),
     "mastery": ("criterion", "window", "max_attempts"),
     "social": ("leaderboard", "peer_discussion"),

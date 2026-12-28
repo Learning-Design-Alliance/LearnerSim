@@ -21,6 +21,15 @@ levers:
     approximation: "a session falling on a weekend runs on the next school day (calendar() maps school days to calendar days, 5 in 7)"
     where: "world.py school_day, calendar, space (spacing rule v7h), decay_to"
     worlds: [space_off, space_v7f, kc_half_short, kc_half_long, sp_g2_low, sp_g2_high, no_forgetting]
+  phase_skills:
+    status: approximates
+    mechanisms: [lesson-attachment, response-and-within-task-learning]
+    how: "a phase that names skills teaches or practises those only (skills: [1] is the first of content.skills); a phase that names none is on all of them, as before. Every arm is still tested on all the skills"
+    approximation: "no skill builds on another: the world couples the skills of a subject alike, so a later skill is not easier for having learned the one it rests on, and the order in which skills are taught matters only through time, tiredness and forgetting. Several phases on one day run in the order written, each skill announced, so taking skills in turn this way is not mixed practice (order: interleaved)"
+    where: "evaluator compile.py phase_skills; evaluate.py run_arm"
+    worlds: []
+    hole: {id: no-skill-order, type: APPROXIMATED LEVER, remedy_class: study, importance: 2,
+           remedy: "a coupling in which a skill rests on named earlier ones, calibrated on trials that teach the same skills in different orders"}
   activity.lesson:
     status: approximates
     mechanisms: [lesson-attachment, transfer-span, familiarity-recognition]

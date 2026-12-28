@@ -209,6 +209,52 @@ class PacksAndPatterns(unittest.TestCase):
             plan("e-single-pack-retrieval", lambda s: s["arms"][0].__setitem__("pack", "nope"))
 
 
+class PhaseSkills(unittest.TestCase):
+    """A phase may name the skills it is on (skills: [1]); a design that names none compiles to the plan it always did."""
+
+    @staticmethod
+    def named(skills, name="a-spaced-retrieval"):
+        def mutate(s):
+            for arm in s["arms"]:
+                for ph in arm["phases"]:
+                    ph["skills"] = skills
+        return plan(name, mutate)
+
+    def test_a_design_that_names_none_carries_no_trace_of_it(self):
+        for name in SPECS:
+            p = plan(name)
+            self.assertFalse(any("skills" in op for a in p["arms"] for s in a["sessions"] for op in s["ops"]), name)
+            self.assertNotIn("no-skill-order", ids(p), name)
+            self.assertFalse(any(k == "phase_skills" for m in p["levers_used"].values() for k in m) if isinstance(p["levers_used"], dict) else "phase_skills" in p["levers_used"], name)
+
+    def test_a_named_skill_reaches_every_operation_and_is_logged(self):
+        p = self.named([2])
+        ops = [op for a in p["arms"] for s in a["sessions"] for op in s["ops"]]
+        self.assertTrue(ops)
+        self.assertTrue(all(op["skills"] == [2] for op in ops))
+        self.assertIn("no-skill-order", ids(p))
+
+    def test_what_is_not_a_skill_of_the_design_is_refused(self):
+        for bad in ([0], [3], [1, 1], [], 1, ["1"], [True], [1.0]):  # the design has two skills
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                self.named(bad)
+
+    def test_a_word_list_has_no_skills_to_name(self):
+        with self.assertRaises(ValueError):
+            plan("d-catalogue-adult-italian", lambda s: s["arms"][0].update(
+                {"phases": [{"name": "Study", "activity": "retrieval", "sessions": [0], "skills": [1]}]}) or s["arms"][0].pop("catalogue", None))
+
+    def test_a_long_day_is_seen_across_its_phases(self):
+        def mutate(tries):
+            def m(s):
+                s["arms"] = [{"name": "a", "phases": [{"name": "One", "activity": "retrieval", "sessions": [0], "attempts_per_skill": tries, "skills": [1]},
+                                                      {"name": "Two", "activity": "retrieval", "sessions": [0], "attempts_per_skill": tries, "skills": [2]}]}]
+            return m
+        long, short = (plan("a-spaced-retrieval", mutate(n)) for n in (5, 4))
+        self.assertIn("long-session-extrapolation", ids(long))       # 10 tries, 5 in each phase
+        self.assertNotIn("long-session-extrapolation", ids(short))   # 8 tries
+
+
 class SwitchesAndWorkarounds(unittest.TestCase):
     def test_new_worlds_follow_levers(self):
         a = plan("a-spaced-retrieval")
