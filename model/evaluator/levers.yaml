@@ -1280,7 +1280,7 @@ research:
       measured: "new questions on what was explained"
       searched: 2009
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      so_far: "This is for a video or animation that runs on by itself. If the voice or print was gone by the test, this would read: lean towards a voice, and expect much less than the review's size."
+      so_far: "This is for a video or animation that runs on by itself. If the voice or print was gone by the test, this would read: lean towards a voice, though the lead is probably smaller than the first studies found."
       trust: {assigned: not_said, minus: [help_at_hand]}
       review: 10.1007/s10936-011-9180-4
       also: [10.3724/sp.j.1042.2016.00335]

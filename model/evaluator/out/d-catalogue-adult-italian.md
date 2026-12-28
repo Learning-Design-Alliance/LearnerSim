@@ -8,9 +8,9 @@
 
 LearnerSim has no rule for two things in which these designs differ. The simulated differences further down cover only the rest: the days on which learners practise; how much they practise in a session.
 
-**The research isn't sound enough to say: points for finishing.** `game_based_mastery` gives points; `one_session_drill` gives none.
+**The research we could read doesn't settle it: points for finishing.** `game_based_mastery` gives points; `one_session_drill` gives none.
 
-This is about points, badges, ranking lists and other game elements together. No review was found on points for finishing alone. There is research on these two, but it isn't sound enough to say which is better. Not all of the review's studies assigned learners by chance, and it doesn't say how many of these did. Learners may still have had this in front of them during the test, and the review doesn't say. If the game elements were gone by then, this would read: lean towards them. Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies).
+This is about points, badges, ranking lists and other game elements together. No review was found on points for finishing alone. There is research on these two, but what we could read doesn't settle which is better. Not all of the review's studies assigned learners by chance, and it doesn't say how many of these did. Learners may still have had this in front of them during the test, and the review doesn't say. If the game elements were gone by then, this would read: lean towards them. Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies).
 
 *What you can do:* Treat it as open. If it matters to you, try both and compare.
 

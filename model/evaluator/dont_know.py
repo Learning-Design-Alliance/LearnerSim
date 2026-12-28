@@ -78,7 +78,7 @@ SMALL = .2          # standard deviations: an average difference up to this is c
 CLEAR = .1          # an end of the likely range this close to zero makes a difference that matters unlikely on that side
 LEARNERS = {"school_pupils": "school pupils", "adults": "adults", "under_6": "children under 6"}
 TIMES = {"same": "the same time on both sides", "in_part": "the same time on both sides in some papers only", "different": "more time on one side", "not_stated": "time on the two sides not stated"}
-UNSOUND = "The research isn't sound enough to say"          # the heading where a review has papers enough, and too few points
+UNSOUND = "The research we could read doesn't settle it"          # the heading where a review has papers enough, and too few points
 ABOUT = {"skills": ("component",), "facts": ("facts",), "both": ("component", "facts")}
 START = {"all": 4, "chance_part": 4, "mostly": 3, "mixed": 2, "none": 2, "not_said": 2, "before_after": 1}          # points by how a review's learners were assigned
 FIRM, LEAD = 3, 2                                                                                       # points for "go by the research", and for leading at all
@@ -563,7 +563,7 @@ def says(e: dict | None, choice: str) -> str:
         return f"We looked and found no experiment on these two that we could read and count. Nearest, and not enough to go by: {e['so_far']}"
     told = "".join(f" {s}" for s in why(e))
     if unsound(e):
-        return f"There is research on these two, but it isn't sound enough to say which is better.{told}" + (f" {e['so_far']}" if e.get("so_far") else "")
+        return f"There is research on these two, but what we could read doesn't settle which is better.{told}" + (f" {e['so_far']}" if e.get("so_far") else "")
     if e["kind"] == "too_little_research":
         groups = _plural(e["groups"], "research group")
         few = f"We found only {n}, by {groups}: too few" if e["experiments"] < LEAST["experiments"] else f"We found {n}, but by only {groups}: too little"

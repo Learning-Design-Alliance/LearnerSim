@@ -166,7 +166,7 @@ def main():
     open_ = {**few, "sources": None, "review": good["sources"][0], "papers": 20, "experiments": 20, "learners": {"adults": 20}, "without_one_paper": None, "rests_on_one_paper": None, "so_far": "Made up.", "left_open": None}
     weak = {**open_, "trust": {"assigned": "not_said", "minus": ["learners_not_said"]}}
     check("R2 a review with too few points is open however large it is, says why and prints no size; one with enough points isn't called too little", not refused(**weak) and refused(**{**open_, "trust": {"assigned": "all"}}) and refused(**{**weak, "size": .3})
-          and all(x in DK.says(alone({**good, **weak}), "self_explanation") for x in ("isn't sound enough", "doesn't say whether learners were assigned by chance", "doesn't say who the learners were")) and DK.advice(alone({**good, **weak}), "self_explanation").startswith("Treat it as open"))
+          and all(x in DK.says(alone({**good, **weak}), "self_explanation") for x in ("doesn't settle which is better", "doesn't say whether learners were assigned by chance", "doesn't say who the learners were")) and DK.advice(alone({**good, **weak}), "self_explanation").startswith("Treat it as open"))
     check("R2 every entry says how its learners were assigned where a review leads it and that wasn't all by chance", all(all(s in DK.says(e, c) for s in DK.why(e)) and (e["trust"]["assigned"] in ("all", "chance_part") or "chance" in DK.says(e, c))
           for c, es in research.items() for e in es if e.get("review")))
     lesson = {"principle:dual-coding", "presentation", "principle:split-attention", "feature:narration", "feature:narration_with_full_text", "principle:redundancy", "points"}
