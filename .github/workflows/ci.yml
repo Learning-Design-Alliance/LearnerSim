@@ -229,6 +229,13 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_g9_m1_fb.py
+      - name: "Speeds of fading that differ (FADE_SPEED_C), off byte-identical to the code before it, and its invariants (checks/test_fade_speed.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the pre-switch code is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_fade_speed.py
       - name: "The mnemonic switch (MNEMONIC), off byte-identical to the code before it (checks/test_mnemonic_identity.py)"
         env:
           OMP_NUM_THREADS: "1"
@@ -319,6 +326,13 @@ jobs:
           # the pre-switch code is read from git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 checks/test_kind_known.py
+      - name: "A wrong answer whose right one is never seen (UNSEEN_NO_EVENT), off byte-identical to the code before it, and its invariants (checks/test_unseen_answer.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the pre-switch code is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_unseen_answer.py
       - name: "Half-known methods (HALF_KNOWN), off byte-identical to the code before it, and its invariants (checks/test_half_known.py)"
         env:
           OMP_NUM_THREADS: "1"

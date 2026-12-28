@@ -33,6 +33,7 @@ functions:
   correct_error: misconceptions
   cue_after: misconceptions
   feedback_shows_answer: item-memory
+  unseen_wrong: memory-forgetting
   day_end: memory-forgetting
   day_start: memory-forgetting
   end_of_day: hub
@@ -175,6 +176,7 @@ functions:
   _g9_tt_chain: memory-forgetting
   _g9_m1_event: memory-forgetting
   _g9_m1_init: memory-forgetting
+  fade_speed: memory-forgetting
   _g9_m1_ret: memory-forgetting
   init_wd: memory-forgetting
   _wd_now: memory-forgetting
@@ -2964,6 +2966,12 @@ constants:
     owner: item-memory
     read_in:
     - feedback_shows_answer
+  UNSEEN_NO_EVENT:
+    owner: memory-forgetting
+    reason: 'a wrong answer whose right one was never seen is no memory event for the skill (off); no size, not fitted;
+      byte-identical off (checks/test_unseen_answer.py)'
+    read_in:
+    - attempt
   USE_KNOWN:
     owner: known-state
     read_in:
@@ -3850,6 +3858,15 @@ constants:
     reason: G9 form 5, M1 multiplicative stability (D0062; checks/test_g9_m1.py)
     read_in:
     - _g9_m1_event
+  FADE_SPEED_C:
+    owner: memory-forgetting
+    reason: 'G9 form 5, M1: a speed of quick fading for each learner and skill, gamma with this shape and mean 1 (a rival; 0 off,
+      byte-identical; checks/test_fade_speed.py)'
+    read_in:
+    - _check_memory_config
+    - _g9_m1_event
+    - _g9_m1_ret
+    - fade_speed (dead)
   G9_M1_FB:
     owner: memory-forgetting
     reason: 'G9 form 5, M1: a failure followed by the answer gets a multiplicative stability gain (a rival to the study
