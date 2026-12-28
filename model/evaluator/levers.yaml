@@ -1631,7 +1631,7 @@ research:
       searched: 2026
       pooled_by: *two_here
       so_far: "with the same number of questions, students tested weekly did no better at the final exam than those tested monthly, though they had scored higher on the tests along the way. In a small trial, the same exercises in sixteen take-home tests instead of eight brought no clear lead. In calculus classes a short quiz every day was clearly ahead of a single midterm, and of nothing else."
-      sources: ["https://vtechworks.lib.vt.edu/bitstreams/c804d43d-4e4b-41e6-a021-270b8b4a0b00/download", "https://mpra.ub.uni-muenchen.de/84616/", ERIC ED084156]
+      sources: ["https://hdl.handle.net/10919/29440", "https://mpra.ub.uni-muenchen.de/84616/", ERIC ED084156]
   # Nakata et al. 2021, Rohm et al. 1986, Bailey et al. 2021: all by their abstracts. Kerdijk et al. 2015 compares tests along the way with one test at the end, which is another question.
   "feature:cumulative_tests":
     - values: ["yes", "no"]
