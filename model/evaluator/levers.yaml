@@ -1179,7 +1179,7 @@ research:
       measured: new questions, or a text studied
       searched: 2026
       pooled_by: two AI readers here, and no person has checked it
-      so_far: "with about 1,000 pupils in grades 9 to 11, those with a plain chatbot got far more of their maths practice right, and then did worse than the others on the exam without it. Pupils of 14 to 15 who read history texts with a chatbot remembered and understood less three days later than when they took notes. In the third, pupils of 10 to 17 who learned to program with a code generator did no worse than the others a day or a week later. None of the three is about pupils of 8 to 11 alone."
+      so_far: "with about 1,000 pupils in grades 9 to 11, those with a plain chatbot got far more of their maths practice right, and then did worse than the others on the exam without it. Pupils of 14 to 15 who read history texts with a chatbot remembered and understood less three days later than when they took notes, which is another kind of help. In the third, pupils of 10 to 17 who learned to program with a code generator did no worse than the others a day or a week later. None of the three is about pupils of 8 to 11 alone."
       note: "In the first, a version that gave hints and held the answer back showed no loss on the exam. In the second, pupils who used the chatbot and took notes also seemed to understand less than those who only took notes; that comparison is looser."
       sources: [10.1073/pnas.2422633122, 10.1016/j.compedu.2025.105514, 10.1145/3544548.3580919]
     - values: ["yes", "no"]
@@ -1196,8 +1196,8 @@ research:
       measured: "new questions, or what was just studied, without the helper"
       searched: 2026
       pooled_by: two AI readers here, and no person has checked it
-      finding: "With the helper at hand, learners often do better work; that isn't learning, and isn't counted here. Four experiments from two papers show a clear loss once it is gone, and four papers a clear lead."
-      note: "The losses are in papers where people practised problems or code, and the leads where they studied a text, slides or videos. We noticed this after reading them, so it is a lead to follow and no finding. In two of the papers with a lead, the figures or the comparison leave doubts; without those two the average is +0.02 SD (-0.22 to +0.26). Without the two papers that show a loss, it is +0.24 (+0.07 to +0.41). Three papers don't say in so many words that the helper was shut off in the test. Most of the ten are drafts that no journal had checked when we read them."
+      finding: "With the helper at hand, learners often do better work; that isn't learning, and isn't counted here. Once it is gone, two papers show a loss and four a lead, and there are doubts about some on both sides."
+      note: "The losses are in papers where people practised problems or code, and the leads where they studied a text, slides or videos. We noticed this after reading them, so it is a lead to follow and no finding. In two of the papers with a lead, the figures or the comparison leave doubts; without those two the average is +0.02 SD (-0.22 to +0.26). Doubts stand on the other side too: in the largest loss of one paper's three experiments, 43 of 163 learners without the helper were left out and 6 of 191 with it, which its authors say may inflate the gap; and a paper with no clear lead left out 39%. Without all of these it is +0.02 (-0.25 to +0.30). Without the two papers that show a loss, it is +0.24 (+0.07 to +0.41). One paper had two groups with the helper. The group that had it all the time is counted (+0.34); the other, which read alone for ten minutes first, had +0.13. Three papers don't say in so many words that the helper was shut off in the test. Most of the ten are drafts that no journal had checked when we read them."
       left_open: "whether the kind of practice decides it, and what is left after more than a week: no test came later."
       sources: [10.48550/arxiv.2409.09047, 10.1016/j.caeai.2025.100537, "https://docs.iza.org/dp18338.pdf", 10.2139/ssrn.6425840, 10.48550/arxiv.2606.05509, 10.48550/arxiv.2607.08849, 10.48550/arxiv.2604.04721, 10.48550/arxiv.2601.20245, 10.2196/57037, 10.2196/68538]
   # Pupils, prompts: Bastani et al. 2025, -.01 (.05), Table 1; Oreopoulos, Liut et al. 2026, .00 (.03), Table 5; LearnLM Team & Eedi 2026, -.01 and +.02 (pp. 8, 9); Dai et al. 2025, experiment 2, +.03 and +.11 (Table 3). Three groups: the first two share an author.
@@ -1218,8 +1218,8 @@ research:
       measured: "maths or physics questions without the helper, at once, a week later or after a course of weeks"
       searched: 2026
       pooled_by: two AI readers here, and no person has checked it
-      finding: "Practice itself went far better with the helper in one of the four; the exam without it didn't. The pupils were in grades 6 to 11, so about 11 to 17 years old."
-      note: "One trial, with 6,327 pupils in a single lesson, carries two thirds of the weight. Without it: +0.01 SD (-0.14 to +0.15). In one of the others a person checked every message before pupils saw it; there, pupils with the helper got about 3 more questions in 100 right on a quiz about the topics practised."
+      finding: "In the largest trial the helper was a little behind on its own (-0.05 SD) and a little ahead (+0.06) where pupils had to get three right in a row; its authors ask for caution. The pupils were in grades 6 to 11, so about 11 to 17 years old."
+      note: "Practice itself went far better with the helper in one of the four; the exam without it didn't. The largest trial, with 6,327 pupils in a single lesson, carries two thirds of the weight. Without it: +0.01 SD (-0.14 to +0.15). In one of the others a person checked every message before pupils saw it; there, pupils with the helper got about 3 more questions in 100 right on a quiz about the topics practised."
       left_open: "what it does for pupils of 8 to 11. A review names five results for grades 3 to 5 with the helper ahead, but in the largest of them teachers chose whether to use it."
       sources: [10.1073/pnas.2422633122, 10.3386/w35621, "https://services.google.com/fh/files/misc/learnlm_oct26.pdf", 10.48550/arxiv.2505.08672]
       also: [10.21203/rs.3.rs-11766988]
@@ -1248,10 +1248,10 @@ research:
       groups: 0
       searched: 2026
       pooled_by: two AI readers, and no person has checked it
-      so_far: "in two papers the hint came unasked. Adults who saw some letters of a word while recalling it did no better and no worse later than those who saw none, minutes afterwards. High-school pupils who got a hint and a second try after a wrong answer remembered no more words some days later than when they were shown the answer; in one of three experiments they leaned towards fewer. On skills, not words, one maths game let pupils ask for hints. At school, those who could did worse a week later, but whole classes were assigned and theirs had started lower. At home, with pupils assigned one by one, no lead or loss is shown."
+      so_far: "in two papers the hint came unasked. Adults who saw some letters of a word while recalling it did no better and no worse later than those who saw none, minutes afterwards. High-school pupils who got a hint and a second try after a wrong answer remembered no more words some days later than when they were shown the answer; in one of three experiments they leaned towards fewer. On skills, not words, one maths game let pupils ask for hints, and also gave them messages about common mistakes. At school, those who could did worse a week later, but whole classes were assigned and theirs had started lower. At home, with pupils assigned one by one, no lead or loss is shown."
       also: [10.1186/s41235-019-0187-y, 10.1037/xap0000212, 10.1016/j.compedu.2021.104366]
   # Spoken instead of printed words, with pictures. Wang, Xie & Li 2016 (in Chinese), Table 4: transfer +.25 (+.12 to +.39), 83 results, 68 papers; the lesson sets the pace +.44, learners do +.01; the test of the difference Q = 12.20, p < .001.
-  # Both averages, the ranges without one paper and the counts of papers were worked out again from its Table 1, which gives its own averages back. Groups: at least 31 and 32 different first authors. Mayer's own papers run about twice as high (Cromley & Chen 2025, +.82).
+  # Both averages, the ranges without one paper and the counts of papers were worked out again from its Table 1, which gives its own averages back; so are the spreads, and the lead without Mayer's and Moreno's papers. Groups: at least 31 and 32 different first authors. Mayer's own papers run about twice as high (Cromley & Chen 2025, +.82).
   # Children of about 11, one group, learners setting the pace: +.06, -.06, -.06 (its Table 1) and Knoop-van Campen et al. 2018, Table 3. Not opened: Ginns 2005 (+.72), Reinwein 2012 (+.27).
   "feature:narration":
     - values: ["yes", "no"]
@@ -1260,6 +1260,7 @@ research:
       about: skills
       size: 0.44
       interval: [0.24, 0.64]
+      spread: 0.64
       without_one_paper: [0.18, 0.57]
       rests_on_one_paper: false
       papers: 41
@@ -1271,17 +1272,18 @@ research:
       measured: "new questions on what was explained"
       searched: 2015
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      finding: "This is for a video or animation that runs on by itself. The person who developed the idea finds a lead about twice as large as others do, so expect less than this."
-      note: "The review doesn't say whether learners were assigned by chance."
+      finding: "This is for a video or animation that runs on by itself. The review doesn't say whether learners were assigned by chance. In 12 of the 45 results print is ahead. Without the papers led by the two people behind the idea the lead is +0.36 SD (+0.16 to +0.57), so expect less than this."
+      note: "The results run from -0.78 to +2.69 SD; by our own sum, a new lesson could land anywhere from about -0.85 to +1.73. A critical review that could not be opened here has +0.27 over all lessons, as another paper quotes it."
       left_open: "what it does for children under 12, for learners of the language and for weak readers."
       review: 10.3724/sp.j.1042.2016.00335
-      also: [10.1016/j.edurev.2025.100730]
+      also: [10.1016/j.edurev.2025.100730, 10.1007/s10936-011-9180-4]
     - values: ["yes", "no"]
       outcome: "where learners set the pace"
       kind: no_difference_shown
       about: skills
       size: 0.01
       interval: [-0.13, 0.14]
+      spread: 0.34
       papers: 38
       results: 38
       experiments: 38
@@ -1341,7 +1343,7 @@ research:
   # Asking why a stated fact is so, while learning facts or reading a text, against reading it. Adults: Boudreau et al. 1999, Tables 2 and 3; Hanson-Tafel & Dretzke 1996, Table 1. Only papers with an open copy; at least 20 more are closed.
   # Not counted: Kuhl & Bertrams 2019 and Navratil et al. 2018, whose asking side was never told what the reading side read (p. 4 and p. 5); neither side is shown to be ahead there. A procedure, apart: Clinton et al. 2016, asking behind reading twice, about -.64, from a
   # test statistic (13.81). Donoghue & Hattie 2021, Table 3: primary +.38 (.14), secondary +.71 (.06), college +.58 (.09); it doesn't say how many papers those are or how learners were assigned, so it can't lead.
-  # Pupils: Woloshyn et al. 1992, Tables 1 and 4: recalled from a cue 78 against 47% and 79 against 54%; recognised after 180 days 75 against 52%.
+  # Pupils: Woloshyn et al. 1992, Tables 1 and 4: recalled from a cue 78 against 47% and 79 against 54% (plain sentences, the widest gap; 78 against 67 and 73 against 53 with two other wordings); recognised after 180 days 75 against 52%, and 85 against 78 on facts that fitted what pupils believed.
   "principle:elaboration":
     - values: ["yes", "no"]
       kind: too_little_research
@@ -1369,7 +1371,7 @@ research:
       measured: the facts studied
       searched: 2026
       pooled_by: two AI readers here, and no person has checked it
-      so_far: "in both experiments, pupils in grades 6 and 7 who were asked why each science fact is true remembered clearly more of those facts than pupils who read them aloud for the same time; in one, still so half a year later. A review of more papers has asking why ahead in primary school (+0.38 SD) and in secondary school (+0.71), nearly all on the facts studied, but doesn't say how many papers that is or how learners were assigned. Neither says anything about new questions."
+      so_far: "in both experiments, pupils in grades 6 and 7 who were asked why each science fact is true remembered clearly more of those facts than pupils who read them aloud for the same time; in one, still so half a year later. The lead was largest on facts that went against what pupils had believed. A review of more papers has asking why ahead in primary school (+0.38 SD) and in secondary school (+0.71), nearly all on the facts studied, but doesn't say how many papers that is or how learners were assigned. Neither says anything about new questions."
       sources: [ERIC ED356949]
       also: [10.3389/feduc.2021.581216]
 
