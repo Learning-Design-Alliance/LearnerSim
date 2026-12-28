@@ -714,6 +714,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_unsure.py
+      - name: "The report also runs the older rule for forgetting, for the whole class only, and says so (checks/test_older_memory.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_older_memory.py
       - name: "The evaluator's example reports are as new as the simulator (checks/test_examples_current.py)"
         env:
           OMP_NUM_THREADS: "1"
