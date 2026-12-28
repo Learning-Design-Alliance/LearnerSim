@@ -1,5 +1,7 @@
 # Catalogue: Game-Based Mastery Learning for adult Italian vocabulary
 
+**These are the learners of a 9-year-old's school year. LearnerSim has no learners aged 25 to 55 for word lists. The course asked for is self-paced, but this ran on days fixed beforehand, the same for every learner.**
+
 **Descriptive simulation on spent development seeds, not a validated prediction.** Mechanisms were tuned largely to the literature the principles come from, so agreement with a principle is not independent evidence (roadmap section 9, circularity warning). Ranges are across plausible worlds (base, relevant ablations, parameter settings), not confidence intervals.
 
 ## What LearnerSim can't tell you here, and what the research says
@@ -8,13 +10,13 @@
 
 LearnerSim has no rule for two things in which these designs differ. The simulated differences further down cover only the rest: the days on which learners practise; how much they practise in a session.
 
-**The research shows a difference, but LearnerSim has no rule for it: points for finishing.** `game_based_mastery` gives points; `one_session_drill` gives none.
+**The research we could read doesn't settle it: points for finishing.** `game_based_mastery` gives points; `one_session_drill` gives none.
 
-This is about points, badges, ranking lists and other game elements together. No review was found on points for finishing alone. 13 experiments: points, badges and other game elements did better than none of them, by about 16 places in a line of 100 on average (likely 10 to 22). It is in none of the numbers below. Studies differ a lot, so a single course could come out quite differently. Where learners were assigned by chance, the lead is +0.29 SD (+0.07 to +0.51; six studies, all ages). Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies).
+This is about points, badges, ranking lists and other game elements together. No review was found on points for finishing alone. There is research on these two, but what we could read doesn't settle which is better. Not all of the review's studies assigned learners by chance, and it doesn't say how many of these did. Learners may still have had this in front of them during the test, and the review doesn't say. If the game elements were gone by then, this would read: lean towards them. Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies).
 
-*What you can do:* Lean towards points, badges and other game elements, for learners like those studied.
+*What you can do:* Treat it as open. If it matters to you, try both and compare.
 
-*Figures:* +0.41 SD for points, badges and other game elements, likely range +0.25 to +0.57, spread between studies 0.22; 13 papers (13 with adults), 13 experiments; time on the two sides not stated; tested on tests of knowledge; searched in 2017; put together by a published review, whose numbers two AI readers read here and no person has checked. Without the paper that matters most: +0.19 to +0.58 SD. Another review has badges alone ahead by +0.33 SD (+0.04 to +0.62), but doesn't say how learners were assigned. In a trial with 82 students, all the game elements together were clearly ahead; by its own tests, neither points alone nor badges alone were. On motivation: the likely range is -0.50 to -0.22; what learners said of their interest hardly differed (-0.03, -0.18 to +0.13). Most of those rewards were money or things, and other researchers find no such harm for tasks that learners don't care for to begin with. Still open: what points for finishing do by themselves, and whether the lead lasts once the game elements are familiar. Sources: 10.1007/s10648-019-09498-w, 10.23095/ETI.2022.23.2.207, 10.1007/s40692-025-00366-x, 10.1037/0033-2909.125.6.627, 10.1007/BF03392017.
+*Figures:* 13 papers (13 with adults), 13 experiments; time on the two sides not stated; tested on tests of knowledge; searched in 2017; put together by a published review, whose numbers two AI readers read here and no person has checked. Six of the review's studies, of all ages together, assigned learners by chance; it gives no such size for adults. Another review, of badges alone, doesn't say how learners were assigned. In a trial with 82 students, all the game elements together were clearly ahead; by its own tests, neither points alone nor badges alone were. On motivation: the likely range is -0.50 to -0.22; what learners said of their interest hardly differed (-0.03, -0.18 to +0.13). Most of those rewards were money or things, and other researchers find no such harm for tasks that learners don't care for to begin with. Sources: 10.1007/s10648-019-09498-w, 10.23095/ETI.2022.23.2.207, 10.1007/s40692-025-00366-x, 10.1037/0033-2909.125.6.627, 10.1007/BF03392017.
 
 **Too little research to say: a public leaderboard.** `game_based_mastery` has one; `one_session_drill` has none.
 
@@ -43,6 +45,8 @@ Decision check (from the goal horizon): **delayed_30**.
 
 ## Outputs by arm
 
+**These are the learners of a 9-year-old's school year. LearnerSim has no learners aged 25 to 55 for word lists. The course asked for is self-paced, but this ran on days fixed beforehand, the same for every learner.**
+
 Base world mean (seed SD) and range across counted worlds. Level: evidence level of the rows the absolute value rests on (evaluator/levels.yaml).
 
 | output | arm | base | seed SD | range | level |
@@ -58,6 +62,8 @@ Base world mean (seed SD) and range across counted worlds. Level: evidence level
 
 ## Comparisons with the reference arm
 
+**These are the learners of a 9-year-old's school year. LearnerSim has no learners aged 25 to 55 for word lists. The course asked for is self-paced, but this ran on days fixed beforehand, the same for every learner.**
+
 Difference arm minus reference (paired, same learners). Direction is called only when the base difference exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign and, on the three test scores, is at least half a percentage point (0.005). "Unsure" beside a direction: the base world names it, and at least one counted world doesn't share it by that rule. Level: rows the difference rests on (the levers that differ, plus the output's own rows).
 
 | output | arm vs ref | base diff | direction | range | worlds agreeing | level |
@@ -69,9 +75,13 @@ Difference arm minus reference (paired, same learners). Direction is called only
 
 **How to read a range.** We ran the comparison in several versions of the simulator, because nobody knows every setting for sure. The range runs from the smallest difference to the largest that any of them gave. It is not a confidence interval, and it is **likely to be too narrow**: there are few versions, chosen by hand, and settings we didn't try could give a smaller or a larger difference.
 
+**These designs aren't compared at equal time.** Each side does the tries it asks for. In this report in word lists nothing takes time, neither recall nor rereading. Real learners may need more time for one than for the other, so don't read a lead here as a lead for the same minutes of study.
+
 **When a test score isn't marked unsure.** Every version that we ran then puts the same design ahead by at least half a percentage point. That is a fifth of one question on a test of 40; a smaller difference is no reason to choose a design. The other numbers have no such least size: there every version only has to point the same way.
 
 ## Worlds
+
+**These are the learners of a 9-year-old's school year. LearnerSim has no learners aged 25 to 55 for word lists. The course asked for is self-paced, but this ran on days fixed beforehand, the same for every learner.**
 
 | world | status | counted | per-world difference on the decision check | note |
 |---|---|:-:|---|---|

@@ -78,6 +78,7 @@ folder is a README that says what is asked, why, and what we would compute.
 | [`course-forgetting`](course-forgetting/README.md) | How fast does course knowledge fade over several delays, on questions new to the student, and what protects it? | The schools of the Dutch Progress Test of Medicine; others that re-test course content |
 | [`weekly-support`](weekly-support/README.md) | How much of one week's felt support from a teacher carries to the next week? | Michou et al. (2021) |
 | [`after-hard-days`](after-hard-days/README.md) | After a run of failures, how much worse does a learner do on known skills over the next few days? | ASSISTments (E-TRIALS); any group that set difficulty at random |
+| [`version-tests`](version-tests/README.md) | How often do two versions of one course truly differ in what learners know afterwards, and by how much? | Any platform or organization that compares versions of its course and keeps every result |
 
 ### How the data would be used and protected
 

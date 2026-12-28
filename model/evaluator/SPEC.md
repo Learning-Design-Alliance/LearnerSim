@@ -51,6 +51,7 @@ arms:
       - name: Teach
         activity: lesson       # lesson | retrieval | problem_solving | restudy | worked_example | mastery_check
         sessions: [0]          # calendar days from the design's start
+        skills: [1]            # which of content.skills it is on, numbered from 1; default: all of them
       - name: Practice
         principles: [retrieval-practice]   # principles.yaml ids, for the checker and the principle->lever check
         features: [timed]                  # checker features (timed, public_ranking, points_for_completion, ...)
@@ -71,7 +72,16 @@ arms:
     catalogue: "Game-Based Mastery Learning (e.g., Duolingo Pattern)"   # a catalogue pattern by name
 ```
 
-The last three change no run: the simulator has no rule for them, and each is logged as a hole. They let a design say what it does, so that the report can say what the research knows about it.
+`skills` lets a course teach one skill on one day and another on the next, and come back to the first. Skills are numbered from 1 to `content.skills`. A phase that names none is on all of them. Every arm is tested on all the skills, whether it taught them or not. Phases on one day run in the order written, and a learner who stops in one starts again in the next. No skill builds on another in the simulator, so it can't say that one order of skills is better because of what rests on what. Up to 3 skills fit in a design whose ages centre on 9.5 or more, and up to 6 below that.
+
+    phases:
+      - {name: Teach the first, activity: lesson, sessions: [0], skills: [1]}
+      - {name: Practise it, activity: retrieval, sessions: [0], attempts_per_skill: 6, skills: [1]}
+      - {name: Teach the second, activity: lesson, sessions: [2], skills: [2]}
+      - {name: Practise it, activity: retrieval, sessions: [2], attempts_per_skill: 6, skills: [2]}
+      - {name: Come back to the first, activity: retrieval, sessions: [2, 7], attempts_per_skill: 2, skills: [1]}
+
+The last three fields of the first example change no run: the simulator has no rule for them, and each is logged as a hole. They let a design say what it does, so that the report can say what the research knows about it.
 
 ### Kinds of feedback
 
@@ -90,7 +100,25 @@ The last three change no run: the simulator has no rule for them, and each is lo
 
 - **Four of these have no rule for skills:** `kr`, `corrective`, `epistemic` and `feed_forward`. `explanation` runs as the bare answer too, with an option described in `levers.yaml`. A number for one of them is about what runs in its place. The report says so on every such side.
 - **Choose by what the learner sees, not by the name.** In print, "corrective feedback" can also mean right or wrong, or the right answer. Where feedback does two things, name the one that matters most to the comparison.
-- **Hints** (`hints`) help before the try is finished, and **worked steps** (`assist_share`) don't depend on what the learner wrote. Trying the same question again can't be set.
+- **Hints** (`hints`) help before the try is finished, and **worked steps** (`assist_share`) don't depend on what the learner wrote. Trying the same question again can't be set: LearnerSim has no rule for a second try. A design that asks for one (`tries: 2`, say) runs with one try at each question, and the report opens by saying so.
+
+### An age, a subject or a course that LearnerSim doesn't have
+
+The design runs, on what there is. A mean age of 9½ or more always starts the same simulated year, so 35 gives exactly the numbers of 10; word lists always run on the learners of the first year. The report says whose results these are in its first sentence and over every table, `out/<design>.json` holds the same words under `ran_instead`, and `python3 compile.py <spec>` prints them first:
+
+- **an age** whose mean, in whole years, no simulated learner has: "These are the learners of a 10-year-old's school year. LearnerSim has no learners aged 35."
+- **a subject** that is neither maths nor a word list: it ran on the maths skills.
+- **`setting: self_paced`**: it ran as a class with a teacher, on days fixed beforehand. Word lists have no teacher: they ran on fixed days, the same for every learner.
+
+The ages come from the code (`STARTS` in `compile.py`, `age()` in `world.py`), so the sentence goes away for an age once LearnerSim has learners of it. Nothing is refused: whoever is refused can type 10 and get the same numbers with no warning. This stands beside the OUT-OF-RANGE mark, which goes by the calibrated ages.
+
+### Fields LearnerSim doesn't know
+
+A field that isn't described here is ignored, wherever it stands. The report opens with a list of them, `out/<design>.json` holds them under `ignored`, and `python3 compile.py <spec>` prints them. For a likely misspelling the line names the field that may have been meant. Nothing stops: the rest of the design runs as written. `title`, `note`, `notes`, `comment` and `description` are free text for people and are never listed. The known fields are in `ignored.py`.
+
+**Time limits and equal time.** `time_budget_min` stops a learner's tries on skills when their simulated time is used up. LearnerSim keeps no time for a lesson or for rereading, and none at all in word lists. A limit there does nothing, and the report opens by saying so. Two designs are run at the tries each asks for, not at equal time; where a design has word lists, worked examples or rereading, the report says so below its comparisons.
+
+**A worked example's own time** (off by default). `run: {example_time: 0.5}` says that an example takes half as long as solving the problem. `attempts_per_skill: 4` is then the time of four problems, and a session of examples holds eight. A part left over is done by that share of the learners. The sides still don't end level in time: learners stop by item, so a session with more items loses more of its time. Each example still teaches as much as a problem with help, however many there are. That is an assumption, and if an example teaches less, a lead from fitting in more of them shrinks or goes. The time of an example and what it teaches go together. A shorter time always lets more examples fit. It puts examples further ahead than a report without this setting only if each one teaches more than its share of a problem's time. If it teaches just its share, the designs come out about as they do without the setting. No field of a design sets what an example teaches, so the report says that this part is assumed. Practice that runs until mastered is left as it is, and word lists ignore the field, since nothing takes time there. In print, learners of 15 and over took between a third and three quarters as long over an example as over the problem ([McLaren et al. 2016](https://doi.org/10.1016/j.chb.2015.08.038), [McLaren & Isotani 2011](https://doi.org/10.1007/978-3-642-21869-9_30), [van Harsel et al. 2019](https://doi.org/10.1016/j.cedpsych.2019.03.005) and [2020](https://doi.org/10.1002/acp.3649)). Only the first two set examples against problems with help, which is LearnerSim's kind of problem, and there the time is far from settled. In the van Harsel papers the examples were narrated videos, so their length largely set the time. We found no measured time for children of 8 to 11, so no time is set by default.
 
 **Two comparisons, and how to read them.**
 
@@ -103,7 +131,7 @@ The last three change no run: the simulator has no rule for them, and each is lo
 
 Where two arms differ in something the simulator can't feel, the report opens with what research says about it: the research can't tell them apart, there is too little of it, it shows a difference that the simulator has no
 rule for, or nobody here has looked. "Too little" includes a search that found no experiment that could be read and counted, which the report says. The arms are compared by the values of the fields above, never by their names or any other free text. The entries are in `levers.yaml`, `research`; the rules they must pass are in
-`dont_know.py`. Where the research comes out differently for two outcomes, such as understanding an idea and carrying out a procedure, the report prints both, each with its own advice. It does the same for two subjects, such as grammar in a foreign language and everything else, and names each. Where a published review doesn't print how many papers or learners a size is from, the report says so. What a pack use waits for (`advance_when`) is free text and isn't read, so the finding on waiting opens with the kind of waiting it is about. The findings on starting concrete, goals, points and time limits open the same way, because a design names them without saying what is shown first, what the goal is for or how long the limit is, and the research on points mixes them with badges and other game elements. So do the findings on practice that counts toward the grade (a phase with the feature `graded`, against one without it) and on a belonging message. A leaderboard has an entry for word lists only: the engine for skills has a rule for it. On each of these the report's advice is "lean towards" at most. The same content is in `out/<design>.json`, `not_simulated`.
+`dont_know.py`. Where the research comes out differently for two outcomes, such as understanding an idea and carrying out a procedure, the report prints both, each with its own advice. It does the same for two subjects, such as grammar in a foreign language and everything else, and names each. Where a published review doesn't print how many papers or learners a size is from, the report says so. One rule decides whether a published review may lead an entry and how firm the advice may be: it gets points for assigning learners by chance and loses them for what it leaves open, such as who the learners were (`trust` on the entry, `dont_know.py`). A review that prints a size for the learners assigned by chance leads with that one, and with too few points the entry is open, however large the review. What a pack use waits for (`advance_when`) is free text and isn't read, so the finding on waiting opens with the kind of waiting it is about. The findings on starting concrete, goals, points and time limits open the same way, because a design names them without saying what is shown first, what the goal is for or how long the limit is, and the research on points mixes them with badges and other game elements. So do the findings on practice that counts toward the grade (a phase with the feature `graded`, against one without it) and on a belonging message. A leaderboard has an entry for word lists only: the engine for skills has a rule for it. An AI helper is two features, `ai_answers` (it gives the answer when asked) and `ai_prompts` (it only asks or hints), because the research on them differs. `narration` is a voice instead of print, `narration_with_full_text` a voice with every word printed too, and the principle `redundancy` the opposite of that. The finding on a voice or print depends on who sets the pace, so the report prints one for each. These, and the finding on asking why (the principle `elaboration`), also open with what they are about. No field sets how hard practice is, so a design that keeps practice very easy names it with the feature `very_easy_practice`; that finding opens with what it is about too. Three features are about help that thins out: `fading_prompts` (prompts, question frames or steps for working), `fading_steps` (worked steps taken out one by one within a set of problems, where `assist_share` only gives fewer of them from session to session) and `shrinking_cues` (word cues that get shorter). `own_examples` and `own_questions` are for learners who make up examples, or write questions. On four of the five the finding depends on what the others get, so the report prints one for each. Five features are about tests and class time: `quizzes` (quizzes during the course, against none), `more_quizzes` (more or less often, with some on both sides), `cumulative_tests` (tests that go back to earlier units), `retakes` (a second try at a test) and `lessons_at_home` (new material at home, practice in class). The practice that a quiz gives can be simulated by adding it as practice; the rest has no rule. Hints have an entry for word lists only: the engine for skills has a rule for them. On each of these the report's advice is "lean towards" at most. The same content is in `out/<design>.json`, `not_simulated`.
 
 ### Packs and patterns (the base unit is one pack)
 
@@ -145,6 +173,8 @@ author builds into the pages.
 the delays. `outputs:` lists what the designer wants; producible outputs are in `levers.yaml` `outputs`, the rest
 (anxiety, motivation, enjoyment, transfer) log MISSING OUTPUT. `run: {n_learners, seeds}`: seeds must be spent
 development seeds (0-31).
+
+**Versions a design can ask for.** `run: {also: [no_lengthening]}` adds a version of the simulator that is otherwise not run. It is shown and never counted in a range. There is one. LearnerSim has two rules by which practice on a later day makes a skill last longer. `space_off`, which every design with several days runs, turns off the older one only. `no_lengthening` turns off both, so it is the version to look at when the question is whether spacing carries a difference.
 
 ### What the range is
 

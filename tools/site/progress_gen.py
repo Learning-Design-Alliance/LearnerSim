@@ -162,7 +162,9 @@ def target_roles():
 
 
 def settings():
-    cs = yaml.safe_load((ROOT / "model/constants.yaml").read_text())["entries"]
+    sys.path.insert(0, str(ROOT / "model"))
+    import constants_registry
+    cs = constants_registry.load()["entries"]  # constants.yaml and the new switches
     role = collections.Counter(e["role"] for e in cs)
     jk = collections.Counter((e.get("range") or {}).get("kind") for e in cs if e["role"] == "judgement")
     outside = sum("value-outside-sourced-range" in (e.get("flags") or []) for e in cs)

@@ -21,6 +21,15 @@ levers:
     approximation: "a session falling on a weekend runs on the next school day (calendar() maps school days to calendar days, 5 in 7)"
     where: "world.py school_day, calendar, space (spacing rule v7h), decay_to"
     worlds: [space_off, space_v7f, kc_half_short, kc_half_long, sp_g2_low, sp_g2_high, no_forgetting]
+  phase_skills:
+    status: approximates
+    mechanisms: [lesson-attachment, response-and-within-task-learning]
+    how: "a phase that names skills teaches or practises those only (skills: [1] is the first of content.skills); a phase that names none is on all of them, as before. Every arm is still tested on all the skills"
+    approximation: "no skill builds on another: the world couples the skills of a subject alike, so a later skill is not easier for having learned the one it rests on, and the order in which skills are taught matters only through time, tiredness and forgetting. Several phases on one day run in the order written, each skill announced, so taking skills in turn this way is not mixed practice (order: interleaved)"
+    where: "evaluator compile.py phase_skills; evaluate.py run_arm"
+    worlds: []
+    hole: {id: no-skill-order, type: APPROXIMATED LEVER, remedy_class: study, importance: 2,
+           remedy: "a coupling in which a skill rests on named earlier ones, calibrated on trials that teach the same skills in different orders"}
   activity.lesson:
     status: approximates
     mechanisms: [lesson-attachment, transfer-span, familiarity-recognition]
@@ -363,7 +372,7 @@ research:
       pooled_by: "two AI readers here, but one for one of the papers, and no person has checked it"
       finding: "The pupils were mostly 10 to 14. They chose how much to practise, how hard, what to go over again or in what order, against a course that set it. In two of the papers the pupils who chose needed less time."
       note: "Five papers with pupils of about 8 to 12: +0.06 SD (-0.13 to +0.25). Without a thesis that prints a size for only one of its four experiments: +0.08 (-0.07 to +0.23); without a paper whose questions followed the practised ones: +0.09 (-0.06 to +0.25). With an experiment on choosing one's homework added, all nine: +0.13 (+0.03 to +0.24)."
-      left_open: "whether it lasts (four papers tested a week or more later: +0.10 SD, -0.18 to +0.39), and what it does for pupils who are behind. A trial with 410 pupils who could choose the order of their maths practice had the choosers ahead, but only 70 took the later test."
+      left_open: "whether it lasts (four papers tested a week or more later: +0.10 SD, -0.18 to +0.39), and what it does for pupils who are behind. A trial with 410 pupils who could choose the order of their maths practice had the choosers ahead, but only 70 took the later test, and the choosers finished no more of their practice (35 against 38 and 42 in 100)."
       sources: [10.1016/j.lindif.2016.08.027, 10.1007/978-3-319-93843-1_25, 10.1145/3303772.3303797, ERIC ED362205, ERIC ED362208, ERIC ED320565, ERIC ED287445, 10.1184/r1/6723413]
       also: [10.1037/a0019545, 10.1145/3027385.3027412]
   feedback_timing:
@@ -386,6 +395,7 @@ research:
       pooled_by: a published review
       note: "The two sides differed only in when the feedback came. All ages together: +0.03 SD (-0.08 to +0.13), and +0.04 (-0.10 to +0.18) on questions other than the practised ones; single results differ a lot (0.35 SD)."
       left_open: "delays of a day or more (seven studies, leaning to later feedback, -0.78 to +0.07 SD). For remembering a text, later feedback did better (18 results, -0.30 SD)."
+      trust: {assigned: all}
       review: 10.1007/s10648-026-10117-8
     - values: [immediate, delayed]
       kind: no_difference_shown
@@ -404,6 +414,7 @@ research:
       finding: "Added up another way, from the difference the review prints, later feedback is ahead for pupils by 0.22 SD (0.02 to 0.42). So any difference more likely favors later feedback. Over half of the pupils' results are about texts, where later feedback did better over all ages together."
       note: "The two sides differed only in when the feedback came. The review prints no range for pupils by themselves, only that they gain more from later feedback than adults do, by 0.23 SD (0.01 to 0.46). The size used here is from the pupils' own 27 results, because its range allows for their coming from only nine papers."
       left_open: "whether it is the age or the texts: once both are looked at together, the review shows no clear difference for either. Only three of the nine papers are about primary school."
+      trust: {assigned: all}
       review: 10.1007/s10648-026-10117-8
   feedback_type:
     # The papers, with page or table: the comment above levers.feedback.explanation.
@@ -592,6 +603,7 @@ research:
       pooled_by: "two AI readers here, but for what is known by its summary only, and no person has checked it"
       so_far: "studies of what such advice does for motivation, or for what students say about their own studying. In one of them, students who got a message each day for a month, about how they were doing, what to do next, or both, also reported better exam grades than students who got none."
       also: [10.1177/1362168820960725, 10.1016/j.iheduc.2022.100872]
+  # The size for learners assigned by chance leads (Table 5, p. 779), 81 of the 166 comparisons by the review's count of experimental ones.
   # Sinha & Kapur 2021: pp. 776-777 and 783 for the sizes, Table 1 (p. 769) for the counts, Table 5 (p. 779) for the results where learners were assigned by chance, p. 782 for missing small studies. Its Tables 3 to 5 print intervals that
   # don't hold the sizes beside them, so none is quoted. Groups: at least one in each of the four parts of the world it names. What is left without one paper would need its online Table S1, which could not be opened.
   "principle:productive-failure":
@@ -599,21 +611,22 @@ research:
       outcome: "understanding the idea, and new kinds of problem"
       kind: difference_shown
       about: skills
-      size: 0.36
-      interval: [0.20, 0.51]
+      size: 0.25
+      interval: [0.04, 0.47]
       without_one_paper: not_given
-      papers: 45
-      experiments: 53
-      results: 166
-      groups: 4
-      learners: {school_pupils: 100, adults: 66}
+      papers: not_given
+      experiments: not_given
+      results: 81
+      groups: not_given
+      learners: not_given
       same_time: not_stated
       measured: understanding and transfer
       searched: 2019
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
       finding: "In grades 2 to 5 the review found no such lead, and its printed figures for them don't agree with each other."
-      note: "Where learners were assigned by chance: +0.25 SD (+0.04 to +0.47). The review found no sign that small studies are missing. Its authors lead the research on this design."
+      note: "All 166 results together, however learners were assigned: +0.36 SD (+0.20 to +0.51), from 45 papers. The review found no sign that small studies are missing. Its authors lead the research on this design."
       left_open: "what it does for children of 7 to 11. A study with 228 fifth graders in nine classes, assigned by chance as whole classes, found no gain in understanding."
+      trust: {assigned: chance_part}
       review: 10.3102/00346543211019105
       also: [10.1038/s41539-019-0041-5]
     - values: ["yes", "no"]
@@ -632,19 +645,17 @@ research:
       searched: 2019
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
       left_open: "whether it differs by age or by subject: the review gives this result for all learners together."
+      trust: {assigned: mixed}
       review: 10.3102/00346543211019105
   # Macnamara & Burgoyne 2023: the sizes by age (moderator results of the first meta-analysis, "Developmental Stage"), which lead over the size for everybody (p. 152: +.05, +.02 to +.09): adults +.07 (-.01 to +.14), 34 results; teenagers +.04 (+.002 to
   # +.09), 47; children in primary school +.09 (-.06 to +.23), 11; no difference between them shown, p = .79. p. 153 (Figure 5) for the 79 samples of 61 reports, Table 8 (p. 155) for missing small studies, pp. 158-160 for the best studies. Without
   # Peterson 2018, worked out from Figure 5's samples with school pupils: +.03 (-.01 to +.07); all of them give +.04 (+.001 to +.08), and those with college students +.07 (-.01 to +.14), as printed. Counts: reports
   # and samples in Figure 5 with school pupils (28 and 43, primary school among them) and with college students (27 and 30); six reports whose learners are mixed or not clear are in neither. Groups: at least the 7 and 13 reports by one author each. Burnette et al. 2023 could not be opened: it can't lead.
+  # Teenagers: 1 point (dont_know.py, `trust`), so no size is printed. 51% of the samples, with 33% of the students, were assigned one by one by chance (Table 2); not told for teenagers. Allowing for missing small studies: +.03 (-.01 to +.07) and +.01 (-.03 to +.05).
   "principle:growth-mindset-messaging":
     - values: ["yes", "no"]
-      kind: difference_shown
+      kind: too_little_research
       about: both
-      size: 0.04
-      interval: [0.002, 0.09]
-      without_one_paper: [-0.007, 0.067]
-      rests_on_one_paper: true
       papers: 28
       experiments: 43
       results: 47
@@ -654,9 +665,9 @@ research:
       measured: grades and test scores
       searched: 2019
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      finding: "This is for teenagers; in primary school none is shown (+0.09 SD, -0.06 to +0.23). In the review's best studies no difference is shown, and it may be nothing once missing small studies are allowed for. In half of the samples, learners weren't assigned by chance one by one."
-      note: "All ages: +0.05 SD (+0.02 to +0.09); the six best studies +0.02 (-0.06 to +0.10); allowing for missing small studies +0.01 to +0.03. Another review, known here from its abstract only, is more hopeful: +0.14 (+0.06 to +0.22) for the learners expected to gain most, where the message was given as planned."
-      left_open: "whether learners who are behind gain more. The largest trial since, 108,345 pupils in Brazil who got text messages (not yet reviewed by other researchers), found +0.05 to +0.09 while the messages ran, and no clear lead once they had stopped."
+      so_far: "If there is an effect, it is likely very small. In the review's best studies, all ages together, no difference is shown. In the largest trial since, 108,345 pupils in Brazil got text messages or none. Those who got them were ahead while the messages ran, with no clear lead once they had stopped. Other researchers haven't reviewed that trial yet."
+      note: "In about half of the review's samples, learners were assigned by chance one by one. Another review, known here from its abstract only, is more hopeful for the learners expected to gain most."
+      trust: {assigned: mixed, minus: [missing_matters]}
       review: 10.1037/bul0000352
       also: [10.1037/bul0000368, 10.21203/rs.3.rs-6683253/v1]
     - values: ["yes", "no"]
@@ -676,6 +687,7 @@ research:
       finding: "All ages together there is a small lead, which may be nothing once missing small studies are allowed for."
       note: "All ages: +0.05 SD (+0.02 to +0.09); the six best studies +0.02 (-0.06 to +0.10); allowing for missing small studies +0.01 to +0.03. In about half of the samples, learners weren't assigned by chance one by one. Another review, known here from its abstract only, is more hopeful: +0.14 (+0.06 to +0.22) for the learners expected to gain most, where the message was given as planned."
       left_open: "whether learners who are behind gain more."
+      trust: {assigned: mixed}
       review: 10.1037/bul0000352
       also: [10.1037/bul0000368]
   # Hausman & Kornell 2014, sections 3.2, 4.2, 5 and 6.2. Brunmair & Richter 2019, p. 1041: words, one kind at a time ahead by +.39 SD (+.14 to +.64); without one of its three papers +.27 (-.19 to +.73). In two of the three, learners look for a
@@ -718,22 +730,19 @@ research:
       finding: "Everybody was at a computer, together or alone. Another review, of children and teenagers of 4 to 18, has a larger lead, +0.45 SD, but doesn't say if they were assigned by chance. Told to agree on an answer, they were further ahead (+0.61) than when not told (+0.17)."
       note: "These are the studies that assigned learners by chance; all 73 together have +0.42 SD (+0.32 to +0.53), and the review found no difference between levels of education. Where a study had several tests, the review averaged them. The other review: +0.45 (+0.32 to +0.58), 68 comparisons with children working alone, some tested while still together, many on puzzles. Tested at once afterwards it has +0.10 (-0.26 to +0.46), and half an hour or more later +0.41 (+0.25 to +0.58); both also count some comparisons with an adult as the partner."
       left_open: "whether the lead lasts, since the review of learners at computers gives nothing apart for later tests; how much of it is extra time; and whether children of 8 to 11 were in it at all."
+      trust: {assigned: chance_part, minus: [learners_not_said]}
       review: 10.3102/0034654318791584
       also: [10.1037/edu0000436]
   # Guo et al. 2020: Table 3 (p. 14) for the sizes by level of schooling, which lead over the size for all ages (p. 10: +.39, +.26 to +.51, 36 papers), and its spread (tau squared .06); Table 1 (pp. 7-8) for the learners; Table 2 (p. 11) for the 39
   # studies; p. 10 for missing small studies. Pupils: elementary school, grades 1 to 6, 11 studies from 10 papers. Without one paper, worked out from Table 2 with the review's spread, which gives its own sizes back (+.28, +.05 to +.50; +.51, +.34 to
   # +.68): Holmes 1987 left out for pupils, McCrudden et al. 2009 for adults. Groups: at least 9 and 15 that share no author.
   # Lei et al. 2025, +.232 (+.166 to +.298), 63 studies of science texts, 7,621 students: from its abstract; it could not be opened. It is later and larger, so it may change these entries.
+  # 1 point each (dont_know.py, `trust`), so no size is printed: "an experimental or quasi-experimental design" (p. 5), no shares, and not told whether learners still had text and pictures when they answered.
   "principle:dual-coding":
     - values: ["yes", "no"]
       outcome: "understanding a text just read"
-      kind: difference_shown
+      kind: too_little_research
       about: skills
-      size: 0.27
-      interval: [0.05, 0.50]
-      spread: 0.24
-      without_one_paper: [-0.06, 0.42]
-      rests_on_one_paper: true
       papers: 10
       experiments: 11
       groups: 9
@@ -742,20 +751,15 @@ research:
       measured: understanding a text just read
       searched: 2018
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      finding: "This is grades 1 to 6; in secondary school no difference is shown (+0.23 SD, -0.03 to +0.49). Allowing for missing small studies, the lead for all ages falls from +0.39 to +0.28. It says nothing about pictures in the practice of a skill. Not all learners were assigned by chance."
-      note: "The review doesn't say how many learners were assigned by chance. Another review, of science texts and known here from its abstract only, has +0.23 SD. The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
-      left_open: "whether the lead lasts: the review doesn't say when learners were tested."
+      so_far: "This is about grades 1 to 6. It says nothing about pictures in the practice of a skill, nor when learners were tested. What decides it is how the tests were given: if the pictures were gone by then, this would read: lean towards pictures. A later and larger review, of science texts, could not be opened here and may change this."
+      note: "The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
+      trust: {assigned: mixed, minus: [help_at_hand]}
       review: 10.1177/2332858420901696
       also: [10.1007/s10648-025-10053-z]
     - values: ["yes", "no"]
       outcome: "understanding a text just read"
-      kind: difference_shown
+      kind: too_little_research
       about: skills
-      size: 0.52
-      interval: [0.34, 0.69]
-      spread: 0.24
-      without_one_paper: [0.29, 0.65]
-      rests_on_one_paper: false
       papers: 20
       experiments: 21
       groups: 15
@@ -764,9 +768,9 @@ research:
       measured: understanding a text just read
       searched: 2018
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      finding: "Allowing for missing small studies, the lead for all ages falls from +0.39 to +0.28 SD; the review doesn't give that for adults alone. It says nothing about pictures in the practice of a skill. Not all learners were assigned by chance."
-      note: "The review doesn't say how many learners were assigned by chance. Another review, of science texts and known here from its abstract only, has +0.23 SD. The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
-      left_open: "whether the lead lasts: the review doesn't say when learners were tested."
+      so_far: "This is about students and other adults. It says nothing about pictures in the practice of a skill, nor when learners were tested. What decides it is how the tests were given: if the pictures were gone by then, this would read: lean towards pictures. A later and larger review, of science texts, could not be opened here and may change this."
+      note: "The pictures were made for the one text they stood beside, so those in an ordinary textbook may do less."
+      trust: {assigned: mixed, minus: [help_at_hand]}
       review: 10.1177/2332858420901696
       also: [10.1007/s10648-025-10053-z]
   # Ginns 2006, accepted manuscript: Table 2 (p. 32) for the size of spatial contiguity (37 results) and for simple material; p. 11 for assignment by chance and the end of the search; pp. 13-14 for how one result was picked for each study; Table 1
@@ -793,6 +797,7 @@ research:
       finding: "The real lead is probably smaller: two groups who developed this idea ran 28 of the 37 experiments, and where one had several results, the review mostly took a clear one. For simple material no lead is shown."
       note: "Learners were assigned by chance. The printed range looks too narrow: with each of the seven research groups counted once, it is +0.38 to +1.05. Simple material: +0.28 SD (-0.03 to +0.58), 7 results; complex material: +0.78 (+0.69 to +0.87). Both figures also count words and pictures shown at the same time or one after the other. A later review of 58 comparisons, known here from its abstract only, has +0.63. A repeat in 2020 of an earlier experiment, with adults, showed no clear lead."
       left_open: "how large the lead is where nobody picked the result, whether it lasts, and what it is for children under 12, who were in two of the papers. All learners were new to the subject; those who know it already may not need the help."
+      trust: {assigned: all, minus: [missing_not_checked, help_at_hand]}
       review: 10.1016/j.learninstruc.2006.10.001
       also: [10.1007/s10648-018-9435-9, 10.1016/j.chb.2019.106203]
   "principle:split-attention":
@@ -807,26 +812,27 @@ research:
   # Pupils and the course's own test: Slavin 1987, Table 2 (pp. 194-195), the eight studies with a test at the end: +.64, +.18, +.24, +.20, +.27, +.39, +.90, and one printed only as "not clear, favoring the other side", whose -.19 is from Kulik et al.
   # (p. 277). Each counted alike here; without Anderson et al. 1976 +.28 (-.02 to +.58). Kulik et al. have +.63 (+.42 to +.83) for 12 school studies, not all with the same time.
   # Adults and the course's own exam: the 76 college studies of Kulik et al., Table 1, each counted alike, as the review does. It prints the size for pupils and students together only: +.57 (error .03), 88 studies.
+  # Kulik et al.: the 28 studies by chance (+.52, error .05) are of college and school and of any test, the 76 are of college exams alone. The rule asks for the closest fit and for the part by chance, and doesn't say which goes first, so the one with fewer points leads. Slavin, by chance: Kersh -.19, Wyckoff +.24, Fuchs +.20, Lueckemeyer & Chiappetta +.39, Mevarech +.90 on tests made for the study; Kersh 0, Gutkin +.12, Slavin & Karweit +.02,
+  # Chance 0 on standardized tests; each counted alike. The review doesn't say which of its nine college studies with a standardized test were by chance. It searched for dissertations and reports and counted them.
   pack_gate:
     - values: ["yes", "no"]
       outcome: "a test made for what was taught"
-      kind: difference_shown
+      kind: no_difference_shown
       about: skills
-      size: 0.33
-      interval: [0.06, 0.60]
-      without_one_paper: [-0.02, 0.58]
-      rests_on_one_paper: true
-      papers: 8
-      experiments: 8
-      groups: 8
-      learners: {school_pupils: 8}
+      size: 0.308
+      interval: [-0.181, 0.797]
+      papers: 5
+      experiments: 5
+      groups: 5
+      learners: {school_pupils: 5}
       same_time: same
       measured: tests made for the study
       searched: 2026
       pooled_by: two AI readers from a published review's table, each study counted alike, and no person has checked it
-      finding: "The middle study has +0.26 SD. In the middle one of six later tests, 4 to 12 weeks on, nothing was left."
-      note: "In five of the eight studies, pupils, classes or teachers were assigned by chance. Another review has a larger lead in 12 school studies, +0.63 SD, but not all of them gave both sides the same time."
+      finding: "The average is on the side of waiting, and four of the five are too. In the middle one of six later tests, 4 to 12 weeks on, nothing was left."
+      note: "The review prints only the direction of one of the five; its size (-0.19) is from another review. A different version of the review has +0.66 for the study that has +0.90 here. With that size and without the first study it would be a lead, +0.37 (+0.04 to +0.70); neither alone changes the answer. All eight studies, however classes were assigned: +0.33 SD (+0.06 to +0.60). Seven studies by chance, four of which gave the side that waited more time: +0.30 (+0.08 to +0.52). Another review has a larger lead in 12 school studies, +0.63 SD, but not all of them gave both sides the same time."
       left_open: "whether the other side was taught the same things: where both sides aimed at the same test, the lead may be smaller. And whether the time was truly the same, which the review says was hard to tell. The studies are from 1970 to 1986, and a search in 2026 found no later one that fits."
+      trust: {assigned: chance_part}
       review: 10.3102/00346543057002175
       also: [10.3102/00346543060002265]
     - values: ["yes", "no"]
@@ -846,27 +852,30 @@ research:
       searched: 1990
       pooled_by: two AI readers from a published review's table, each study counted alike, and no person has checked it
       finding: "Slightly more students dropped out of college courses with this rule."
-      note: "The review itself prints one size for college and school together: +0.57 SD (+0.51 to +0.63), 88 studies, 76 of them in college. Eleven studies, two of them in schools, tested again 4 to 48 weeks later: +0.71. In a trial of 2018 with 914 college students, those who had to get 90% right before moving on and got a supporting message each week were well ahead of those with the messages alone; without the messages, they had no clear lead over ordinary classes."
+      note: "The 28 studies of the review that assigned learners by chance, in college and school and on any test: +0.52 SD (+0.42 to +0.62). Eleven studies, two of them in schools, tested again 4 to 48 weeks later: +0.71. In a trial of 2018 with 914 college students, those who had to get 90% right before moving on and got a supporting message each week were well ahead of those with the messages alone; without the messages, they had no clear lead over ordinary classes."
       left_open: "how much is extra time: in the middle one of eight studies that measured it, the side that waited took 4% more. Nearly all of these studies are from 1969 to 1986."
+      trust: {assigned: mixed}
       review: 10.3102/00346543060002265
       also: [10.24059/olj.v22i3.1317]
     - values: ["yes", "no"]
       outcome: "a standardized test of the whole subject"
       kind: no_difference_shown
       about: skills
-      size: 0.07
-      interval: [-0.01, 0.16]
-      papers: 7
-      experiments: 7
-      groups: 6
-      learners: {school_pupils: 7}
+      size: 0.035
+      interval: [-0.056, 0.126]
+      papers: 4
+      experiments: 4
+      groups: 4
+      learners: {school_pupils: 4}
       same_time: same
       measured: standardized tests of maths or reading
       searched: 2026
       pooled_by: two AI readers from a published review's table, each study counted alike, and no person has checked it
-      note: "The four studies that assigned classes, schools or pupils by chance: +0.04 SD (-0.06 to +0.13). The authors of the other review say that two of the seven don't compare this kind of teaching with ordinary teaching; without them it is +0.08 (-0.05 to +0.21)."
+      note: "All seven studies, however classes were assigned: +0.07 SD (-0.01 to +0.16). The authors of another review say that two of the four don't compare this kind of teaching with ordinary teaching; without them two are left, too few to say."
       left_open: "whether it would show after more than a year, since such a test asks much that the classes weren't taught. The studies are from 1970 to 1985, and a search in 2026 found no later one that fits."
+      trust: {assigned: chance_part}
       review: 10.3102/00346543057002175
+      also: [10.3102/00346543060002265]
     - values: ["yes", "no"]
       outcome: "a standardized test of the whole subject"
       kind: difference_shown
@@ -883,37 +892,51 @@ research:
       measured: standardized tests in college courses
       searched: 1990
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      note: "All nine are college courses in which students worked at their own pace and had to pass a test on each unit."
+      note: "All nine are college courses in which students worked at their own pace and had to pass a test on each unit. Over the whole review, 28 of 103 studies assigned learners by chance."
       left_open: "whether it holds today: the studies are from 1971 to 1976. The results run from -0.22 to +0.82 SD."
+      trust: {assigned: mixed}
       review: 10.3102/00346543060002265
   difficulty_order:
+    # Levkina 2012, two experiments, Tables 38, 39, 57 and 58. Daniels et al. 2022, section 3.1.1: Rubik's cubes, then a larger one, d = 0.11, p = .558, 88 adults.
     - values: [easy_first, mixed]
       kind: too_little_research
       about: skills
-      papers: 1
-      experiments: 2
-      groups: 1
-      learners: {adults: 1}
-      same_time: not_stated
+      papers: 2
+      experiments: 3
+      groups: 2
+      learners: {adults: 2}
+      same_time: in_part
       measured: new tasks
       searched: 2026
-      pooled_by: one AI reader, not yet checked by a second
-      so_far: "in one thesis on speaking a second language, easy first was ahead in the laboratory, where the groups already differed before practice, and not in the classroom."
-      sources: ["https://hdl.handle.net/10803/135002"]
-    # Roads et al. 2018 print no size (62 students). Allaw 2016 has one class on each side, so the order and the class can't be told apart.
+      pooled_by: "one AI reader for one of the papers and two for the other; no person has checked it"
+      so_far: "in one thesis on speaking a second language, easy first was ahead in the laboratory, where the groups already differed before practice, and not in the classroom. With adults and puzzle cubes, no clear difference on a larger cube. For school pupils we found nothing."
+      sources: ["https://hdl.handle.net/10803/135002", 10.3390/jintelligence10040085]
+    # Roads et al. 2018 print no size (62 adults). Edmunds et al. 2018, experiment 4, t(50) = 1.71, d = .48, the same discs as in practice. Allaw 2016 has one class on each side, so the order and the class can't be told apart: named, not counted.
     - values: [easy_first, hard_first]
       kind: too_little_research
       about: skills
       papers: 2
       experiments: 2
       groups: 2
-      learners: {school_pupils: 1, adults: 1}
+      learners: {adults: 2}
       same_time: same
-      measured: new questions
+      measured: "telling two kinds of picture apart, in one of them the pictures practised"
       searched: 2026
-      pooled_by: "one AI reader; a second one read one of the two papers, and no person has checked it"
-      so_far: "sorting pictures of skin marks, 62 students showed no clear difference between the orders; in French lessons one class with easy tasks first did better than one other class."
-      sources: ["https://spectrum.library.concordia.ca/id/eprint/982096/", 10.1186/s41235-018-0131-6]
+      pooled_by: &two_here "two AI readers here, from the papers; no person has checked it"
+      so_far: "sorting pictures of skin marks, 62 adults showed no clear difference between the orders, though the authors see a modest advantage for easy first after two weeks. With striped discs, hard first was a little ahead, but not clearly so. For pupils we found only one class against one other class, in French lessons, with easy first ahead; that can't tell the order from the class."
+      sources: [10.1186/s41235-018-0131-6, 10.1080/17470218.2017.1370477]
+      also: ["https://spectrum.library.concordia.ca/id/eprint/982096/"]
+    # Spiering & Ashby 2008, experiment 1: hard first ahead of a mix, F(1, 55) = 19.23; experiment 2, no difference. The article doesn't say how learners were assigned. Edmunds et al. 2018 repeated it without a mix.
+    - values: [hard_first, mixed]
+      kind: too_little_research
+      about: skills
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "one paper had adults sort striped discs. Hard first was clearly ahead of a mix where the kinds are hard to put in words, and no different where a simple rule tells them apart. It doesn't say whether learners were assigned by chance, and another team that repeated it could not find the lead over easy first. Nothing was found on school subjects."
+      also: [10.1111/j.1467-9280.2008.02219.x, 10.1080/17470218.2017.1370477]
   gap_minutes:
     # Suzuki & Hanzawa 2021, Table 4 and pp. 551-552: 43 students in two of four whole classes, 45 minutes. A quasi-experiment, by its own words; random assignment "was not feasible", so it isn't counted, as the plan for this choice says. At once on a new
     # story, the break ahead on speed (.88) and on fewer repeats (1.13), behind on pauses within and between clauses (.62 and .64). Donovan & Radosevich 1999, pp. 799-801.
@@ -1009,15 +1032,11 @@ research:
   # Sailer & Homner 2020: Table 2, p. 95, for the size in higher education (13 studies) and in school (3), and for assignment by chance (+.29, +.07 to +.51, 6 studies; +.56, +.26 to +.88, 11 without; difference not shown, p = .28). It leads because it is the
   # review that gives a size for learners assigned by chance. Put together again from its Figure 2a (p. 88): the 13 give +.41 (+.23 to +.58), spread .22, and without Krause et al. 2015 +.38 (+.19 to +.58). No review was found on rewards for finishing alone.
   # Kim & Lee 2022, badges alone, +.33 (+.04 to +.62), 14 studies (Table 3, p. 219): it doesn't say how learners were assigned, and its tables contradict each other. Deci, Koestner & Ryan 1999, "Completion-Contingent Rewards", for motivation.
+  # Adults: +.29 is by chance and of all ages (388 learners; none in a school, by its Table 1), +.41 of higher education and mixed. The rule asks for both and doesn't say which goes first, so the one with fewer points leads: open, no size.
   points:
     - values: ["yes", "no"]
-      kind: difference_shown
+      kind: too_little_research
       about: both
-      size: 0.41
-      interval: [0.25, 0.57]
-      spread: 0.222
-      without_one_paper: [0.19, 0.58]
-      rests_on_one_paper: false
       papers: 13
       experiments: 13
       groups: 11
@@ -1026,9 +1045,9 @@ research:
       measured: tests of knowledge
       searched: 2017
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
-      finding: "Where learners were assigned by chance, the lead is +0.29 SD (+0.07 to +0.51; six studies, all ages). Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies)."
-      note: "Another review has badges alone ahead by +0.33 SD (+0.04 to +0.62), but doesn't say how learners were assigned. In a trial with 82 students, all the game elements together were clearly ahead; by its own tests, neither points alone nor badges alone were. On motivation: the likely range is -0.50 to -0.22; what learners said of their interest hardly differed (-0.03, -0.18 to +0.13). Most of those rewards were money or things, and other researchers find no such harm for tasks that learners don't care for to begin with."
-      left_open: "what points for finishing do by themselves, and whether the lead lasts once the game elements are familiar."
+      so_far: "If the game elements were gone by then, this would read: lean towards them. Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies)."
+      note: "Six of the review's studies, of all ages together, assigned learners by chance; it gives no such size for adults. Another review, of badges alone, doesn't say how learners were assigned. In a trial with 82 students, all the game elements together were clearly ahead; by its own tests, neither points alone nor badges alone were. On motivation: the likely range is -0.50 to -0.22; what learners said of their interest hardly differed (-0.03, -0.18 to +0.13). Most of those rewards were money or things, and other researchers find no such harm for tasks that learners don't care for to begin with."
+      trust: {assigned: mixed, minus: [help_at_hand]}
       review: 10.1007/s10648-019-09498-w
       also: [10.23095/ETI.2022.23.2.207, 10.1007/s40692-025-00366-x, 10.1037/0033-2909.125.6.627, 10.1007/BF03392017]
     - values: ["yes", "no"]
@@ -1043,6 +1062,7 @@ research:
       searched: 2017
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
       so_far: "in all three, classes with game elements were ahead. A later review counts nine studies with pupils, also ahead, but the range it prints for them can't be right, and it doesn't say how they were assigned. Second graders who were paid for each book they read showed no clear lead in reading. Motivation is another matter: once a reward for finishing was no longer on offer, learners went on by themselves less than those never offered one (-0.36 SD, 20 studies, adults among them)."
+      trust: {assigned: none, minus: [help_at_hand]}
       review: 10.1007/s10648-019-09498-w
       also: [10.23095/ETI.2022.23.2.207, 10.1093/qje/qjr045, 10.1037/0033-2909.125.6.627]
   # Jazbutis et al. 2023, pp. 314-315: sets of 20 questions in 30 seconds, or no word of time. Right answers on later tests, F(1, 186) = 1.98, the direction against the limit; on another kind of question, F(1, 207) = 4.12, for it.
@@ -1065,7 +1085,7 @@ research:
       also: [10.1037/a0030127, 10.58304/ijts.251021]
   # Practice that counts toward the grade against practice that doesn't, by chance. Plus = counting ahead, SD of the test. Grodner & Rupp 2013, read as the 2010 working paper, Table 2, p. 27 (419 students, homework 10% of the grade or none, drawn
   # by coin): +.16, +.29, .00, final +.12. Trost & Salehi-Isfahani 2012, read as the 2010 conference draft, Tables 8 and 12 (676, one homework at a time): +.08, +.21, +.15 on its topic, +.02, +.08, -.14 on the same topics in the final. Dench 2019,
-  # Table 4, p. 29 (833, each problem set by lot): midterm +.03, final +.09. Together +.08 (-.11 to +.27), three groups: too few by the rule above. Done: 91 to 73% against 14 to 3%; 93 to 97% against 38 to 44%; 72 points of 100 more.
+  # Table 4, p. 29 (833, two groups by lot, each with half of the problem sets counted): midterm +.03, final +.09, both together +2.6 points of 100 (1.0). Together +.08 (-.11 to +.27), three groups: too few by the rule above. Done: 91 to 73% against 14 to 3%; 93 to 97% against 38 to 44%; 72 points of 100 more.
   # Not by chance, so not counted: Chevalier et al. 2018 (two year groups, counting ahead), Mansour et al. 2025 (counting behind on the final), Khanna 2015 (abstract; counting behind, more anxiety).
   "feature:graded":
     - values: ["yes", "no"]
@@ -1089,12 +1109,12 @@ research:
       measured: exam questions on the topics practised
       searched: 2026
       pooled_by: two AI readers here, and no person has checked it
-      so_far: "practice that counted got done far more often: by about 3 in 4 students or more, against fewer than half. Exam scores leaned the same way in all three, by a little; in one of them nothing was left of it by the final exam. A fourth experiment reports a clear lead in its summary, but could not be opened here, so this may change."
-      note: "All three were courses in economics, and two were read as drafts from before they were printed. In one, more students stayed to the final exam when homework counted (96 against 89 in 100)."
+      so_far: "practice that counted got done far more often: by about 3 in 4 students or more, against fewer than half. Exam scores leaned the same way in all three, by a little, and two of the papers report a clear lead over all their exams together. With only three papers, the average still can't be told from none. In one of them nothing was left of the lead by the final exam. A fourth experiment reports a clear lead in its summary, but could not be opened here, so this may change."
+      note: "In two of the three, some of a student's homework counted and some didn't; only one compared a course where homework counts with a course where it doesn't. All three were courses in economics, and two were read as drafts from before they were printed. In one, more students stayed to the final exam when homework counted (96 against 89 in 100)."
       sources: [10.1080/00220485.2013.770334, 10.4284/0038-4038-79.1.224, "https://www.gc.cuny.edu/sites/default/files/2021-07/DENCH_jmp-Nudges-versus-Incentives.pdf"]
       also: [10.1080/00220485.2013.740387]
   # A public ranking of learners against none, by chance. Pupils: Hermes et al. 2021, read as the 2019 working paper, Table 1, p. 13: 20 third-grade classes, 378 pupils, against the same points shown to the child alone. Basic sums: low +.11,
-  # middle -.25, high +.11; harder sums: low +.43 (error .23), middle -.31 (.21), high +.09; over everybody, worked out here, -.04 and +.01. Stress of low pupils, with against without: +.36 (.13), Table 2, p. 17. Practice only: Kloc et al. 2024, +.01 SD
+  # middle -.25, high +.11; harder sums: low +.43 (error .23), middle -.31 (.21), high +.09; over everybody, worked out here, -.04 and +.01. Harder sums, low against low: p = .065; low against middle: p = .011. Stress of low pupils, with against without: +.36 (.13), Table 2, p. 17. Practice only: Kloc et al. 2024, +.01 SD
   # (-.02 to +.04) of activity. Adults: Balci et al. 2022 and Wen et al. 2024 score the ranked quizzes themselves, so neither counts. The learner's own rank told to them alone, with college students (Dobrescu et al. 2021, Macias et al. 2026,
   # Kajitani et al. 2020, Azmat et al. 2019), is another question: +.06 (-.08 to +.20), four papers. Before against after, not by chance: Bursztyn & Jensen 2015.
   # The entry on adults stands first: a design whose learners are in neither gets the first.
@@ -1120,13 +1140,15 @@ research:
       measured: new kinds of maths questions
       searched: 2026
       pooled_by: two AI readers here, and no person has checked it
-      so_far: "in 20 third-grade classes doing maths, neither side was ahead over all pupils. With a ranking by points for improvement on their screens, the pupils who had been lowest did better on the harder sums and those in the middle did worse, neither beyond doubt, and the lowest felt more stress. A thesis with fifth and sixth graders could not be opened here, so this may change."
+      so_far: "in 20 third-grade classes doing maths, neither side was ahead over all pupils. With a ranking by points for improvement on their screens, the pupils who had been lowest did better on the harder sums and those in the middle did worse, neither beyond doubt; that the ranking did more for the lowest than for the middle is clearer. The lowest also felt more stress. A ranking by right answers wasn't tested. A thesis with fifth and sixth graders could not be opened here, so this may change."
       note: "In a large trial on an exam-preparation site for high-school pupils, a leaderboard changed how much they practised by next to nothing. When an online course for pupils who were behind began to show its top three, they answered fewer questions than before, the best pupils most of all; that wasn't by chance."
       sources: [10.1016/j.jebo.2021.04.004]
       also: [10.18122/td.2437.boisestate, "https://rodrigobelo.com/assets/pdf/leaderboards.pdf", 10.1093/qje/qjv021]
   # A message that learners belong here against none, by chance; the outcome is course marks, which hold no practice, and staying. College, all students: Broda et al. 2018, Table 4: 3.11 and 3.11 after a year, 4,394 students. LaCosse et al. 2020:
   # science marks +.05 points in term 1, +.01 (.02) after the year, each the plain mean of students with English as a second language (+.11, +.04) and all others (-.01, -.02); the same trial as Walton et al. 2023, 26,911 students: +1.1 points of 100 (.5) finished the year full-time in the groups with a real chance to belong, none in the others.
-  # Williams 2023: no lead, size not printed. Groups the message is meant for: Murphy et al. 2020 (enrolled after two years 73 against 64%), Yeager et al. 2016, experiments 2 and 3 (marks 3.39 against 3.33), Walton & Cohen 2011.
+  # The lead in term 1 was larger for those with English as a second language than for the others (p = .004); after the year their +.04 is p = .24.
+  # Seven trials in seven papers: LaCosse and Walton 2023 are one, and Yeager holds two (experiment 2, 7,335 students at a public university; experiment 3, 1,592 at a private one). Broda, Williams, Murphy and Walton 2011 have one each.
+  # Williams 2023: no lead, size not printed. Groups the message is meant for: Murphy et al. 2020 (racial or ethnic minority and first-generation students at a broad-access university; enrolled after two years 73 against 64%), Yeager et al. 2016, experiments 2 and 3 (marks 3.39 against 3.33), Walton & Cohen 2011.
   # Groups: Broda, LaCosse, Walton, Murphy and Yeager share authors, so two with Williams. Pupils: Borman et al. 2019 (1,304 sixth graders, marks about +.06 of 4 points, 12% fewer absences) and 2025 (808, +.03, Table 3, p. 12).
   "principle:belonging":
     - values: ["yes", "no"]
@@ -1140,8 +1162,8 @@ research:
       measured: course marks, and staying at college
       searched: 2026
       pooled_by: "two AI readers for four of the papers and one for three, and no person has checked it"
-      so_far: "over all new students, three trials show next to no lead in marks after a year. In the largest, about 1 student in 100 more finished the first year full-time, in groups with a real chance to feel at home at their college, and none more in the others. Smaller trials had students from groups that are few at their college ahead in marks or in staying. Four newer trials with nearly 12,000 students, by their summary, found no gain in either."
-      note: "None of them tested what learners could do on new questions."
+      so_far: "over all the students in them, three trials show next to no lead in marks after a year. In the largest, about 1 student in 100 more finished the first year full-time, in groups with a real chance to feel at home at their college, and none more in the others. Smaller trials had students from groups that have often been shut out of college ahead in marks or in staying; in one of them, they can be the majority at the college. In the largest trial, students interested in science whose first language isn't English had better science marks in their first term, but no clear lead was left after the year. Four newer trials with nearly 12,000 students, by their summary, found no gain in either."
+      note: "These are seven trials: two of the papers are about the same one, and one paper has two. None of them tested what learners could do on new questions."
       sources: [10.1080/19345747.2018.1429037, 10.1126/sciadv.abb6543, 10.1126/science.ade4420, 10.18130/w0qv-ht80, 10.1126/sciadv.aba4677, 10.1073/pnas.1524360113, 10.1126/science.1198364]
       also: [10.3386/w35230]
     - values: ["yes", "no"]
@@ -1159,6 +1181,556 @@ research:
       note: "Neither tested what pupils could do on new questions."
       sources: [10.1073/pnas.1820317116, 10.1177/23328584251364785]
       also: [10.1080/19345747.2020.1784330, 10.1037/mot0000175]
+  # An AI helper during practice against the same practice without it, every test taken without the helper. Plus = with the helper ahead. Two features, because the research differs: a helper that gives the answer when asked, and one that only prompts.
+  # Adults, answers: ten papers put together (tests in experiments in papers, correlation .5, a t interval on papers less one). Behind: Liu et al. 2026, three experiments, -.45, -.20, -.42 (pp. 4, 5, 8); Shen & Tamkin 2026, -.74 (p. 9). Ahead: Fischer et al.
+  # 2025, +.34 (Table 1); Contractor & Reyes 2026, +.28 and a week later +.21 (Table 4); Gan et al. 2024, +.39, from p = .04, and its printed means don't agree with the difference beside them; Huang et al. 2025, +.67 (Table 1). No clear lead or loss: Lehmann et al.
+  # 2025, +.09 and +.20 (Tables 5 and 7); Bassner et al. 2026, -.01 and +.20 (Tables 4 and 6); Franco et al. 2026, +.04 (Table 2); Hou et al. 2026, +.09 (Table 3). Without any one paper the range still holds zero. Without Gan and Huang: +.02 (-.22 to +.26).
+  # Not counted: Bergh et al. 2026, recall of the code just written, -.71 and -.77 (10.48550/arxiv.2609.21194); two trials whose helper came with another tool (10.48550/arxiv.2509.16778).
+  # Pupils: Bastani et al. 2025, -.19 (.08), Table 1; Kreijkes et al. 2026, -.44, -.38, -.21 against taking notes, Table 3; Kazemitabaar et al. 2023, about 0 a day later and +.28 to +.41 a week later, errors of .24, section 5.2.
+  "feature:ai_answers":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 3
+      experiments: 3
+      groups: 3
+      learners: {school_pupils: 3}
+      same_time: in_part
+      measured: new questions, or a text studied
+      searched: 2026
+      pooled_by: two AI readers here, and no person has checked it
+      so_far: "with about 1,000 pupils in grades 9 to 11, those with a plain chatbot got far more of their maths practice right, and then did worse than the others on the exam without it. Pupils of 14 to 15 who read history texts with a chatbot remembered and understood less three days later than when they took notes, which is another kind of help. In the third, pupils of 10 to 17 who learned to program with a code generator did no worse than the others a day or a week later. None of the three is about pupils of 8 to 11 alone."
+      note: "In the first, a version that gave hints and held the answer back showed no loss on the exam. In the second, pupils who used the chatbot and took notes also seemed to understand less than those who only took notes; that comparison is looser."
+      sources: [10.1073/pnas.2422633122, 10.1016/j.compedu.2025.105514, 10.1145/3544548.3580919]
+    - values: ["yes", "no"]
+      kind: no_difference_shown
+      about: both
+      size: 0.113
+      interval: [-0.133, 0.359]
+      spread: 0.309
+      papers: 10
+      experiments: 13
+      groups: 10
+      learners: {adults: 10}
+      same_time: in_part
+      measured: "new questions, or what was just studied, without the helper"
+      searched: 2026
+      pooled_by: two AI readers here, and no person has checked it
+      finding: "With the helper at hand, learners often do better work; that isn't learning, and isn't counted here. Once it is gone, two papers show a loss and four a lead, and there are doubts about some on both sides."
+      note: "The losses are in papers where people practised problems or code, and the leads where they studied a text, slides or videos. We noticed this after reading them, so it is a lead to follow and no finding. In two of the papers with a lead, the figures or the comparison leave doubts; without those two the average is +0.02 SD (-0.22 to +0.26). Doubts stand on the other side too: in the largest loss of one paper's three experiments, 43 of 163 learners without the helper were left out and 6 of 191 with it, which its authors say may inflate the gap; and a paper with no clear lead left out 39%. Without all of these it is +0.02 (-0.25 to +0.30). Without the two papers that show a loss, it is +0.24 (+0.07 to +0.41). One paper had two groups with the helper. The group that had it all the time is counted (+0.34); the other, which read alone for ten minutes first, had +0.13. Three papers don't say in so many words that the helper was shut off in the test. Most of the ten are drafts that no journal had checked when we read them."
+      left_open: "whether the kind of practice decides it, and what is left after more than a week: no test came later."
+      sources: [10.48550/arxiv.2409.09047, 10.1016/j.caeai.2025.100537, "https://docs.iza.org/dp18338.pdf", 10.2139/ssrn.6425840, 10.48550/arxiv.2606.05509, 10.48550/arxiv.2607.08849, 10.48550/arxiv.2604.04721, 10.48550/arxiv.2601.20245, 10.2196/57037, 10.2196/68538]
+  # Pupils, prompts: Bastani et al. 2025, -.01 (.05), Table 1; Oreopoulos, Liut et al. 2026, .00 (.03), Table 5; LearnLM Team & Eedi 2026, -.01 and +.02 (pp. 8, 9); Dai et al. 2025, experiment 2, +.03 and +.11 (Table 3). Three groups: the first two share an author.
+  # A review of the same question (Kuznetsov 2026, a draft by one author, Table 3): helpers that only hint or explain, -.04 (-.09 to +.02), 3 results. It counts classes not assigned by chance and doesn't always know whether the helper was there in the test, so it doesn't lead.
+  # Adults: Bassner et al. 2026, knowledge -.07, code +.28 (.15). Two trials at Carnegie Mellon had a helper told to hold the answer back, which gave it when pressed, beside another tool (10.48550/arxiv.2509.16778, 10.48550/arxiv.2610.31481).
+  "feature:ai_prompts":
+    - values: ["yes", "no"]
+      kind: no_difference_shown
+      about: both
+      size: 0.003
+      interval: [-0.061, 0.068]
+      spread: 0.0
+      papers: 4
+      experiments: 4
+      groups: 3
+      learners: {school_pupils: 4}
+      same_time: in_part
+      measured: "maths or physics questions without the helper, at once, a week later or after a course of weeks"
+      searched: 2026
+      pooled_by: two AI readers here, and no person has checked it
+      finding: "In the largest trial the helper was a little behind on its own (-0.05 SD) and a little ahead (+0.06) where pupils had to get three right in a row; its authors ask for caution. The pupils were in grades 6 to 11, so about 11 to 17 years old."
+      note: "Practice itself went far better with the helper in one of the four; the exam without it didn't. The largest trial, with 6,327 pupils in a single lesson, carries two thirds of the weight. Without it: +0.01 SD (-0.14 to +0.15). In one of the others a person checked every message before pupils saw it; there, pupils with the helper got about 3 more questions in 100 right on a quiz about the topics practised."
+      left_open: "what it does for pupils of 8 to 11. A review names five results for grades 3 to 5 with the helper ahead, but in the largest of them teachers chose whether to use it."
+      sources: [10.1073/pnas.2422633122, 10.3386/w35621, "https://services.google.com/fh/files/misc/learnlm_oct26.pdf", 10.48550/arxiv.2505.08672]
+      also: [10.21203/rs.3.rs-11766988]
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 1
+      experiments: 1
+      groups: 1
+      learners: {adults: 1}
+      same_time: same
+      measured: knowledge of programming, and reading code
+      searched: 2026
+      pooled_by: two AI readers here, and no person has checked it
+      so_far: "students who had the helper for one programming exercise of 90 minutes scored higher on the exercise. On the tests after it, neither side was clearly ahead. In two more trials at one university the helper was told to hold the answer back but gave it when pressed, and came with another tool; homework went better, and no lead is shown on the exams."
+      sources: [10.1016/j.caeai.2025.100537]
+      also: [10.48550/arxiv.2509.16778, 10.48550/arxiv.2610.31481]
+  # Hints in word lists (skills have a rule). None on request was found. Unasked: Vaughn & Kornell 2019, experiments 3a, 3b and 4; van den Broek et al. 2019, three experiments. Skills, named here because no other place says it: McLaren et al. 2022, in class
+  # 26.12 against 31.17 of 52 a week later (start 21.40 against 25.07; F = 6.46 with the start allowed for), at home 38.00 against 37.94 (Table 3). The printed F and p (.036) don't agree, and the classes aren't allowed for. Its classes were assigned "quasi-randomly", and the side with hints got messages on mistakes too.
+  hints:
+    - values: ["on", "off"]
+      kind: too_little_research
+      about: facts
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: two AI readers, and no person has checked it
+      so_far: "in two papers the hint came unasked. Adults who saw some letters of a word while recalling it did no better and no worse later than those who saw none, minutes afterwards. High-school pupils who got a hint and a second try after a wrong answer remembered no more words some days later than when they were shown the answer; in one of three experiments they leaned towards fewer. On skills, not words, one maths game let pupils ask for hints, and also gave them messages about common mistakes. At school, those who could did worse a week later, but whole classes were assigned and theirs had started lower. At home, with pupils assigned one by one, no lead or loss is shown."
+      also: [10.1186/s41235-019-0187-y, 10.1037/xap0000212, 10.1016/j.compedu.2021.104366]
+  # Spoken instead of printed words, with pictures. Wang, Xie & Li 2016 (in Chinese), Table 4: transfer +.25 (+.12 to +.39), 83 results, 68 papers; the lesson sets the pace +.44, learners do +.01; the test of the difference Q = 12.20, p < .001.
+  # Both averages, the ranges without one paper and the counts of papers were worked out again from its Table 1, which gives its own averages back; so are the spreads, and the lead without Mayer's and Moreno's papers. Groups: at least 31 and 32 different first authors. Mayer's own papers run about twice as high (Cromley & Chen 2025, +.82).
+  # Children of about 11, one group, learners setting the pace: +.06, -.06, -.06 (its Table 1) and Knoop-van Campen et al. 2018, Table 3. Not opened: Ginns 2005 (+.72).
+  # Reinwein 2012, read 28 Dec 2026, leads both, with 1 point (dont_know.py, `trust`) against 0, because Wang et al. say nothing about their learners either; so both are open. Its Table 4: transfer, the lesson sets the pace +.92 (+.70 to +1.14), 25 comparisons; learners do +.14
+  # (-.08 to +.37), 20. Table 3: all tests +.59 (+.44 to +.74), 43, and +.14 (-.04 to +.32), 27; primary +.24 (-.09 to +.57), 11. p. 23: allowing for missing studies +.20 (+.07 to +.32), before +.38. Its newest studies are from 2009.
+  "feature:narration":
+    - values: ["yes", "no"]
+      outcome: "where the lesson sets the pace"
+      kind: too_little_research
+      about: skills
+      papers: not_given
+      experiments: not_given
+      results: 25
+      groups: not_given
+      learners: not_given
+      same_time: not_stated
+      measured: "new questions on what was explained"
+      searched: 2009
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      so_far: "This is for a video or animation that runs on by itself. If the voice or print was gone by the test, this would read: lean towards a voice, though the lead is probably smaller than the first studies found."
+      trust: {assigned: not_said, minus: [help_at_hand]}
+      review: 10.1007/s10936-011-9180-4
+      also: [10.3724/sp.j.1042.2016.00335]
+    - values: ["yes", "no"]
+      outcome: "where learners set the pace"
+      kind: too_little_research
+      about: skills
+      papers: not_given
+      experiments: not_given
+      results: 20
+      groups: not_given
+      learners: not_given
+      same_time: not_stated
+      measured: "new questions on what was explained"
+      searched: 2009
+      pooled_by: a published review, whose numbers two AI readers read here and no person has checked
+      so_far: "This is for pages that learners turn themselves, or a video they can stop and play again. If the voice or print was gone by the test, this would read: the research can't tell them apart."
+      trust: {assigned: not_said, minus: [help_at_hand]}
+      review: 10.1007/s10936-011-9180-4
+      also: [10.3724/sp.j.1042.2016.00335]
+  # The same words printed while they are spoken, against speech alone, with pictures and word for word. Plus = added print ahead. Adults: put together here from Table 2 (pp. 53-56) of Adesope's thesis of 2010, the base of Adesope & Nesbit 2012, which couldn't be
+  # opened. The thesis's own average is over all kinds, with and without pictures: +.34 (+.23 to +.45), 16 results, added up as if studies didn't differ (I2 = 86%). Without pictures, adults: +.22 (-1.13 to +1.58), 4 papers. Later: Yue et al. 2013, experiment 1, remembering -.48, new questions +.07.
+  "feature:narration_with_full_text":
+    - &print_added
+      values: ["yes", "no"]
+      kind: too_little_research
+      about: skills
+      papers: 5
+      experiments: 6
+      groups: 5
+      learners: {adults: 5}
+      same_time: not_stated
+      measured: "what was explained: remembering it, or using it"
+      searched: 2009
+      pooled_by: "two AI readers here, from the table of a thesis; no person has checked it"
+      so_far: "Its results point both ways. If the print was gone by then, this would read: the research can't tell them apart. A few key words on the screen instead of every word is another question."
+      note: "In the study that is most in favour of the print, learners were still learning the language. A later experiment with college students had print and speech together behind in remembering, not beyond doubt, and about level on new questions."
+      trust: {assigned: mixed, minus: [help_at_hand]}
+      review: "https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/9947/etd5852.pdf"
+      also: [10.1037/a0031971]
+    - &print_added_pupils
+      values: ["yes", "no"]
+      kind: too_little_research
+      about: skills
+      papers: 1
+      experiments: 1
+      groups: 1
+      learners: {school_pupils: 1}
+      same_time: different
+      measured: "what was explained: remembering it, and using it"
+      searched: 2026
+      pooled_by: two AI readers here, and no person has checked it
+      so_far: "64 children of about 11, half of them with dyslexia, learned from pictures in all three ways. With print and speech together or speech alone, they did much alike on new questions, right away and a week later."
+      sources: [10.1002/dys.1585]
+  "principle:redundancy":
+    - <<: *print_added
+      values: ["no", "yes"]
+    - <<: *print_added_pupils
+      values: ["no", "yes"]
+  # Practice aimed so that nearly every answer is right, against harder practice. Papousek, Stanislav & Pelanek 2016 and its longer report (FIMU-RS-2016-02), section 2.2 and Table 1: about 37,000 users, aims of 5, 20, 35 and 50% wrong drawn by chance;
+  # still there after 10 questions 89.2, 87.0, 84.0, 81.2%, after 100 from 26.0 to 26.5%. Learning curves on shared open questions: section 4.1; who stayed, section 4.2; two options, section 2.3. Not counted: ages aren't recorded, and people who left weren't tested.
+  # Jansen et al. 2013, summary only: 207 children, grades 3 to 6, six weeks. Lomas et al. 2013, an online maths game, summary only: people played longer when it was easier; the most engaging versions gave the slowest learning.
+  # No full search was made: these are one trial and the two that its authors set it beside.
+  "feature:very_easy_practice":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: one AI reader, from one trial and two papers it names, and no person has checked it
+      so_far: "this isn't from a full search. A free geography site gave about 37,000 people practice at one of four levels of difficulty, chosen by lot. Among people who kept going, those with harder practice did better on questions that everybody was asked, but its authors warn that part of this may come from who kept going. The very easy practice also often had just two options, and those questions had none. The hardest practice lost more people in the first ten questions (19 in 100 against 11 with the easiest); after a hundred questions about 26 in 100 were left in every group. That is place names, on one website, and ages weren't recorded. Maths points both ways. In two large online trials of a maths game, people went on longer when it was easier, and the versions that held them most gave the slowest learning. In a small trial with children in grades 3 to 6, easier practice went with more practice and more improvement. Both are known here by their summaries only. So this doesn't settle it for maths either way."
+      also: [10.1007/978-3-319-39583-8_28, "https://www.fi.muni.cz/reports/files/2016/FIMU-RS-2016-02.pdf", 10.1145/2470654.2470668, 10.1016/j.lindif.2012.12.014]
+  # Help that thins out. Pupils, prompts that stay: Bulu 2008 (dissertation, Table 3.5; printed as Bulu & Pedersen 2010), 267 pupils of grade 6, 19 classes by chance, content test, behind .02 and .65; Wecker et al. 2010, Table 3, grade 9, six classes by
+  # chance, how to search the web -.15 (+.07 on the raw scores), the topic -.80. Against no steps: +.43 and -.32. Students: Wecker & Fischer 2011, Figure 2 and p. 18: about -.09 with nobody checking, +1.03 with a partner who did.
+  # Not opened: McNeill et al. 2006, Nueckles et al. 2010, by their abstracts prompts that thin out ahead of prompts that stay, in both.
+  "feature:fading_prompts":
+    - values: ["yes", "no"]
+      outcome: "against prompts that stay"
+      kind: too_little_research
+      about: skills
+      papers: 2
+      experiments: 2
+      groups: 2
+      learners: {school_pupils: 2}
+      same_time: same
+      measured: "the subject taught and, in one, the skill prompted; without the prompts"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "in grade 6 science and in grade 9 biology, pupils whose prompts stayed were ahead on the subject, but not clearly once it is allowed for that whole classes were assigned, in biology only two to a side. In science, the side whose prompts stayed also lost the most pupils (29 of 103, against 10 of 76). General prompts, and searching the web itself, showed no clear difference. A trial in grade 7 that we couldn't open has thinning out ahead on one part of writing explanations, by its summary."
+      sources: [10.1007/s11423-010-9150-9, 10.22318/icls2010.1.810]
+      also: [10.1207/s15327809jls1502_1]
+    - values: ["yes", "no"]
+      outcome: "against prompts that stay"
+      kind: too_little_research
+      about: skills
+      papers: 1
+      experiments: 1
+      groups: 1
+      learners: {adults: 1}
+      same_time: same
+      measured: "describing the way of working that was prompted, without the prompts"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "63 students learned steps for criticising an argument. Thinning the steps out helped only those whose partner checked that they still followed them. A trial with learning journals over a term that we couldn't open has thinning out ahead, by its summary."
+      sources: [10.1016/j.learninstruc.2011.05.001]
+      also: [10.1007/s11251-009-9106-9]
+    - values: ["yes", "no"]
+      outcome: "against no prompts"
+      kind: too_little_research
+      about: skills
+      papers: 1
+      experiments: 1
+      groups: 1
+      learners: {school_pupils: 1}
+      same_time: same
+      measured: "the subject taught and the skill prompted, without the prompts"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "in grade 9 biology, with two classes on each side, pupils whose steps for searching the web thinned out were ahead of those who never had any at describing a search, but not clearly once whole classes are allowed for, and they knew no more of the topic."
+      sources: [10.22318/icls2010.1.810]
+  # Worked steps taken out one by one, inside a set of problems. Against problems all the way, pupils: ter Vrugte et al. 2017, Table 1, +.50 on proportions like those practised, .00 on new kinds (93, ages 12 to 15); Salden et al. 2009, pp. 209-210, two
+  # experiments, grades 9 and 10: fixed plan .00, .00 and about +.24, by the learner's progress +.60, +.57 and about +.88; Miller-Cotto & Medrano 2025, Table 4, +.57 (.26) with the start allowed for, +.19 without (grade 6). By a fixed plan only: +0.26 SD (-0.39 to +0.91).
+  # Against the steps all the way, pupils: Grosse 2015, Table 3, -.34, -.02, +.02 (grade 8); Miller-Cotto & Medrano +.49 (.28); Ozcan 2018, Table 1, +.56, +.46, +.10, +.60 (.35 each; grade 6). Students: Miller-Cotto & Auxter 2019, p. 11.
+  # Students, against the steps all the way: also Atkinson et al. 2003, experiment 1, Table 2, start allowed for, +.60 and +.58 without prompts to name the principle, +.25 and +.36 with them (78); Reisslein, Atkinson et al. 2006, Table 2, pairs in both orders together, know little -.12, -.39,
+  # know more +.10, -.22 (185). Against problems: also Reisslein et al. 2007, Table 1, slow and fast together, by what they knew +.40, +.21, -.31 on problems like those practised and -.02, +.08, -.18 on new ones (235); Moreno et al. 2009, Table 1, -.43 and -.20 (139 in the arms with the same
+  # feedback). These four papers share authors: one group. Adaptive against fixed, pupils: Reisslein, Reisslein & Seeling 2006, 65 pupils, f .36 and .38. Not opened: Renkl et al. 2002 and 2004. A paper with one class on each side isn't counted.
+  "feature:fading_steps":
+    - values: ["yes", "no"]
+      outcome: "against problems with no steps shown"
+      kind: no_difference_shown
+      about: skills
+      size: 0.358
+      interval: [-0.182, 0.899]
+      spread: 0.162
+      papers: 3
+      experiments: 4
+      groups: 3
+      learners: {school_pupils: 3}
+      same_time: in_part
+      measured: "new problems in maths, in one of them after three weeks"
+      searched: 2026
+      pooled_by: *two_here
+      finding: "Each paper on its own reports a lead for taking steps out, but one found none on new kinds of problem. In another, only taking steps out by each learner's own progress was ahead, and a fixed plan was not. Three papers are too few to be sure of an average."
+      note: "Two of the papers lost many learners, 41 of 114 and 16 of 51, and one of them filled in missing results by calculation. Where the pupils' uneven start isn't allowed for, the average is +0.29 SD (-0.24 to +0.83). By a fixed plan only: +0.26 SD (-0.39 to +0.91). In another trial, with 65 pupils of 13 to 16, taking steps out by each learner's own progress was ahead of a fixed plan."
+      left_open: "children under 11, and what happens after a month."
+      sources: [10.1016/j.learninstruc.2016.11.007, 10.1111/j.1756-8765.2008.01011.x, 10.1111/bjep.12781]
+      also: [10.1002/j.2168-9830.2006.tb00894.x]
+    - values: ["yes", "no"]
+      outcome: "against problems with no steps shown"
+      kind: too_little_research
+      about: skills
+      papers: 3
+      experiments: 3
+      groups: 2
+      learners: {adults: 3}
+      same_time: in_part
+      measured: "new problems in algebra or on electrical circuits, two of the three straight after"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "in none of three studies was taking steps out clearly ahead of whole problems. In algebra homework it was a little behind. In one of two studies on circuits, taking out the last steps first did worse, and the first steps first did not. In the other, taking steps out slowly went better for those who knew least and worse for those who knew most, on one of two tests."
+      sources: [10.1080/01443410.2019.1646411, 10.1002/j.2168-9830.2007.tb00914.x, 10.1002/j.2168-9830.2009.tb01007.x]
+    - values: ["yes", "no"]
+      outcome: "against examples that keep every step"
+      kind: too_little_research
+      about: skills
+      papers: 3
+      experiments: 3
+      groups: 3
+      learners: {school_pupils: 3}
+      same_time: in_part
+      measured: "new problems in maths, in one of them also a week later"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "in grade 8 algebra, whole examples and problems in turn did a little better on one of three parts of the test. In two small trials in grade 6, on fractions and on geometry, taking steps out was ahead, but not clearly so."
+      sources: [10.30935/scimath/9444, 10.1111/bjep.12781, 10.23863/kalem.2017.82]
+    - values: ["yes", "no"]
+      outcome: "against examples that keep every step"
+      kind: too_little_research
+      about: skills
+      papers: 3
+      experiments: 3
+      groups: 2
+      learners: {adults: 3}
+      same_time: in_part
+      measured: "new problems in algebra, on chance or on electrical circuits, two of the three straight after"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "three studies with students point both ways. In problems on chance, taking steps out was ahead, on problems like those studied and on new kinds. On electrical circuits it was not, and on new kinds it leaned behind. In algebra homework neither side was clearly ahead. An older paper that we couldn't open has taking steps out ahead on problems like those studied, by its summary."
+      sources: [10.1080/01443410.2019.1646411, 10.1037/0022-0663.95.4.774, 10.1016/j.learninstruc.2006.02.008]
+      also: [10.1080/00220970209599510]
+  # Finley et al. 2011, experiments 1 and 2: +.37 (t = 2.99) and +.56 (t = 4.90), 80 students each, every learner on both sides. Fiechter & Benjamin 2018 and 2019 not opened.
+  "feature:shrinking_cues":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: facts
+      papers: 1
+      experiments: 2
+      groups: 1
+      learners: {adults: 1}
+      same_time: same
+      measured: "the words practised, on the same day"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "students recalled more words of a new language after cues that lost letters from try to try than after seeing the whole word each time: 40 against 29 in 100, and 58 against 40 where the answer was shown after each try. That is one team, tested the same day. A second paper by one of the same authors, read here only in part, points the same way. No study with children was found."
+      sources: [10.1016/j.jml.2011.01.006]
+      also: [10.3758/s13423-017-1366-9]
+  # Own examples. Against given ones: Steininger et al. 2022, Table 1, -.27, -.34, -.36, -.07 (52 student teachers); Krause-Wichmann et al. 2025, Table 2, +.81 and +.59 (70), right after the second of two sessions a week apart; the d's it prints are smaller than its means and spreads give (.66 and .51). Against studying again: the same, +1.44 and +1.41.
+  # Not opened: Zamary & Rawson 2018, Goodboy et al. 2019: by their summaries given examples ahead. Children: Gorrell et al. 1989 (ERIC ED306095), 26 fifth graders; the ideas weren't assigned by chance, so it isn't counted.
+  "feature:own_examples":
+    - values: ["yes", "no"]
+      outcome: "against examples they are given"
+      kind: too_little_research
+      about: both
+      papers: 2
+      experiments: 2
+      groups: 2
+      learners: {adults: 2}
+      same_time: in_part
+      measured: "new cases of the ideas studied, and the ideas themselves"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "two trials with student teachers point opposite ways. In one, own examples were behind on three of four tests, but not clearly so; in the other they were clearly ahead, tested right after studying. Two larger papers that we couldn't open have given examples ahead, by their summaries. For children we found one small study, in fifth grade, that didn't assign by chance."
+      sources: [10.1007/s11251-022-09584-7, 10.1007/s11251-024-09694-4]
+      also: [10.1007/s10648-016-9396-9, 10.1080/03634523.2019.1602275, ERIC ED306095]
+    - values: ["yes", "no"]
+      outcome: "against studying the same again"
+      kind: too_little_research
+      about: both
+      papers: 1
+      experiments: 1
+      groups: 1
+      learners: {adults: 1}
+      same_time: same
+      measured: "new cases of the ideas studied, and the ideas themselves, right after studying"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "70 student teachers: those who made up examples did far better than those who studied the text again. The test came right after studying, so nobody can say how long that lasts."
+      sources: [10.1007/s11251-024-09694-4]
+  # Own questions against reading or studying again. Students: Myers et al. 2023, experiments 2 and 3, facts -.51 and -.31, ideas -.30 and about 0; Hoogerheide et al. 2018, -.94; Ebersbach, Feierabend & Nazari 2020, Table 1, about +.62; Ebersbach 2020, Table 1, +.55 with the start taken off;
+  # Bugg & McDaniel 2012, Figure 1, facts -.09, ideas +.37 (both kinds of question together); Olde Bekkink et al. 2015, +.24. Pupils: Andre & Anderson 1978 (ERIC ED157037), experiment 2, about +.52, the same time given and about twice as much of it spent; Burdick 1991 (ERIC ED328904), Table 2, +.29.
+  # Against given questions: Myers et al., facts -.54 and -.58, ideas -.09 and -.17; Ebersbach et al. 2020, level. Not opened: Weinstein et al. 2010, by its abstract both ahead of reading again.
+  "feature:own_questions":
+    - values: ["yes", "no"]
+      outcome: "against reading or studying again"
+      kind: no_difference_shown
+      about: both
+      size: 0.038
+      interval: [-0.567, 0.644]
+      spread: 0.547
+      papers: 6
+      experiments: 7
+      groups: 5
+      learners: {adults: 6}
+      same_time: in_part
+      measured: "the text or lecture studied"
+      searched: 2026
+      pooled_by: *two_here
+      finding: "The papers clearly disagree. In one, students who read again did far better than those who wrote questions, and in another a little better. In two led by one author, writing questions was clearly ahead a week later. In one, reading again had no lead on what the learners' own questions had covered."
+      note: "All were college students. In one paper the others kept their usual group discussion. Without the paper that has the largest loss the average is +0.21 SD (-0.29 to +0.71); without the two by one author that have the clear gains it is -0.22 SD (-1.03 to +0.60). A paper we couldn't open has both kinds of question ahead of reading again, and own questions taking twice as long."
+      left_open: "which way of doing it works. In one paper only learners told to ask about ideas did better, and only on ideas."
+      sources: [10.1037/xap0000487, 10.1016/j.learninstruc.2017.12.006, 10.1002/acp.3639, 10.1016/j.tine.2020.100130, 10.1037/a0028661, 10.1186/s12909-015-0336-z]
+      also: [10.1037/a0020992]
+    - values: ["yes", "no"]
+      outcome: "against reading or studying again"
+      kind: too_little_research
+      about: both
+      papers: 2
+      experiments: 3
+      groups: 2
+      learners: {school_pupils: 2}
+      same_time: in_part
+      measured: "the text studied"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "pupils of 14 to 18 who wrote questions were ahead in both papers, clearly in only one. There every group was given the same time, and those who wrote questions reported studying for about twice as much of it. In one experiment only the weaker readers gained. For younger children we found no study that we could count."
+      sources: [ERIC ED157037, ERIC ED328904]
+    - values: ["yes", "no"]
+      outcome: "against questions they are given"
+      kind: too_little_research
+      about: both
+      papers: 2
+      experiments: 3
+      groups: 2
+      learners: {adults: 2}
+      same_time: same
+      measured: "the text or lecture studied"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "in two experiments students who answered given questions knew more facts than those who wrote and answered their own, with no clear difference on ideas; in a third, after a lecture, no clear difference showed."
+      sources: [10.1037/xap0000487, 10.1002/acp.3639]
+  # Quizzes in a course against none. Pupils: Dietrichson et al. 2026 (EdWorkingPaper 26-1418), Table 3, trials by chance with separate groups, no quiz on the other side: .19 [.05, .33], 36 studies; pupils who did both: .46 [.19, .73], 12 studies.
+  # Corrected for missing studies: .35, .19 [-.00, .39], .13 [-.08, .34] (p. 71). College: Yang et al. 2021 and Sotola & Crede 2021, named only. The entry without learners stands first: it answers for learners the other one isn't about.
+  "feature:quizzes":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "two reviews of quizzes in college courses have them ahead of none. Neither says that students were assigned by chance. One takes in course grades, and the other doesn't say whether it does. Over learners of all ages, the lead in one was about half as large against reading again, and not clear against making notes or concept maps."
+      also: [10.1037/bul0000309, 10.1007/s10648-020-09563-9]
+    - values: ["yes", "no"]
+      kind: difference_shown
+      about: both
+      size: 0.19
+      interval: [0.05, 0.33]
+      papers: not_given
+      experiments: 36
+      groups: not_given
+      learners: not_given
+      all_learners: school_pupils
+      same_time: in_part
+      measured: "tests made for the study, mostly within a week or two"
+      searched: 2025
+      trust: {assigned: chance_part, minus: [missing_matters]}
+      without_one_paper: not_given
+      pooled_by: "a published review, whose numbers two AI readers read here and no person has checked"
+      finding: "In some studies it went the other way."
+      note: "Where each pupil had both, some topics with quizzes and some without, the lead was larger, +0.46 SD (+0.19 to +0.73). It was smaller where the others read the material again, and perhaps gone where they studied worked examples. The 36 studies include some in which both sides had quizzes; the lead given here is the one the review works out for no quizzes on the other side."
+      left_open: "what remains after a month or more. Most studies gave one quiz or a few, and the review doesn't say whether books were closed in every test."
+      review: 10.26300/jas3-2b83
+  # More or fewer quizzes, some on both sides. College: Deck 1998, Table 4: 62.3 against 63.0 (SD 12.2 and 11.4); Bernatzky et al. 2017, Table 3, +.215 (.315), printed as control minus treatment; Townsend & Wheatley 1973, 70.5, 62.9, 65.8 and 57.5 points, no SD.
+  # Pupils: Dietrichson et al., Table 6, column 3: .24 [.06, .42], 14 studies. Not used: a study's own first test counts as a quiz for both sides (p. 19), so some of the "fewer" side had none, and how many isn't printed.
+  "feature:more_quizzes":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "for school pupils a review of 2026 has 14 studies in which separate groups both had quizzes and one had more. The one with more was clearly ahead on average. But in some of these the other group's only quiz was the study's own first test, the review doesn't say in how many, and its authors call the question open. We haven't read those studies one by one."
+      also: [10.26300/jas3-2b83]
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 3
+      experiments: 3
+      groups: 3
+      learners: {adults: 3}
+      same_time: in_part
+      measured: "the course's final exam"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "with the same number of questions, students tested weekly did no better at the final exam than those tested monthly, though they had scored higher on the tests along the way. In a small trial, the same exercises in sixteen take-home tests instead of eight brought no clear lead. In calculus classes a short quiz every day was clearly ahead of a single midterm, and of nothing else."
+      sources: ["https://hdl.handle.net/10919/29440", "https://mpra.ub.uni-muenchen.de/84616/", ERIC ED084156]
+  # Nakata et al. 2021, Rohm et al. 1986, Bailey et al. 2021: all by their abstracts. Kerdijk et al. 2015 compares tests along the way with one test at the end, which is another question.
+  "feature:cumulative_tests":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "all with college students, and known to us from summaries. In word learning, weekly quizzes that went back to earlier words did far better than quizzes on the newest words. In five studies with student teachers it went both ways, depending on how often tests came and whether they were repeated. In biology, going back brought no lead at the final exam; five months later it seemed to help weaker students and not stronger ones."
+      also: [10.1002/tesq.596, 10.1080/00220671.1986.10885731, 10.1371/journal.pone.0250143]
+  # Herman et al. 2025 by its abstract. Grabe 1994 as told by Nijenkamp et al. 2016, p. 2: first try 31.3 against 33.6 where the best of three counted.
+  "feature:retakes":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "scores on the retaken test go up, which doesn't show that more was learned. In one college course the final exam showed no clear difference between many tests without a second try and a few with one. In another, students did a little worse on their first try when the best of three tries counted. All are college students."
+      also: [10.1145/3702652.3744210, 10.1006/ceps.1994.1005, 10.1371/journal.pone.0161708]
+  # Lessons at home. Pupils, one size a paper, whole classes allowed for at 15% of the spread: Rudd et al. 2017, Table 4, +.09 (-.28 to .46); Wiesner et al. 2026, Tables 7 and 8, -.03, both video groups together; Bell et al. 2020, Table 1, +.05, +.05, +.09;
+  # Algarni 2021 (thesis), Tables 5-1 and 5-2, +.06; Wagner 2020 (dissertation), Table 3.1, -.08. Without any one of them -.03 to +.03, every interval holds zero. College: Lag & Saele 2019, +.35, filled in for missing studies +.17, 27 of 272 by chance.
+  "feature:lessons_at_home":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: skills
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "reviews have lessons at home ahead in college courses. The lead shrinks by a third to a half once small studies count for less or missing ones are allowed for, and few of the studies assigned students by chance. In a large trial that did, known to us by its summary, a short gain in maths was gone later, and there was none in economics."
+      also: [10.1177/2332858419870489, 10.1162/edfp_a_00314]
+    - values: ["yes", "no"]
+      kind: no_difference_shown
+      about: skills
+      size: -0.006
+      interval: [-0.23, 0.219]
+      spread: 0.0
+      papers: 5
+      experiments: 5
+      groups: 5
+      learners: {school_pupils: 5}
+      same_time: in_part
+      measured: "maths, physics or English grammar"
+      searched: 2026
+      pooled_by: *two_here
+      finding: "In five trials that assigned whole classes or schools by chance, no result was clear. In three of them, with most of the weight, more than the place differed: the other classes also practised or did labs in class, or part of the home side first learned how to work with videos."
+      note: "In one trial, pupils who first learned how to work with videos gained more than those who got the videos alone. Reviews that count small studies too have a clear lead for lessons at home, up to +0.53 SD. Most of those studies compared one class with one other, and the larger ones found less."
+      left_open: "whether it helps some pupils more than others, or after more than a year."
+      sources: ["https://d2tic4wvo1iusb.cloudfront.net/production/documents/projects/Flipped_Learning.pdf", 10.3389/feduc.2026.1741733, 10.14738/assrj.75.8259, 10.1111/bjet.13250, "https://opus4.kobv.de/opus4-uni-passau/files/842/Wagner_Marlene_FlippedClassroom.pdf"]
+      also: [10.3102/00346543241261732]
+  # Asking why a stated fact is so, while learning facts or reading a text, against reading it. Adults: Boudreau et al. 1999, Tables 2 and 3; Hanson-Tafel & Dretzke 1996, Table 1. Only papers with an open copy; at least 20 more are closed.
+  # Not counted: Kuhl & Bertrams 2019 and Navratil et al. 2018, whose asking side was never told what the reading side read (p. 4 and p. 5); neither side is shown to be ahead there. A procedure, apart: Clinton et al. 2016, asking behind reading twice, about -.64, from a
+  # test statistic (13.81). Donoghue & Hattie 2021, Table 3: primary +.38 (.14), secondary +.71 (.06), college +.58 (.09); it doesn't say how many papers those are or how learners were assigned, so it can't lead.
+  # Pupils: Woloshyn et al. 1992, Tables 1 and 4: recalled from a cue 78 against 47% and 79 against 54% (plain sentences, the widest gap; 78 against 67 and 73 against 53 with two other wordings); recognised after 180 days 75 against 52%, and 85 against 78 on facts that fitted what pupils believed.
+  "principle:elaboration":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 2
+      experiments: 2
+      groups: 2
+      learners: {adults: 2}
+      same_time: same
+      measured: "the facts or the text studied, right after"
+      searched: 2026
+      pooled_by: two AI readers here, and no person has checked it
+      so_far: "with a long text, students asked why did no better on choice questions than those who went over it again, but wrote down more of it from memory. With facts about animals, those asked why did better at matching them to the animal, and not clearly better at recalling them. A review of many more papers, most of them closed to us, has asking why ahead with college students (+0.58 SD), nearly all on the facts studied and within a day, but doesn't say how many papers that is or how learners were assigned. So this may well change."
+      note: "In two more experiments the students asked why were never given the answer, which the others read; neither side was shown to be ahead. In a lesson on working out chances, students asked why did worse on new problems than those who read it twice."
+      sources: [10.55016/ojs/ajer.v45i2.54666, ERIC ED394459]
+      also: [10.3389/feduc.2021.581216, 10.3389/fpsyg.2019.00707, 10.3389/fpsyg.2018.01653, 10.1080/00220973.2015.1048847]
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 1
+      experiments: 2
+      groups: 1
+      learners: {school_pupils: 1}
+      same_time: same
+      measured: the facts studied
+      searched: 2026
+      pooled_by: two AI readers here, and no person has checked it
+      so_far: "in both experiments, pupils in grades 6 and 7 who were asked why each science fact is true remembered clearly more of those facts than pupils who read them aloud for the same time; in one, still so half a year later. The lead was largest on facts that went against what pupils had believed. A review of more papers has asking why ahead in primary school (+0.38 SD) and in secondary school (+0.71), nearly all on the facts studied, but doesn't say how many papers that is or how learners were assigned. Neither says anything about new questions."
+      sources: [ERIC ED356949]
+      also: [10.3389/feduc.2021.581216]
 
 # ---------------------------------------------------------------- population fields (intake, roadmap section 3)
 # kind: the intake kind (required, calibration, narrative, estimate). status as above. `default` by age band: the
@@ -1321,7 +1893,10 @@ missing_outputs:
 # not ruled out by a source), or sensitivity (a lever-specific null this evaluator adds).
 worlds:
   base:                {set: {}, status: clean, for: [all], note: "world.py defaults at HEAD"}
-  space_off:           {plain: "spreading practice over days doesn't make learning last longer", set: {SPACE_RULE: none}, status: clean, mechanism: spacing, for: [schedule], note: "consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting)"}
+  space_off:           {plain: "one of the two rules that make spread practice last longer is off", set: {SPACE_RULE: none}, status: clean, mechanism: spacing, off_means: "the older of two spacing rules off, the main one on", for: [schedule],
+                        note: "consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting). It turns off the older rule only, for the slow kind of forgetting. The main memory rule (G9, form 5) stays on: a right answer still makes a skill last longer, the more so the more had been forgotten, and a try on a later day still brings back what was forgotten. So a lead of spread practice that survives this can still be spacing: no_lengthening turns off both"}
+  no_lengthening:      {plain: "a right answer after a gap doesn't make learning last longer", set: {SPACE_RULE: none, G9_M1_M: 1.0}, status: sensitivity, exclude_from_range: true, asked_for: true, mechanism: spacing, off_means: "both spacing rules off", for: [schedule],
+                        note: "run only when a design asks for it (run: {also: [no_lengthening]}), never counted in a range. space_off, and G9_M1_M at 1: in the main memory rule a right answer no longer makes a skill last longer than the first right answer did. Still on: a try on a later day brings back what was forgotten"}
   space_v7f:           {plain: "spreading practice over days helps by a different rule", set: {SPACE_RULE: v7f}, status: clean, mechanism: spacing, for: [schedule], note: "the v7f rival spacing rule (consolidate.ABLATIONS)"}
   kc_half_short:       {plain: "learners forget twice as fast", set: {KC_HALF: 97.5}, status: parameter, mechanism: memory-forgetting, for: [schedule], note: "KC_HALF / 2. constants.yaml flags KC_HALF wrong-quantity, abstract-only, off-population; the halving is a judgement, not a range from a source"}
   kc_half_long:        {plain: "learners forget half as fast", set: {KC_HALF: 390.0}, status: parameter, mechanism: memory-forgetting, for: [schedule], note: "KC_HALF x 2 (same caveat)"}

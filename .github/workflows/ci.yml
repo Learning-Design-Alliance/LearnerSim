@@ -117,6 +117,8 @@ jobs:
       - name: Every constant in world.py is registered at its value (model/constants_registry.py)
         working-directory: model
         run: python3 constants_registry.py --check
+      - name: New switches in a file of their own, on made-up files; nothing else is taken there, and no message shows a value (checks/test_constants_new.py)
+        run: python3 checks/test_constants_new.py
       - name: How far a source was read takes five words and no others, PARTIAL included (checks/test_constants_read_level.py)
         run: python3 checks/test_constants_read_level.py
       - name: The evidence claims and principles pass their checker, and planted faults fail it (checks/test_ontology.py, #624)
@@ -523,6 +525,10 @@ jobs:
           python-version: "3.13"
       - name: Install the pinned versions, hypothesis and pytest
         run: python3 -m pip install -r model/requirements.txt -r checks/requirements-spec.txt -r checks/requirements-unit.txt
+      - name: "The design comparisons, without the real units; weekly.yml runs those (checks/test_design_contrast.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_design_contrast.py --no-runs
       - name: "The same-day failure rule (R401_SDF), off byte-identical to the code without it, forms 1 and 2 as 1.0.0 had them, form 3's floor (checks/test_r401sdf_identity.py; D0082)"
         env:
           OMP_NUM_THREADS: "1"
@@ -727,6 +733,18 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_dont_know.py
+      - name: "A design that asks for something LearnerSim doesn't know is told so and still runs (checks/test_ignored_fields.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_ignored_fields.py
+      - name: "The report says first whose results these are when a design asks for an age, a subject or a course LearnerSim doesn't have (checks/test_ran_instead.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_ran_instead.py
+      - name: "A worked example can have a time of its own, off by default, and a session keeps its time (checks/test_example_time.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_example_time.py
       - name: "Every kind of feedback runs to the end, skills and word lists (checks/test_feedback_kinds_run.py)"
         env:
           OMP_NUM_THREADS: "1"

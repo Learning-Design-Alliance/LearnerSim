@@ -66,7 +66,6 @@ import targets_files  # noqa: E402
 HERE = Path(__file__).resolve().parent
 ROOT = layout.repo(HERE)
 MECH = HERE / "mechanisms.yaml"
-CONSTANTS = HERE / "constants.yaml"
 DISCRIM = HERE / "out" / "discrimination-v2" / "result-fixed.json"  # the landed and fixed arms (was out/discrimination-v2/result-fixed.json, 2 Nov)
 STATUS = HERE / "archive" / "STATUS.md"  # retired 10 Nov; read only by --freeze-pattern-status
 PATTERN_STATUS = HERE / "out" / "ledger" / "pattern-status.json"  # the registry source for open misses (cleanup)
@@ -167,7 +166,8 @@ def targets():
 
 
 def constants():
-    return {e["name"]: e for e in load_yaml(CONSTANTS)["entries"]}
+    import constants_registry as CR
+    return {e["name"]: e for e in CR.load()["entries"]}  # constants.yaml and the new switches
 
 
 def status_table():
