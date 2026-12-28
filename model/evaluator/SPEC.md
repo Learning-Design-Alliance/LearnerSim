@@ -102,6 +102,16 @@ The last three fields of the first example change no run: the simulator has no r
 - **Choose by what the learner sees, not by the name.** In print, "corrective feedback" can also mean right or wrong, or the right answer. Where feedback does two things, name the one that matters most to the comparison.
 - **Hints** (`hints`) help before the try is finished, and **worked steps** (`assist_share`) don't depend on what the learner wrote. Trying the same question again can't be set: LearnerSim has no rule for a second try. A design that asks for one (`tries: 2`, say) runs with one try at each question, and the report opens by saying so.
 
+### An age, a subject or a course that LearnerSim doesn't have
+
+The design runs, on what there is. A mean age of 9½ or more always starts the same simulated year, so 35 gives exactly the numbers of 10; word lists always run on the learners of the first year. The report says whose results these are in its first sentence and over every table, `out/<design>.json` holds the same words under `ran_instead`, and `python3 compile.py <spec>` prints them first:
+
+- **an age** whose mean, in whole years, no simulated learner has: "These are the learners of a 10-year-old's school year. LearnerSim has no learners aged 35."
+- **a subject** that is neither maths nor a word list: it ran on the maths skills.
+- **`setting: self_paced`**: it ran as a class with a teacher, on days fixed beforehand. Word lists have no teacher: they ran on fixed days, the same for every learner.
+
+The ages come from the code (`STARTS` in `compile.py`, `age()` in `world.py`), so the sentence goes away for an age once LearnerSim has learners of it. Nothing is refused: whoever is refused can type 10 and get the same numbers with no warning. This stands beside the OUT-OF-RANGE mark, which goes by the calibrated ages.
+
 ### Fields LearnerSim doesn't know
 
 A field that isn't described here is ignored, wherever it stands. The report opens with a list of them, `out/<design>.json` holds them under `ignored`, and `python3 compile.py <spec>` prints them. For a likely misspelling the line names the field that may have been meant. Nothing stops: the rest of the design runs as written. `title`, `note`, `notes`, `comment` and `description` are free text for people and are never listed. The known fields are in `ignored.py`.

@@ -631,7 +631,8 @@ def aggregate_design(spec_path, levers=None) -> dict:
             for c in row["comparisons"].values():
                 if not c.get("tie"):
                     c.update(direction=f"{c['direction']} (by assumption)", level=0, by_assumption=True)
-    agg = {"design": plan["run_id"], "title": plan["title"] + (" [product-safe]" if plan["product_safe"] else ""),
+    agg = {**({"ran_instead": plan["ran_instead"]} if plan.get("ran_instead") else {}),  # first: whose results these are
+           "design": plan["run_id"], "title": plan["title"] + (" [product-safe]" if plan["product_safe"] else ""),
            "label": label, "product_safe": plan["product_safe"], "harness": WA.HARNESS,
            "engine": plan["engine"], "reference": ref, "start": plan["start"],
            "population": plan["population"], "assumed": plan["assumed"], "out_of_range": plan["out_of_range"],

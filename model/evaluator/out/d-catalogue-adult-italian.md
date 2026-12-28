@@ -1,5 +1,7 @@
 # Catalogue: Game-Based Mastery Learning for adult Italian vocabulary
 
+**These are the learners of a 9-year-old's school year. LearnerSim has no learners aged 25 to 55 for word lists. The course asked for is self-paced, but this ran on days fixed beforehand, the same for every learner.**
+
 **Descriptive simulation on spent development seeds, not a validated prediction.** Mechanisms were tuned largely to the literature the principles come from, so agreement with a principle is not independent evidence (roadmap section 9, circularity warning). Ranges are across plausible worlds (base, relevant ablations, parameter settings), not confidence intervals.
 
 ## What LearnerSim can't tell you here, and what the research says
@@ -43,6 +45,8 @@ Decision check (from the goal horizon): **delayed_30**.
 
 ## Outputs by arm
 
+**These are the learners of a 9-year-old's school year. LearnerSim has no learners aged 25 to 55 for word lists. The course asked for is self-paced, but this ran on days fixed beforehand, the same for every learner.**
+
 Base world mean (seed SD) and range across counted worlds. Level: evidence level of the rows the absolute value rests on (evaluator/levels.yaml).
 
 | output | arm | base | seed SD | range | level |
@@ -57,6 +61,8 @@ Base world mean (seed SD) and range across counted worlds. Level: evidence level
 | practice_accuracy | game_based_mastery | 0.800 | 0.000 | 0.677 to 0.800 | 0 |
 
 ## Comparisons with the reference arm
+
+**These are the learners of a 9-year-old's school year. LearnerSim has no learners aged 25 to 55 for word lists. The course asked for is self-paced, but this ran on days fixed beforehand, the same for every learner.**
 
 Difference arm minus reference (paired, same learners). Direction is called only when the base difference exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign and, on the three test scores, is at least half a percentage point (0.005). "Unsure" beside a direction: the base world names it, and at least one counted world doesn't share it by that rule. Level: rows the difference rests on (the levers that differ, plus the output's own rows).
 
@@ -74,6 +80,8 @@ Difference arm minus reference (paired, same learners). Direction is called only
 **When a test score isn't marked unsure.** Every version that we ran then puts the same design ahead by at least half a percentage point. That is a fifth of one question on a test of 40; a smaller difference is no reason to choose a design. The other numbers have no such least size: there every version only has to point the same way.
 
 ## Worlds
+
+**These are the learners of a 9-year-old's school year. LearnerSim has no learners aged 25 to 55 for word lists. The course asked for is self-paced, but this ran on days fixed beforehand, the same for every learner.**
 
 | world | status | counted | per-world difference on the decision check | note |
 |---|---|:-:|---|---|
