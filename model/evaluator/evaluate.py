@@ -293,20 +293,37 @@ def read_explanation(W, b, idx, k, guess, assist) -> np.ndarray:
     return who
 
 
+def n_items(op) -> tuple:
+    """(whole items a skill, the share of learners who do one more) in a session of `attempts_per_skill` tries' time, where the design gives a worked example a time of its own (run.example_time, a share of the problem's).
+    Without it, the attempts asked for and 0."""
+    n, t = op["attempts_per_skill"], op.get("example_time")
+    if not t:
+        return n, 0.0
+    x = n / (1 - op["assist"] + op["assist"] * t)
+    whole = int(np.floor(x + 1e-9))
+    return whole, x - whole if x - whole > 1e-9 else 0.0
+
+
 def _practice_body(W, b, op, targets, tau, acc, hrng, hi, gslot, n, every, stopped, quit_, used_s, budget, hints):
     m = op.get("mastery")
     if m:
         seq = [(k, int(m["max_attempts"])) for k in targets]
     else:
-        ks = np.repeat(targets, op["attempts_per_skill"])
+        whole, more = n_items(op)
+        ks = np.repeat(targets, whole)
+        if more:  # an item left over, for that share of the learners, written as -1 - its skill
+            ks = np.concatenate([[k] * whole + [-1 - k] for k in targets])
         if op["order"] == "interleaved":
             ks = hrng.permutation(ks)
         seq = [(int(k), 1) for k in ks]
     for k, reps in seq:
+        does = True
+        if k < 0:
+            k, does = -1 - k, hrng.random(n) < more
         hist = np.full((n, int(m["window"])), np.nan) if m else None
         done = np.zeros(n, bool)
         for r in range(reps):
-            active = ~stopped & ~done & (used_s < budget if budget else True)
+            active = ~stopped & ~done & (used_s < budget if budget else True) & does
             idx = np.flatnonzero(active)
             if not len(idx):
                 break
@@ -316,6 +333,10 @@ def _practice_body(W, b, op, targets, tau, acc, hrng, hi, gslot, n, every, stopp
                           fmt=op["fmt"], sel_hi=hi, log=True, hints=hints, **world_feedback(op))
             gslot[0] += 1
             rt, guess = b.log["rt"][-1], b.log["guess"][-1]
+            if op.get("example_time"):  # attempt() timed an example as a problem, in its result and on the learner's clock
+                own = np.where(assist, op["example_time"], 1.0) * rt
+                b.wd_t[idx] = np.minimum(b.wd_t[idx] + own - rt, W.WD_DAY_MAX)
+                rt = own
             # row 251 (the maintainer's re-baselining, 20 Nov): misconception errors only (the fragment's readout), not option elimination's landings
             mis, item = b.log["miserr"][-1] & ~b.log["miserr_elim"][-1], b.log["item"][-1].astype(int)
             trap = b.item_trap[item]
@@ -622,6 +643,8 @@ def aggregate_design(spec_path, levers=None) -> dict:
            "outputs": table, "levels": plan["outputs"], "mapping": plan["mapping"], "alignment": checker,
            "levers_used": plan["levers_used"], "levers_differing": plan["levers_differing"],
            "holes": plan["holes"] + runtime_holes}
+    if plan["run"].get("example_time"):
+        agg["example_time"] = plan["run"]["example_time"]
     if plan.get("explained_as_study"):
         agg["assumption"] = EXPLAINED_SAYS
     agg["not_simulated"] = not_simulated(spec, plan, levers)

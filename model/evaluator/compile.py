@@ -678,6 +678,10 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
                               "study", f"see principles.yaml '{pid}' (representation and not_represented_note)", 2)
 
     intake = checker_intake(pop_in, pop, content, arms)
+    own = example_time(spec, engine)
+    for op in (o for arm in arms for s in arm["sessions"] for o in s["ops"]) if own else ():
+        if op.get("assist") and op["activity"] != "restudy" and not op.get("mastery"):
+            op["example_time"] = own
     left_out = IG.find(spec, PF, engine)  # fields nothing reads, a second try and a time limit that nothing keeps among them
     return {
         "design": name, "title": spec.get("title", name), "engine": engine, "start": start,
@@ -688,13 +692,24 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
         "checks": {"end_day": end_day, "delayed_days": delayed, "format": fmt,
                    "mc_options": int(content.get("mc_options", 4)), "decision_check": decision_check},
         "worlds": worlds, "run": {"n_learners": int((spec.get("run") or {}).get("n_learners", 400)),
-                                  "seeds": [int(s) for s in (spec.get("run") or {}).get("seeds", [0, 1, 2])]},
-        "product_safe": product_safe, "run_id": name + ("-product-safe" if product_safe else ""),
+                                  "seeds": [int(s) for s in (spec.get("run") or {}).get("seeds", [0, 1, 2])],
+                                  **({"example_time": own} if own else {})},
+        "product_safe": product_safe, "run_id": name + (f"-example-time-{own:g}" if own else "") + ("-product-safe" if product_safe else ""),
         "product_safe_label": PRODUCT_SAFE_LABEL if product_safe else None,
         "outputs": out_levels, "requested_outputs": requested, "mapping": mapping, "intake": intake,
         "holes": holes.list(),
         **({"ignored": left_out} if left_out else {}),
     }
+
+
+def example_time(spec, engine):
+    """run.example_time: how long a worked example takes, as a share of the time of solving the problem. None without it, and in word lists, where nothing takes time."""
+    v = (spec.get("run") or {}).get("example_time")
+    if v is None:
+        return None
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0.05 <= v <= 20:
+        raise ValueError(f"run.example_time: {v!r} is not a share of a problem's time (0.05 to 20)")
+    return float(v) if engine == "component" else None
 
 
 def level_of(ids, levels, out_of_range) -> dict:
