@@ -209,6 +209,32 @@ class PacksAndPatterns(unittest.TestCase):
             plan("e-single-pack-retrieval", lambda s: s["arms"][0].__setitem__("pack", "nope"))
 
 
+class VersionsAskedFor(unittest.TestCase):
+    """run: {also: [no_lengthening]}: both spacing rules off. Not run, and nothing about it written, unless a design asks."""
+
+    def test_only_when_asked_and_never_counted(self):
+        asked = [w for w, ws in LEVERS["worlds"].items() if ws.get("asked_for")]
+        self.assertEqual(asked, ["no_lengthening"])
+        for name in SPECS:
+            self.assertFalse(set(asked) & set(plan(name)["worlds"]), name)
+        p, q = plan("a-spaced-retrieval"), plan("a-spaced-retrieval", lambda s: s.setdefault("run", {}).update(also=["no_lengthening"]))
+        self.assertEqual(set(q["worlds"]) - set(p["worlds"]), {"no_lengthening"})
+        self.assertEqual([w for w in q["worlds"] if w != "no_lengthening"], p["worlds"])
+        self.assertTrue(LEVERS["worlds"]["no_lengthening"]["exclude_from_range"])
+        self.assertNotIn("ignored", q)
+
+    def test_it_turns_off_what_space_off_does_and_more(self):
+        one, both = LEVERS["worlds"]["space_off"]["set"], LEVERS["worlds"]["no_lengthening"]["set"]
+        self.assertLess(one.items(), both.items())
+
+    def test_what_cannot_be_asked_for_is_refused(self):
+        for bad in (["space_off"], ["nonsense"], "no_lengthening"):
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                plan("a-spaced-retrieval", lambda s: s.setdefault("run", {}).update(also=bad))
+        with self.assertRaises(ValueError):
+            plan("d-catalogue-adult-italian", lambda s: s.setdefault("run", {}).update(also=["no_lengthening"]))
+
+
 class PhaseSkills(unittest.TestCase):
     """A phase may name the skills it is on (skills: [1]); a design that names none compiles to the plan it always did."""
 

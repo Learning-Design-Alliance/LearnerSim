@@ -16,7 +16,7 @@ KNOWN = {
     "the design": ("name", "title", "population", "content", "packs", "arms", "checks", "outputs", "run"),
     "content": ("skills", "items_per_skill", "content_type", "content_confusable", "element_interactivity", "format", "mc_options"),
     "checks": ("end_day", "delayed_days"),
-    "run": ("n_learners", "seeds", "product_safe", "example_time"),
+    "run": ("n_learners", "seeds", "product_safe", "example_time", "also"),
     "pack": ("phases",),
     "arm": ("name", "reference", "phases", "catalogue", "pack", "pattern", "start_day"),
     "pattern": ("pack", "start_day", "advance_when"),

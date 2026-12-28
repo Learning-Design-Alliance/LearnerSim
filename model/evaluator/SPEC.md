@@ -164,6 +164,8 @@ the delays. `outputs:` lists what the designer wants; producible outputs are in 
 (anxiety, motivation, enjoyment, transfer) log MISSING OUTPUT. `run: {n_learners, seeds}`: seeds must be spent
 development seeds (0-31).
 
+**Versions a design can ask for.** `run: {also: [no_lengthening]}` adds a version of the simulator that is otherwise not run. It is shown and never counted in a range. There is one. LearnerSim has two rules by which practice on a later day makes a skill last longer. `space_off`, which every design with several days runs, turns off the older one only. `no_lengthening` turns off both, so it is the version to look at when the question is whether spacing carries a difference.
+
 ### What the range is
 
 The range beside each number is the least and the most over the counted worlds that the design was run in. It is not a confidence interval, and it is likely to be too narrow: the worlds are few and chosen by hand. They switch

@@ -462,7 +462,7 @@ above or below.
     `no_item_memory` the practice gap should shrink and retention should barely move.
   - **spacing / memory-forgetting**: forgetting between spaced sessions lowers practice accuracy; growth in half-life
     on new-day retrievals raises retention. Under `space_off` the retention gap should shrink while the practice gap
-    stays.
+    stays. (Since the main memory rule was added, `space_off` turns off one of two such rules; use `no_lengthening`.)
   - **attribution-persistence**: in this course practice was required, so a spacing advantage that disappears under
     `no_quitting` (as in design (a)) means the model reaches the answer through the wrong mechanism.
 - **Expressible:** yes, structurally (the `practice_accuracy` and `delayed_30` outputs both exist). Adults and
