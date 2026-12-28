@@ -84,6 +84,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MODEL = ROOT / "model"
 sys.path.insert(0, str(MODEL))
 import code_anchors  # noqa: E402
+import constants_registry  # noqa: E402
 import plain_names  # noqa: E402
 import targets_files  # noqa: E402
 sys.path.insert(0, str(ROOT / "checks"))
@@ -747,7 +748,8 @@ def build_data(wl: dict) -> dict:
     world_src = (MODEL / "world.py").read_text()
     world_lines = world_src.splitlines()
     spans = code_anchors.resolve(world_src, anchors)
-    consts_raw = yaml.safe_load((MODEL / "constants.yaml").read_text())["entries"]
+    consts_raw = constants_registry.load()["entries"]  # constants.yaml and the new switches
+    new_files = [f for f, entries in constants_registry.by_file()[1:] if entries]
     consts = {c["name"]: c for c in consts_raw}
     targets_raw = targets_files.load(MODEL)["entries"]
     issues_raw = json.loads(ISSUES.read_text())["issues"]
@@ -874,7 +876,7 @@ def build_data(wl: dict) -> dict:
                 "read_level": src.get("read_level") or NR, "citation": src.get("citation"),
                 "locator": src.get("locator"), "dois": ds,
                 "code": (BLOB + f"model/world.py#L{line}") if ok_line else None, "line": line if ok_line else None,
-                "issues": issues_by_entry.get(("model/constants.yaml", n), []),
+                "issues": next((x for f in ("constants.yaml", *new_files) if (x := issues_by_entry.get((f"model/{f}", n)))), []),
                 "wiki": wiki_for("constant", n, c.get("wiki"), ds)}
 
     mechs = []
@@ -995,7 +997,7 @@ def build_data(wl: dict) -> dict:
     groups.sort(key=lambda g: (-len(g["members"]), g["name"]))
 
     inputs = [MODEL / "mechanisms.yaml", MODEL / "mechanism_map.yaml", MODEL / "code_anchors.yaml",
-              MODEL / "world.py", MODEL / "constants.yaml"] + targets_files.parts(MODEL) + \
+              MODEL / "world.py", MODEL / "constants.yaml"] + [MODEL / f for f in new_files] + targets_files.parts(MODEL) + \
              [PLAYBOOK, STAGE_C, HELDOUT, ISSUES, WIKI_LINKS, FLIGHT] + PHASE_INPUTS
     rungs = {}
     for line in PLAYBOOK.read_text().splitlines():
@@ -1059,7 +1061,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     mechs = yaml.safe_load((MODEL / "mechanisms.yaml").read_text())["mechanisms"]
     targets = targets_files.load(MODEL)["entries"]
-    consts = yaml.safe_load((MODEL / "constants.yaml").read_text())["entries"]
+    consts = constants_registry.load()["entries"]
     stale = []
     if a.wiki:
         wl_text = dump_json(build_wiki_links(Path(a.wiki), mechs, targets, consts))

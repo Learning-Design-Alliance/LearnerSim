@@ -1573,6 +1573,121 @@ research:
       pooled_by: *two_here
       so_far: "in two experiments students who answered given questions knew more facts than those who wrote and answered their own, with no clear difference on ideas; in a third, after a lecture, no clear difference showed."
       sources: [10.1037/xap0000487, 10.1002/acp.3639]
+  # Quizzes in a course against none. Pupils: Dietrichson et al. 2026 (EdWorkingPaper 26-1418), Table 3, trials by chance with separate groups, no quiz on the other side: .19 [.05, .33], 36 studies; pupils who did both: .46 [.19, .73], 12 studies.
+  # Corrected for missing studies: .35, .19 [-.00, .39], .13 [-.08, .34] (p. 71). College: Yang et al. 2021 and Sotola & Crede 2021, named only. The entry without learners stands first: it answers for learners the other one isn't about.
+  "feature:quizzes":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "two reviews of quizzes in college courses have them ahead of none. Neither says that students were assigned by chance. One takes in course grades, and the other doesn't say whether it does. Over learners of all ages, the lead in one was about half as large against reading again, and not clear against making notes or concept maps."
+      also: [10.1037/bul0000309, 10.1007/s10648-020-09563-9]
+    - values: ["yes", "no"]
+      kind: difference_shown
+      about: both
+      size: 0.19
+      interval: [0.05, 0.33]
+      papers: not_given
+      experiments: 36
+      groups: not_given
+      learners: not_given
+      all_learners: school_pupils
+      same_time: in_part
+      measured: "tests made for the study, mostly within a week or two"
+      searched: 2025
+      trust: {assigned: chance_part, minus: [missing_matters]}
+      without_one_paper: not_given
+      pooled_by: "a published review, whose numbers two AI readers read here and no person has checked"
+      finding: "In some studies it went the other way."
+      note: "Where each pupil had both, some topics with quizzes and some without, the lead was larger, +0.46 SD (+0.19 to +0.73). It was smaller where the others read the material again, and perhaps gone where they studied worked examples. The 36 studies include some in which both sides had quizzes; the lead given here is the one the review works out for no quizzes on the other side."
+      left_open: "what remains after a month or more. Most studies gave one quiz or a few, and the review doesn't say whether books were closed in every test."
+      review: 10.26300/jas3-2b83
+  # More or fewer quizzes, some on both sides. College: Deck 1998, Table 4: 62.3 against 63.0 (SD 12.2 and 11.4); Bernatzky et al. 2017, Table 3, +.215 (.315), printed as control minus treatment; Townsend & Wheatley 1973, 70.5, 62.9, 65.8 and 57.5 points, no SD.
+  # Pupils: Dietrichson et al., Table 6, column 3: .24 [.06, .42], 14 studies. Not used: a study's own first test counts as a quiz for both sides (p. 19), so some of the "fewer" side had none, and how many isn't printed.
+  "feature:more_quizzes":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "for school pupils a review of 2026 has 14 studies in which separate groups both had quizzes and one had more. The one with more was clearly ahead on average. But in some of these the other group's only quiz was the study's own first test, the review doesn't say in how many, and its authors call the question open. We haven't read those studies one by one."
+      also: [10.26300/jas3-2b83]
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 3
+      experiments: 3
+      groups: 3
+      learners: {adults: 3}
+      same_time: in_part
+      measured: "the course's final exam"
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "with the same number of questions, students tested weekly did no better at the final exam than those tested monthly, though they had scored higher on the tests along the way. In a small trial, the same exercises in sixteen take-home tests instead of eight brought no clear lead. In calculus classes a short quiz every day was clearly ahead of a single midterm, and of nothing else."
+      sources: ["https://hdl.handle.net/10919/29440", "https://mpra.ub.uni-muenchen.de/84616/", ERIC ED084156]
+  # Nakata et al. 2021, Rohm et al. 1986, Bailey et al. 2021: all by their abstracts. Kerdijk et al. 2015 compares tests along the way with one test at the end, which is another question.
+  "feature:cumulative_tests":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "all with college students, and known to us from summaries. In word learning, weekly quizzes that went back to earlier words did far better than quizzes on the newest words. In five studies with student teachers it went both ways, depending on how often tests came and whether they were repeated. In biology, going back brought no lead at the final exam; five months later it seemed to help weaker students and not stronger ones."
+      also: [10.1002/tesq.596, 10.1080/00220671.1986.10885731, 10.1371/journal.pone.0250143]
+  # Herman et al. 2025 by its abstract. Grabe 1994 as told by Nijenkamp et al. 2016, p. 2: first try 31.3 against 33.6 where the best of three counted.
+  "feature:retakes":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "scores on the retaken test go up, which doesn't show that more was learned. In one college course the final exam showed no clear difference between many tests without a second try and a few with one. In another, students did a little worse on their first try when the best of three tries counted. All are college students."
+      also: [10.1145/3702652.3744210, 10.1006/ceps.1994.1005, 10.1371/journal.pone.0161708]
+  # Lessons at home. Pupils, one size a paper, whole classes allowed for at 15% of the spread: Rudd et al. 2017, Table 4, +.09 (-.28 to .46); Wiesner et al. 2026, Tables 7 and 8, -.03, both video groups together; Bell et al. 2020, Table 1, +.05, +.05, +.09;
+  # Algarni 2021 (thesis), Tables 5-1 and 5-2, +.06; Wagner 2020 (dissertation), Table 3.1, -.08. Without any one of them -.03 to +.03, every interval holds zero. College: Lag & Saele 2019, +.35, filled in for missing studies +.17, 27 of 272 by chance.
+  "feature:lessons_at_home":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: skills
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: *two_here
+      so_far: "reviews have lessons at home ahead in college courses. The lead shrinks by a third to a half once small studies count for less or missing ones are allowed for, and few of the studies assigned students by chance. In a large trial that did, known to us by its summary, a short gain in maths was gone later, and there was none in economics."
+      also: [10.1177/2332858419870489, 10.1162/edfp_a_00314]
+    - values: ["yes", "no"]
+      kind: no_difference_shown
+      about: skills
+      size: -0.006
+      interval: [-0.23, 0.219]
+      spread: 0.0
+      papers: 5
+      experiments: 5
+      groups: 5
+      learners: {school_pupils: 5}
+      same_time: in_part
+      measured: "maths, physics or English grammar"
+      searched: 2026
+      pooled_by: *two_here
+      finding: "In five trials that assigned whole classes or schools by chance, no result was clear. In three of them, with most of the weight, more than the place differed: the other classes also practised or did labs in class, or part of the home side first learned how to work with videos."
+      note: "In one trial, pupils who first learned how to work with videos gained more than those who got the videos alone. Reviews that count small studies too have a clear lead for lessons at home, up to +0.53 SD. Most of those studies compared one class with one other, and the larger ones found less."
+      left_open: "whether it helps some pupils more than others, or after more than a year."
+      sources: ["https://d2tic4wvo1iusb.cloudfront.net/production/documents/projects/Flipped_Learning.pdf", 10.3389/feduc.2026.1741733, 10.14738/assrj.75.8259, 10.1111/bjet.13250, "https://opus4.kobv.de/opus4-uni-passau/files/842/Wagner_Marlene_FlippedClassroom.pdf"]
+      also: [10.3102/00346543241261732]
   # Asking why a stated fact is so, while learning facts or reading a text, against reading it. Adults: Boudreau et al. 1999, Tables 2 and 3; Hanson-Tafel & Dretzke 1996, Table 1. Only papers with an open copy; at least 20 more are closed.
   # Not counted: Kuhl & Bertrams 2019 and Navratil et al. 2018, whose asking side was never told what the reading side read (p. 4 and p. 5); neither side is shown to be ahead there. A procedure, apart: Clinton et al. 2016, asking behind reading twice, about -.64, from a
   # test statistic (13.81). Donoghue & Hattie 2021, Table 3: primary +.38 (.14), secondary +.71 (.06), college +.58 (.09); it doesn't say how many papers those are or how learners were assigned, so it can't lead.
