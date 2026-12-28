@@ -2658,6 +2658,7 @@
          -0.056,
          0.126
         ],
+        "open_books": "closed",
         "papers": 4,
         "experiments": 4,
         "groups": 4,

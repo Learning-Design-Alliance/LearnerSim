@@ -23,6 +23,7 @@
      the report says so. The rule against repeating the voice says the same as printing the words, read from the other side
   K16 the same for quizzes, how often to give them, tests that go back, a second try and lessons at home: pupils and college students apart, and at most a lean. A review that says all its learners were of one kind
      (all_learners) is about those, and on others for everybody else
+  K17 activities or a lecture: a lean for college students, with the doubt about open books in its range, and on others for pupils. One line on open books stands under the figures exactly when an entry with a size leaves that open
   P1 the plan and the records of a run are the same with the entries as with every entry taken out, for the example designs and this file's, word lists too
   P2 the committed example reports hold this module's part as it is worked out today, and render from their own numbers
   N1 the three new fields change nothing in a plan but where they are listed (holes, mapping, levers), and nothing in the records, word lists too; a wrong value is refused
@@ -123,7 +124,7 @@ def main():
         return False
     shown = dict(kind="difference_shown", interval=[.1, .5], without_one_paper=[.05, .6], rests_on_one_paper=False)
     few = dict(kind="too_little_research", size=None, interval=None, spread=None, left_open=None)
-    two = dict(papers=2, experiments=2, groups=2, sources=good["sources"][:2], learners={"adults": 2})
+    few_, two = few, dict(papers=2, experiments=2, groups=2, sources=good["sources"][:2], learners={"adults": 2})
     check("R1 every entry passes, and so do the three made-up entries the faults start from", DK.check(research) == research and not refused() and not refused(**shown)
           and not refused(**few, **two))
     for name, change in {"a wide interval called a difference": dict(kind="difference_shown"), "an interval off zero called none shown": dict(interval=[.01, .5]), "no papers": dict(papers=None),
@@ -157,7 +158,7 @@ def main():
     # one rule for when a review may lead: the points follow from what it says, and they limit the kind and the advice
     trust = lambda how, *minus: {**big, "trust": {"assigned": how, "minus": list(minus)}}
     alone = lambda e: {k: v for k, v in e.items() if v is not None}
-    check("R2 points: 4 for chance, 3 for mostly, 2 for a mixture, none or not said, 1 without a comparison group; one off for each doubt", [DK.points(trust(x)) for x in DK.START] == [4, 4, 3, 2, 2, 2, 1] and DK.heading(None) == "Not looked up" and DK.points(trust("all", *DK.MINUS)) == 0
+    check("R2 points: 4 for chance, 3 for mostly, 2 for a mixture, none or not said, 1 without a comparison group; one off for each doubt", {x: DK.points(trust(x)) for x in DK.START} == {"all": 4, "chance_part": 4, "mostly": 3, "few": 2, "mixed": 2, "none": 2, "not_said": 2, "before_after": 1} and DK.heading(None) == "Not looked up" and DK.points(trust("all", *DK.MINUS)) == 0
           and DK.points(trust("all", "missing_matters")) == 3)
     for name, change in {"no word on assignment": {**big, "trust": None}, "an unknown word": {**big, "trust": {"assigned": "probably"}}, "an unknown doubt": trust("all", "old"), "the same doubt twice": trust("all", "help_at_hand", "help_at_hand"),
                          "trust without a review": dict(trust={"assigned": "all"}), "a difference on 1 point": trust("mixed", "learners_not_said"), "a difference without a comparison group": trust("before_after"),
@@ -531,6 +532,18 @@ def main():
             return False
         return True
     check("K16 all_learners: an entry on other learners may stand beside it, one on the same may not", beside({"all_learners": adults}) and not beside({}))
+    # ---- K17: activities or a lecture; whether books were open in the tests
+    act = {w: one("feature:class_activities", yes, w) for w in (pupils, adults)}
+    check("K17 activities, college: leans and no more, 15 by chance, the range widened by judgement, and never that the review doesn't say how many", len(act[adults]) == 1 and act[adults][0]["what_you_can_do"] == "Lean towards activities in class, for learners like those studied."
+          and all(x in act[adults][0]["says"] for x in ("Fewer than half", "15 of these studies", "by our own judgement")) and "doesn't say how many" not in act[adults][0]["says"] and "+0.52 SD (+0.42 to +0.62)" in act[adults][0]["figures"])
+    check("K17 activities, pupils: the research is on others", act[pupils][0]["about_your_learners"] is False and "**This research is on others:** adults" in act[pupils][0]["for_whom"])
+    check("K17 two leads that open books could account for say so", all("a little over a third of the tests being open could account for this lead" in f["figures"] for f in (tests["quizzes"][pupils][0], one("principle:productive-failure", yes, pupils)[0])))
+    check("K17 refused: open_books with another word, or on an entry with no size", refused(open_books="yes") and refused(**few_, **two, open_books="closed") and not refused(open_books="closed"))
+
+    def line(more, who=None, first=None):
+        return DK.OPEN_BOOKS in DK.render(blocks(spec(first or {}, more, who)))
+    check("K17 the line on open books: under a size that leaves it open, for a review and for papers put together here", line({"features": ["quizzes"]}) and line({"features": ["lessons_at_home"]}) and line({"principles": ["goal-setting"]}, ADULT))
+    check("K17 not under a finding with no size, nor one that has counted it already", not line({"features": ["retakes"]}) and not line({"features": ["class_activities"]}, ADULT) and not line({"presentation": "integrated"}, ADULT, {"presentation": "split"}))
     # ---- P2
     for name in examples:
         agg = json.loads((EV / "out" / f"{name}.json").read_text())
