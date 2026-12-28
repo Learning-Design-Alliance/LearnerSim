@@ -34,11 +34,11 @@ class Refused(ValueError):
 
 
 def held_out(path: Path = HELD_OUT) -> re.Pattern:
-    """Any held-out name as a whole, or the start of one of a family, in text that plain() has been through."""
+    """Any held-out name as a whole, or the start of one of a family, in text that plain() has been through. An underscore before it hides nothing."""
     j = json.loads(Path(path).read_text(encoding="utf-8"))
     names = "|".join(re.escape(plain(n)) for n in sorted(j["names"], key=len, reverse=True))
     families = "|".join(re.escape(plain(f)) for f in j["families"])
-    return re.compile(rf"(?<![a-z0-9_])(?:(?:{names})(?![a-z0-9_])|(?:{families}))")
+    return re.compile(rf"(?<![a-z0-9])(?:(?:{names})(?![a-z0-9_])|(?:{families}))")
 
 
 def plain(text: str) -> str:
@@ -66,7 +66,10 @@ def _twice(node, where="at the top") -> list[str]:
 
 
 def _number(v) -> bool:
-    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    try:
+        return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    except OverflowError:                                     # a whole number too long for a float
+        return False
 
 
 def _switch(n: str, e: dict) -> list[str]:
@@ -124,7 +127,11 @@ def _entry(i: int, e, root: Path) -> list[str]:
 
 
 def read(path, held: re.Pattern | None = None, root: Path = ROOT) -> list[dict]:
-    file, text = Path(path).name, Path(path).read_text(encoding="utf-8")
+    file = Path(path).name
+    try:
+        text = Path(path).read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        raise Refused(f"{file}: not UTF-8") from None
     problems, held = [], held or held_out()
     if held.search(plain(text)):
         problems.append("it names a held-out target, in an entry or a comment")
