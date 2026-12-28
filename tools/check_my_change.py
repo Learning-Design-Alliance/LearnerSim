@@ -191,11 +191,12 @@ def plan(files, base):
                 ("The machine-checked description still matches the code", [py, "tools/check_spec_drift.py"],
                  "You changed a function that has a proof. Say why the proof still holds in formal/supports/LearnerSimSpec/SPEC.json, under "
                  "'unchanged', or ask a maintainer in the pull request to do it.", False)]
-    if hit(r"model/(world\.py|constants\.yaml|constants_registry\.py)$"):
+    if hit(r"model/(world\.py|constants(-new)?\.yaml|constants_registry\.py)$"):
         out.append(("Every constant is in the list of constants", [py, "model/constants_registry.py", "--check"],
-                    "Copy a neighbouring entry in model/constants.yaml and change it: the name, the value, what it means and its source. "
+                    "A new switch that is off by default goes into model/constants-new.yaml, whose first lines say how: the name, the value, "
+                    "what it means, its source and its range. "
                     "'NONE' is an honest source.", False))
-    if hit(r"model/(world\.py|plain_names\.yaml|plain_names\.py|constants\.yaml|mechanisms\.yaml|targets.*\.yaml)$"):
+    if hit(r"model/(world\.py|plain_names\.yaml|plain_names\.py|constants(-new)?\.yaml|mechanisms\.yaml|targets.*\.yaml)$"):
         out.append(("Every name has a plain name", [py, "model/plain_names.py", "--check"],
                     "Add the entry it names to model/plain_names.yaml: two to six plain words and one or two sentences.", True))
     if hit(r"model/(mechanisms\.yaml|mechanisms_registry\.py)$"):

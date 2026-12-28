@@ -1,0 +1,19 @@
+# New switches, off by default. The list of constants is this file and constants.yaml together (constants_registry.py reads both).
+#
+# What belongs here: a setting that a pull request adds to world.py and that is off, so that every number of the model stays the same.
+# What doesn't: a setting that is on, a fitted one, a change to an entry that exists, a name that constants.yaml already holds, or anything
+# that names a held-out target. `python3 model/constants_registry.py --check` refuses these.
+#
+# An entry looks like this. NONE is an honest source. off_value is the value that turns the switch off, and must be the value here.
+#
+# - name: MY_SWITCH
+#   value: 0.0
+#   role: judgement                      # sourced, judgement or structural
+#   quantity_measured: what the source measured, or "none" and what the switch chooses
+#   quantity_used: what the number does in the model, and what the off value means
+#   source: {citation: NONE, doi: NONE, locator: NONE, read_level: NONE}
+#   match: {verdict: n/a, reason: why the two are or aren't the same quantity}
+#   verified_by: unverified
+#   flags: []
+#   range: {low: 0.1, high: 0.5, scale: linear, kind: judgement, off_value: 0.0, basis: where the range comes from}
+entries: []

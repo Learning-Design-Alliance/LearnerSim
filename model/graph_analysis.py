@@ -78,7 +78,6 @@ SUB = HERE / "out" / "ledger" / "subsystems.json"
 MECH = HERE / "mechanisms.yaml"
 NO_CONE = ("unspecified", "sealed")  # a target with no harness here: none named, or held out and sealed (D0068)
 TARGETS = HERE / "targets.yaml"
-CONSTANTS = HERE / "constants.yaml"
 DISCRIM = HERE / "out" / "discrimination-v2" / "result-fixed.json"  # the landed and fixed arms (was out/discrimination-v2/result-fixed.json, 2 Nov)
 OUT = HERE / "out" / "ledger" / "graph-analysis.json"
 PHASE = HERE / "out" / "ledger" / "subsystems-phase.json"
@@ -416,7 +415,8 @@ def log_writers(mechs):
     """Mechanisms whose live statements (or the tagged producers of an untagged statement's reads) write w.log."""
     import subsystems as SS
     import world
-    C = {e["name"] for e in load_yaml(CONSTANTS)["entries"]}
+    import constants_registry as CR
+    C = {e["name"] for e in CR.load()["entries"]}
     const_names = C | {n for n in vars(world) if n.isupper()}
     c2m = defaultdict(set)
     for m in mechs:
