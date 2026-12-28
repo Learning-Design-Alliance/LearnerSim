@@ -363,7 +363,7 @@ research:
       pooled_by: "two AI readers here, but one for one of the papers, and no person has checked it"
       finding: "The pupils were mostly 10 to 14. They chose how much to practise, how hard, what to go over again or in what order, against a course that set it. In two of the papers the pupils who chose needed less time."
       note: "Five papers with pupils of about 8 to 12: +0.06 SD (-0.13 to +0.25). Without a thesis that prints a size for only one of its four experiments: +0.08 (-0.07 to +0.23); without a paper whose questions followed the practised ones: +0.09 (-0.06 to +0.25). With an experiment on choosing one's homework added, all nine: +0.13 (+0.03 to +0.24)."
-      left_open: "whether it lasts (four papers tested a week or more later: +0.10 SD, -0.18 to +0.39), and what it does for pupils who are behind. A trial with 410 pupils who could choose the order of their maths practice had the choosers ahead, but only 70 took the later test."
+      left_open: "whether it lasts (four papers tested a week or more later: +0.10 SD, -0.18 to +0.39), and what it does for pupils who are behind. A trial with 410 pupils who could choose the order of their maths practice had the choosers ahead, but only 70 took the later test, and the choosers finished no more of their practice (35 against 38 and 42 in 100)."
       sources: [10.1016/j.lindif.2016.08.027, 10.1007/978-3-319-93843-1_25, 10.1145/3303772.3303797, ERIC ED362205, ERIC ED362208, ERIC ED320565, ERIC ED287445, 10.1184/r1/6723413]
       also: [10.1037/a0019545, 10.1145/3027385.3027412]
   feedback_timing:
@@ -1065,7 +1065,7 @@ research:
       also: [10.1037/a0030127, 10.58304/ijts.251021]
   # Practice that counts toward the grade against practice that doesn't, by chance. Plus = counting ahead, SD of the test. Grodner & Rupp 2013, read as the 2010 working paper, Table 2, p. 27 (419 students, homework 10% of the grade or none, drawn
   # by coin): +.16, +.29, .00, final +.12. Trost & Salehi-Isfahani 2012, read as the 2010 conference draft, Tables 8 and 12 (676, one homework at a time): +.08, +.21, +.15 on its topic, +.02, +.08, -.14 on the same topics in the final. Dench 2019,
-  # Table 4, p. 29 (833, each problem set by lot): midterm +.03, final +.09. Together +.08 (-.11 to +.27), three groups: too few by the rule above. Done: 91 to 73% against 14 to 3%; 93 to 97% against 38 to 44%; 72 points of 100 more.
+  # Table 4, p. 29 (833, two groups by lot, each with half of the problem sets counted): midterm +.03, final +.09, both together +2.6 points of 100 (1.0). Together +.08 (-.11 to +.27), three groups: too few by the rule above. Done: 91 to 73% against 14 to 3%; 93 to 97% against 38 to 44%; 72 points of 100 more.
   # Not by chance, so not counted: Chevalier et al. 2018 (two year groups, counting ahead), Mansour et al. 2025 (counting behind on the final), Khanna 2015 (abstract; counting behind, more anxiety).
   "feature:graded":
     - values: ["yes", "no"]
@@ -1089,12 +1089,12 @@ research:
       measured: exam questions on the topics practised
       searched: 2026
       pooled_by: two AI readers here, and no person has checked it
-      so_far: "practice that counted got done far more often: by about 3 in 4 students or more, against fewer than half. Exam scores leaned the same way in all three, by a little; in one of them nothing was left of it by the final exam. A fourth experiment reports a clear lead in its summary, but could not be opened here, so this may change."
-      note: "All three were courses in economics, and two were read as drafts from before they were printed. In one, more students stayed to the final exam when homework counted (96 against 89 in 100)."
+      so_far: "practice that counted got done far more often: by about 3 in 4 students or more, against fewer than half. Exam scores leaned the same way in all three, by a little, and two of the papers report a clear lead over all their exams together. With only three papers, the average still can't be told from none. In one of them nothing was left of the lead by the final exam. A fourth experiment reports a clear lead in its summary, but could not be opened here, so this may change."
+      note: "In two of the three, some of a student's homework counted and some didn't; only one compared a course where homework counts with a course where it doesn't. All three were courses in economics, and two were read as drafts from before they were printed. In one, more students stayed to the final exam when homework counted (96 against 89 in 100)."
       sources: [10.1080/00220485.2013.770334, 10.4284/0038-4038-79.1.224, "https://www.gc.cuny.edu/sites/default/files/2021-07/DENCH_jmp-Nudges-versus-Incentives.pdf"]
       also: [10.1080/00220485.2013.740387]
   # A public ranking of learners against none, by chance. Pupils: Hermes et al. 2021, read as the 2019 working paper, Table 1, p. 13: 20 third-grade classes, 378 pupils, against the same points shown to the child alone. Basic sums: low +.11,
-  # middle -.25, high +.11; harder sums: low +.43 (error .23), middle -.31 (.21), high +.09; over everybody, worked out here, -.04 and +.01. Stress of low pupils, with against without: +.36 (.13), Table 2, p. 17. Practice only: Kloc et al. 2024, +.01 SD
+  # middle -.25, high +.11; harder sums: low +.43 (error .23), middle -.31 (.21), high +.09; over everybody, worked out here, -.04 and +.01. Harder sums, low against low: p = .065; low against middle: p = .011. Stress of low pupils, with against without: +.36 (.13), Table 2, p. 17. Practice only: Kloc et al. 2024, +.01 SD
   # (-.02 to +.04) of activity. Adults: Balci et al. 2022 and Wen et al. 2024 score the ranked quizzes themselves, so neither counts. The learner's own rank told to them alone, with college students (Dobrescu et al. 2021, Macias et al. 2026,
   # Kajitani et al. 2020, Azmat et al. 2019), is another question: +.06 (-.08 to +.20), four papers. Before against after, not by chance: Bursztyn & Jensen 2015.
   # The entry on adults stands first: a design whose learners are in neither gets the first.
@@ -1120,13 +1120,15 @@ research:
       measured: new kinds of maths questions
       searched: 2026
       pooled_by: two AI readers here, and no person has checked it
-      so_far: "in 20 third-grade classes doing maths, neither side was ahead over all pupils. With a ranking by points for improvement on their screens, the pupils who had been lowest did better on the harder sums and those in the middle did worse, neither beyond doubt, and the lowest felt more stress. A thesis with fifth and sixth graders could not be opened here, so this may change."
+      so_far: "in 20 third-grade classes doing maths, neither side was ahead over all pupils. With a ranking by points for improvement on their screens, the pupils who had been lowest did better on the harder sums and those in the middle did worse, neither beyond doubt; that the ranking did more for the lowest than for the middle is clearer. The lowest also felt more stress. A ranking by right answers wasn't tested. A thesis with fifth and sixth graders could not be opened here, so this may change."
       note: "In a large trial on an exam-preparation site for high-school pupils, a leaderboard changed how much they practised by next to nothing. When an online course for pupils who were behind began to show its top three, they answered fewer questions than before, the best pupils most of all; that wasn't by chance."
       sources: [10.1016/j.jebo.2021.04.004]
       also: [10.18122/td.2437.boisestate, "https://rodrigobelo.com/assets/pdf/leaderboards.pdf", 10.1093/qje/qjv021]
   # A message that learners belong here against none, by chance; the outcome is course marks, which hold no practice, and staying. College, all students: Broda et al. 2018, Table 4: 3.11 and 3.11 after a year, 4,394 students. LaCosse et al. 2020:
   # science marks +.05 points in term 1, +.01 (.02) after the year, each the plain mean of students with English as a second language (+.11, +.04) and all others (-.01, -.02); the same trial as Walton et al. 2023, 26,911 students: +1.1 points of 100 (.5) finished the year full-time in the groups with a real chance to belong, none in the others.
-  # Williams 2023: no lead, size not printed. Groups the message is meant for: Murphy et al. 2020 (enrolled after two years 73 against 64%), Yeager et al. 2016, experiments 2 and 3 (marks 3.39 against 3.33), Walton & Cohen 2011.
+  # The lead in term 1 was larger for those with English as a second language than for the others (p = .004); after the year their +.04 is p = .24.
+  # Seven trials in seven papers: LaCosse and Walton 2023 are one, and Yeager holds two (experiment 2, 7,335 students at a public university; experiment 3, 1,592 at a private one). Broda, Williams, Murphy and Walton 2011 have one each.
+  # Williams 2023: no lead, size not printed. Groups the message is meant for: Murphy et al. 2020 (racial or ethnic minority and first-generation students at a broad-access university; enrolled after two years 73 against 64%), Yeager et al. 2016, experiments 2 and 3 (marks 3.39 against 3.33), Walton & Cohen 2011.
   # Groups: Broda, LaCosse, Walton, Murphy and Yeager share authors, so two with Williams. Pupils: Borman et al. 2019 (1,304 sixth graders, marks about +.06 of 4 points, 12% fewer absences) and 2025 (808, +.03, Table 3, p. 12).
   "principle:belonging":
     - values: ["yes", "no"]
@@ -1140,8 +1142,8 @@ research:
       measured: course marks, and staying at college
       searched: 2026
       pooled_by: "two AI readers for four of the papers and one for three, and no person has checked it"
-      so_far: "over all new students, three trials show next to no lead in marks after a year. In the largest, about 1 student in 100 more finished the first year full-time, in groups with a real chance to feel at home at their college, and none more in the others. Smaller trials had students from groups that are few at their college ahead in marks or in staying. Four newer trials with nearly 12,000 students, by their summary, found no gain in either."
-      note: "None of them tested what learners could do on new questions."
+      so_far: "over all the students in them, three trials show next to no lead in marks after a year. In the largest, about 1 student in 100 more finished the first year full-time, in groups with a real chance to feel at home at their college, and none more in the others. Smaller trials had students from groups that have often been shut out of college ahead in marks or in staying; in one of them, they can be the majority at the college. In the largest trial, students interested in science whose first language isn't English had better science marks in their first term, but no clear lead was left after the year. Four newer trials with nearly 12,000 students, by their summary, found no gain in either."
+      note: "These are seven trials: two of the papers are about the same one, and one paper has two. None of them tested what learners could do on new questions."
       sources: [10.1080/19345747.2018.1429037, 10.1126/sciadv.abb6543, 10.1126/science.ade4420, 10.18130/w0qv-ht80, 10.1126/sciadv.aba4677, 10.1073/pnas.1524360113, 10.1126/science.1198364]
       also: [10.3386/w35230]
     - values: ["yes", "no"]
