@@ -1226,6 +1226,13 @@ FB_S = 1.0  # v7k
 #     (evaluator levers.yaml feedback.explanation), so elaborated reads as correct_answer in every output.
 #   The misconception channel (correct_error) under kr is an extension of Pashler's recall result (evidence level 0).
 FEEDBACK_TYPES = ("none", "kr", "correct_answer", "elaborated")
+# UNSEEN_NO_EVENT (0 = off = the rule until now, byte-identical; draws nothing): what a wrong answer does to the memory of the skill
+# when the learner never sees the right one (feedback 'none' or 'kr'). Off, it counts as 'failed, then saw the answer' (_g9_event's
+# kind 0): the faded gain returns in full, and the days since practice start again. On, it is no memory event: the skill fades as if the
+# question had not been asked, and its half-life stays as it was. Learning is not touched. Questions on one skill only, as for the lever
+# above: a wrong answer to a question on several skills still teaches in both cases, so it stays an event. Not on: the memory of the
+# question itself (update_stability) and facts, which have rules of their own. No size, nothing fitted.
+UNSEEN_NO_EVENT = 0
 
 
 def feedback_shows_answer(ftype) -> bool:
@@ -1235,6 +1242,12 @@ def feedback_shows_answer(ftype) -> bool:
     if ftype not in FEEDBACK_TYPES:
         raise ValueError(f"feedback {ftype!r} not in {FEEDBACK_TYPES}")
     return ftype in ("correct_answer", "elaborated")
+
+
+def unseen_wrong(right, shown, given):
+    """Who answered wrong and never saw the right answer. right, given: one entry a learner; shown: the feedback shows it to everybody;
+    given: the answer came another way (the last hint gives it, somebody supplied it, or a worked example was studied)."""
+    return ~np.asarray(right, bool) & ~np.asarray(given, bool) & (not shown)
 
 
 # Fix-queue row 266 (diag/row266_fact_fix.py, which carries the derivations), on by default, 0 = the code before it,
@@ -3959,7 +3972,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
                 g = g * w.slope_mult[i, k]
             g9_dg = g * np.maximum(0, 1 - w.theta[i, k] / L[i, k])
             w.theta[i, k] += g9_dg
-            r = retr[is_short]
+            r = r_all = retr[is_short]
+            if UNSEEN_NO_EVENT:  # a wrong answer whose right one was never seen leaves the skill's memory alone
+                r = r_all & ~unseen_wrong(y, shown, bottom | (support == ANSWER_AI) | (assist & (R55_WE >= 2)))[is_short]
             ir, kr, yr = i[r], k[r], y[is_short][r]
             if R55_WE >= 2:  # row 55: a studied worked example earns no spacing credit
                 sp_ = ~assist[is_short][r]
@@ -3977,7 +3992,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             w.day_tried[ir, kr] = True
             w.day_succ[ir[yr], kr[yr]] = True
             w.last_prac[ir, kr] = cal
-            w.prac_n[ir, kr] += 1
+            w.prac_n[i[r_all], k[r_all]] += 1
             if G9:  # the level: retrieval events (not guessed, gamed or copied), then this attempt's gains
                 ev = r & ~guess[is_short]
                 g9_kind = via_recall[is_short][ev].astype(int)
@@ -3993,7 +4008,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
                 w.fam[i[ys_], k[ys_]] += FAM_G * (1 - w.fam[i[ys_], k[ys_]])
             w.fam_peak[i, k] = np.maximum(w.fam_peak[i, k], w.fam[i, k])
             if R56_POT:  # row 56: a failed, unassisted retrieval attempt marks the component for today
-                f_ = r & ~y[is_short] & ~guess[is_short] & ~assist[is_short]
+                f_ = r_all & ~y[is_short] & ~guess[is_short] & ~assist[is_short]
                 _r56_mark(w, i[f_], k[f_], cal)
             far = y[is_short] & r & (w.item_dist[item[is_short]] > 0)
             w.span[i[far], k[far]] += SPAN_G * w.item_dist[item[is_short]][far] * (1 - w.span[i[far], k[far]])
