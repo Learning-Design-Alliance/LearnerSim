@@ -3858,7 +3858,7 @@ constants:
     read_in:
     - _check_memory_config
     - _g9_m1_event
-    - _g9_m1_ret
+    - _g9_m1_ret (dead)
     - fade_speed (dead)
   G9_M1_FB:
     owner: memory-forgetting
