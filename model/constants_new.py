@@ -109,7 +109,7 @@ def _empty_list(n: str, e: dict, others: dict) -> list[str]:
     return [f"{n}: the switch it depends on isn't off"] if _switch(needs, on) else []
 
 
-def _off_test(n: str, text: str, root: Path) -> list[str]:
+def _off_test(n: str, text: str, root: Path, needs: str | None = None) -> list[str]:
     m = OFF_TEST.fullmatch(text)
     if not m:
         return [f"{n}: off_test must read checks/test_<file>.py::test_<name>"]
@@ -122,6 +122,8 @@ def _off_test(n: str, text: str, root: Path) -> list[str]:
         p.append(f"{n}: its off_test isn't in that file")
     if not re.search(rf"\b{n}\b", src):
         p.append(f"{n}: the file of its off_test never names the switch")
+    if isinstance(needs, str) and not re.search(rf"\b{re.escape(needs)}\b", src):
+        p.append(f"{n}: the file of its off_test never names the switch it depends on")
     if m.group(1) not in re.findall(r"^\s*(?:run: )?python3 (checks/\S+\.py)\s*$", (root / ".github/workflows/ci.yml").read_text(encoding="utf-8"), re.M):
         p.append(f"{n}: GitHub doesn't run its off_test (.github/workflows/ci.yml)")
     return p
@@ -149,7 +151,7 @@ def _entry(i: int, e, root: Path, others: dict) -> list[str]:
     if p:
         return p
     off = _empty_list(n, e, others) if isinstance(e["value"], list) or "needs" in e else _switch(n, e)
-    return off + _off_test(n, e["off_test"], root)
+    return off + _off_test(n, e["off_test"], root, e.get("needs"))
 
 
 def read(path, held: re.Pattern | None = None, root: Path = ROOT) -> list[dict]:

@@ -57,8 +57,8 @@ def files(old=OLD, new=None, raw=None):
     was = R.REGISTRY, R.NEW, L.read
     with tempfile.TemporaryDirectory() as d:
         for f, text in {"checks/test_made_up.py": "NAMES = 'NEW_ONE OLD_ONE NEW_LIST NEW_TWO'\n\n\ndef test_off():\n    pass\n", "checks/test_unrun.py": "# NEW_ONE\ndef test_off():\n    pass\n",
-                        "checks/test_silent.py": "def test_off():\n    pass\n",
-                        ".github/workflows/ci.yml": "        run: python3 checks/test_made_up.py\n          python3 checks/test_silent.py\n        # python3 checks/test_unrun.py\n"}.items():
+                        "checks/test_silent.py": "def test_off():\n    pass\n", "checks/test_half.py": "# NEW_LIST\ndef test_off():\n    pass\n",
+                        ".github/workflows/ci.yml": "        run: python3 checks/test_made_up.py\n          python3 checks/test_silent.py\n          python3 checks/test_half.py\n        # python3 checks/test_unrun.py\n"}.items():
             (Path(d) / f).parent.mkdir(parents=True, exist_ok=True)
             (Path(d) / f).write_text(text)
         L.read = lambda path, held=None, root=Path(d): was[2](path, held, root)
@@ -214,7 +214,8 @@ LISTS = {  # the entries that are refused: the list's own, or its switch's
     "0 as its off value": [switch(), listing(range=switch()["range"])], "no off value": [switch(), without(listing(), "range", "off_value")],
     "no numbers for low and high": [switch(), listing(range={**listing()["range"], "low": []})],
     "a number that needs a switch": [switch(), {**switch("NEW_TWO"), "needs": "NEW_ONE"}], "a mapping": [switch(), listing(value=()) | {"value": {}}],
-    "a test that never names it": [switch(), listing(off_test="checks/test_silent.py::test_off")]}
+    "a test that never names it": [switch(), listing(off_test="checks/test_silent.py::test_off")],
+    "a test that never names its switch": [switch(), listing(off_test="checks/test_half.py::test_off")]}
 
 
 def lists_taken():
@@ -248,6 +249,7 @@ FAULTS = {  # a rule of the loader taken out: (from, to)
     "low and high": ('or not (_number(r.get("low")) and _number(r.get("high"))):\n        return [f"{n}: for a list', 'or False:\n        return [f"{n}: for a list'),
     "the switch isn't there": ("if not on or not isinstance(on.get", "if on and not isinstance(on.get"),
     "the switch is on": ("if _switch(needs, on) else []", "if False else []"),
+    "a test that never names its switch": ("if isinstance(needs, str) and not re.search", "if False and not re.search"),
     "needs on a number": ('if isinstance(e["value"], list) or "needs" in e else', 'if isinstance(e["value"], list) else'),
 }
 
