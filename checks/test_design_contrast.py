@@ -1,6 +1,7 @@
 """Design contrasts at a run's own constants (D0056; model/evaluator/design_contrast.py).
 
-    python3 checks/test_design_contrast.py
+    python3 checks/test_design_contrast.py            # everything (weekly)
+    python3 checks/test_design_contrast.py --no-runs  # stops before the real units (every pull request, about a second)
 
 Checks: the interleaving contrast is refused by name and has no spec; every design compiles to the component engine
 with its arms, and its worlds exist and set constants only (a coupling world would re-assert defaults over the unit's
@@ -57,10 +58,20 @@ for d, spec in DC.SPECS.items():
     plan = C.compile_design(json.loads(json.dumps(spec)), levers)
     ok &= plan["engine"] == "component" and len(plan["arms"]) == 2 and plan["run"]["n_learners"] == DC.N
 check("every design compiles to the component engine, two arms, N 400", ok)
+WORDS = {"status", "note", "plain", "for", "mechanism", "exclude_from_range"}  # read by a report or the compiler, never by a run
+
+
+def constants_only(world):
+    """`set`, and words about it. A field not named here counts as a switch until somebody has looked."""
+    return set(world) - WORDS == {"set"}
+
+
 check("every world exists and sets constants only (no coupling or clean switch)",
-      all(w in levers["worlds"] and set(levers["worlds"][w]) - {"status", "note", "for", "mechanism",
-                                                                  "exclude_from_range"} <= {"set"}
-          for ws in DC.WORLDS.values() for w in ws))
+      all(w in levers["worlds"] and constants_only(levers["worlds"][w]) for ws in DC.WORLDS.values() for w in ws))
+check("a world that also couples, switches or moves the learners is refused, and so is a field nobody has named",
+      not any(constants_only({**levers["worlds"][w], field: value}) for ws in DC.WORLDS.values() for w in ws
+              for field, value in (("coupling_switch", {"GC": 0}), ("switch", "no_chunks"),
+                                   ("population", {"above_factor": 1.2}), ("unheard_of", 1))))
 check("every contrast names arms of its design",
       all({ax, ay} <= {a["name"] for a in DC.SPECS[d]["arms"]} for _, d, ax, ay, _, _ in DC.CONTRASTS))
 
@@ -104,6 +115,17 @@ with tempfile.TemporaryDirectory() as tmp:
     check("dc-keys.json is written", (Path(tmp) / "dc-keys.json").exists())
 
 
+def finish():
+    failed = [n for n, ok in RESULTS if not ok]
+    print(f"{len(RESULTS) - len(failed)} of {len(RESULTS)} passed")
+    sys.exit(1 if failed else 0)
+
+
+if "--no-runs" in sys.argv[1:]:
+    print("stopped before the real units (--no-runs)")
+    finish()
+
+
 # ---- real units
 def run_unit(design, world, out, override=""):
     env = {**os.environ, "OVERRIDE": override}
@@ -134,6 +156,4 @@ with tempfile.TemporaryDirectory() as tmp:
         check("the mastery arm records its re-taught count, the control arm none",
               isinstance(m["arms"]["mastery"]["n_retaught"], int) and m["arms"]["control"]["n_retaught"] is None)
 
-failed = [n for n, ok in RESULTS if not ok]
-print(f"{len(RESULTS) - len(failed)} of {len(RESULTS)} passed")
-sys.exit(1 if failed else 0)
+finish()

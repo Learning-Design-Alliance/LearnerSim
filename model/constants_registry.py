@@ -14,6 +14,11 @@ The constants registry for world.py (PROCESS section 20): constants.yaml, checke
 
 Modelled on data/data_sources.py --check. world.py is parsed, never imported, so the check needs no numpy and runs no
 model; OVERRIDE in the environment cannot change what it compares. Standard library + PyYAML only.
+
+Two files hold the entries. constants.yaml holds those of the model so far. constants-new.yaml takes new switches that are off by default,
+and nothing else; constants_new.py is its strict loader and says what it refuses. A name may stand in one of the two only. load() and
+by_file() refuse all of this, so every page and check that reads the entries through them does too. What --check and load() say names
+settings, files and an entry's position, never a value, a line or a piece of an entry.
 """
 from __future__ import annotations
 
@@ -26,9 +31,12 @@ import sys
 
 import yaml
 
+import constants_new
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORLD = os.path.join(HERE, "world.py")
 REGISTRY = os.path.join(HERE, "constants.yaml")
+NEW = os.path.join(HERE, "constants-new.yaml")  # new switches, off by default
 
 ROLES = {"sourced", "fitted", "judgement", "structural"}
 READ_LEVELS = {"FULL", "PARTIAL", "ABSTRACT", "SECONDARY", "NONE"}  # PARTIAL: some sections read
@@ -83,9 +91,52 @@ def world_constants(path: str = WORLD) -> dict[str, tuple[object, int]]:
     return out
 
 
-def load(path: str = REGISTRY) -> dict:
-    with open(path) as f:
-        return yaml.safe_load(f)
+RegistryError = constants_new.Refused  # the two files can't be read as one registry
+
+
+def _read(path: str) -> dict:
+    """One file. A file that isn't valid YAML is named, without the piece of it that a YAML error quotes."""
+    try:
+        with open(path) as f:
+            reg = yaml.safe_load(f)
+    except (yaml.YAMLError, ValueError):
+        raise RegistryError(f"{os.path.basename(path)}: not valid YAML") from None
+    if reg is None:
+        return {}
+    if not isinstance(reg, dict) or not isinstance(reg.get("entries") or [], list):
+        raise RegistryError(f"{os.path.basename(path)}: must be a mapping with a list of entries")
+    return reg
+
+
+def _names(entries) -> list:
+    return [e["name"] for e in entries if isinstance(e, dict) and isinstance(e.get("name"), str)]
+
+
+def by_file(path: str | None = None, new: str | None = None) -> list[tuple[str, list]]:
+    """[(file name, its entries)] for the registry and the file of new switches. A path given alone is read alone; a name in both is refused."""
+    if path is None:
+        path, new = REGISTRY, new or NEW
+    out = [(os.path.basename(path), _read(path).get("entries") or [])]
+    if new and os.path.exists(new):
+        out.append((os.path.basename(new), constants_new.read(new)))
+        both = sorted(set(_names(out[0][1])) & set(_names(out[1][1])))
+        if both:
+            raise RegistryError(f"in both {out[0][0]} and {out[1][0]}: {', '.join(both)}")
+    return out
+
+
+def load(path: str | None = None, new: str | None = None) -> dict:
+    """The registry as one: constants.yaml with the new switches after its own entries (see by_file)."""
+    files = by_file(path, new)
+    reg = _read(path or REGISTRY)
+    if len(files) > 1 and files[1][1]:
+        reg = {**reg, "entries": [*files[0][1], *files[1][1]]}
+    return reg
+
+
+def _in(v, words) -> bool:
+    """v is one of the words. A list or a date in a word's place is not, and doesn't stop the check."""
+    return isinstance(v, str) and v in words
 
 
 def _same(a, b) -> bool:
@@ -128,22 +179,22 @@ def check_range(name: str, e: dict, rng) -> list[str]:
     if not all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in (lo, hi)):
         p.append(f"{name}: range.low and range.high must be numbers")
     elif lo > hi:
-        p.append(f"{name}: range.low {lo} is above range.high {hi}")
+        p.append(f"{name}: range.low is above range.high")
     elif rng.get("scale") == "log" and lo <= 0:
         p.append(f"{name}: a log-scale range needs low > 0")
-    if rng.get("scale") not in RANGE_SCALES:
-        p.append(f"{name}: range.scale {rng.get('scale')!r} not in {sorted(RANGE_SCALES)}")
-    if rng.get("kind") not in RANGE_KINDS:
-        p.append(f"{name}: range.kind {rng.get('kind')!r} not in {sorted(RANGE_KINDS)}")
+    if not _in(rng.get("scale"), RANGE_SCALES):
+        p.append(f"{name}: range.scale is not in {sorted(RANGE_SCALES)}")
+    if not _in(rng.get("kind"), RANGE_KINDS):
+        p.append(f"{name}: range.kind is not in {sorted(RANGE_KINDS)}")
     if _empty(rng.get("basis")):
         p.append(f"{name}: range.basis is empty")
     if rng.get("kind") in ("analogue", "sourced") and not rng.get("sources"):
-        p.append(f"{name}: range.kind {rng.get('kind')} needs range.sources")
+        p.append(f"{name}: this kind of range needs range.sources")
     for s in rng.get("sources") or []:
         if not isinstance(s, dict) or any(_empty(s.get(k)) for k in SOURCE_REQUIRED):
             p.append(f"{name}: each range.sources entry needs {SOURCE_REQUIRED}")
-        elif s.get("read_level") not in READ_LEVELS:
-            p.append(f"{name}: range source read_level {s.get('read_level')!r} not in {sorted(READ_LEVELS)}")
+        elif not _in(s.get("read_level"), READ_LEVELS):
+            p.append(f"{name}: a range source's read_level is not in {sorted(READ_LEVELS)}")
     for r in rng.get("rival_ranges") or []:
         if not isinstance(r, dict) or _empty(r.get("reason")) or not all(
                 isinstance(r.get(k), (int, float)) for k in ("low", "high")) or r["low"] > r["high"]:
@@ -154,8 +205,7 @@ def check_range(name: str, e: dict, rng) -> list[str]:
     if v is not None and isinstance(lo, (int, float)) and isinstance(hi, (int, float)):
         outside = not (lo <= v <= hi)
         if outside != bool(rng.get("value_outside", False)):
-            p.append(f"{name}: value {'is' if outside else 'is not'} outside range [{lo}, {hi}] but range.value_outside"
-                     f" says {bool(rng.get('value_outside', False))}")
+            p.append(f"{name}: value {'is' if outside else 'is not'} outside its range but range.value_outside says otherwise")
         if outside and "value-outside-sourced-range" not in (e.get("flags") or []):
             p.append(f"{name}: value outside its range but no value-outside-sourced-range flag")
     return p
@@ -167,30 +217,30 @@ def check(reg: dict, world: dict) -> list[str]:
     seen: dict[str, dict] = {}
     for i, e in enumerate(entries):
         name = e.get("name") if isinstance(e, dict) else None
-        if not name:
-            problems.append(f"entry {i}: no name")
+        if not name or not isinstance(name, str):
+            problems.append(f"entry {i + 1}: no name, or one that isn't text")
             continue
         if name in seen:
             problems.append(f"{name}: registered twice")
         seen[name] = e
     for name in world:
         if name not in seen:
-            problems.append(f"{name}: assigned in world.py (line {world[name][1]}) but not in constants.yaml")
+            problems.append(f"{name}: assigned in world.py but not in constants.yaml or constants-new.yaml")
     for name, e in seen.items():
         if name not in world:
-            problems.append(f"{name}: in constants.yaml but no longer assigned in world.py")
+            problems.append(f"{name}: registered but not assigned in world.py")
             continue
-        wv, line = world[name]
+        wv, _ = world[name]
         if "value" not in e:
             problems.append(f"{name}: no value")
         elif not _same(e["value"], wv):
-            problems.append(f"{name}: registered value {e['value']!r} differs from world.py line {line}: {wv!r}")
+            problems.append(f"{name}: registered value differs from world.py's")
         for k in REQUIRED:
             if _empty(e.get(k)):
                 problems.append(f"{name}: required field '{k}' is empty")
         role = e.get("role")
-        if role not in ROLES:
-            problems.append(f"{name}: role {role!r} not in {sorted(ROLES)}")
+        if not _in(role, ROLES):
+            problems.append(f"{name}: role is not in {sorted(ROLES)}")
         s = e.get("source")
         if not isinstance(s, dict):
             problems.append(f"{name}: source must be a mapping with {SOURCE_REQUIRED}")
@@ -198,17 +248,17 @@ def check(reg: dict, world: dict) -> list[str]:
             for k in SOURCE_REQUIRED:
                 if _empty(s.get(k)):
                     problems.append(f"{name}: source.{k} is empty (write NONE if there is none)")
-            if s.get("read_level") not in READ_LEVELS:
-                problems.append(f"{name}: source.read_level {s.get('read_level')!r} not in {sorted(READ_LEVELS)}")
+            if not _in(s.get("read_level"), READ_LEVELS):
+                problems.append(f"{name}: source.read_level is not in {sorted(READ_LEVELS)}")
             if role == "sourced" and s.get("citation") in (None, "NONE"):
                 problems.append(f"{name}: role sourced but source.citation is NONE")
         m = e.get("match")
-        if not isinstance(m, dict) or m.get("verdict") not in VERDICTS or _empty(m.get("reason")):
+        if not isinstance(m, dict) or not _in(m.get("verdict"), VERDICTS) or _empty(m.get("reason")):
             problems.append(f"{name}: match needs a verdict in {sorted(VERDICTS)} and a reason")
         elif role == "sourced" and m.get("verdict") == "n/a":
             problems.append(f"{name}: a sourced constant needs a match verdict (yes/no/partial)")
         elif m.get("verdict") in ("no", "partial") and not (e.get("flags") or []):
-            problems.append(f"{name}: quantity_measured does not match quantity_used ({m['verdict']}) but no flag says so")
+            problems.append(f"{name}: quantity_measured does not match quantity_used but no flag says so")
         if role == "fitted":
             f = e.get("fit")
             if not isinstance(f, dict):
@@ -227,7 +277,7 @@ def check(reg: dict, world: dict) -> list[str]:
     for lit in reg.get("literals") or []:
         pat = lit.get("pattern")
         if not pat or not re.search(pat, src):
-            problems.append(f"literal '{lit.get('name')}': pattern {pat!r} no longer found in world.py")
+            problems.append(f"literal '{lit.get('name')}': its pattern is no longer found in world.py")
     return problems
 
 
@@ -235,7 +285,7 @@ def drifted(reg: dict, world: dict) -> list[str]:
     """Names whose recorded `line` is not where world.py assigns them now. Reported by --check, not a failure: any edit
     above a constant moves its line, while its name and value, which --check does test, stay the same."""
     return [e["name"] for e in reg.get("entries") or [] if isinstance(e, dict) and isinstance(e.get("line"), int)
-            and e.get("name") in world and world[e["name"]][1] != e["line"]]
+            and isinstance(e.get("name"), str) and e["name"] in world and world[e["name"]][1] != e["line"]]
 
 
 def flags_report(reg: dict) -> str:
@@ -310,9 +360,14 @@ def main(argv=None) -> int:
     g.add_argument("--worklist", action="store_true")
     g.add_argument("--summary", action="store_true")
     g.add_argument("--reline", action="store_true", help="re-sync recorded lines with world.py")
-    ap.add_argument("--registry", default=REGISTRY)
+    ap.add_argument("--registry", help="read this file alone, in place of constants.yaml and constants-new.yaml")
+    ap.add_argument("--new", help="with --registry: the file of new switches to read beside it")
     a = ap.parse_args(argv)
-    reg = load(a.registry)
+    try:
+        reg = load(a.registry, a.new)
+    except RegistryError as e:
+        print(e)
+        return 1
     if a.check:
         world = world_constants()
         problems = check(reg, world)
@@ -325,7 +380,7 @@ def main(argv=None) -> int:
             print(f"note: {len(moved)} recorded line numbers have moved in world.py (not a problem; --reline updates them)")
         return 1 if problems else 0
     if a.reline:
-        print(f"relined {reline(a.registry)} entr(y/ies)")
+        print(f"relined {sum(reline(p) for p in ([a.registry, a.new] if a.registry else [REGISTRY, NEW]) if p and os.path.exists(p))} entr(y/ies)")
         return 0
     if a.flags:
         print(flags_report(reg))

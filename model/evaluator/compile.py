@@ -527,7 +527,8 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
     # pattern-level levers: order of packs, gaps between them, progression rules
     for a_in in arms_in:
         uses = a_in.get("pattern_uses") or []
-        if len(uses) > 1:
+        named = any("skills" in ph for ph in a_in.get("phases") or [])
+        if len(uses) > 1 and not named:  # packs that name their skills carry phase_skills's own note instead
             mapping.append({"field": f"arms.{a_in['name']}.pattern", "value": " -> ".join(
                 f"{u['pack']}@{u.get('start_day', 0)}" for u in uses), "status": "approximates",
                 "how": "packs run in the given order on the same target skills; the gaps between pack starts are "
@@ -687,7 +688,11 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
                               "study", f"see principles.yaml '{pid}' (representation and not_represented_note)", 2)
 
     intake = checker_intake(pop_in, pop, content, arms)
-    left_out = IG.find(spec, PF)  # fields nothing reads, a second try among them
+    own = example_time(spec, engine)
+    for op in (o for arm in arms for s in arm["sessions"] for o in s["ops"]) if own else ():
+        if op.get("assist") and op["activity"] != "restudy" and not op.get("mastery"):
+            op["example_time"] = own
+    left_out = IG.find(spec, PF, engine)  # fields nothing reads, a second try and a time limit that nothing keeps among them
     return {
         "design": name, "title": spec.get("title", name), "engine": engine, "start": start,
         "population": pop, "population_settings": psett, "assumed": assumed, "out_of_range": out_of_range,
@@ -697,13 +702,24 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
         "checks": {"end_day": end_day, "delayed_days": delayed, "format": fmt,
                    "mc_options": int(content.get("mc_options", 4)), "decision_check": decision_check},
         "worlds": worlds, "run": {"n_learners": int((spec.get("run") or {}).get("n_learners", 400)),
-                                  "seeds": [int(s) for s in (spec.get("run") or {}).get("seeds", [0, 1, 2])]},
-        "product_safe": product_safe, "run_id": name + ("-product-safe" if product_safe else ""),
+                                  "seeds": [int(s) for s in (spec.get("run") or {}).get("seeds", [0, 1, 2])],
+                                  **({"example_time": own} if own else {})},
+        "product_safe": product_safe, "run_id": name + (f"-example-time-{own:g}" if own else "") + ("-product-safe" if product_safe else ""),
         "product_safe_label": PRODUCT_SAFE_LABEL if product_safe else None,
         "outputs": out_levels, "requested_outputs": requested, "mapping": mapping, "intake": intake,
         "holes": holes.list(),
         **({"ignored": left_out} if left_out else {}),
     }
+
+
+def example_time(spec, engine):
+    """run.example_time: how long a worked example takes, as a share of the time of solving the problem. None without it, and in word lists, where nothing takes time."""
+    v = (spec.get("run") or {}).get("example_time")
+    if v is None:
+        return None
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0.05 <= v <= 20:
+        raise ValueError(f"run.example_time: {v!r} is not a share of a problem's time (0.05 to 20)")
+    return float(v) if engine == "component" else None
 
 
 def level_of(ids, levels, out_of_range) -> dict:
@@ -736,6 +752,20 @@ def content_levers(content) -> set:
         | ({"content.element_interactivity"} if str(content.get("element_interactivity")).lower() == "high" else set())
 
 
+def phase_skills(ph, n_skills: int, engine: str, field: str) -> list | None:
+    """The skills a phase names, numbered from 1 in the order of content.skills; None when it names none (it is then on every skill)."""
+    if "skills" not in ph:
+        return None
+    s = ph["skills"]
+    if engine != "component":
+        raise ValueError(f"{field}: skills names skills, and a word list has none")
+    if not isinstance(s, list) or not s or any(isinstance(k, bool) or not isinstance(k, int) for k in s):
+        raise ValueError(f"{field}: skills {s!r} is not a list of skill numbers, such as [1] or [2, 3]")
+    if len(set(s)) < len(s) or min(s) < 1 or max(s) > n_skills:
+        raise ValueError(f"{field}: skills {s} must be different numbers from 1 to {n_skills} (content.skills)")
+    return sorted(s)
+
+
 def compile_arm(arm, engine, fmt, LV, holes: HoleLog, mapping, n_skills=2) -> tuple[list, dict]:
     """Phases -> sessions [{day, ops}]; returns (sessions, levers used {key: value})."""
     by_day: dict[int, list] = {}
@@ -758,6 +788,10 @@ def compile_arm(arm, engine, fmt, LV, holes: HoleLog, mapping, n_skills=2) -> tu
         if act not in ACTIVITIES:
             raise ValueError(f"{field}: activity {act!r} not in {ACTIVITIES}")
         days = [int(d) for d in ph.get("sessions", [0])]
+        named = phase_skills(ph, n_skills, engine, field)
+        only = {} if named is None else {"skills": named}  # written into the plan only when named: any other plan is what it was
+        if named is not None:
+            use("phase_skills", f"skills {named} of {n_skills}", field + ".skills")
         if len(days) > 1:
             use("schedule", f"days {days}", field + ".sessions")
         feats = list(ph.get("features") or [])
@@ -791,7 +825,7 @@ def compile_arm(arm, engine, fmt, LV, holes: HoleLog, mapping, n_skills=2) -> tu
             if engine == "component":
                 use("activity.lesson", "tell", field)
             for d in days:
-                by_day.setdefault(d, []).append({"op": "lesson"})
+                by_day.setdefault(d, []).append({"op": "lesson", **only})
             continue
         n = len(days)
         kind = {"problem_solving": "retrieval", "mastery_check": "retrieval"}.get(act, act)
@@ -820,9 +854,10 @@ def compile_arm(arm, engine, fmt, LV, holes: HoleLog, mapping, n_skills=2) -> tu
             use("feedback.none", "none", field + ".feedback")
         elif ftype != "immediate_correct":
             use(f"feedback.{ftype}", ftype, field + ".feedback.type")
-        slots = int(ph.get("attempts_per_skill", 6)) * n_skills
+        n_here = n_skills if named is None else len(named)
+        slots = int(ph.get("attempts_per_skill", 6)) * n_here
         if engine == "component" and kind != "restudy" and (slots > 8 or ph.get("mastery")):
-            use("session_length", f"up to {int(ph['mastery']['max_attempts']) * n_skills if ph.get('mastery') else slots} "
+            use("session_length", f"up to {int(ph['mastery']['max_attempts']) * n_here if ph.get('mastery') else slots} "
                                   "attempts in one session", field + ".attempts_per_skill")
         mastery = ph.get("mastery")
         if mastery and engine == "component":
@@ -841,8 +876,15 @@ def compile_arm(arm, engine, fmt, LV, holes: HoleLog, mapping, n_skills=2) -> tu
                 "assist": float(assist[i]), "order": order, "hints": hints, "feedback": ftype if ftime != "none" else "none",
                 "mastery": mastery, "budget_s": (float(budget) * 60 if budget else None), "fmt": fmt,
                 "leaderboard": bool(social.get("leaderboard")), "phase": ph["name"],
-                **({"presentation": pres} if pres is not None else {})})
+                **({"presentation": pres} if pres is not None else {}), **only})
     sessions = [{"day": d, "ops": by_day[d]} for d in sorted(by_day)]
+    if "phase_skills" in used and "session_length" not in used:  # phases that share out the skills can add up to a long day
+        def most(op):
+            each = op["mastery"]["max_attempts"] if op["mastery"] else op["attempts_per_skill"]
+            return int(each) * len(op.get("skills") or range(n_skills))
+        longest = max((sum(most(op) for op in s["ops"] if op["op"] == "practice" and op["activity"] != "restudy") for s in sessions), default=0)
+        if longest > 8:
+            use("session_length", f"up to {longest} attempts in one session, over its phases", f"arms.{an}.sessions")
     if any(op.get("leaderboard") for s in sessions for op in s["ops"]):
         for s in sessions:
             for op in s["ops"]:

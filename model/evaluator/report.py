@@ -36,6 +36,23 @@ AGAIN = (" **Would the same answer come again?** With other random draws, a clea
          "other rules in the simulator weren't tried. It tells you how steady the report is, not whether it is right about real learners.")
 
 
+def equal_tries(agg) -> list:
+    """Two designs are run at the tries they ask for, not at equal time. Said for word lists, where nothing takes time, and for skills where a design has worked examples or rereading."""
+    used = {k for arm in agg["levers_used"].values() for k in arm}
+    if agg.get("example_time") and "activity.worked_example" in used:
+        reread = " Rereading takes no time in this report." if "activity.restudy" in used else ""
+        return ["", f"**This design sets how long a worked example takes: {agg['example_time']:g} times as long as the problem.** A session keeps the time of the tries it asks for, and holds as many examples as fit.{reread} **The designs still aren't compared at equal time:** "
+                "learners who stop early leave time unused, and more of them stop where there are more items. Each example is taken to teach as much as a problem with help, however many there are. That is an assumption, not a finding. If one teaches less, "
+                "a lead from fitting in more examples shrinks or goes. So read the two together. A shorter time always lets more examples fit. It puts examples further ahead than a report without this setting only if each one teaches more than its share of a problem's time. If it teaches just its share, the designs come out about as they do without the setting. A design can set the time, but not what an example teaches."]
+    if agg["engine"] == "facts":
+        why = "in word lists nothing takes time, neither recall nor rereading"
+    else:
+        why = ", and ".join(t for k, t in (("activity.worked_example", "a worked example takes as long as solving the same problem"), ("activity.restudy", "rereading takes no time")) if k in used)
+    if not why:
+        return []
+    return ["", f"**These designs aren't compared at equal time.** Each side does the tries it asks for. In this report {why}. Real learners may need more time for one than for the other, so don't read a lead here as a lead for the same minutes of study."]
+
+
 TIED = "same for every learner"
 
 
@@ -118,6 +135,7 @@ def render_design(agg: dict) -> str:
         L += [f"- {a} vs {ref} ({', '.join(os_)}): {way} by default. {says}" for (a, ref, way, says), os_ in unsure.items()]
     if any(row["comparisons"] for row in agg["outputs"].values()):
         L += ["", RANGE + (RANGE_SKILLS if agg["engine"] != "facts" else "")]
+        L += equal_tries(agg)
         if any(o in US.TESTS and row["comparisons"] for o, row in agg["outputs"].items()):
             L += ["", LEAST + (AGAIN if agg["engine"] != "facts" else "")]
     notes = {}
