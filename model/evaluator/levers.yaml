@@ -1340,6 +1340,20 @@ research:
       values: ["no", "yes"]
     - <<: *print_added_pupils
       values: ["no", "yes"]
+  # Practice aimed so that nearly every answer is right, against harder practice. Papousek, Stanislav & Pelanek 2016 and its longer report (FIMU-RS-2016-02), section 2.2 and Table 1: about 37,000 users, aims of 5, 20, 35 and 50% wrong drawn by chance;
+  # still there after 10 questions 89.2, 87.0, 84.0, 81.2%, after 100 from 26.0 to 26.5%. Learning curves on shared open questions: section 4.1; who stayed, section 4.2; two options, section 2.3. Not counted: ages aren't recorded, and people who left weren't tested.
+  # Jansen et al. 2013, summary only: 207 children, grades 3 to 6, six weeks. No full search was made: these two are one trial and one that it names.
+  "feature:very_easy_practice":
+    - values: ["yes", "no"]
+      kind: too_little_research
+      about: both
+      papers: 0
+      experiments: 0
+      groups: 0
+      searched: 2026
+      pooled_by: one AI reader, from one trial and a paper it names, and no person has checked it
+      so_far: "this isn't from a full search. A free geography site gave about 37,000 people practice at one of four levels of difficulty, chosen by lot. Among people who kept going, those with harder practice did better on questions that everybody was asked, but its authors warn that part of this may come from who kept going. The very easy practice also often had just two options, and those questions had none. The hardest practice lost more people in the first ten questions (19 in 100 against 11 with the easiest); after a hundred questions about 26 in 100 were left in every group. That is place names, on one website, and ages weren't recorded. In a small maths trial with children in grades 3 to 6, known here by its summary only, easier practice went with more practice and more improvement. So don't use the first to make maths practice harder."
+      also: [10.1007/978-3-319-39583-8_28, "https://www.fi.muni.cz/reports/files/2016/FIMU-RS-2016-02.pdf", 10.1016/j.lindif.2012.12.014]
   # Asking why a stated fact is so, while learning facts or reading a text, against reading it. Adults: Boudreau et al. 1999, Tables 2 and 3; Hanson-Tafel & Dretzke 1996, Table 1. Only papers with an open copy; at least 20 more are closed.
   # Not counted: Kuhl & Bertrams 2019 and Navratil et al. 2018, whose asking side was never told what the reading side read (p. 4 and p. 5); neither side is shown to be ahead there. A procedure, apart: Clinton et al. 2016, asking behind reading twice, about -.64, from a
   # test statistic (13.81). Donoghue & Hattie 2021, Table 3: primary +.38 (.14), secondary +.71 (.06), college +.58 (.09); it doesn't say how many papers those are or how learners were assigned, so it can't lead.
