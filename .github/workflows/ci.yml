@@ -730,6 +730,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_ignored_fields.py
+      - name: "The report says first whose results these are when a design asks for an age, a subject or a course LearnerSim doesn't have (checks/test_ran_instead.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_ran_instead.py
       - name: "A worked example can have a time of its own, off by default, and a session keeps its time (checks/test_example_time.py)"
         env:
           OMP_NUM_THREADS: "1"

@@ -5,7 +5,10 @@ adolescents, adults and professionals), in every setting (classrooms, workplaces
 and in every discipline: simulated learners whose knowledge, memory, motivation, help-seeking and social ties change
 over time, built from published research and tested against patterns reported in it and in open datasets. Version 1,
 the first version, is calibrated and tested on one slice of that: school mathematics for learners aged about 8 to 11,
-over two school years. Later versions add ages, subjects and settings. Every result here is **development evidence**
+over two school years. Later versions add ages, subjects and settings. A design for another age, another subject or a
+self-paced course still runs, but on what there is: the same children, their maths skills (or word lists), and a class
+with a teacher. An age of 35 gives exactly the numbers of 10. The report says so in its first sentence and over every
+table, and its JSON says so in `ran_instead`. Every result here is **development evidence**
 unless it carries a validated tag.
 
 Licences: the code is under the MIT licence (`LICENSE`); the component records, the parameter and target files'

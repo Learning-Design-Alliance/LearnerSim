@@ -46,6 +46,7 @@ import yaml
 
 import dont_know as DK
 import ignored as IG
+import ran_instead as RI
 
 HERE = Path(__file__).resolve().parent
 MODEL = HERE.parent
@@ -58,6 +59,9 @@ UNKNOWN = (None, "", "unknown", "?")
 ACTIVITIES = ("lesson", "retrieval", "problem_solving", "restudy", "worked_example", "mastery_check")
 DEFAULT_LEVER_VALUES = {"order": "blocked", "hints": "on", "feedback": "immediate_correct", "format": "cr"}
 FACT_CONTENT = ("word_lists", "verbal_facts")
+# Where a design can start: (from this mean age, the start). ran_instead.py takes the ages that LearnerSim has from here and from world.py's age().
+STARTS = ((None, {"year": 1, "day": 46, "targets_from": 2}), (9.5, {"year": 2, "day": 181, "targets_from": 5}))
+FACT_START = {"year": 1, "day": 0}  # evaluate.run_facts: word lists start on the first simulated day, whatever the age
 # Fix-queue row 57 (diag/vbc_57.patch, applied 16 Nov): log the order lever the fact engine never reads, so a contrast
 # whose arms differ only in order reads NOT EXPRESSIBLE instead of a silent exactly-0. On by default; False is the
 # code before the fix (checked: every plan identical to it with the flag off, and B9's arm records identical on/off).
@@ -434,7 +438,7 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
                       "answer shown, so it is the retrieval arm", "evaluator/evaluate.py run_facts", "arms.phases.activity",
                       "code fix", "a sourced fact-paradigm rule for the activity (a worked example of a word pair has none)", 2)
     mean_age = (lo + hi_age) / 2
-    start = {"year": 1, "day": 46, "targets_from": 2} if mean_age < 9.5 else {"year": 2, "day": 181, "targets_from": 5}
+    start = dict([s for from_age, s in STARTS if from_age is None or mean_age >= from_age][-1])
     n_sk = int(content.get("skills", 2))
     if start["targets_from"] + n_sk > 8:
         raise ValueError(f"{n_sk} skills do not fit ahead of the curriculum in year {start['year']}")
@@ -692,6 +696,8 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
     for op in (o for arm in arms for s in arm["sessions"] for o in s["ops"]) if own else ():
         if op.get("assist") and op["activity"] != "restudy" and not op.get("mastery"):
             op["example_time"] = own
+    began, starts = (FACT_START, [FACT_START]) if engine == "facts" else (start, [s for _, s in STARTS])
+    instead = RI.find(ages, pop_in.get("subject"), pop_in.get("setting"), engine, began, starts, maths=any(s in subject for s in PF["subject"]["in_range"]))
     left_out = IG.find(spec, PF, engine)  # fields nothing reads, a second try and a time limit that nothing keeps among them
     return {
         "design": name, "title": spec.get("title", name), "engine": engine, "start": start,
@@ -709,6 +715,7 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
         "outputs": out_levels, "requested_outputs": requested, "mapping": mapping, "intake": intake,
         "holes": holes.list(),
         **({"ignored": left_out} if left_out else {}),
+        **({"ran_instead": instead} if instead else {}),
     }
 
 
@@ -924,7 +931,8 @@ def checker_intake(pop_in, pop, content, arms) -> dict:
 # ------------------------------------------------------------------------------------------------ main
 
 def as_text(plan: dict) -> str:
-    L = [f"Design: {plan['title']} ({plan['design']}); engine {plan['engine']}; reference arm {plan['reference']}",
+    L = [*([RI.text(plan["ran_instead"])] if plan.get("ran_instead") else []),
+         f"Design: {plan['title']} ({plan['design']}); engine {plan['engine']}; reference arm {plan['reference']}",
          f"Start: year {plan['start']['year']}, school day {plan['start']['day']}, target maths components "
          f"{plan['start']['targets']}" if plan["engine"] == "component" else "Start: fact paradigm",
          f"Worlds ({len(plan['worlds'])}): {', '.join(plan['worlds'])}",
