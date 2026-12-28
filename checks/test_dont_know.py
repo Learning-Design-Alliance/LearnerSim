@@ -21,6 +21,8 @@
      in word lists only, because the engine for skills has a rule for it
   K13 the same for an AI helper that gives answers or only prompts, hints in word lists, spoken or printed words, print that repeats the voice, and asking why. Spoken or printed depends on who sets the pace, and
      the report says so. The rule against repeating the voice says the same as printing the words, read from the other side
+  K16 the same for quizzes, how often to give them, tests that go back, a second try and lessons at home: pupils and college students apart, and at most a lean. A review that says all its learners were of one kind
+     (all_learners) is about those, and on others for everybody else
   P1 the plan and the records of a run are the same with the entries as with every entry taken out, for the example designs and this file's, word lists too
   P2 the committed example reports hold this module's part as it is worked out today, and render from their own numbers
   N1 the three new fields change nothing in a plan but where they are listed (holes, mapping, levers), and nothing in the records, word lists too; a wrong value is refused
@@ -501,6 +503,34 @@ def main():
     check("K15 the order of difficulty: all three pairs looked up, none settled, and one class against one other class isn't counted", all(v["kind"] == few for v in order.values()) and [v["research"]["papers"] for v in order.values()] == [2, 2, 0] and "can't tell the order from the class" in order[("easy_first", "hard_first")]["says"]
           and "doesn't say whether learners were assigned by chance" in order[("hard_first", "mixed")]["says"])
     check("K15 fewer worked steps from session to session still has a rule, and isn't listed", blocks(spec({"assist_share": 1.0}, {"assist_share": [1.0, 0.5, 0.0]})) == [])
+    # ---- K16: quizzes, how often, tests that go back, a second try, lessons at home
+    NAMES = {"quizzes": "quizzes as a part of the course", "more_quizzes": "giving quizzes more or less often", "cumulative_tests": "quizzes or tests during a course that also cover", "retakes": "letting learners take a test again",
+             "lessons_at_home": "meeting new material at home"}
+    tests = {n: {w: one(f"feature:{n}", yes, w) for w in (pupils, adults)} for n in NAMES}
+    check("K16 one answer for pupils and one for adults", all(len(v) == 1 for n in tests.values() for v in n.values()))
+    check("K16 quizzes, pupils: ahead; lessons at home, pupils: can't tell apart; every other one too little research, and no size", {(n, w): v[0]["kind"] for n, x in tests.items() for w, v in x.items() if v[0]["kind"] != few} == {("quizzes", pupils): ahead, ("lessons_at_home", pupils): none}
+          and all(v[0]["research"].get("size") is None for x in tests.values() for v in x.values() if v[0]["kind"] == few))
+    quiz, home = tests["quizzes"][pupils][0], tests["lessons_at_home"][pupils][0]
+    check("K16 quizzes, pupils: leans and no more, by chance, for school pupils, and says what missing studies may do to it", quiz["what_you_can_do"] == "Lean towards having quizzes, for learners like those studied." and quiz["about_your_learners"] is True
+          and all(x in quiz["says"] for x in ("36 studies that assigned learners by chance", "nothing may be left of it", "in none of the numbers below")) and "all with school pupils" in quiz["figures"])
+    check("K16 lessons at home, pupils: it may matter either way, and more than the place differed", "either way" in home["says"] and "more than the place differed" in home["says"])
+    check("K16 how often: no experiment counted for pupils, three for adults", [tests["more_quizzes"][w][0]["research"]["papers"] for w in (pupils, adults)] == [0, 3])
+    for n, about in NAMES.items():
+        got = [items(spec({}, {"features": [n]}, who))[f"feature:{n}"] for who in (None, ADULT)]
+        check(f"K16 a design that names it gets the entry, what it is about comes first, and nobody is told to go by it: {n}", all(g["says"].startswith("This is about " + about) and not g["what_you_can_do"].startswith("Go by") for g in got))
+    whole = {**unprinted, "all_learners": pupils}
+    taken = {k: v for k, v in {**good, **whole}.items() if v is not None}
+    check("K16 all_learners: passes for a review that doesn't print its papers; it is about those learners, and on others for everybody else", not refused(**whole) and DK._whom(taken, [pupils]) == (True, None)
+          and all(DK._whom(taken, w)[0] is False and "**This research is on others:** school pupils. Yours include adults" in DK._whom(taken, w)[1] for w in ([adults], [pupils, adults])))
+    check("K16 refused: all_learners with a kind nobody knows, where the papers are counted, or with learners counted as well", refused(**{**whole, "all_learners": "everyone"}) and refused(all_learners=adults) and refused(**{**whole, "learners": {pupils: 25}}))
+
+    def beside(second):
+        try:
+            DK.check({"self_explanation": [taken, {**taken, **second}]})
+        except DK.Refused:
+            return False
+        return True
+    check("K16 all_learners: an entry on other learners may stand beside it, one on the same may not", beside({"all_learners": adults}) and not beside({}))
     # ---- P2
     for name in examples:
         agg = json.loads((EV / "out" / f"{name}.json").read_text())
