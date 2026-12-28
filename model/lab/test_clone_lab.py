@@ -357,16 +357,7 @@ class KaPopulationRefusal(unittest.TestCase):
         import importlib.util
         spec = importlib.util.spec_from_file_location("_compile_row232", WM / "evaluator" / "compile.py")
         cls.C = importlib.util.module_from_spec(spec)
-        # compile.py imports files beside it, so its folder is on the path while it loads. The copy has a private name and
-        # what it imported is dropped again: the jobs' tree check never sees either
-        folder, before = str(WM / "evaluator"), set(sys.modules)
-        sys.path.insert(0, folder)
-        try:
-            spec.loader.exec_module(cls.C)
-        finally:
-            sys.path.remove(folder)
-            for name in set(CL.TREE_MODULES) - before:
-                sys.modules.pop(name, None)
+        spec.loader.exec_module(cls.C)  # a private name: the jobs' tree check never sees this copy
         cls.levers = cls.C.load_levers()
         cls.specs = CL.known_answers_module().SPECS
         cls.copy = copy
