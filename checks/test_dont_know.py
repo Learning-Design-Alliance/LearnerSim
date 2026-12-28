@@ -447,6 +447,7 @@ def main():
           and [(f["outcome"], f["kind"]) for f in voice["by_outcome"]] == [("where the lesson sets the pace", ahead), ("where learners set the pace", none)])
     check("K13 a voice: leans at most, for learners the review doesn't name", voice["by_outcome"][0]["what_you_can_do"] == "Lean towards a voice." and all(f["about_your_learners"] is None for f in voice["by_outcome"]))
     check("K13 asking why, adults: a review of papers we couldn't open has a lead, and the finding names it", "+0.58 SD" in help_["principle:elaboration"][adults][0]["says"] and "this may well change" in help_["principle:elaboration"][adults][0]["says"])
+    check("K13 a voice: the finding says that chance isn't stated, that print was ahead in some, and that studies differ a lot", all(x in voice["by_outcome"][0]["says"] for x in ("doesn't say whether learners were assigned by chance", "In 12 of the 45 results print is ahead", "Studies differ a lot")))
     hint = items(spec({}, {"hints": "off"}, WORDS, True))["hints"]
     check("K13 hints in a word list: no experiment on asking for them, and what came nearest; in skills they have a rule", hint["kind"] == few and hint["research"]["papers"] == 0 and "the hint came unasked" in hint["says"] and blocks(RUNS["hints"]) == [])
     for more, c, about in (({"features": ["ai_answers"]}, "feature:ai_answers", "a chatbot or other AI that gives full answers"), ({"features": ["ai_prompts"]}, "feature:ai_prompts", "a chatbot or other AI set up to ask questions"),
