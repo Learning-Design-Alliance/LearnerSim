@@ -1339,6 +1339,14 @@ G9_M1_M, G9_M1_S1 = 5.0, 33.6053
 # event, else G9_T1, in place of the study increment; G9_M1_FB = G9_M1_M is a retrieval-sized gain for the failure. Lessons and
 # restudy passes (kinds 2, 3) keep the study increment. A rival to M1's corrected-error rule, not fitted, no band.
 G9_M1_FB = 0.0
+# FADE_SPEED_C (0 = off = the release; M1 only): fading that slows in the group. Each learner and skill gets its own speed v of the quick
+# fading, ret = exp(-v t / S) in place of exp(-t / S), drawn once from a gamma distribution with shape c and mean 1, from its own stream
+# ([seed, 7418]; no other draw moves). Every learner's skill then still fades at one steady speed, while the group's average is
+# (1 + t / (c S))^-c for a trace nobody touches: fast at first, slower later (Wixted & Ebbesen 1991 describe such curves; that speeds which
+# differ give them is arithmetic, not a finding). The smaller c, the more the speeds differ. The speed also counts when a skill is recalled:
+# one that has faded further gains more stability (M1's rule, unchanged). The slow part (half, floor) is untouched, so the whole
+# curve isn't a pure (1 + bt)^-c. Not on facts or the memory of single questions. A rival, not fitted, no band.
+FADE_SPEED_C = 0.0
 # G9_TT, a durable trace beside M1's labile one (two-trace memory; 0 = off = the release; built on G9 5 only; no draws).
 # Under M1 every gain enters the labile trace G and decays as exp(-t / S), so nothing taught is durable once S has passed.
 # 1 CHAIN (consolidation; Murre, Chessa & Meeter 2013's memory chain, store 1 to store 2): store 1 drains at 1 / S in
@@ -1797,6 +1805,11 @@ def _check_memory_config():
         raise ConfigError(f'G9_DL {G9_DL}: 1 is built, on G9 5 (M1), without R30_FLOOR_GAIN or SUMMER_USE')
     if G9_CONS and (G9 != 5 or G9_CONS not in (1, 2, 3, 4) or G9_TT or G9_DL):
         raise ConfigError(f'G9_CONS {G9_CONS}: 1-4 are built, on G9 5 (M1), without G9_TT or G9_DL')
+    if FADE_SPEED_C != 0:
+        if not (np.isfinite(FADE_SPEED_C) and FADE_SPEED_C > 0):
+            raise ConfigError(f'FADE_SPEED_C must be 0 (off) or a finite number above 0, not {FADE_SPEED_C}')
+        if G9 != 5 or G9_TT == 1 or G9_CONS == 4:  # G9_TT 1 and G9_CONS 4 set their share by S as the time a trace lasts
+            raise ConfigError('FADE_SPEED_C is built on G9 5 (M1), without G9_TT 1 or G9_CONS 4')
 
 
 def _check_fact_add():
@@ -5790,7 +5803,16 @@ def _g9_m1_init(w):
     w.g9_seen, w.g9_succ = np.zeros(sh, bool), np.zeros(sh, bool)
 
 
+def fade_speed(w):
+    """FADE_SPEED_C: each learner's speed of quick fading on each skill, gamma with shape FADE_SPEED_C and mean 1. Drawn once."""
+    if getattr(w, 'g9_v', None) is None:
+        w.g9_v = np.random.default_rng([int(w.seed), 7418]).standard_gamma(FADE_SPEED_C, w.theta.shape) / FADE_SPEED_C
+    return w.g9_v
+
+
 def _g9_m1_ret(w, i, k, cal):
+    if FADE_SPEED_C:
+        return np.exp(-fade_speed(w)[i, k] * np.maximum(cal - w.g9_tev[i, k], 0) / np.maximum(w.g9_S[i, k], 1e-9))
     return np.exp(-np.maximum(cal - w.g9_tev[i, k], 0) / np.maximum(w.g9_S[i, k], 1e-9))
 
 
@@ -5798,6 +5820,8 @@ def _g9_m1_event(w, i, k, kind, R, cal):
     kind = np.broadcast_to(np.asarray(kind), (len(i),))
     seen, S = w.g9_seen[i, k], w.g9_S[i, k]
     Rt = np.where(seen, np.exp(-np.maximum(cal - w.g9_tev[i, k], 0) / np.maximum(S, 1e-9)), 0.0)
+    if FADE_SPEED_C:
+        Rt = np.where(seen, _g9_m1_ret(w, i, k, cal), 0.0)
     sinc = 1 + (G9_M1_M - 1) * (1 - Rt) / (1 - np.exp(-1.0))
     succ = kind == 1
     first = succ & ~w.g9_succ[i, k]
