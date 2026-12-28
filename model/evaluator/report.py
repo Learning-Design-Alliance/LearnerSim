@@ -33,8 +33,13 @@ RANGE_SKILLS = (" For example, we don't try mental load at half or at twice its 
 LEAST = ("**When a test score isn't marked unsure.** Every version that we ran then puts the same design ahead by at least half a percentage point. That is a fifth of one question on a test of 40; a smaller difference is no reason to "
          "choose a design. The other numbers have no such least size: there every version only has to point the same way.")
 AGAIN = (" **Would the same answer come again?** With other random draws, a clear answer came again 96% of the time (95% interval 85% to 98%), and never the other way. On worked examples it was 82% and on hints and feedback 84%, both from few "
-         "clear answers. We tried this on 48 pairs of designs in school maths at ages 8 to 11, on the test 30 days later only, and never on blocked against mixed practice. Only the random draws changed; "
+         "clear answers. We tried this on 48 pairs of designs in school maths at ages 8 to 11, on the test 30 days later only, never on blocked against mixed practice, and before the version with the older rule for forgetting was added. Only the random draws changed; "
          "other rules in the simulator weren't tried. It tells you how steady the report is, not whether it is right about real learners.")
+
+FORGETTING = ("**How learners forget isn't settled.** So one version uses LearnerSim's older rule for it, which has one kind of forgetting where today's has two. An answer that is clear here holds under both rules. "
+              "Running the older rule doesn't mean that we think it is right.")
+FORGETTING_PART = ("**How learners forget isn't settled, and these answers were tried under one rule for it only.** This design is about part of a class. The version with LearnerSim's older rule is run for whole classes only.")
+THIRDS = "The version with the older rule for forgetting is not in this table: it is run for the whole class only."
 
 
 def equal_tries(agg) -> list:
@@ -137,6 +142,10 @@ def render_design(agg: dict) -> str:
         L += [f"- {a} vs {ref} ({', '.join(os_)}): {way} by default. {says}" for (a, ref, way, says), os_ in unsure.items()]
     if any(row["comparisons"] for row in agg["outputs"].values()):
         L += ["", RANGE + (RANGE_SKILLS if agg["engine"] != "facts" else "")]
+        if "older_memory" in agg["worlds"]:
+            L += ["", FORGETTING]
+        elif "older_memory" in (agg.get("not_for_part_of_class") or []):
+            L += ["", FORGETTING_PART]
         L += equal_tries(agg)
         if any(o in US.TESTS and row["comparisons"] for o, row in agg["outputs"].items()):
             L += ["", LEAST + (AGAIN if agg["engine"] != "facts" else "")]
@@ -160,6 +169,8 @@ def render_design(agg: dict) -> str:
             for a, g in by.items():
                 cells = [TIED] * 3 if (o, a) in tied else [f"{sf(g[t]['base_diff'])} ({sf(g[t]['range'][0])} to {sf(g[t]['range'][1])})" for t in ("t1", "t2", "t3")]
                 L.append(f"| {o} | {a} | " + " | ".join(cells) + " |")
+        if "older_memory" in agg["worlds"]:
+            L += ["", THIRDS]
     L += ["", "## Worlds", "", *whose, "| world | status | counted | per-world difference on the decision check | note |", "|---|---|:-:|---|---|"]
     dc = agg["decision_check"] if agg["decision_check"] in agg["outputs"] else next(iter(agg["outputs"]))
     for w, ws in agg["worlds"].items():

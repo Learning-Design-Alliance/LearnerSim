@@ -1242,6 +1242,13 @@ FB_S = 1.0  # v7k
 #     (evaluator levers.yaml feedback.explanation), so elaborated reads as correct_answer in every output.
 #   The misconception channel (correct_error) under kr is an extension of Pashler's recall result (evidence level 0).
 FEEDBACK_TYPES = ("none", "kr", "correct_answer", "elaborated")
+# UNSEEN_NO_EVENT (0 = off = the rule until now, byte-identical; draws nothing): what a wrong answer does to the memory of the skill
+# when the learner never sees the right one (feedback 'none' or 'kr'). Off, it counts as 'failed, then saw the answer' (_g9_event's
+# kind 0): the faded gain returns in full, and the days since practice start again. On, it is no memory event: the skill fades as if the
+# question had not been asked, and its half-life stays as it was. Learning is not touched. Questions on one skill only, as for the lever
+# above: a wrong answer to a question on several skills still teaches in both cases, so it stays an event. Not on: the memory of the
+# question itself (update_stability) and facts, which have rules of their own. No size, nothing fitted.
+UNSEEN_NO_EVENT = 0
 
 
 def feedback_shows_answer(ftype) -> bool:
@@ -1251,6 +1258,12 @@ def feedback_shows_answer(ftype) -> bool:
     if ftype not in FEEDBACK_TYPES:
         raise ValueError(f"feedback {ftype!r} not in {FEEDBACK_TYPES}")
     return ftype in ("correct_answer", "elaborated")
+
+
+def unseen_wrong(right, shown, given):
+    """Who answered wrong and never saw the right answer. right, given: one entry a learner; shown: the feedback shows it to everybody;
+    given: the answer came another way (the last hint gives it, somebody supplied it, or a worked example was studied)."""
+    return ~np.asarray(right, bool) & ~np.asarray(given, bool) & (not shown)
 
 
 # Fix-queue row 266 (diag/row266_fact_fix.py, which carries the derivations), on by default, 0 = the code before it,
@@ -1355,6 +1368,14 @@ G9_M1_M, G9_M1_S1 = 5.0, 33.6053
 # event, else G9_T1, in place of the study increment; G9_M1_FB = G9_M1_M is a retrieval-sized gain for the failure. Lessons and
 # restudy passes (kinds 2, 3) keep the study increment. A rival to M1's corrected-error rule, not fitted, no band.
 G9_M1_FB = 0.0
+# FADE_SPEED_C (0 = off = the release; M1 only): fading that slows in the group. Each learner and skill gets its own speed v of the quick
+# fading, ret = exp(-v t / S) in place of exp(-t / S), drawn once from a gamma distribution with shape c and mean 1, from its own stream
+# ([seed, 7418]; no other draw moves). Every learner's skill then still fades at one steady speed, while the group's average is
+# (1 + t / (c S))^-c for a trace nobody touches: fast at first, slower later (Wixted & Ebbesen 1991 describe such curves; that speeds which
+# differ give them is arithmetic, not a finding). The smaller c, the more the speeds differ. The speed also counts when a skill is recalled:
+# one that has faded further gains more stability (M1's rule, unchanged). The slow part (half, floor) is untouched, so the whole
+# curve isn't a pure (1 + bt)^-c. Not on facts or the memory of single questions. A rival, not fitted, no band.
+FADE_SPEED_C = 0.0
 # G9_TT, a durable trace beside M1's labile one (two-trace memory; 0 = off = the release; built on G9 5 only; no draws).
 # Under M1 every gain enters the labile trace G and decays as exp(-t / S), so nothing taught is durable once S has passed.
 # 1 CHAIN (consolidation; Murre, Chessa & Meeter 2013's memory chain, store 1 to store 2): store 1 drains at 1 / S in
@@ -1813,6 +1834,11 @@ def _check_memory_config():
         raise ConfigError(f'G9_DL {G9_DL}: 1 is built, on G9 5 (M1), without R30_FLOOR_GAIN or SUMMER_USE')
     if G9_CONS and (G9 != 5 or G9_CONS not in (1, 2, 3, 4) or G9_TT or G9_DL):
         raise ConfigError(f'G9_CONS {G9_CONS}: 1-4 are built, on G9 5 (M1), without G9_TT or G9_DL')
+    if FADE_SPEED_C != 0:
+        if not (np.isfinite(FADE_SPEED_C) and FADE_SPEED_C > 0):
+            raise ConfigError(f'FADE_SPEED_C must be 0 (off) or a finite number above 0, not {FADE_SPEED_C}')
+        if G9 != 5 or G9_TT == 1 or G9_CONS == 4:  # G9_TT 1 and G9_CONS 4 set their share by S as the time a trace lasts
+            raise ConfigError('FADE_SPEED_C is built on G9 5 (M1), without G9_TT 1 or G9_CONS 4')
 
 
 def _check_fact_add():
@@ -4009,6 +4035,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             g9_dg = g * np.maximum(0, 1 - w.theta[i, k] / L[i, k])
             w.theta[i, k] += g9_dg
             r = retr[is_short]
+            if UNSEEN_NO_EVENT:  # a wrong answer whose right one was never seen leaves the skill's memory alone
+                left = r & unseen_wrong(y, shown, bottom | (support == ANSWER_AI) | (assist & (R55_WE >= 2)))[is_short]
+                r = r & ~left
             ir, kr, yr = i[r], k[r], y[is_short][r]
             if R55_WE >= 2:  # row 55: a studied worked example earns no spacing credit
                 sp_ = ~assist[is_short][r]
@@ -4027,6 +4056,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             w.day_succ[ir[yr], kr[yr]] = True
             w.last_prac[ir, kr] = cal
             w.prac_n[ir, kr] += 1
+            if UNSEEN_NO_EVENT:  # it still counts as a try
+                w.prac_n[i[left], k[left]] += 1
             if G9:  # the level: retrieval events (not guessed, gamed or copied), then this attempt's gains
                 ev = r & ~guess[is_short]
                 g9_kind = via_recall[is_short][ev].astype(int)
@@ -4043,6 +4074,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             w.fam_peak[i, k] = np.maximum(w.fam_peak[i, k], w.fam[i, k])
             if R56_POT:  # row 56: a failed, unassisted retrieval attempt marks the component for today
                 f_ = r & ~y[is_short] & ~guess[is_short] & ~assist[is_short]
+                if UNSEEN_NO_EVENT:  # and still readies the next study
+                    f_ = f_ | (left & ~guess[is_short] & ~assist[is_short])
                 _r56_mark(w, i[f_], k[f_], cal)
             far = y[is_short] & r & (w.item_dist[item[is_short]] > 0)
             w.span[i[far], k[far]] += SPAN_G * w.item_dist[item[is_short]][far] * (1 - w.span[i[far], k[far]])
@@ -5839,7 +5872,16 @@ def _g9_m1_init(w):
     w.g9_seen, w.g9_succ = np.zeros(sh, bool), np.zeros(sh, bool)
 
 
+def fade_speed(w):
+    """FADE_SPEED_C: each learner's speed of quick fading on each skill, gamma with shape FADE_SPEED_C and mean 1. Drawn once."""
+    if getattr(w, 'g9_v', None) is None:
+        w.g9_v = np.random.default_rng([int(w.seed), 7418]).standard_gamma(FADE_SPEED_C, w.theta.shape) / FADE_SPEED_C
+    return w.g9_v
+
+
 def _g9_m1_ret(w, i, k, cal):
+    if FADE_SPEED_C:
+        return np.exp(-fade_speed(w)[i, k] * np.maximum(cal - w.g9_tev[i, k], 0) / np.maximum(w.g9_S[i, k], 1e-9))
     return np.exp(-np.maximum(cal - w.g9_tev[i, k], 0) / np.maximum(w.g9_S[i, k], 1e-9))
 
 
@@ -5847,6 +5889,8 @@ def _g9_m1_event(w, i, k, kind, R, cal):
     kind = np.broadcast_to(np.asarray(kind), (len(i),))
     seen, S = w.g9_seen[i, k], w.g9_S[i, k]
     Rt = np.where(seen, np.exp(-np.maximum(cal - w.g9_tev[i, k], 0) / np.maximum(S, 1e-9)), 0.0)
+    if FADE_SPEED_C:
+        Rt = np.where(seen, _g9_m1_ret(w, i, k, cal), 0.0)
     sinc = 1 + (G9_M1_M - 1) * (1 - Rt) / (1 - np.exp(-1.0))
     succ = kind == 1
     first = succ & ~w.g9_succ[i, k]

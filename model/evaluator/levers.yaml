@@ -20,7 +20,7 @@ levers:
     how: "sessions run on a branch at the given calendar offsets from the design start; between sessions W.school_day runs the ordinary curriculum, whose items never touch the design's target components (they sit ahead of the taught position)"
     approximation: "a session falling on a weekend runs on the next school day (calendar() maps school days to calendar days, 5 in 7)"
     where: "world.py school_day, calendar, space (spacing rule v7h), decay_to"
-    worlds: [space_off, space_v7f, kc_half_short, kc_half_long, sp_g2_low, sp_g2_high, no_forgetting]
+    worlds: [space_off, space_v7f, kc_half_short, kc_half_long, sp_g2_low, sp_g2_high, no_forgetting, older_memory]
   phase_skills:
     status: approximates
     mechanisms: [lesson-attachment, response-and-within-task-learning]
@@ -36,7 +36,7 @@ levers:
     how: "the curriculum's lesson on every target component (evaluator workarounds.lesson: lessons()'s body targeted at the design's learners and components, tested bit-identical to W.lessons): encoding from anchors, G_UNANCHORED of the gain when unencoded, hybrid misconceptions, half-life KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), familiarity and span. Harness v1 (12 Nov); v0 used W.case_lesson('tell'), which skips all of this"
     approximation: "world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable"
     where: "world.py case_lesson vs lessons; evaluator workarounds.lesson"
-    worlds: [no_lesson_attachment, no_anchor_encoding]
+    worlds: [no_lesson_attachment, no_anchor_encoding, older_memory]
     hole: {id: lesson-path-split, type: APPROXIMATED LEVER, remedy_class: code fix, importance: 2,
            workaround: "workarounds.lesson, the curriculum path, used for every design lesson; recorded as harness.lesson_path",
            remedy: "give lessons() a targeted form (components and learners as arguments) so a design's lesson runs the attachment path the curriculum uses"}
@@ -45,14 +45,14 @@ levers:
     mechanisms: [response-and-within-task-learning, item-memory, spacing]
     how: "W.attempt on the target component, constructed response by default, help_ok True (hints, rapid guessing, gaming and attribution live), session effort drawn once as school_day does (effort(), minus .05 per slot)"
     where: "world.py attempt"
-    worlds: [no_retrieval_bonus, no_item_memory]
+    worlds: [no_retrieval_bonus, no_item_memory, older_memory]
   activity.restudy:
     status: approximates
     mechanisms: [response-and-within-task-learning, familiarity-recognition]
     how: "evaluator workarounds.restudy: W.restudy on the target component (FAIL_LEARN x G_PRACTICE x ROLE_GAIN_FAIL of the gain, familiarity), plus W.update_stability(study=True) and last_seen on one practice item per learner, as p9_testing pairs them (W.restudy alone writes no item stability: code finding restudy-split)"
     approximation: "restudy has no response time, no effort, no quitting and no attribution: its time on task and completion cannot be simulated. APPROXIMATION of the item store: which item is restudied (drawn as practice draws one) and that one restudy touches one item are the harness's choices, not a world rule"
     where: "world.py restudy (no rt, no tau)"
-    worlds: [no_retrieval_bonus]
+    worlds: [no_retrieval_bonus, older_memory]
     hole: {id: restudy-no-time, type: MISSING OUTPUT, remedy_class: code fix, importance: 2,
            remedy: "give restudy a duration and an effort draw (as attempt has) so retrieval-vs-restudy designs can be compared on time and completion"}
   activity.worked_example:
@@ -61,7 +61,7 @@ levers:
     how: "W.attempt(assist=True) for the given share of attempts: two unautomated elements removed, +.5 logit, gain halved on automated elements"
     approximation: "an assisted attempt is still an attempt the learner answers (a completion problem), not studying a worked solution; it is credited as a retrieval for spacing (space()) and item stability (update_stability) like any unguessed attempt"
     where: "world.py attempt (assist; retr does not exclude assist)"
-    worlds: [no_load]
+    worlds: [no_load, older_memory]
     hole: {id: worked-example-is-assisted-attempt, type: APPROXIMATED LEVER, remedy_class: code fix, importance: 2,
            remedy: "add a study-a-solution activity (gain with no retrieval credit, load from reading the solution) and test it against the expertise-reversal literature"}
   activity.fading:
@@ -70,7 +70,7 @@ levers:
     how: "the assisted share falls across sessions as the spec lists it"
     approximation: "fading is per session, not per step within a problem"
     where: "harness"
-    worlds: [no_load]
+    worlds: [no_load, older_memory]
   order:
     status: maps
     mechanisms: [discrimination]
@@ -625,7 +625,7 @@ research:
       pooled_by: a published review, whose numbers two AI readers read here and no person has checked
       finding: "In grades 2 to 5 the review found no such lead, and its printed figures for them don't agree with each other."
       note: "All 166 results together, however learners were assigned: +0.36 SD (+0.20 to +0.51), from 45 papers. The review found no sign that small studies are missing. Its authors lead the research on this design."
-      left_open: "what it does for children of 7 to 11. A study with 228 fifth graders in nine classes, assigned by chance as whole classes, found no gain in understanding."
+      left_open: "what it does for children of 7 to 11. A study with 228 fifth graders in nine classes, assigned by chance as whole classes, found no gain in understanding. It isn't said here whether learners could use their notes in the tests. On the least kind assumptions, a little over a third of the tests being open could account for this lead; on our middle ones, nearly all would have to be. Those assumptions are our judgement."
       trust: {assigned: chance_part}
       review: 10.3102/00346543211019105
       also: [10.1038/s41539-019-0041-5]
@@ -785,6 +785,7 @@ research:
       about: skills
       size: 0.72
       interval: [0.61, 0.82]
+      open_books: counted
       without_one_paper: not_given
       papers: 24
       experiments: 37
@@ -863,6 +864,7 @@ research:
       about: skills
       size: 0.035
       interval: [-0.056, 0.126]
+      open_books: closed
       papers: 4
       experiments: 4
       groups: 4
@@ -882,6 +884,7 @@ research:
       about: skills
       size: 0.33
       interval: [0.08, 0.59]
+      open_books: closed
       without_one_paper: [0.02, 0.53]
       rests_on_one_paper: false
       papers: 9
@@ -1613,7 +1616,7 @@ research:
       pooled_by: "a published review, whose numbers two AI readers read here and no person has checked"
       finding: "In some studies it went the other way."
       note: "Where each pupil had both, some topics with quizzes and some without, the lead was larger, +0.46 SD (+0.19 to +0.73). It was smaller where the others read the material again, and perhaps gone where they studied worked examples. The 36 studies include some in which both sides had quizzes; the lead given here is the one the review works out for no quizzes on the other side."
-      left_open: "what remains after a month or more. Most studies gave one quiz or a few, and the review doesn't say whether books were closed in every test."
+      left_open: "what remains after a month or more. Most studies gave one quiz or a few, and the review doesn't say whether books were closed in every test. On the least kind assumptions, a little over a third of the tests being open could account for this lead; on our middle ones, nearly all would have to be. Those assumptions are our judgement."
       review: 10.26300/jas3-2b83
   # More or fewer quizzes, some on both sides. College: Deck 1998, Table 4: 62.3 against 63.0 (SD 12.2 and 11.4); Bernatzky et al. 2017, Table 3, +.215 (.315), printed as control minus treatment; Townsend & Wheatley 1973, 70.5, 62.9, 65.8 and 57.5 points, no SD.
   # Pupils: Dietrichson et al., Table 6, column 3: .24 [.06, .42], 14 studies. Not used: a study's own first test counts as a quiz for both sides (p. 19), so some of the "fewer" side had none, and how many isn't printed.
@@ -1665,6 +1668,31 @@ research:
       pooled_by: *two_here
       so_far: "scores on the retaken test go up, which doesn't show that more was learned. In one college course the final exam showed no clear difference between many tests without a second try and a few with one. In another, students did a little worse on their first try when the best of three tries counted. All are college students."
       also: [10.1145/3702652.3744210, 10.1006/ceps.1994.1005, 10.1371/journal.pone.0161708]
+  # Activities or lecture, college science and maths: Xu et al. 2026, read as posted before printing (10.1101/2025.06.01.657285), p. 16 and p. 18: .519 (.049), so .42 to .62; 15 by chance, 90 not, 29 unknown (p. 11). The tests are identical, matched or
+  # from one bank of questions (p. 10); whether books were open isn't said. For that .1225 of the tests is taken as open, the size moves by .015 and the range widens: +.505 (.388, .622). That is a judgement. On the least kind one +.16 to +.74.
+  "feature:class_activities":
+    - values: ["yes", "no"]
+      kind: difference_shown
+      about: both
+      size: 0.505
+      interval: [0.388, 0.622]
+      without_one_paper: not_given
+      papers: not_given
+      experiments: 134
+      groups: not_given
+      learners: not_given
+      all_learners: adults
+      open_books: counted
+      same_time: in_part
+      measured: "the same exam, or a matching one, in college science and maths"
+      searched: 2016
+      trust: {assigned: few}
+      pooled_by: "a published review (Xu and others, 2026), whose numbers two AI readers read here and no person has checked"
+      finding: "In college science and maths, 15 of these studies are known to have assigned students by chance. The version we read, posted before printing, doesn't say whether books were open in the exams, so we widened the range, by our own judgement."
+      note: "As the review has it: +0.52 SD (+0.42 to +0.62). On the least kind assumptions about open books: +0.16 to +0.74. In two small trials by chance the lead was smaller: +0.27 SD in medicine, known to us by its summary, and +0.08 SD, not a clear lead, at the final exam of an algebra course."
+      left_open: "how much is due to extra work outside class, and whether the exams were closed. Where activities took less than a third of the time, no lead is shown: +0.25 SD (-0.05 to +0.55)."
+      review: 10.3390/educsci16071044
+      also: [10.1101/2025.06.01.657285, 10.1007/s40670-024-02219-1, 10.1016/j.iree.2018.10.001]
   # Lessons at home. Pupils, one size a paper, whole classes allowed for at 15% of the spread: Rudd et al. 2017, Table 4, +.09 (-.28 to .46); Wiesner et al. 2026, Tables 7 and 8, -.03, both video groups together; Bell et al. 2020, Table 1, +.05, +.05, +.09;
   # Algarni 2021 (thesis), Tables 5-1 and 5-2, +.06; Wagner 2020 (dissertation), Table 3.1, -.08. Without any one of them -.03 to +.03, every interval holds zero. College: Lag & Saele 2019, +.35, filled in for missing studies +.17, 27 of 272 by chance.
   "feature:lessons_at_home":
@@ -1890,7 +1918,8 @@ missing_outputs:
 # `switch`, a clean_switches.py switch with its no-op and scope tests), an install of rival_coupling_cc's switches
 # (`coupling_switch`, discrimination v2's GC/AE arms), or a population setting applied to the warm world. `for` lists the levers it bears on; base runs for every design.
 # `status`: clean (changes only its mechanism), over-broad, incomplete, broken, parameter (a value inside a range
-# not ruled out by a source), or sensitivity (a lever-specific null this evaluator adds).
+# not ruled out by a source), sensitivity (a lever-specific null this evaluator adds), or rival (another rule in place of today's: neither a null nor a range).
+# `whole_class: true`: run only for designs about the whole class, and never read by thirds of it.
 worlds:
   base:                {set: {}, status: clean, for: [all], note: "world.py defaults at HEAD"}
   space_off:           {plain: "one of the two rules that make spread practice last longer is off", set: {SPACE_RULE: none}, status: clean, mechanism: spacing, off_means: "the older of two spacing rules off, the main one on", for: [schedule],
@@ -1902,6 +1931,8 @@ worlds:
   kc_half_long:        {plain: "learners forget half as fast", set: {KC_HALF: 390.0}, status: parameter, mechanism: memory-forgetting, for: [schedule], note: "KC_HALF x 2 (same caveat)"}
   sp_g2_low:           {plain: "spreading practice over days helps less", set: {SP_G2: 1.0}, status: parameter, mechanism: spacing, for: [schedule], note: "SP_G2 is unsourced (constants.yaml: judgement, citation NONE); 1 and 3 bracket the default 2 by judgement"}
   sp_g2_high:          {plain: "spreading practice over days helps more", set: {SP_G2: 3.0}, status: parameter, mechanism: spacing, for: [schedule], note: "as sp_g2_low"}
+  older_memory:        {plain: "learners forget by the older rule", set: {G9: 0}, status: rival, whole_class: true, mechanism: memory-forgetting, for: [schedule, activity.lesson, activity.retrieval, activity.restudy, activity.worked_example, activity.fading],
+                        note: "LearnerSim's memory rule before the quicker kind of forgetting was added (G9 0, nothing else changed): one kind of forgetting, and what a lesson or rereading taught doesn't fade quickly until it is recalled. Run because how learners forget isn't settled, not because this rule is thought right. For the whole class only: its results by thirds of the class are not worked out, stored or shown, and a design about part of the class doesn't run it"}
   no_forgetting:       {plain: "learners forget almost nothing", set: {KC_HALF: 1000000.0}, status: broken, mechanism: memory-forgetting, for: [schedule], exclude_from_range: true,
                         note: "ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range",
                         hole: {id: no-forgetting-broken, type: BROKEN/OVER-BROAD ABLATION, remedy_class: code fix, importance: 3,

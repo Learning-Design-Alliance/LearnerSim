@@ -6,6 +6,8 @@ EMPTY    with the new file empty, holding no entries, or missing, the registry i
 JOINED   an entry in the new file is read like any other, after the others, by the registry and by the readers that can be run on made-up files.
 BOTH     a name in both files is refused by load(), so by every reader, and by --check.
 TAKEN    the new file takes switches that are off, and nothing else: each thing that model/constants_new.py says it refuses is refused.
+LIST     an empty list is taken behind a switch of the same file that is off, in either order, and passes --check. Every other list is refused, and so
+         is `needs` anywhere else. With any one of the loader's rules on this taken out, a refusal goes missing, and this test sees it.
 ASKED    --check goes through that loader: a switch that is on, with everything else in order, stops it. The real file passes the loader.
 HELD     each held-out name is found whole wherever it stands: as it is, quoted, in lower case, joined by a hyphen, in a comment, broken over two
          lines or written with escapes. A longer word that only contains one is not.
@@ -54,9 +56,9 @@ def files(old=OLD, new=None, raw=None):
     """The registry's two paths set to made-up files. raw: the new file's text as it stands."""
     was = R.REGISTRY, R.NEW, L.read
     with tempfile.TemporaryDirectory() as d:
-        for f, text in {"checks/test_made_up.py": "NAMES = 'NEW_ONE OLD_ONE'\n\n\ndef test_off():\n    pass\n", "checks/test_unrun.py": "# NEW_ONE\ndef test_off():\n    pass\n",
-                        "checks/test_silent.py": "def test_off():\n    pass\n",
-                        ".github/workflows/ci.yml": "        run: python3 checks/test_made_up.py\n          python3 checks/test_silent.py\n        # python3 checks/test_unrun.py\n"}.items():
+        for f, text in {"checks/test_made_up.py": "NAMES = 'NEW_ONE OLD_ONE NEW_LIST NEW_TWO'\n\n\ndef test_off():\n    pass\n", "checks/test_unrun.py": "# NEW_ONE\ndef test_off():\n    pass\n",
+                        "checks/test_silent.py": "def test_off():\n    pass\n", "checks/test_half.py": "# NEW_LIST\ndef test_off():\n    pass\n",
+                        ".github/workflows/ci.yml": "        run: python3 checks/test_made_up.py\n          python3 checks/test_silent.py\n          python3 checks/test_half.py\n        # python3 checks/test_unrun.py\n"}.items():
             (Path(d) / f).parent.mkdir(parents=True, exist_ok=True)
             (Path(d) / f).write_text(text)
         L.read = lambda path, held=None, root=Path(d): was[2](path, held, root)
@@ -199,6 +201,77 @@ def test_taken():
         assert "entry 2" in refused(R.load)
 
 
+def listing(value=(), needs="NEW_ONE", **more):
+    return switch("NEW_LIST", list(value), **{"needs": needs, "range": {**switch()["range"], "low": -3, "high": 3, "off_value": []}, **more})
+
+
+ON = dict(value=.3)
+LISTS = {  # the entries that are refused: the list's own, or its switch's
+    "a filled list": [switch(), listing([SECRET])], "a filled list that is its own off value": [switch(), listing([1], range={**listing()["range"], "off_value": [1]})],
+    "a list in the list": [switch(), listing([[]])], "no switch named": [switch(), without(listing(), "needs")], "a switch that isn't there": [switch(), listing(needs="NEW_TWO")],
+    "a switch in the other file": [switch(), listing(needs="OLD_ONE")], "itself": [switch(), listing(needs="NEW_LIST")], "a list of switches": [switch(), listing(needs=["NEW_ONE"])],
+    "a switch that is a list too": [switch(), listing(), {**listing(needs="NEW_LIST"), "name": "NEW_TWO"}],
+    "0 as its off value": [switch(), listing(range=switch()["range"])], "no off value": [switch(), without(listing(), "range", "off_value")],
+    "no numbers for low and high": [switch(), listing(range={**listing()["range"], "low": []})],
+    "a number that needs a switch": [switch(), {**switch("NEW_TWO"), "needs": "NEW_ONE"}], "a mapping": [switch(), listing(value=()) | {"value": {}}],
+    "a test that never names it": [switch(), listing(off_test="checks/test_silent.py::test_off")],
+    "a test that never names its switch": [switch(), listing(off_test="checks/test_half.py::test_off")]}
+
+
+def lists_taken():
+    """What the loader gets wrong about lists."""
+    wrong = []
+    world = {**WORLD, "NEW_LIST": ([], 4)}
+    off = switch(value=False, range={**switch()["range"], "low": 1, "high": 1, "off_value": False})
+    for what, new in {"after its switch": [switch(), listing()], "before its switch": [listing(), switch()], "behind False": [off, listing()]}.items():
+        with files(new=new):
+            try:
+                ok = len(R.load()["entries"]) == 4 and run_check({**world, "NEW_ONE": (new[0 if new[0]["name"] == "NEW_ONE" else 1]["value"], 3)})[0] == 0
+            except R.RegistryError:
+                ok = False
+        wrong += [] if ok else [f"refused: an empty list {what}"]
+    for what, new in LISTS.items():
+        with files(new=new):
+            try:
+                R.load()
+                wrong.append(f"taken: {what}")
+            except R.RegistryError as e:
+                quiet(str(e))
+    # The switch is on. It is refused for itself already, so look for the list's own words.
+    with files(new=[switch(**ON), listing()]):
+        wrong += [] if "NEW_LIST: the switch it depends on isn't off" in refused(R.load) else ["not said: the switch is on"]
+    return wrong
+
+
+FAULTS = {  # a rule of the loader taken out: (from, to)
+    "a filled list": ('if e["value"] != []:', "if False:"),
+    "the off value": ('r.get("off_value") != [] or not', "not"),
+    "low and high": ('or not (_number(r.get("low")) and _number(r.get("high"))):\n        return [f"{n}: for a list', 'or False:\n        return [f"{n}: for a list'),
+    "the switch isn't there": ("if not on or not isinstance(on.get", "if on and not isinstance(on.get"),
+    "the switch is on": ("if _switch(needs, on) else []", "if False else []"),
+    "a test that never names its switch": ("if isinstance(needs, str) and not re.search", "if False and not re.search"),
+    "needs on a number": ('if isinstance(e["value"], list) or "needs" in e else', 'if isinstance(e["value"], list) else'),
+}
+
+
+def test_list():
+    assert not lists_taken(), lists_taken()
+    src, was = Path(L.__file__).read_text(encoding="utf-8"), dict(vars(L))
+    for what, (a, b) in FAULTS.items():
+        assert src.count(a) == 1, what
+        try:
+            exec(compile(src.replace(a, b), L.__file__, "exec"), vars(L))  # noqa: S102
+            R.RegistryError = L.Refused
+            try:
+                seen = lists_taken()
+            except Exception as e:  # a loader that falls over is seen too
+                seen = [type(e).__name__]
+        finally:
+            vars(L).update(was)
+            R.RegistryError = L.Refused
+        assert seen, f"PLANTED FAULT not seen: {what}"
+
+
 def test_asked():
     """The switch is on, and world.py has it on too: nothing but the strict loader can object."""
     world = {**WORLD, "NEW_ONE": (.3, 3)}
@@ -300,7 +373,7 @@ def test_readers():
         assert named(src + "\n" + route + "\n") == 1, "a new route isn't seen"
 
 
-TESTS = [test_empty, test_joined, test_both, test_taken, test_asked, test_held, test_quiet, test_readers]
+TESTS = [test_empty, test_joined, test_both, test_taken, test_list, test_asked, test_held, test_quiet, test_readers]
 
 
 def main() -> int:

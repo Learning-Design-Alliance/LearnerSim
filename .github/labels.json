@@ -2,6 +2,16 @@
  "note": "Labels the templates, the issue list and the checks use. GitHub does not create them from this file: a maintainer creates them with `python3 tools/create_labels.py` before the first issue is opened.",
  "labels": [
   {
+   "name": "build-site",
+   "color": "c5def5",
+   "description": "GitHub builds the website's pages and hands them over for a day (build-site.yml)"
+  },
+  {
+   "name": "build-page",
+   "color": "c5def5",
+   "description": "on a draft: GitHub builds the component appendix and commits it (build-page.yml)"
+  },
+  {
    "name": "kind:source",
    "color": "1d76db",
    "description": "an article or source for a constant, target or mechanism"

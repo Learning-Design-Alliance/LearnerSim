@@ -247,7 +247,8 @@ most probable form in its family.
   leaves the fast tier byte-identical. A change meant to move the reference says why, regenerates it in the same
   commit, and is a release-base change that waits for the monthly validation and a D-record.
 - **Reviewing a new switch:** open the test that its entry in `model/constants-new.yaml` names as `off_test`, and see that it really compares two
-  runs, one of them by the code before the switch. No loader can check that.
+  runs, one of them by the code before the switch. For an entry that holds an empty list, the test must run with a filled list while the switch it
+  `needs` is off. No loader can check that.
 - **No band, target or check edit without a band review**, linked from the pull request; once it is linked, the
   `band-review` label is added, by the author where GitHub lets them (D0040), else by a maintainer. From a fork you cannot
   add a label, so that check stays red until one does. A band edited to make a model pass is the failure this rule exists for.

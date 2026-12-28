@@ -9,6 +9,8 @@
 # An entry looks like this. NONE is an honest source. The range is for when the switch is on, so off_value lies outside it (for a switch
 # between two rules: low 1, high 1, off_value 0). A switch whose range runs on both sides of its off value can't be entered as one: make it two
 # switches, or put an on/off switch beside it. off_test names the test that a short run stays the same while the switch is off.
+# A setting that takes a list can stand here only as an empty one: value: [], off_value: [], and needs: the switch in this file that it depends
+# on, itself off. low and high are then for each number of the list. Its off_test shows that a list changes nothing while that switch is off.
 #
 # - name: MY_SWITCH
 #   value: 0.0
@@ -22,6 +24,30 @@
 #   range: {low: 0.1, high: 0.5, scale: linear, kind: judgement, off_value: 0.0, basis: where the range comes from}
 #   off_test: checks/test_my_switch.py::test_off
 entries:
+- name: UNSEEN_NO_EVENT
+  value: 0
+  line: 1235
+  role: structural
+  quantity_measured: none; it chooses what a wrong answer does to the memory of a skill when the learner never sees the right one
+  quantity_used: 0, the try refreshes the skill as if the learner had failed and then seen the answer; 1, the try is no memory event
+  source: {citation: NONE, doi: NONE, locator: NONE, read_level: NONE}
+  match: {verdict: n/a, reason: a choice between two rules and not a measured quantity}
+  verified_by: unverified
+  flags: []
+  range: {low: 1, high: 1, scale: linear, kind: judgement, off_value: 0, basis: on or off}
+  off_test: checks/test_unseen_answer.py::test_off
+- name: FADE_SPEED_C
+  value: 0.0
+  line: 1362
+  role: judgement
+  quantity_measured: none; how alike learners and skills are in how fast fresh learning fades has not been measured
+  quantity_used: the shape of a gamma distribution with mean 1 from which each learner's speed of quick fading on each skill is drawn; 0 is off, and all speeds are 1
+  source: {citation: NONE, doi: NONE, locator: NONE, read_level: NONE}
+  match: {verdict: n/a, reason: a rival's switch with no measured counterpart; no value is proposed}
+  verified_by: unverified
+  flags: []
+  range: {low: 0.35, high: 0.65, scale: linear, kind: judgement, off_value: 0.0, basis: values to try; nobody has measured it}
+  off_test: checks/test_fade_speed.py::test_off
 - name: START_SKILL_SD
   value: 0.0
   role: judgement
@@ -53,4 +79,16 @@ entries:
       doi: none found (openjournals.libs.uga.edu/tme/article/download/2010/1915/3181)
       locator: Table 5, p. 19
       read_level: PARTIAL
+  off_test: checks/test_start_by_skill.py::test_off
+- name: START_SKILL_Z
+  value: []
+  needs: START_SKILL_SD
+  role: structural
+  quantity_measured: none; it says which skills START_SKILL_SD starts higher and which lower
+  quantity_used: one number per position in a subject, in units of START_SKILL_SD; empty means a standard normal draw from a stream of its own
+  source: {citation: NONE, doi: NONE, locator: NONE, read_level: NONE}
+  match: {verdict: n/a, reason: "a choice of which skills, not a measured quantity"}
+  verified_by: unverified
+  flags: []
+  range: {low: -5, high: 5, scale: linear, kind: judgement, off_value: [], basis: the numbers that the code accepts for each position}
   off_test: checks/test_start_by_skill.py::test_off

@@ -156,6 +156,9 @@ def run_component(plan, world_name, seed, levers) -> dict:
             for a in ("theta", "peak"):
                 getattr(w, a)[:, k] = np.minimum(getattr(w, a)[:, k] * ps["below_factor"], 0.95 * L[:, k])
     masks = group_masks(W, w, ps["subset"])
+    if ws.get("whole_class"):  # nothing by thirds of the class is stored for this version
+        assert ps["subset"] == "all", f"{world_name} is run for the whole class only"
+        masks = {"subset": masks["subset"]}
     res, state = {}, {}
     for arm in plan["arms"]:
         b = W.branch(w)
@@ -572,13 +575,14 @@ def aggregate_design(spec_path, levers=None) -> dict:
                 for o in outs:
                     practised = ~np.isnan(np.asarray(r["arms"][a]["practice_accuracy"], float)) \
                         if "practice_accuracy" in r["arms"][a] else True
-                    for g in groups:
+                    for g in groups if not W_[w].get("whole_class") else ["subset"]:
                         m = np.asarray(r["masks"][g], bool)
                         if o in NOT_SIMULATED_WITHOUT_ATTEMPTS:  # restudy-only learners: not simulated, not zero
                             m = m & practised
                         val[(w, s, a, o, g)] = _mean(r["arms"][a][o], m)
     seeds = plan["run"]["seeds"]
     counted = [w for w in plan["worlds"] if not W_[w].get("exclude_from_range")]
+    by_third = [w for w in counted if not W_[w].get("whole_class")]
 
     def wmean(w, a, o, g, diff=False):
         xs = [val[(w, s, a, o, g)] - (val[(w, s, ref, o, g)] if diff else 0) for s in seeds]
@@ -618,8 +622,8 @@ def aggregate_design(spec_path, levers=None) -> dict:
             if plan["engine"] == "component" and o in ("immediate", "delayed_7", "delayed_30"):
                 table[o]["by_prior_tercile"][a] = {
                     g: {"base_diff": wmean("base", a, o, g, diff=True)[0],
-                        "range": [min(wmean(w, a, o, g, diff=True)[0] for w in counted),
-                                  max(wmean(w, a, o, g, diff=True)[0] for w in counted)]} for g in ("t1", "t2", "t3")}
+                        "range": [min(wmean(w, a, o, g, diff=True)[0] for w in by_third),
+                                  max(wmean(w, a, o, g, diff=True)[0] for w in by_third)]} for g in ("t1", "t2", "t3")}
     secs = sum(r["seconds"] for w in recs for r in recs[w].values())
     checker = alignment(plan)
     runtime_holes = runtime_findings(plan, table, levers)
@@ -645,6 +649,8 @@ def aggregate_design(spec_path, levers=None) -> dict:
            "outputs": table, "levels": plan["outputs"], "mapping": plan["mapping"], "alignment": checker,
            "levers_used": plan["levers_used"], "levers_differing": plan["levers_differing"],
            "holes": plan["holes"] + runtime_holes}
+    if plan["not_for_part_of_class"]:
+        agg["not_for_part_of_class"] = plan["not_for_part_of_class"]
     if plan["run"].get("example_time"):
         agg["example_time"] = plan["run"]["example_time"]
     if plan.get("explained_as_study"):

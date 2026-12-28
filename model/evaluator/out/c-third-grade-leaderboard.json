@@ -120,7 +120,7 @@
   },
   "space_off": {
    "status": "clean",
-   "note": "consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting)",
+   "note": "consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting). It turns off the older rule only, for the slow kind of forgetting. The main memory rule (G9, form 5) stays on: a right answer still makes a skill last longer, the more so the more had been forgotten, and a try on a later day still brings back what was forgotten. So a lead of spread practice that survives this can still be spacing: no_lengthening turns off both",
    "counted": true
   },
   "space_v7f": {
@@ -146,6 +146,11 @@
   "sp_g2_high": {
    "status": "parameter",
    "note": "as sp_g2_low",
+   "counted": true
+  },
+  "older_memory": {
+   "status": "rival",
+   "note": "LearnerSim's memory rule before the quicker kind of forgetting was added (G9 0, nothing else changed): one kind of forgetting, and what a lesson or rereading taught doesn't fade quickly until it is recalled. Run because how learners forget isn't settled, not because this rule is thought right. For the whole class only: its results by thirds of the class are not worked out, stored or shown, and a design about part of the class doesn't run it",
    "counted": true
   },
   "no_forgetting": {
@@ -221,8 +226,8 @@
    1,
    2
   ],
-  "jobs": 60,
-  "cpu_seconds": 332.1
+  "jobs": 63,
+  "cpu_seconds": 237.6
  },
  "first_seed": {
   "no_leaderboard": {
@@ -282,6 +287,7 @@
       "kc_half_long": 0.5706458333333334,
       "sp_g2_low": 0.5668124999999999,
       "sp_g2_high": 0.5677083333333334,
+      "older_memory": 0.5684166666666667,
       "no_forgetting": 0.5691666666666667,
       "no_retrieval_bonus": 0.6008333333333333,
       "no_item_memory": 0.5646458333333334,
@@ -313,6 +319,7 @@
       "kc_half_long": 0.5691458333333334,
       "sp_g2_low": 0.5689583333333333,
       "sp_g2_high": 0.5680625,
+      "older_memory": 0.5674166666666666,
       "no_forgetting": 0.5660208333333333,
       "no_retrieval_bonus": 0.5982708333333333,
       "no_item_memory": 0.5654374999999999,
@@ -341,7 +348,7 @@
       0.00693749999999993
      ],
      "share_worlds_agreeing": 0.0,
-     "share_worlds_positive": 0.4444444444444444,
+     "share_worlds_positive": 0.42105263157894735,
      "per_world": {
       "base": -0.0025416666666666643,
       "space_off": 0.0015416666666666263,
@@ -350,6 +357,7 @@
       "kc_half_long": -0.0015000000000000198,
       "sp_g2_low": 0.0021458333333333655,
       "sp_g2_high": 0.00035416666666669244,
+      "older_memory": -0.0010000000000000009,
       "no_forgetting": -0.003145833333333329,
       "no_retrieval_bonus": -0.002562500000000023,
       "no_item_memory": 0.000791666666666635,
@@ -415,6 +423,7 @@
       "kc_half_long": 0.5599375000000001,
       "sp_g2_low": 0.5549166666666667,
       "sp_g2_high": 0.5557916666666667,
+      "older_memory": 0.5634166666666667,
       "no_forgetting": 0.5612499999999999,
       "no_retrieval_bonus": 0.588875,
       "no_item_memory": 0.5525208333333333,
@@ -446,6 +455,7 @@
       "kc_half_long": 0.5583958333333333,
       "sp_g2_low": 0.5565833333333333,
       "sp_g2_high": 0.5553541666666667,
+      "older_memory": 0.562125,
       "no_forgetting": 0.5585416666666666,
       "no_retrieval_bonus": 0.5847916666666667,
       "no_item_memory": 0.5534166666666667,
@@ -474,7 +484,7 @@
       0.0061875000000001235
      ],
      "share_worlds_agreeing": 0.0,
-     "share_worlds_positive": 0.3888888888888889,
+     "share_worlds_positive": 0.3684210526315789,
      "per_world": {
       "base": -0.0033541666666666394,
       "space_off": 0.0022916666666667105,
@@ -483,6 +493,7 @@
       "kc_half_long": -0.0015416666666666818,
       "sp_g2_low": 0.001666666666666668,
       "sp_g2_high": -0.00043749999999999806,
+      "older_memory": -0.0012916666666666539,
       "no_forgetting": -0.002708333333333294,
       "no_retrieval_bonus": -0.004083333333333328,
       "no_item_memory": 0.0008958333333333179,
@@ -530,6 +541,10 @@
        },
        {
         "world": "sp_g2_high",
+        "says": "too small"
+       },
+       {
+        "world": "older_memory",
         "says": "too small"
        },
        {
@@ -625,6 +640,7 @@
       "kc_half_long": 0.5334583333333334,
       "sp_g2_low": 0.5215833333333334,
       "sp_g2_high": 0.5253333333333333,
+      "older_memory": 0.5499791666666667,
       "no_forgetting": 0.5391458333333334,
       "no_retrieval_bonus": 0.554875,
       "no_item_memory": 0.5204791666666667,
@@ -656,6 +672,7 @@
       "kc_half_long": 0.5316458333333333,
       "sp_g2_low": 0.5247291666666666,
       "sp_g2_high": 0.524,
+      "older_memory": 0.5479999999999999,
       "no_forgetting": 0.5369791666666667,
       "no_retrieval_bonus": 0.5508125,
       "no_item_memory": 0.5208958333333333,
@@ -684,7 +701,7 @@
       0.005104166666666595
      ],
      "share_worlds_agreeing": 0.0,
-     "share_worlds_positive": 0.4444444444444444,
+     "share_worlds_positive": 0.42105263157894735,
      "per_world": {
       "base": -0.0029583333333333406,
       "space_off": 0.0013541666666666747,
@@ -693,6 +710,7 @@
       "kc_half_long": -0.001812500000000013,
       "sp_g2_low": 0.003145833333333329,
       "sp_g2_high": -0.0013333333333333715,
+      "older_memory": -0.0019791666666666985,
       "no_forgetting": -0.00216666666666665,
       "no_retrieval_bonus": -0.004062499999999951,
       "no_item_memory": 0.00041666666666663926,
@@ -758,6 +776,7 @@
       "kc_half_long": 0.7390489270655173,
       "sp_g2_low": 0.7364513361182135,
       "sp_g2_high": 0.7353432472374645,
+      "older_memory": 0.7432589151317771,
       "no_forgetting": 0.7378419484367514,
       "no_retrieval_bonus": 0.7587347709252034,
       "no_item_memory": 0.7251413078346104,
@@ -789,6 +808,7 @@
       "kc_half_long": 0.7418931770722362,
       "sp_g2_low": 0.7352223514009811,
       "sp_g2_high": 0.7355001653342111,
+      "older_memory": 0.7426625996491948,
       "no_forgetting": 0.7353885863760338,
       "no_retrieval_bonus": 0.7611159000082349,
       "no_item_memory": 0.7246514080863138,
@@ -816,8 +836,8 @@
       -0.003092494640367057,
       0.0043558625354149045
      ],
-     "share_worlds_agreeing": 0.3333333333333333,
-     "share_worlds_positive": 0.6111111111111112,
+     "share_worlds_agreeing": 0.3684210526315789,
+     "share_worlds_positive": 0.5789473684210527,
      "per_world": {
       "base": -0.003092494640367057,
       "space_off": 4.272710237355574e-05,
@@ -826,6 +846,7 @@
       "kc_half_long": 0.0028442500067189513,
       "sp_g2_low": -0.0012289847172322437,
       "sp_g2_high": 0.0001569180967465611,
+      "older_memory": -0.0005963154825822473,
       "no_forgetting": -0.0024533620607177418,
       "no_retrieval_bonus": 0.0023811290830315266,
       "no_item_memory": -0.0004898997482967552,
@@ -867,6 +888,7 @@
       "kc_half_long": 12.678393937256601,
       "sp_g2_low": 12.713404473923974,
       "sp_g2_high": 12.745299369557037,
+      "older_memory": 12.810420463240808,
       "no_forgetting": 12.69621760745512,
       "no_retrieval_bonus": 12.396705457531743,
       "no_item_memory": 12.803210913467739,
@@ -898,6 +920,7 @@
       "kc_half_long": 12.740389057043524,
       "sp_g2_low": 12.696911607222424,
       "sp_g2_high": 12.706932430456083,
+      "older_memory": 12.794765713996357,
       "no_forgetting": 12.727150895035928,
       "no_retrieval_bonus": 12.451273083451719,
       "no_item_memory": 12.748792521960207,
@@ -925,8 +948,8 @@
       -0.060655379154617016,
       0.061995119786924256
      ],
-     "share_worlds_agreeing": 0.3888888888888889,
-     "share_worlds_positive": 0.5555555555555556,
+     "share_worlds_agreeing": 0.42105263157894735,
+     "share_worlds_positive": 0.5263157894736842,
      "per_world": {
       "base": -0.060655379154617016,
       "space_off": 0.000857322623330603,
@@ -935,6 +958,7 @@
       "kc_half_long": 0.061995119786924256,
       "sp_g2_low": -0.01649286670155033,
       "sp_g2_high": -0.03836693910095453,
+      "older_memory": -0.015654749244448613,
       "no_forgetting": 0.030933287580808155,
       "no_retrieval_bonus": 0.05456762591997766,
       "no_item_memory": -0.05441839150753284,
@@ -976,6 +1000,7 @@
       "kc_half_long": 0.8873333333333333,
       "sp_g2_low": 0.8849166666666667,
       "sp_g2_high": 0.88775,
+      "older_memory": 0.8902500000000001,
       "no_forgetting": 0.8850833333333333,
       "no_retrieval_bonus": 0.8940833333333335,
       "no_item_memory": 0.8861666666666667,
@@ -1007,6 +1032,7 @@
       "kc_half_long": 0.8889166666666667,
       "sp_g2_low": 0.8860833333333334,
       "sp_g2_high": 0.8891666666666667,
+      "older_memory": 0.8882500000000001,
       "no_forgetting": 0.8855833333333334,
       "no_retrieval_bonus": 0.8991666666666668,
       "no_item_memory": 0.8795000000000001,
@@ -1034,8 +1060,8 @@
       -0.006666666666666672,
       0.008249999999999943
      ],
-     "share_worlds_agreeing": 0.5,
-     "share_worlds_positive": 0.4444444444444444,
+     "share_worlds_agreeing": 0.5263157894736842,
+     "share_worlds_positive": 0.42105263157894735,
      "per_world": {
       "base": -0.0027499999999998823,
       "space_off": -8.333333333339817e-05,
@@ -1044,6 +1070,7 @@
       "kc_half_long": 0.001583333333333307,
       "sp_g2_low": 0.0011666666666667231,
       "sp_g2_high": 0.0014166666666666587,
+      "older_memory": -0.002000000000000076,
       "no_forgetting": 0.000500000000000019,
       "no_retrieval_bonus": 0.005083333333333329,
       "no_item_memory": -0.006666666666666672,
@@ -1102,7 +1129,7 @@
         "says": "no answer"
        }
       ],
-      "says": "9 of the 17 other versions don't share it, so don't rely on it."
+      "says": "9 of the 18 other versions don't share it, so don't rely on it."
      }
     }
    },
@@ -1126,6 +1153,7 @@
       "kc_half_long": 0.10707815484524537,
       "sp_g2_low": 0.11104511794763916,
       "sp_g2_high": 0.1095910823717532,
+      "older_memory": 0.10410195753045531,
       "no_forgetting": 0.10982745890302625,
       "no_retrieval_bonus": 0.10629696888241728,
       "no_item_memory": 0.11329330358612894,
@@ -1157,6 +1185,7 @@
       "kc_half_long": 0.10427840915904663,
       "sp_g2_low": 0.1117310489823361,
       "sp_g2_high": 0.11090238173088056,
+      "older_memory": 0.10482940168073024,
       "no_forgetting": 0.10905206570611588,
       "no_retrieval_bonus": 0.10256953937123776,
       "no_item_memory": 0.11125440803918073,
@@ -1184,8 +1213,8 @@
       -0.003953004010053662,
       0.00468946212798306
      ],
-     "share_worlds_agreeing": 0.3888888888888889,
-     "share_worlds_positive": 0.3888888888888889,
+     "share_worlds_agreeing": 0.42105263157894735,
+     "share_worlds_positive": 0.42105263157894735,
      "per_world": {
       "base": 0.004506814199064795,
       "space_off": 0.0016596196667126907,
@@ -1194,6 +1223,7 @@
       "kc_half_long": -0.0027997456861987616,
       "sp_g2_low": 0.0006859310346969405,
       "sp_g2_high": 0.0013112993591273502,
+      "older_memory": 0.0007274441502749159,
       "no_forgetting": -0.0007753931969103669,
       "no_retrieval_bonus": -0.0037274295111795245,
       "no_item_memory": -0.002038895546948203,
@@ -1235,6 +1265,7 @@
       "kc_half_long": -0.08191986025585017,
       "sp_g2_low": -0.08390467799920341,
       "sp_g2_high": -0.08050499156650655,
+      "older_memory": -0.0810387741261367,
       "no_forgetting": -0.08322747622575215,
       "no_retrieval_bonus": -0.07606378258029554,
       "no_item_memory": -0.08754524221149075,
@@ -1266,6 +1297,7 @@
       "kc_half_long": -0.0825349844288238,
       "sp_g2_low": -0.08172876449531506,
       "sp_g2_high": -0.08100075595644268,
+      "older_memory": -0.07744303820491527,
       "no_forgetting": -0.08474544377207442,
       "no_retrieval_bonus": -0.07691385769278873,
       "no_item_memory": -0.08933821358709969,
@@ -1293,8 +1325,8 @@
       -0.0023896144520713183,
       0.004156479611494744
      ],
-     "share_worlds_agreeing": 0.6666666666666666,
-     "share_worlds_positive": 0.2777777777777778,
+     "share_worlds_agreeing": 0.631578947368421,
+     "share_worlds_positive": 0.3157894736842105,
      "per_world": {
       "base": -0.0014075106140839972,
       "space_off": -0.00023794002145097656,
@@ -1303,6 +1335,7 @@
       "kc_half_long": -0.0006151241729736301,
       "sp_g2_low": 0.002175913503888354,
       "sp_g2_high": -0.0004957643899361208,
+      "older_memory": 0.0035957359212214443,
       "no_forgetting": -0.0015179675463222648,
       "no_retrieval_bonus": -0.0008500751124931732,
       "no_item_memory": -0.0017929713756089326,
@@ -1344,6 +1377,7 @@
       "kc_half_long": -0.000978947747777294,
       "sp_g2_low": -0.0006330677256268668,
       "sp_g2_high": -0.000473604119848346,
+      "older_memory": -0.0007744934363291112,
       "no_forgetting": -0.0008267640269233935,
       "no_retrieval_bonus": -0.0007332536677995563,
       "no_item_memory": -0.0007106132263063634,
@@ -1375,6 +1409,7 @@
       "kc_half_long": -0.0009405381731752609,
       "sp_g2_low": -0.0006452821974923476,
       "sp_g2_high": -0.0005672276808578932,
+      "older_memory": -0.0009163814315883076,
       "no_forgetting": -0.0007528827608833406,
       "no_retrieval_bonus": -0.0009675352846693323,
       "no_item_memory": -0.0008075758922834495,
@@ -1402,8 +1437,8 @@
       -0.0002342816168697759,
       0.00012425815577652116
      ],
-     "share_worlds_agreeing": 0.6666666666666666,
-     "share_worlds_positive": 0.2777777777777778,
+     "share_worlds_agreeing": 0.6842105263157895,
+     "share_worlds_positive": 0.2631578947368421,
      "per_world": {
       "base": -0.00011263355688484824,
       "space_off": -0.00018751090128880636,
@@ -1412,6 +1447,7 @@
       "kc_half_long": 3.840957460203323e-05,
       "sp_g2_low": -1.2214471865480764e-05,
       "sp_g2_high": -9.362356100954716e-05,
+      "older_memory": -0.00014188799525919628,
       "no_forgetting": 7.388126604005304e-05,
       "no_retrieval_bonus": -0.0002342816168697759,
       "no_item_memory": -9.696266597708602e-05,
@@ -1458,7 +1494,7 @@
         "says": "no answer"
        }
       ],
-      "says": "6 of the 17 other versions don't share it, so don't rely on it."
+      "says": "6 of the 18 other versions don't share it, so don't rely on it."
      }
     }
    },
@@ -1482,6 +1518,7 @@
       "kc_half_long": 107.95083333333334,
       "sp_g2_low": 109.03333333333335,
       "sp_g2_high": 107.97083333333335,
+      "older_memory": 108.36416666666666,
       "no_forgetting": 107.98333333333333,
       "no_retrieval_bonus": 106.33833333333332,
       "no_item_memory": 109.46833333333335,
@@ -1513,6 +1550,7 @@
       "kc_half_long": 106.65416666666668,
       "sp_g2_low": 107.2025,
       "sp_g2_high": 106.71166666666666,
+      "older_memory": 106.73666666666666,
       "no_forgetting": 106.31416666666667,
       "no_retrieval_bonus": 105.19083333333333,
       "no_item_memory": 107.63416666666667,
@@ -1540,7 +1578,7 @@
       -1.8341666666666658,
       0.0
      ],
-     "share_worlds_agreeing": 0.9444444444444444,
+     "share_worlds_agreeing": 0.9473684210526315,
      "share_worlds_positive": 0.0,
      "per_world": {
       "base": -1.4050000000000011,
@@ -1550,6 +1588,7 @@
       "kc_half_long": -1.2966666666666669,
       "sp_g2_low": -1.8308333333333355,
       "sp_g2_high": -1.2591666666666679,
+      "older_memory": -1.627499999999993,
       "no_forgetting": -1.6691666666666645,
       "no_retrieval_bonus": -1.1475000000000033,
       "no_item_memory": -1.8341666666666658,
