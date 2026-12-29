@@ -39,7 +39,7 @@ import yaml
 FILE = Path(__file__).with_suffix(".yaml")
 VERSIONS = ("FIXED", "FALLING", "BUSY")
 BAND_FROM = (1, 2, 8, 15, 29)  # the first day of each band of days since the last study day
-STREAM = 7950                  # [seed, STREAM + 0..3]
+STREAM = 20261229              # [seed, STREAM, 0 to 3]: three numbers, so no stream of the simulator's ([seed, number]) is used twice
 
 
 @dataclass(frozen=True)
@@ -138,19 +138,19 @@ class Result:
 
 def own_chances(n: int, seed: int, s: Settings) -> np.ndarray:
     """Each person's own chance of studying on a day."""
-    z = np.random.default_rng([seed, STREAM]).standard_normal(n)
+    z = np.random.default_rng([seed, STREAM, 0]).standard_normal(n)
     return 1 / (1 + (1 - s.own_chance) / s.own_chance * np.exp(-s.own_chance_sd * z))
 
 
 def stop_days(n: int, days: int, seed: int, s: Settings) -> np.ndarray:
     """The day each person stops for good, or `days`."""
-    hit = np.random.default_rng([seed, STREAM + 2]).random((days, n)) < s.stop_chance()
+    hit = np.random.default_rng([seed, STREAM, 2]).random((days, n)) < s.stop_chance()
     return np.where(hit.any(0), hit.argmax(0), days)
 
 
 def busy_spells(n: int, days: int, seed: int, s: Settings) -> np.ndarray:
     """People x days: in a busy spell. Day 0 is drawn at the long-run share. A spell lasts at least a day."""
-    u = np.random.default_rng([seed, STREAM + 3]).random((days, n))
+    u = np.random.default_rng([seed, STREAM, 3]).random((days, n))
     out = np.empty((days, n), bool)
     for t in range(days):
         out[t] = u[t] < s.busy_start / (s.busy_start + s.busy_end) if t == 0 else \
@@ -167,7 +167,7 @@ def make(version: str, n: int, days: int, seed: int, s: Settings, chance=None) -
         raise ValueError("every own chance must be above 0 and below 1")
     stop = stop_days(n, days, seed, s)
     busy = busy_spells(n, days, seed, s) if version == "BUSY" else np.zeros((n, days), bool)
-    u = np.random.default_rng([seed, STREAM + 1]).random((days, n))
+    u = np.random.default_rng([seed, STREAM, 1]).random((days, n))
     odds = np.array(s.odds())
     study = np.zeros((n, days), bool)
     last = np.full(n, -1)
