@@ -66,6 +66,16 @@ it unchanged.
 
 A failure that is accepted for now is written as a strict known failure with its issue number, never as a narrower test.
 
+## Worked examples (every pull request, and pushes to `dev` and `main`)
+
+    python3 checks/test_worked_examples.py
+
+Fixed numbers, worked out by hand from each written rule on made-up states and round settings: waiting, a right and a wrong
+review, a lesson, the end of a day, transfer span and the memory for one question, with a case on both sides of each
+condition. The property tests write a rule out again with the simulator's own names, so a wrong number inside a rule, or a
+condition moved by one day, can pass them. If you change a rule on purpose, work its example out again by hand; never paste
+in what the simulator returns. A changed default does not fail here: the examples set their own.
+
 ## Tests CI does not run
 
 CI's `unit-tests` job runs the quick tests that no other job ran, about two minutes together, and `short-tests` eleven more
