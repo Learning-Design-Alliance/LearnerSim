@@ -1,0 +1,29 @@
+part: slow-forgetting
+name: Slow forgetting of a skill
+mechanism: memory-forgetting
+does: Says how much of a skill's faded-but-not-lost part is kept over a stretch of days without practice.
+code: {file: model/world.py, function: dur_kept, arguments: [t, half]}
+one_value_for: each skill of each learner
+takes:
+  present: {means: what the model's own part gives here, unit: share, from: 0, to: 1}
+  days_before: {means: "days without practice at the start of the stretch", unit: days, from: 0, to: 40000}
+  days_now: {means: "days without practice at its end", unit: days, from: 0, to: 40000, not_below: days_before}
+  half_life: {means: "days after which half would be left under the model's own rule", unit: days, from: 1, to: 5000}
+gives: {means: "the share of what was there at the start of the stretch that is there at its end", unit: share, from: 0, to: 1}
+goes_to: A learner's level on the skill. Below a floor, a share of the best level they ever had, the simulator takes nothing away, whatever this part says.
+not_touched: >-
+  The floor, the half-life, and the quick forgetting in the first days after a lesson or a try. That quick part cannot be swapped alone
+  yet (contributing/parts/README.md says why).
+promises:
+  - {rule: never_rises, as: days_now, says: Waiting longer never helps.}
+  - {rule: same_as, this: days_before, that: days_now, gives: 1, says: "When no time passes, nothing is lost."}
+  - {rule: steps_multiply, start: days_before, end: days_now, says: "One long wait costs the same as two short ones that add up to it. The simulator may stop to look on any day, and looking must not change anything."}
+holds_for: school mathematics, about 8 to 11 years old
+rests_on:
+  - {doi: 10.1207/s15327043hup1101_3, says: "Over many studies, the longer a skill goes unused, the more of it is lost. Most of those learners were adults."}
+rivals:
+  - {says: "The loss is steady, the same share every day.", doi: 10.1111/j.1467-9280.1991.tb00175.x}
+  - {says: "A part of a skill never fades at all, however long the wait.", doi: 10.1037/0096-3445.113.1.1}
+tell_apart: The same skill tested with new questions after several waits without practice, with different learners at each wait.
+note: >-
+  To ask for this part, try_part.py turns the simulator's setting DUR_FORM to a value of its own while it runs. No file changes.

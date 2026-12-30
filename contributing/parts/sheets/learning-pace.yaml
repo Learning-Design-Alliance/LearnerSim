@@ -1,0 +1,24 @@
+part: learning-pace
+name: How fast somebody learns
+mechanism: response-and-within-task-learning
+does: Says how much more or less a learner gains from the same lesson or try than a middling learner does.
+code: {file: model/world.py, function: rate, arguments: [w, idx]}
+one_value_for: each learner
+takes:
+  present: {means: what the model's own part gives here, unit: "times a middling learner's gain", from: 0, to: 30}
+  ability: {means: the learner's general ease of learning, unit: "standard deviations from the middle", from: -6, to: 6}
+  engagement: {means: "how engaged the learner is these weeks", unit: "the model's own scale, 0 is usual", from: -5, to: 5}
+gives: {means: "how many times a middling learner's gain this learner makes", unit: times, from: 0, to: 30}
+goes_to: The gain from each lesson and each practice question, where it multiplies everything else.
+not_touched: >-
+  Everything else the gain depends on (effort, overload, a hint, how near the learner is to their limit). Those are worked out inside the
+  step that answers a question and cannot be swapped alone yet.
+promises:
+  - {rule: never_falls, as: present, says: "Whoever learns faster by the model's own part, all else equal, is not made the slower one."}
+holds_for: school mathematics, about 8 to 11 years old
+rests_on: NONE
+rivals:
+  - {says: "Learners differ in where they start and hardly at all in how fast they gain from practice.", doi: 10.1073/pnas.2221311120}
+tell_apart: >-
+  Many practice records on the same skills, with each learner's start and each learner's gain per try estimated together, and a check
+  that the records are long enough to see a difference in pace if there is one.

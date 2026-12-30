@@ -1,0 +1,26 @@
+part: question-memory
+name: Memory for one question
+mechanism: item-memory
+does: Says how much of a learner's memory for a question they have met is still there, some days after they last saw it.
+code: {file: model/world.py, function: retrievability, arguments: [S, t]}
+one_value_for: each question asked about
+takes:
+  present: {means: what the model's own part gives here, unit: share, from: 0, to: 1}
+  strength: {means: "how well the question is remembered, as the number of days it takes for the memory to fade to about nine tenths", unit: days, from: 0.01, to: 5000}
+  days: {means: days since the learner last saw the question, unit: days, from: 0, to: 40000}
+gives: {means: the share of the memory that is left, unit: share, from: 0, to: 1}
+goes_to: The chance of answering that same question right when it comes back in practice. Tests use new questions and never ask this part.
+not_touched: >-
+  How strong the memory is, and what an answer does to it. Those are other rules. This part only reads the strength. It is not
+  asked about a question that a learner has never met.
+promises:
+  - {rule: never_rises, as: days, says: Waiting longer never helps.}
+  - {rule: never_falls, as: strength, says: A stronger memory is never the more faded one.}
+  - {rule: at, where: {days: 0}, gives: 1, says: "Straight after seeing a question, nothing is lost."}
+holds_for: school mathematics, about 8 to 11 years old
+rests_on:
+  - {doi: 10.1111/j.1467-9280.1991.tb00175.x, says: "Forgetting is fast at first and then ever slower; a power curve described it better than several others."}
+rivals:
+  - {says: A share of the memory never fades., doi: 10.1037/0096-3445.113.1.1, file: contributing/parts/example_lasting_share.py}
+  - {says: "What was practised close together fades faster than what was spread out, whatever its strength.", doi: 10.1207/s15516709cog0000_14, wiki: retention-interval-and-spacing-main-effects}
+tell_apart: The same questions asked again after several waits, some longer than a year, with different learners at each wait.
