@@ -26,4 +26,6 @@ rivals:
   - {says: "A part of a skill never fades at all, however long the wait.", doi: 10.1037/0096-3445.113.1.1}
 tell_apart: The same skill tested with new questions after several waits without practice, with different learners at each wait.
 note: >-
+  To mix the present part with your own, multiply: present ** (1 - size) * yours ** size. Adding a bit of each breaks the promise about
+  two short waits, since what is kept over two waits is one share times the other.
   To ask for this part, try_part.py turns the simulator's setting DUR_FORM to a value of its own while it runs. No file changes.

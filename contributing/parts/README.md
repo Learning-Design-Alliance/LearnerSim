@@ -25,7 +25,8 @@ breaks it. Then make your own:
     python3 tools/try_part.py contributing/parts/my_part.py
 
 Every part has a **size**. At the size `OFF` it must be the model's own part, exactly. Then the size says how much of your idea is in,
-and none is a possible answer.
+and none is a possible answer. The example mixes by adding, a bit of the present part and a bit of yours. That suits every part but
+`slow-forgetting`, where you multiply (its sheet says how).
 
 ## The parts you can swap
 

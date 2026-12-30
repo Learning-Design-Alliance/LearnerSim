@@ -75,12 +75,15 @@ def test_every_promise_can_fail():
             ("giving-up", "return present + size * (1 - 2 * present)", "is not made the likelier one to go on")):
         out = said(made(part, rule))
         assert says in out, (part, rule, out)
+    out = said(made("slow-forgetting", "return (1 - size) * present + size * .5 ** ((days_now - days_before) / half_life)"))
+    assert "multiply here instead of adding" in out, out
     kinds = {r["rule"] for name in P.PLUGS for r in T.sheet_of(name)["promises"]}
     assert kinds == set(T.RULES), "a kind of promise that no sheet uses is not tested here"
 
 
 def test_good_parts_of_every_kind_pass():
-    for part, rule in (("slow-forgetting", "return present ** (1 - size)"), ("learning-pace", "return present ** (1 - size)"),
+    for part, rule in (("slow-forgetting", "return present ** (1 - size)"),
+                       ("slow-forgetting", "return present ** (1 - size) * (.5 ** ((days_now - days_before) / half_life)) ** size"), ("learning-pace", "return present ** (1 - size)"),
                        ("answering", "return (1 - size / 10) * present"), ("room-in-mind", "return present + size * np.minimum(day / 5000, 0)"),
                        ("effort-today", "return present * (1 - size / 2)"), ("giving-up", "return present * (1 - size)")):
         out = said(made(part, rule))

@@ -68,7 +68,6 @@ OUTCOMES = {
     "test": ("A mathematics test on the last day", "in 100", .1),
     "later": ("The same test two months later, no practice between", "in 100", .1),
     "memory": ("Memory for the very questions practised, two months later", "in 100", .1),
-    "interest": ("How much learners value the subjects", "hundredths", .1),
 }
 
 
@@ -331,7 +330,7 @@ def promises(m, s, W, examples=200):
                 parts = give(x | {r["end"]: b}, size) * give(x | {r["start"]: b}, size)
                 if not close(parts, whole):
                     raise Broken(f"the whole wait in one step gave {num(whole[0])}, and in two steps, stopping at day {num(b[0])}, {num(parts[0])}, with\n  "
-                                 f"{plain(x | {'size': size})}")
+                                 f"{plain(x | {'size': size})}\n  If you mix the present part with your own, multiply here instead of adding:  present ** (1 - size) * yours ** size")
             out.append(test(r["says"], body, cases(), st.floats(0, 1), sizes))
     return out
 
@@ -407,8 +406,7 @@ def group(job):
         return {"right": 100 * log["correct"].mean(), "answered": len(log["correct"]) / LEARNERS / (DAYS / 5),
                 "help": 100 * (log["help"] > 0).mean(), "rushed": 100 * (log["guess"] > 0).mean(),
                 "stopped": 100 * w.quit_days.sum() / days, "seconds": log["rt"].mean(),
-                "skill": 100 * (w.theta / w.limit())[:, taught].mean(), "test": 100 * tests[0], "later": 100 * tests[1], "memory": 100 * memory,
-                "interest": 100 * w.value[:, list(W.TAUGHT)].mean()}, None
+                "skill": 100 * (w.theta / w.limit())[:, taught].mean(), "test": 100 * tests[0], "later": 100 * tests[1], "memory": 100 * memory}, None
     except Broken as e:
         return None, str(e)
     except Exception as e:  # noqa: BLE001
