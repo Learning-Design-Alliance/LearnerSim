@@ -53,6 +53,11 @@
   program or a language app: a lesson, practice, a tired day, a stubborn wrong idea, comparison with peers, and
   forgetting.</p>
 
+<div class="note">
+<p><strong>A description in motion.</strong> How we describe the model is changing: from a set of rules in one program to parts that
+  can be tested, joined and exchanged. The new description by itself changes no rule in the program.</p>
+</div>
+
 <div class="example">
 <h3>A week in Sam's simulated class</h3>
 <ol>
@@ -115,7 +120,7 @@
     <text class="dg-text" x="36" y="570">updated after every answer</text></g>
   <g data-part="claims"><rect class="dg-box" x="310" y="496" width="230" height="110" rx="12"/>
     <text class="dg-title" x="326" y="523">Claims</text>
-    <text class="dg-text" x="326" y="550">a level in a domain, under</text>
+    <text class="dg-text" x="326" y="550">what a learner can do, under</text>
     <text class="dg-text" x="326" y="570">stated conditions</text></g>
   <g data-part="f-incent" class="dg-arrowgroup"><path class="dg-arrow" d="M145 90 V118"/>
     <polygon class="dg-arrowhead" points="139,116 151,116 145,126"/>
@@ -159,6 +164,8 @@
     and value in each domain, and their state that day. Beneath them are stable traits, a home background, and a
     capacity (working memory and speed) that grows with age but is not learned. A knowledge component can belong to
     several domains at once, and growth in one supports growth in related ones.</p>
+  <p>These numbers are a summary, not the learner. What we care about is what Sam can do: in which situations, how long from
+    now, with or without help. The model tries to keep what is needed to work that out, and leaves out the rest.</p>
   <p class="samline"><strong>For Sam:</strong> Sam arrives with what they already know, how able they believe they are in mathematics, and how they feel that morning.</p>
   <details class="depth"><summary><span class="tag">More detail</span>The process models in this step</summary><div class="inner">
     <ul class="pmlist">
@@ -409,17 +416,23 @@
 <section class="step" id="step-7" data-parts="estimate claims f-claim" aria-labelledby="s7h">
   <p class="stepno">Step 7 of 7</p>
   <h3 id="s7h" tabindex="-1">Claims are made</h3>
-  <p>In the model as designed, a claim about a learner is a statement of knowledge: the probability that the learner
-    would succeed, with probability at least c, on a fresh task from the competency's task domain, done independently
-    and scored correctly, at the stated horizon. Next-answer correctness is a check of the claim, not its definition;
-    claims are also checked on unseen items, after a delay and on transfer tasks. No process model covers claims in
-    this version. The estimator gives the nearest thing for a single knowledge component: the probability that the
-    learner's success level exceeds a threshold, given their answers. From version 1.2.0 that probability is read, by
+  <p>A claim about a learner says what they can do, under which conditions. “Has mastered fractions” is too short. A full claim
+    names the skills, whether they are needed <em>together</em>, how long after learning, on familiar or new tasks, with or without
+    help, and how often it should work. It also gives the evidence and a chance.</p>
+  <p>So mastery isn't one level, and it isn't a tick for each skill. It is the set of combinations that the evidence
+    supports. Each combination falls in one of three groups: <strong>supported</strong>, because even the lowest chance that fits the
+    evidence is high enough; <strong>ruled out</strong>, because even the highest isn't; and <strong>open</strong>, where more
+    evidence is needed. Two skills can each be likely enough while both together are not. If each has a chance of 84 in 100, the
+    chance of both can be as low as 68.</p>
+  <p>That is the design. This version does less: it can make a claim for one <a class="term" href="glossary.html#knowledge-component">knowledge component</a> at a time,
+    as the chance that the learner's success level is above a threshold, given their answers. From version 1.2.0 that probability is read, by
     default, through a model of lapses that allows for tasks that do not announce the skill they need. On simulated
     learners, version 1.2.0 found that the estimator's own claims promise more than the claimed learners deliver, and
     that claims read through the lapse model keep their promise but are issued for few learners. Whether such claims
     predict later courses or work is not known.</p>
-  <p class="samline"><strong>For Sam:</strong> A teacher or trainer might want to say “Sam has mastered this”. This version can issue such a claim for one knowledge component at a time, but has not yet shown that its claims keep their promise.</p>
+  <p class="samline"><strong>For Sam:</strong> A teacher might want to say “Sam has mastered this”. The better question is: this,
+    with what else, by when, and on what kind of task? This version can answer for one skill at a time, and has not yet shown with
+    real learners that its claims keep their promise.</p>
   <details class="depth"><summary><span class="tag">More detail</span>The process models in this step</summary><div class="inner">
     <p class="small muted">None in this version.</p>
     <p class="small">Each links to its entry on the theory page.</p>
@@ -433,10 +446,29 @@
       <dt><i>Y</i>, conditions</dt><dd>Every answer observed, and the conditions under which it was given. Not modeled in
         this version.</dd>
     </dl>
+    <p>As a set: for a combination of requirements <i>g</i>, let <i>A<sub>g</sub></i> be the event that all of them are met together, and
+      <i>H</i> all the forecasts that fit the evidence.</p>
+    <p class="math">supported: min<sub><i>P</i> in <i>H</i></sub> <i>P</i>(<i>A<sub>g</sub></i>) &ge; <i>q</i> &nbsp;&nbsp; ruled out:
+      max<sub><i>P</i> in <i>H</i></sub> <i>P</i>(<i>A<sub>g</sub></i>) &lt; <i>q</i></p>
+    <p>If a combination is supported, so is every weaker one. Not in this version. (Read min and max as infimum and
+      supremum.)</p>
   </div></details>
 </section>
 </div>
 </div>
+
+<section aria-labelledby="parts">
+<h2 id="parts">Parts that can be exchanged</h2>
+<div class="prose">
+<p>The steps above are a wiring diagram: boxes, with something passed along each line. A lesson hands a changed learner to
+  practice; practice hands answers to the estimate; the estimate hands a chance to a claim. For each line one can ask:
+  <em>is what is passed along enough for the next box to do its work?</em> If only a score is passed on, two learners with the same
+  score look the same, even if one of them will forget most of it by next month.</p>
+<p>We want anybody to be able to propose a better box, or a better line. A new part has to fit the plugs, keep its promises for
+  every input, leave the model unchanged when it is switched off, say what it rests on, work beside the other parts, and forecast
+  results it hasn't seen better than the present part does. <a href="take-part.html#swap-a-part">Take part</a> shows how to start.</p>
+</div>
+</section>
 
 <section aria-labelledby="day">
 <h2 id="day">The simulated school</h2>
