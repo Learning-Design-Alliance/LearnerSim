@@ -1,0 +1,21 @@
+part: answering
+name: From knowing to a right answer
+mechanism: observation-measurement
+does: Turns how well a learner's skill matches a question into the chance that they work it out.
+code: {file: model/world.py, function: logistic_resp, arguments: [eta]}
+one_value_for: each learner and question
+takes:
+  present: {means: what the model's own part gives here, unit: chance, from: 0, to: 1}
+  log_odds: {means: "how far the learner is above (or below) what the question asks, with help, effort and overload counted in", unit: "log-odds, 0 is even chances", from: -60, to: 60}
+gives: {means: the chance of working the question out, unit: chance, from: 0, to: 1}
+goes_to: >-
+  Practice questions and tests alike. After it come the lucky guess on a multiple-choice question, slips from rushing, and common wrong
+  ideas.
+not_touched: "Guessing, rushing and wrong ideas. Big open-ended tasks work out their chance in a function of their own and never ask this part."
+promises:
+  - {rule: never_falls, as: log_odds, says: Being further above the question never lowers the chance.}
+holds_for: school mathematics, about 8 to 11 years old
+rests_on: NONE
+rivals:
+  - {says: "Even somebody who has a skill slips now and then, at the same rate on every question.", doi: 10.1007/BF01099821}
+tell_apart: Very easy questions given to learners who are far above them. If the chance stops short of certain, slips are real.

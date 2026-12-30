@@ -39,6 +39,12 @@ question fades for good; the rival says a share never does. The file runs, check
 **Do it.** Copy the example, change it, run it. [contributing/rivals/](contributing/rivals/README.md) has the steps, the
 list of mechanisms, and how to take a rule all the way into the simulator.
 
+**Or swap a whole part.** Seven parts of the simulator, such as how a memory fades or when somebody gives up, can be taken out and
+replaced by yours while it runs. One command puts your part in, checks it, and shows which results change and by how much:
+[contributing/parts/](contributing/parts/README.md). There is a form for
+[a part](https://github.com/Learning-Design-Alliance/LearnerSim/issues/new?template=propose-part.yml), and one for
+[something the parts fail to tell each other](https://github.com/Learning-Design-Alliance/LearnerSim/issues/new?template=propose-plug.yml).
+
 **What we do with it.** We look for data that would tell the two rules apart, and say on GitHub what we find.
 
 ## 2. Check, simplify or prove the math
@@ -206,7 +212,7 @@ of the issue list) ranks which next rung would matter most. A rung change needs 
    it (arms, targets, the planted detection floor, the threshold, the verdict strings) and commit it **on its own**,
    before any result exists. A change after that is an `amendment-<n>.md`, committed before the results it governs.
 4. **Run it**, smallest tier first (`contributing/TEST-TIERS.md`), long jobs through `contributing/runner.py`.
-5. **Open a pull request** with the template for its kind (`?template=source.md`, `dataset.md`, `math.md`, `rival.md`, `finding.md`,
+5. **Open a pull request** with the template for its kind (`?template=source.md`, `dataset.md`, `math.md`, `rival.md`, `part.md`, `finding.md`,
    `steward.md`, `experiment.md`, `rung-c1.md` ... `rung-c6.md`). The checks run.
 6. **A maintainer approves the output**: a member of the approvers team named in `.github/CODEOWNERS`; the ruleset
    on `main` sets how many approvals a change needs. Changes to defaults, bands or the scorer should get a second
@@ -228,6 +234,7 @@ most probable form in its family.
 |---|---|---|
 | name check | `python3 tools/namecheck.py .` | no file names anything this public repository must not contain (private ids and paths, private links, withheld terms) and no file passes 1 MB. The rules are kept privately. Without them, on your machine or on a fork's pull request, only file sizes are checked, and a maintainer runs the rest before merging |
 | entries | `python3 tools/check_entries.py --rivals` | every file in `contributing/papers`, `datasets`, `summaries` and `rivals` is complete, each DOI is the paper named, and each rival's checks hold |
+| parts | `python3 tools/try_part.py --sheets`, `python3 checks/test_parts.py`, and `python3 tools/try_part.py <file>` on each part a pull request adds | the part sheets match the code; the tool refuses planted faults; the part plugs in, keeps its promises and changes nothing when it is off |
 | target reads | `python3 tools/check_targets_reads.py` | no script opens the target registry's first part on its own |
 | fast tier | `python3 checks/fast_tier.py` | the release base is the reference's; outputs byte-identical to the reference (to 1e-9 across CPUs); every plant found; fast targets in band (checks/README.md) |
 | state-estimator smoke | `python3 checks/estimator_smoke.py` | the current estimator (`checks/state-estimator.yaml`) reports its default, passes its self-test and reproduces its reference |
