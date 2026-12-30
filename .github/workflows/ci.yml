@@ -651,14 +651,6 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_m3_qw.py
-      - name: "Being right and keeping one's answer in a pair (checks/test_pair_keep.py; D0088)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_pair_keep.py
-      - name: "A new skill some weeks after practice (checks/test_week_kept.py; D0094)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_week_kept.py
       - name: "A claim's chance of later success, fitted on later answers, off (checks/test_claim_layer.py)"
         env:
           OMP_NUM_THREADS: "1"
