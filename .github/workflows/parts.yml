@@ -6,9 +6,9 @@ name: parts
 on:
   push:
     branches: [dev, main]
-    paths: [contributing/parts/**, tools/try_part.py, tools/part_plugs.py, checks/test_parts.py, checks/test_discouragement_reach.py, tools/claim_report.py, checks/test_claim_report.py, model/*.py, model/*.yaml, .github/workflows/parts.yml]
+    paths: [contributing/parts/**, tools/try_part.py, tools/part_plugs.py, checks/test_parts.py, checks/test_discouragement_reach.py, tools/claim_report.py, checks/test_claim_report.py, tools/wire_check.py, checks/test_wire_check.py, model/*.py, model/*.yaml, .github/workflows/parts.yml]
   pull_request:
-    paths: [contributing/parts/**, tools/try_part.py, tools/part_plugs.py, checks/test_parts.py, checks/test_discouragement_reach.py, tools/claim_report.py, checks/test_claim_report.py, model/*.py, model/*.yaml, .github/workflows/parts.yml]
+    paths: [contributing/parts/**, tools/try_part.py, tools/part_plugs.py, checks/test_parts.py, checks/test_discouragement_reach.py, tools/claim_report.py, checks/test_claim_report.py, tools/wire_check.py, checks/test_wire_check.py, model/*.py, model/*.yaml, .github/workflows/parts.yml]
 permissions:
   contents: read
 concurrency:
@@ -36,6 +36,8 @@ jobs:
         run: python3 checks/test_discouragement_reach.py
       - name: The claim report says what the looks support and touches no run (checks/test_claim_report.py)
         run: python3 checks/test_claim_report.py
+      - name: The wire check tells known worlds apart (checks/test_wire_check.py)
+        run: python3 checks/test_wire_check.py
       - name: Each new or changed part, with what it changes (tools/try_part.py)
         if: github.event_name == 'pull_request'
         run: |

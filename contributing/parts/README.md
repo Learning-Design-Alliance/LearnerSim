@@ -95,6 +95,15 @@ numbers. The table shows the difference, never how the simulator itself does.
 - **No clear change**: these few small schools could not tell. It does not mean "no effect".
 - **Moving a simulated result is not evidence that people learn like that.** It says what would follow if they did.
 
+## What must be handed on from day to day?
+
+    python3 tools/wire_check.py --part contributing/parts/my_part.py
+
+Parts can each be right alone and go wrong together, because what one hands to the next carries too little. This asks it over time: two single
+returns to a skill are put together and held against the third day, with only the day's score handed on, with a level that does not know earlier
+visits, and with one that does. It runs with your part and without it, in under a minute. If your part changes which of the three is enough, that
+is worth a line in your pull request. It also reads a log of your own (learner, step, day, right), on your own computer.
+
 ## What may be said when a run ends
 
     python3 tools/claim_report.py --decision "move on" --looks next-day=80 elsewhere=80 --together 64 --right 4 --ask-class --looked 80
