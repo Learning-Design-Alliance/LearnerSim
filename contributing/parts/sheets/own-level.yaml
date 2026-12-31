@@ -1,7 +1,9 @@
 part: own-level
 name: A learner's own level on each skill
 mechanism: coupling
-does: Says how far a new learner stands above or below their own usual level in a subject, on each skill of it.
+does: >-
+  Says how far a new learner stands above or below their own usual level in a subject, on each skill of it. The model already has such a level,
+  about .32 apart on the first day; this part changes it.
 code: {file: model/world.py, function: build, arguments: [seed]}
 one_value_for: each skill of each learner
 takes:
