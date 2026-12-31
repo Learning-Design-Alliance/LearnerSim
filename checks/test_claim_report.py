@@ -2,9 +2,12 @@
 
 ENDS      "at least" and "at most" are the smallest and largest number who meet every look over ALL ways in which those not looked at could
           have done. Worked out by trying every way.
-ANSWER    HOLDS if every way is over the bar, DOESN'T HOLD if none is, HOLD BACK otherwise. A class's no ends it; "nobody asked" is no yes.
+ANSWER    a way passes if EACH look reaches its own bar and all together reach theirs. HOLDS if every way passes, DOESN'T HOLD if none
+          does, HOLD BACK otherwise. A class's no ends it; "nobody asked" is no yes.
 ONE MORE  a look is said to be able to settle it exactly if some way of filling in that look alone does.
 KEEPS     looking at more learners never moves an end outwards and never turns a settled answer round.
+WEAK LOOK 75, 90 and 90 in 100 with bars of 80 each and 51 together: DOESN'T HOLD, and the report names the look.
+ONE GROUP a record is tied to its group: a look with fewer entries than the group is refused, and nothing takes loose shares or ends.
 WORDS     the report says whom it is about, both ends, that the simulator can't fill in the class's side, and that its learners are made up.
 BARS      nothing about a bar has a default.
 RUN       a school that is reported on halfway is the same afterwards, in every record and every random number, as one that never was.
@@ -40,8 +43,12 @@ def groups(draw):
     seen = {A: draw(one)}
     if draw(st.booleans()):
         seen[B] = draw(one)           # else that look was never taken
-    share = Fraction(draw(st.sampled_from([1, 25, 33, 50, 60, 75, 100])))
-    return seen, C.Ask("move on", (A, B), share, draw(st.booleans()))
+    bar = st.sampled_from([1, 25, 33, 50, 60, 75, 100]).map(Fraction)
+    return seen, C.Ask("move on", ((A, draw(bar)), (B, draw(bar))), draw(bar), draw(st.booleans()))
+
+
+def rec(seen):
+    return C.Record("a made-up class", len(next(iter(seen.values()))), tuple(seen.items()))
 
 
 def ways(seen, only=None):
@@ -60,12 +67,17 @@ def all_met(full):
     return sum(a == b == M for a, b in zip(full[A], full[B]))
 
 
+def passes(full, ask):
+    n, bars = len(full[A]), dict(ask.bars)
+    return all(full[k].count(M) * 100 >= bars[k] * n for k in (A, B)) and all_met(full) * 100 >= ask.together * n
+
+
 def ends_are_right():
     @QUIET
     @given(groups())
     def t(g):
         counts = [all_met(f) for f in ways(g[0])]
-        assert C.ends(g[0], (A, B)) == (min(counts), max(counts))
+        assert rec(g[0]).ends((A, B)) == (min(counts), max(counts))
     t()
 
 
@@ -74,11 +86,11 @@ def answer_is_right():
     @given(groups())
     def t(g):
         seen, ask = g
-        over = {all_met(f) * 100 >= ask.share * len(seen[A]) for f in ways(seen)}
+        over = {passes(f, ask) for f in ways(seen)}
         numbers = C.HOLDS if over == {True} else C.FAILS if over == {False} else C.WAIT
-        assert C.answer(seen, ask, C.NO) == C.FAILS, "the class said no"
-        assert C.answer(seen, ask, C.YES) == numbers
-        assert C.answer(seen, ask) == (C.WAIT if numbers == C.HOLDS and ask.ask_class else numbers), "nobody asked"
+        assert C.answer(rec(seen), ask, C.NO) == C.FAILS, "the class said no"
+        assert C.answer(rec(seen), ask, C.YES) == numbers
+        assert C.answer(rec(seen), ask) == (C.WAIT if numbers == C.HOLDS and ask.ask_class else numbers), "nobody asked"
     t()
 
 
@@ -87,9 +99,8 @@ def one_more_is_right():
     @given(groups(), st.sampled_from([A, B]))
     def t(g, look):
         seen, ask = g
-        n = len(seen[A])
-        found = {C.numbers_say(*C.ends(f, (A, B)), n, ask.share) for f in ways(seen, look)}
-        said = C.one_more(seen, ask, look)
+        found = {C.numbers_say(rec(f), ask) for f in ways(seen, look)}
+        said = C.one_more(rec(seen), ask, look)
         assert said <= found and {C.HOLDS, C.FAILS} & found == {C.HOLDS, C.FAILS} & said
     t()
 
@@ -99,38 +110,71 @@ def looking_keeps():
     @given(groups(), st.randoms(use_true_random=False))
     def t(g, rnd):
         seen, ask = g
-        low, high = C.ends(seen, (A, B))
+        low, high = rec(seen).ends((A, B))
         for f in ways(seen):
             part = {k: [v if s is U and rnd.random() < .5 else s for v, s in zip(f[k], seen.get(k, [U] * len(f[k])))] for k in f}
-            lo, hi = C.ends(part, (A, B))
+            lo, hi = rec(part).ends((A, B))
             assert low <= lo <= hi <= high
-            before = C.answer(seen, ask, C.YES)
-            assert before == C.WAIT or C.answer(part, ask, C.YES) == before
+            before = C.answer(rec(seen), ask, C.YES)
+            assert before == C.WAIT or C.answer(rec(part), ask, C.YES) == before
     t()
 
 
 def words_are_there():
-    ask = C.Ask("move on", (A, B), Fraction(50), True)
+    ask = C.Ask("move on", ((A, Fraction(50)), (B, Fraction(50))), Fraction(50), True)
     seen = {A: [M, M, X, U, U], B: [M, U, M, M, X]}
-    text = "\n".join(C.report(seen, ask, "a made-up class"))
-    for w in ("HOLD BACK", "a made-up class, all 5 of them", "at least 1 of 5 (20 in 100), at most 3 of 5 (60 in 100)", "nobody asked", "cannot fill this in",
-              "made up", "next-day, for the 2 not looked at: it could settle the numbers under your bar", "elsewhere, for the 1 not looked at: it could settle the numbers under your bar"):
+    text = "\n".join(C.report(rec(seen), ask))
+    for w in ("HOLD BACK", "a made-up class, all 5 of them", "at least 1 of 5 (20 in 100), at most 3 of 5 (60 in 100)", "at most: next-day and all together", "nobody asked", "cannot fill this in",
+              "made up", "next-day, for the 2 not looked at: it could settle the numbers under one of your bars", "elsewhere, for the 1 not looked at: it could settle the numbers under one of your bars"):
         assert w in text, w
-    far = "\n".join(C.report(seen, C.Ask("move on", (A, B), Fraction(90), True), "a made-up class"))
+    far = "\n".join(C.report(rec(seen), C.Ask("move on", ((A, Fraction(50)), (B, Fraction(50))), Fraction(90), True)))
     assert "DOESN'T HOLD" in far and far.count("nothing. Whatever they do") == 2 and "asking the class: not this answer" in far
-    no = "\n".join(C.report({A: [M] * 5, B: [M] * 5}, ask, "a made-up class", C.NO, "three pupils"))
+    no = "\n".join(C.report(rec({A: [M] * 5, B: [M] * 5}), ask, C.NO, "three pupils"))
     assert "DOESN'T HOLD" in no and "said no" in no and "by three pupils" in no
-    waits = "\n".join(C.report({A: [M] * 5, B: [M] * 5}, ask, "a made-up class"))
+    waits = "\n".join(C.report(rec({A: [M] * 5, B: [M] * 5}), ask))
     assert "HOLD BACK" in waits and "is all that is missing" in waits
 
 
-STATEMENTS = (ends_are_right, answer_is_right, one_more_is_right, looking_keeps, words_are_there)
-REAL = {k: getattr(C, k) for k in ("ends", "answer", "report")}
+def a_weak_look_counts():
+    three = C.LOOKS
+    seen = {k: [M] * m + [X] * (100 - m) for k, m in zip(three, (75, 90, 90))}
+    ask = C.Ask("certify", tuple((k, Fraction(80)) for k in three), Fraction("51.2"), False)
+    text = "\n".join(C.report(rec(seen), ask))
+    assert rec(seen).ends(three) == (75, 75) and C.answer(rec(seen), ask) == C.FAILS and "had met every look: next-day. One is enough" in text
+    assert C.answer(rec(seen), C.Ask("certify", tuple((k, Fraction(75)) for k in three), Fraction("51.2"), False)) == C.HOLDS
+    # and the other way round: each look reaches its bar, and those who miss are other learners each time
+    apart = {A: [X] * 20 + [M] * 80, B: [M] * 80 + [X] * 20}
+    assert C.answer(rec(apart), C.Ask("move on", ((A, Fraction(80)), (B, Fraction(80))), Fraction(64), False)) == C.FAILS
 
 
-def rows(seen, looks):
-    n = len(next(iter(seen.values())))
-    return [[seen[k][i] if k in seen else U for k in looks] for i in range(n)]
+def one_group():
+    for size, seen in ((5, {A: [M, M, X]}), (3, {A: [M, M, X], B: [M]}), (2, {A: [M, .5]}), (0, {A: []})):
+        try:
+            C.Record("a made-up class", size, tuple(seen.items()))
+        except ValueError:
+            continue
+        raise AssertionError((size, seen))
+    r = rec({A: [M, U, U, U]})
+    text = "\n".join(C.report(r, C.Ask("stop", ((A, Fraction(80)),), Fraction(80), False)))
+    assert "25 to 100 in 100" in text and "HOLD BACK" in text and "all 4 of them" in text
+    try:
+        r.size = 1
+    except AttributeError:
+        return
+    raise AssertionError("a record could be told that its group is another")
+
+
+STATEMENTS = (ends_are_right, answer_is_right, one_more_is_right, looking_keeps, a_weak_look_counts, one_group, words_are_there)
+REAL = {"ends": C.Record.ends, "answer": C.answer, "report": C.report, "each_bar": C.each_bar, "check": C.Record.__post_init__}
+WHERE = {"ends": (C.Record, "ends"), "check": (C.Record, "__post_init__")}
+
+
+def rows(record, looks):
+    return list(zip(*(record.of(k) for k in looks)))
+
+
+def any_size(self):
+    object.__setattr__(self, "seen", tuple((k, tuple(v)) for k, v in self.seen))
 
 
 def looked_passes_for_all(seen, looks):
@@ -155,11 +199,19 @@ def shares_multiplied(seen, looks):
     return int(low), int(high)
 
 
+def looks_make_up(record, ask):
+    """Only the joint bar is held."""
+    return REAL["each_bar"](record, ask)[-1:]
+
+
 TWINS = {  # name: (what is broken, the broken form)
     "those looked at pass for all": ("ends", looked_passes_for_all),
     "a look that is missing counts as missed": ("ends", missing_is_nought),
     "a look that is missing counts as met": ("ends", missing_is_met),
     "shares multiplied, as if misses had nothing to do with each other": ("ends", shares_multiplied),
+    "a strong look makes up for a weak one": ("each_bar", looks_make_up),
+    "each look alone, never all together": ("each_bar", lambda r, a: REAL["each_bar"](r, a)[:-1]),
+    "ends of those looked at beside the size of all": ("check", any_size),
     "the class's no counts as a yes": ("answer", lambda s, a, c=C.NOBODY: REAL["answer"](s, a, C.YES if c == C.NO else c)),
     "the class's no counts only if a yes was asked for": ("answer", lambda s, a, c=C.NOBODY: REAL["answer"](s, a, c if a.ask_class or c != C.NO else C.NOBODY)),
     "nobody asked counts as a yes": ("answer", lambda s, a, c=C.NOBODY: REAL["answer"](s, a, C.YES if c == C.NOBODY else c)),
@@ -175,7 +227,8 @@ def test_statements():
 
 def test_broken_twins():
     for name, (what, broken) in TWINS.items():
-        setattr(C, what, broken)
+        home, attribute = WHERE.get(what, (C, what))
+        setattr(home, attribute, broken)
         try:
             caught = []
             for s in STATEMENTS:
@@ -184,12 +237,12 @@ def test_broken_twins():
                 except AssertionError:
                     caught.append(s.__name__)
         finally:
-            setattr(C, what, REAL[what])
+            setattr(home, attribute, REAL[what])
         assert caught, f"not caught: {name}"
 
 
 def test_no_bar_of_ours():
-    full = ["--decision", "move on", "--looks", A, "--share", "60", "--right", "4", "--ask-class"]
+    full = ["--decision", "move on", "--looks", A + "=60", "--together", "60", "--right", "4", "--ask-class"]
 
     def refused(argv):
         with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
@@ -200,18 +253,13 @@ def test_no_bar_of_ours():
     for i, size in ((0, 2), (2, 2), (4, 2), (6, 2), (8, 1)):
         assert refused(full[:i] + full[i + size:]), f"went on without {full[i]}"
     assert refused(full + ["--class-says", "yes"]), "a yes from nobody"
-    for bad in (("", (A,), 50), ("x", (), 50), ("x", (A, A), 50), ("x", (A,), 0), ("x", (A,), 101)):
+    assert refused([A if x == A + "=60" else x for x in full]), "a look without a bar of its own"
+    for decision, bars, together in (("", ((A, 50),), 50), ("x", (), 50), ("x", ((A, 50), (A, 60)), 50), ("x", ((A, 50),), 0), ("x", ((A, 101),), 50)):
         try:
-            C.Ask(bad[0], bad[1], Fraction(bad[2]), True)
+            C.Ask(decision, tuple((k, Fraction(b)) for k, b in bars), Fraction(together), True)
         except ValueError:
             continue
-        raise AssertionError(bad)
-    for seen in ({A: [M, M], B: [M]}, {A: []}, {}, {A: [.5]}):
-        try:
-            C.size_of(seen)
-        except ValueError:
-            continue
-        raise AssertionError(seen)
+        raise AssertionError((decision, bars, together))
 
 
 def test_the_run_is_untouched():
@@ -223,10 +271,10 @@ def test_the_run_is_untouched():
         for day in range(12):
             W.school_day(w)
             if report and day in (4, 11):
-                seen = C.looks_at(W, w, 0, C.LOOKS, 3, looked=70)
-                assert all(len(v) == 60 and v.count(U) == 18 for v in seen.values())
-                assert seen == C.looks_at(W, w, 0, C.LOOKS, 3, looked=70), "asked twice, it says two things"
-                C.report(seen, C.Ask("certify", C.LOOKS, Fraction(60), True), "a made-up school")
+                seen = C.looks_at(W, w, "a made-up school", 0, C.LOOKS, 3, looked=70)
+                assert all(len(v) == 60 and v.count(U) == 18 for _, v in seen.seen)
+                assert seen == C.looks_at(W, w, "a made-up school", 0, C.LOOKS, 3, looked=70), "asked twice, it says two things"
+                C.report(seen, C.Ask("certify", tuple((k, Fraction(60)) for k in C.LOOKS), Fraction(60), True))
         return T.records(w)
     plain, reported = school(False), school(True)
     assert plain == reported, [k for k in plain if plain[k] != reported.get(k)][:5]

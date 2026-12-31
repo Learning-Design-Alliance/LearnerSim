@@ -97,10 +97,11 @@ numbers. The table shows the difference, never how the simulator itself does.
 
 ## What may be said when a run ends
 
-    python3 tools/claim_report.py --decision "move on" --looks next-day elsewhere --share 60 --right 4 --ask-class --looked 80
+    python3 tools/claim_report.py --decision "move on" --looks next-day=80 elsewhere=80 --together 64 --right 4 --ask-class --looked 80
 
 "May I say that this group has learned this?" The answer comes with its conditions: which looks were taken, on how many, at least and at most how
-many of the whole group meet them all, and what one more look could change. You set the bars; there are none of ours. What a class itself would
+many of the whole group meet them all, and what one more look could change. You set the bars, one for each look and
+one for all together, so a strong look can't make up for a weak one; there are none of ours. What a class itself would
 say has a line of its own, which the simulator can't fill. It looks at a copy, so it changes no run. This has nothing to do with whether a part is
 right: it is about made-up learners.
 
