@@ -72,6 +72,8 @@ def test_every_promise_can_fail():
             ("answering", "return (1 - size) * present + size * (1 - present)", "never lowers the chance"),
             ("room-in-mind", "return present * (1 - 1.2 * size)", "is not given less"),
             ("effort-today", "return present * (1 - 2 * size)", "is not made to try less"),
+            ("carried-discouragement", "return present - size * from_elsewhere - size", "effort is the model's own"),
+            ("carried-discouragement", "return present * (1 - 2 * size)", "is not made to try less"),
             ("giving-up", "return present + size * (1 - 2 * present)", "is not made the likelier one to go on")):
         out = said(made(part, rule))
         assert says in out, (part, rule, out)
@@ -85,7 +87,8 @@ def test_good_parts_of_every_kind_pass():
     for part, rule in (("slow-forgetting", "return present ** (1 - size)"),
                        ("slow-forgetting", "return present ** (1 - size) * (.5 ** ((days_now - days_before) / half_life)) ** size"), ("learning-pace", "return present ** (1 - size)"),
                        ("answering", "return (1 - size / 10) * present"), ("room-in-mind", "return present + size * np.minimum(day / 5000, 0)"),
-                       ("effort-today", "return present * (1 - size / 2)"), ("giving-up", "return present * (1 - size)")):
+                       ("effort-today", "return present * (1 - size / 2)"),
+                       ("carried-discouragement", "return present - size * np.maximum(from_elsewhere, 0)"), ("giving-up", "return present * (1 - size)")):
         out = said(made(part, rule))
         assert out == "", (part, rule, out)
 

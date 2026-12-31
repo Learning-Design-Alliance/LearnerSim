@@ -32,7 +32,7 @@ simplest one that breaks it.
 To find the model's rule, look the mechanism up on the [theory page](https://sim.learningdesignalliance.org/theory.html),
 then search `model/world.py` for the function that `model/plain_names.yaml` names under `code`.
 
-**Want to see what your rule does to simulated learners?** Seven of the model's parts can be swapped while it runs, with no change to any
+**Want to see what your rule does to simulated learners?** Eight of the model's parts can be swapped while it runs, with no change to any
 file: [contributing/parts/](../parts/README.md).
 
 ## Into the simulator

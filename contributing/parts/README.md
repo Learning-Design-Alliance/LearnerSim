@@ -28,6 +28,12 @@ Every part has a **size**. At the size `OFF` it must be the model's own part, ex
 and none is a possible answer. The example mixes by adding, a bit of the present part and a bit of yours. That suits every part but
 `slow-forgetting`, where you multiply (its sheet says how).
 
+A file may also say, under `ABOUT`, where the idea holds (`holds_for`), what nobody has checked (`never_checked`) and what is in doubt
+(`doubt`). The tool prints them below its table.
+
+**A part to try, off by default:**
+[discouragement reaches the other subjects](discouragement_reaches_other_subjects.py).
+
 ## The parts you can swap
 
 Each has a sheet: what it is handed, what it gives back, in which unit and range, what it may not touch, what must always hold, the
@@ -41,6 +47,7 @@ research it rests on, its known rivals, and what would tell them apart. A check 
 | [`answering`](sheets/answering.yaml) | the chance of working out a question, from how well skill and question match | right and wrong answers |
 | [`room-in-mind`](sheets/room-in-mind.yaml) | how many pieces a learner can keep in mind | overload |
 | [`effort-today`](sheets/effort-today.yaml) | how hard a learner tries today | answers, learning, time and guessing in practice |
+| [`carried-discouragement`](sheets/carried-discouragement.yaml) | how far discouragement after failures in one subject reaches the others | how hard a learner tries today |
 | [`giving-up`](sheets/giving-up.yaml) | how likely a learner is to stop after a wrong answer | how much practice gets done |
 
 **Parts that cannot be taken out alone yet:**

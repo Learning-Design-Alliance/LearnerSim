@@ -54,6 +54,7 @@ SURE = 5.0  # a result "moves" when its mean over the schools is this many stand
 #             random numbers in the second, about one table in forty then said "moves" somewhere (at 3 standard errors, one in five)
 MAY_IMPORT = {"numpy", "math", "scipy", "__future__"}
 RULES = {"never_rises": ("as",), "never_falls": ("as",), "at": ("where", "gives"), "same_as": ("this", "that", "gives"),
+         "keeps_present": ("where",),
          "steps_multiply": ("start", "end")}
 
 # what the table shows: (name, unit, smallest change worth a word)
@@ -80,6 +81,13 @@ def num(v):
     v = float(v)
     s = f"{v:.4g}"
     return s if float(s) == v or abs(float(s) - v) > 1e-3 * abs(v) or float(s) not in (0, 1) else repr(v)
+
+
+def limits(m, s):
+    """What a part's file, or else its sheet, says of its own limits. These lines are optional and shown as they stand."""
+    said = [("Where the part itself holds, by its file", m.ABOUT.get("holds_for")),
+            ("Never checked", m.ABOUT.get("never_checked") or s.get("never_checked")), ("In doubt", m.ABOUT.get("doubt"))]
+    return "".join(f"\n  {word}: {' '.join(str(text).split())}." for word, text in said if text)
 
 
 def plain(x):
@@ -322,6 +330,15 @@ def promises(m, s, W, examples=200):
                 if not close(a, np.array([float(r["gives"])])):
                     raise Broken(f"it gave {num(a[0])}, not {num(r['gives'])}, with\n  {plain(x | {'size': size})}")
             out.append(test(r["says"], body, cases(), sizes))
+        elif r["rule"] == "keeps_present":
+            def body(x, size):
+                x = x | {k: np.array([float(v)]) for k, v in r["where"].items()}
+                with np.errstate(all="ignore"):
+                    own = np.asarray(x["present"] if plug.present is None else plug.present(W, x), float)
+                a = give(x, size)
+                if not close(a, own):
+                    raise Broken(f"it gave {num(a[0])}, and the model's own part gives {num(own[0])}, with\n  {plain(x | {'size': size})}")
+            out.append(test(r["says"], body, cases(), sizes))
         elif r["rule"] == "steps_multiply":
             def body(x, share, size):
                 a, c = x[r["start"]], x[r["end"]]
@@ -557,7 +574,7 @@ def try_one(a):
     print(f"""
 WHAT THIS CANNOT SHOW
   That people learn like this. The table says what would follow if they did, in this simulator, for learners it was built for
-  ({s['holds_for']}).
+  ({s['holds_for']}).{limits(m, s)}
   "No clear change" means that these {GROUPS} schools could not tell, not that there is none.
   Both runs start each day from the same random numbers. After the first answer that differs, chance differs a little too.
 Not done here: 6, a longer run beside all the other parts on the shelf, and 7, forecasting results nobody here has seen, which only the
