@@ -28,7 +28,7 @@ Every part has a **size**. At the size `OFF` it must be the model's own part, ex
 and none is a possible answer. The example mixes by adding, a bit of the present part and a bit of yours. That suits every part but
 `slow-forgetting`, where you multiply (its sheet says how).
 
-**A part to try, off by default:** [a learner's own level on each skill](own_level_on_each_skill.py).
+**A part to try, off by default:** [how far a learner's skills lie apart](own_level_on_each_skill.py).
 
 ## The parts you can swap
 

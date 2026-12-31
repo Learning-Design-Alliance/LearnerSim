@@ -1,8 +1,8 @@
-"""What always holds when learners get a level of their own on each skill (contributing/parts/own_level_on_each_skill.py).
+"""What always holds when a learner's skills are set further apart or closer together (contributing/parts/own_level_on_each_skill.py).
 
-OFF       at 0 every record of the simulator is the same to the last digit, after days, a wait and a test.
+OFF       at .32, the simulator's own size, every record is the same to the last digit, after days, a wait and a test.
 MEAN      at any size, and for ANY part in this place, a learner's mean over the skills of a subject stays what it was on the first day.
-SIZE      the size is the spread it adds, in log-odds.
+SIZE      the size is the spread of a learner's skills on the first day, in log-odds, and .32 is what the simulator has by itself.
 TOGETHER  every record that holds a new learner's levels moves along, and what they can reach by themselves by the same share.
 ELSE      nothing else changes: classes, friends, questions, the random numbers still to come. The same seed gives the same learners.
 TWINS     each of these is broken on purpose, and has to be caught.
@@ -27,7 +27,7 @@ W = T.simulator()
 W.N_LEARNERS = 50
 QUIET = settings(max_examples=15, deadline=None, derandomize=True, database=None, report_multiple_bugs=False,
                  suppress_health_check=list(HealthCheck), phases=(Phase.explicit, Phase.generate))  # a seed is not made simpler by being smaller, so no search for the simplest case
-SEEDS, SIZES = st.integers(0, 10_000), st.floats(.01, 1.5)
+SEEDS, SIZES = st.integers(0, 10_000), st.floats(0, 1.4).filter(lambda size: abs(size - .32) > .01)
 MAY_CHANGE = {*P.LEVELS, "k_tilde", "fam", "fam_peak"}
 
 
@@ -70,10 +70,11 @@ def mean_stays(seed, size, other):
 @QUIET
 @given(SEEDS, SIZES)
 def size_is_the_spread(seed, size):
-    added = levels(school(seed, ours(size))) - levels(school(seed))
-    assert abs(added.std() / size - 1) < .1, (size, added.std())
-    alike = np.corrcoef(added[:, 0].ravel(), added[:, 1].ravel())[0, 1]
-    assert abs(alike) < .5, "two subjects got the same numbers"
+    for ask, meant in ((None, .32), (ours(size), size)):
+        x = levels(school(seed, ask))
+        own = x - x.mean(2, keepdims=True)
+        spread = np.sqrt((own ** 2).mean() * W.PER_DOMAIN / (W.PER_DOMAIN - 1))  # one of the eight is not free, since they come to 0
+        assert abs(spread - meant) <= .08 * meant + 1e-9, (meant, spread)
 
 
 @QUIET
@@ -115,18 +116,21 @@ TWINS = {  # name: (the statement that has to notice, the piece of the plug, wha
     "the mean over all learners is taken off, not each learner's own": (mean_stays, "change - change.mean(2, keepdims=True)", "change - change.mean()"),
     "the mean of the levels stays, not of the log-odds": (
         mean_stays, "w.theta *= times", "w.theta *= times * (w.theta.mean(1) / (w.theta * times).mean(1))[:, None]"),
-    "a hair is added at OFF": (off_changes_nothing, "chance=luck) - own", "chance=luck) - own + 1e-12 * luck"),
-    "at OFF the levels are worked out again": (
+    "a hair is added at the simulator's own size": (off_changes_nothing, "by_subject)) - own", "by_subject)) - own + 1e-12 * own"),
+    "at the simulator's own size the levels are worked out again": (
         off_changes_nothing, "        if not change.any():\n            return w\n", "        w.theta = 0.6 * np.exp(W.ability(w.theta) / 1.6)\n"),
     "the size is twice the spread": (size_is_the_spread, "change / (W.ability", "2 * change / (W.ability"),
-    "every subject gets the same numbers": (
-        size_is_the_spread, "standard_normal(by_subject)", "standard_normal((n, 1, W.PER_DOMAIN)) * np.ones(by_subject)"),
+    "the part is handed half of the own level": (size_is_the_spread, "own = level - usual", "own = (level - usual) / 2"),
+    "a second level is put beside the first": (
+        size_is_the_spread, "        change = change - change.mean(2, keepdims=True)\n",
+        "        change = change + .32 * np.random.default_rng(seed).standard_normal(by_subject)\n        change = change - change.mean(2, keepdims=True)\n"),
     "the best level so far is left behind": (all_levels_move_together, "for k in LEVELS[1:]", "for k in LEVELS[1:2] + LEVELS[3:]"),
     "what they can reach stays": (all_levels_move_together, "w.k_tilde *= times", "pass"),
     "familiarity is left behind": (all_levels_move_together, "w.fam = np.clip(w.theta / w.limit(), 0, 1)", "pass"),
     "one record is used for all": (all_levels_move_together, "setattr(w, k, w.theta.copy())", "setattr(w, k, w.theta)"),
-    "it draws from the simulator's own numbers": (nothing_else_changes, "np.random.default_rng([seed, 5507])", "w.rng"),
-    "other learners each time": (nothing_else_changes, "np.random.default_rng([seed, 5507])", "np.random.default_rng()"),
+    "it draws from the simulator's own numbers": (nothing_else_changes, "w.theta *= times", "w.theta *= times; w.rng.random()"),
+    "other learners each time": (
+        nothing_else_changes, "w.theta *= times", "w.theta *= times * np.random.default_rng().uniform(.9, 1.1, times.shape)"),
     "interest moves too": (nothing_else_changes, "w.theta *= times", "w.theta *= times; w.value = w.value * times[:, ::W.PER_DOMAIN]"),
 }
 

@@ -82,8 +82,9 @@ LEVELS = ("theta", "theta0", "peak", "dur", "theta_last")  # the records that a 
 
 
 def _own_level(W, old, ask):
-    """The simulator makes its learners as ever, and then each level is moved by what the part says. Whatever the part says, the
-    learner's mean over the skills of a subject is taken back to what it was, so no part can make somebody better or worse at a subject."""
+    """The simulator gives each new learner a level of their own on each skill: a fixed draw, in what they can reach and in where they start.
+    It is read off here and handed to the part, and the levels are moved to what the part says. Whatever the part says, the learner's
+    mean over the skills of a subject is taken back to what it was, so no part can make somebody better or worse at a subject."""
     def new(seed=0):
         w = old(seed)
         if W.AGE_CYCLES:
@@ -93,14 +94,12 @@ def _own_level(W, old, ask):
         level = W.ability(w.theta).reshape(by_subject)
         usual = level.mean(2, keepdims=True)
         own = level - usual
-        luck = np.random.default_rng([seed, 5507]).standard_normal(by_subject)  # a stream of its own: the simulator's draws stay as they are
-        luck = (luck - luck.mean(2, keepdims=True)) * np.sqrt(W.PER_DOMAIN / (W.PER_DOMAIN - 1))
-        change = ask(own, subject_level=np.broadcast_to(usual, by_subject), chance=luck) - own
+        change = ask(own, subject_level=np.broadcast_to(usual, by_subject)) - own
         if not change.any():
             return w
         change = change - change.mean(2, keepdims=True)
         times = np.exp(change / (W.ability(np.e) - W.ability(1.0))).reshape(n, skills)
-        w.k_tilde *= times  # what they can reach by themselves moves along, as in the differences the simulator makes itself
+        w.k_tilde *= times  # what they can reach by themselves: the simulator puts its draw into both
         w.theta *= times
         for k in LEVELS[1:]:
             setattr(w, k, w.theta.copy())
@@ -125,7 +124,7 @@ PLUGS = {
     "room-in-mind": Plug("World.capacity", ("self",), ("ability", "day"), ("b",), _room),
     "effort-today": Plug("effort", ("w", "idx", "d"), ("right_yesterday", "interest", "conscientiousness"),
                          ("yesterday_acc", "value", "pi"), _effort),
-    "own-level": Plug("build", ("seed",), ("subject_level", "chance"), ("theta", "k_tilde"), _own_level),
+    "own-level": Plug("build", ("seed",), ("subject_level",), ("theta", "k_tilde"), _own_level),
     "giving-up": Plug("quit_chance", ("w", "idx", "d", "slot"), ("wrong_in_a_row", "conscientiousness"), ("err_run", "pi"), _giving_up),
 }
 
