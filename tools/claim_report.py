@@ -19,10 +19,12 @@ What the answer says, always:
   at least, at most     "at least" counts learners known to meet every look. "At most" counts all who are not known to have missed one
   the answer            HOLDS: on each look and on all together even "at least" reaches your bar. DOESN'T HOLD: on one of them even "at most"
                         stays under it, and the report says which. HOLD BACK: anything between
-  the class             what those concerned say: yes, no, or nobody asked. A no ends it, whatever the numbers. Nobody asked is no yes. A yes
-                        does not make up for learners who miss. The simulator cannot say what a class would say, so here it is always
-                        "nobody asked", unless you put in an answer (--class-says) and who gave it (--who)
-  one more look         for each look, whether looking at those not looked at yet could change the answer
+  the class             what those concerned say: yes, no, or nobody asked. An answer covers the class it was asked of; all others stay open. So
+                        one class's yes is no yes of the school. One class's no ends what you wanted to say of the school, whatever the numbers,
+                        and the report says which class. Nobody asked is no yes. A yes does not make up for learners who miss. The simulator
+                        cannot say what a class would say, so here it is "nobody asked", unless you put answers in, each with the class and who
+                        gave it: --class-says "1=yes: four pupils" "3=no: their teacher". To speak of one class only: --about-class 1
+  one more look        for each look, whether looking at those not looked at yet could change the answer
 
 What it cannot say: that people would learn this way; that a learner who met a look "has" the skill, since five questions leave room for luck;
 or anything about another group. It reads what a run gives out. It changes no run: the looks are taken on a copy (checks/test_claim_report.py).
@@ -80,8 +82,12 @@ class Record:
     group: str          # whom it is about, in words
     size: int           # how many they are, looked at or not
     seen: tuple         # ((look, (MET, MISSED or NOT_LOOKED for each learner, always in the same order)), ...)
+    classes: tuple = () # the class of each learner, in that order; None where it isn't known. (): nobody's is known
 
     def __post_init__(self):
+        object.__setattr__(self, "classes", tuple(self.classes) or (None,) * self.size)
+        if len(self.classes) != self.size:
+            raise ValueError(f"there are {len(self.classes)} classes given for {self.size} learners. Give one for each, None where it isn't known")
         object.__setattr__(self, "seen", tuple((k, tuple(v)) for k, v in self.seen))
         if not self.group.strip() or self.size < 1 or len(dict(self.seen)) != len(self.seen):
             raise ValueError("say who the group is and how many they are, and give each look once")
@@ -103,7 +109,36 @@ class Record:
     def filled(self, look, far):
         """The same group, if all not looked at yet on this look had done `far` there."""
         full = tuple(far if x is NOT_LOOKED else x for x in self.of(look))
-        return Record(self.group, self.size, tuple(x for x in self.seen if x[0] != look) + ((look, full),))
+        return Record(self.group, self.size, tuple(x for x in self.seen if x[0] != look) + ((look, full),), self.classes)
+
+    def only(self, name):
+        """The record of one class. Its group says so."""
+        mine = [i for i, c in enumerate(self.classes) if c == name and c is not None]
+        if not mine:
+            raise ValueError(f"nobody here is known to be in class {name}")
+        return Record(f"{self.group}, class {name} only", len(mine), tuple((k, tuple(v[i] for i in mine)) for k, v in self.seen), (name,) * len(mine))
+
+
+@dataclass(frozen=True)
+class Said:
+    """An answer of those concerned. It covers the class it was asked of, and nobody else."""
+    of: object          # the class
+    says: str           # YES or NO
+    by: str             # who gave it, in words
+
+    def __post_init__(self):
+        if self.of is None or self.says not in (YES, NO) or not str(self.by).strip():
+            raise ValueError("an answer needs the class it was asked of, a yes or a no, and who gave it. Without a name behind it, it is nobody's")
+
+
+def class_side(record, told):
+    """(HOLDS, DOESN'T HOLD or HOLD BACK; classes that said yes; that said no; that nobody asked; learners of no known class). What one class lets
+    stand isn't averaged with what another does: every class has to say yes, and one no is enough. A no beside a yes from the same class is a no."""
+    said = {c: [x.says for x in told if x.of == c] for c in sorted({c for c in record.classes if c is not None}, key=lambda c: (len(str(c)), str(c)))}
+    no = [c for c, x in said.items() if NO in x]
+    yes = [c for c, x in said.items() if x and c not in no]
+    silent, nowhere = [c for c, x in said.items() if not x], record.classes.count(None)
+    return FAILS if no else WAIT if silent or nowhere else HOLDS, yes, no, silent, nowhere
 
 
 def each_bar(record, ask):
@@ -121,14 +156,12 @@ def numbers_say(record, ask):
     return FAILS if FAILS in said else HOLDS if said == {HOLDS} else WAIT
 
 
-def answer(record, ask, class_says=NOBODY):
-    """HOLDS, DOESN'T HOLD or HOLD BACK, for the whole group."""
-    if class_says not in (YES, NO, NOBODY):
-        raise ValueError(f"the class says '{YES}', '{NO}' or '{NOBODY}'")
-    by_numbers = numbers_say(record, ask)
-    if class_says == NO:              # whoever asked them, a no counts, also where the decision did not call for asking
+def answer(record, ask, told=()):
+    """HOLDS, DOESN'T HOLD or HOLD BACK, for the whole group. told: Said, one for each answer that somebody got."""
+    by_numbers, by_class = numbers_say(record, ask), class_side(record, told)[0]
+    if by_class == FAILS:             # a no counts, also where the decision did not call for asking
         return FAILS
-    return WAIT if by_numbers == HOLDS and ask.ask_class and class_says != YES else by_numbers
+    return WAIT if by_numbers == HOLDS and ask.ask_class and by_class != HOLDS else by_numbers
 
 
 def one_more(record, ask, look):
@@ -137,12 +170,26 @@ def one_more(record, ask, look):
     return {numbers_say(record.filled(look, far), ask) for far in (MET, MISSED)}
 
 
-def report(record, ask, class_says=NOBODY, who=None, simulated=True):
+def class_lines(record, told, simulated):
+    """Who said what, of whom, and who wasn't asked."""
+    _, yes, no, silent, nowhere = class_side(record, told)
+    by = lambda c, word: f"class {c}, by " + " and ".join(x.by for x in told if x.of == c and x.says == word)  # noqa: E731
+    out = [f"The class says {word}: {'; '.join(by(c, word) for c in names)}." for word, names in ((YES, yes), (NO, no)) if names]
+    if silent:
+        out.append(f"The class says: {NOBODY}" + (f", in {len(silent)} of {len(silent) + len(yes) + len(no)} classes ({', '.join(map(str, silent))}). An answer covers only those it was asked of." if yes or no else "."))
+    if nowhere:
+        out.append(f"Of {nowhere} learners nobody knows the class, so no answer covers them." if yes or no or silent else
+                   f"The class says: {NOBODY}. Nobody knows who is in which class, so nobody knows whom an answer would cover.")
+    out += [f"Told and not counted: class {x.of} says {x.says}, by {x.by}. It isn't among those known to be in this group." for x in told if x.of not in record.classes]
+    if simulated and not told:
+        out[-1] += " The simulator cannot fill this in: nobody in it can be asked what the class lets stand, or whether this is the thing to look at."
+    return out
+
+
+def report(record, ask, told=(), simulated=True):
     """The report as lines of text."""
-    if class_says != NOBODY and not (who or "").strip():
-        raise ValueError("say who gave the class's answer: a yes or a no without a name behind it is nobody's")
     n, (low, high) = record.size, record.ends(ask.looks)
-    a, single = answer(record, ask, class_says), each_bar(record, ask)
+    a, single, (by_class, yes, no, silent, _) = answer(record, ask, told), each_bar(record, ask), class_side(record, told)
     say = lambda c: f"{c} of {n} ({100 * c / n:.0f} in 100)"  # noqa: E731
     out = [f"MAY I SAY IT, for the decision \"{ask.decision}\"?   {a}", "",
            f"About: {record.group}, all {n} of them, those nobody looked at included.",
@@ -153,18 +200,17 @@ def report(record, ask, class_says=NOBODY, who=None, simulated=True):
         out.append(f"  {k:<14}{met + missed:>11}{met:>8}{missed:>11}{f'{100 * met / n:.0f} to {100 * (n - missed) / n:.0f} in 100':>28}{float(bar):>10g}   {said}")
     out.append(f"  {'all together':<14}{'':>30}{f'{100 * low / n:.0f} to {100 * high / n:.0f} in 100':>28}{float(ask.together):>10g}   {single[-1][1]}")
     out += ["", f"All looks together: at least {say(low)}, at most {say(high)}.",
-            f"  {high - low} may meet them all or not: nobody knows, since they were not looked at every time." if high > low else "  Everybody who matters for this was looked at.",
-            f"The class says: {class_says}" + (f", by {who}." if class_says != NOBODY else ".")
-            + (" The simulator cannot fill this in: nobody in it can be asked what the class lets stand, or whether this is the thing to look at." if simulated and class_says == NOBODY else "")]
+            f"  {high - low} may meet them all or not: nobody knows, since they were not looked at every time." if high > low else "  Everybody who matters for this was looked at."] + class_lines(record, told, simulated)
     numbers = numbers_say(record, ask)
     which = lambda word: " and ".join(k for k, x in single if x == word)  # noqa: E731
-    why = ("Those concerned said no. No number changes that." if class_says == NO else
+    why = (f"Those concerned said no, in class {', '.join(map(str, no))}. No number changes that for this group. Of the other classes it may still be said, each by itself." if no and (silent or yes) else
+           "Those concerned said no. No number changes that." if no else
            "Every number reaches its bar, whatever those not looked at would do." if a == HOLDS else
            f"Under your bar even if all who were not looked at had met every look: {which(FAILS)}. One is enough: a strong look does not make up for it." if a == FAILS else
-           "Every number reaches its bar. You asked for a yes from the class, and nobody asked them." if numbers == HOLDS else
+           "Every number reaches its bar. You asked for a yes from the class, and " + ("not every class was asked." if told and silent else "nobody asked them." if silent else "for some learners nobody knows whose yes it would be.") if numbers == HOLDS else
            f"Your bar lies between at least and at most: {which(WAIT)}.")
     out += ["", f"Why {a}: {why}", "", "What one more look could change:"]
-    if class_says == NO:
+    if no:
         out.append("  Nothing that is counted. Talk with those who said no.")
     else:
         for k in ask.looks:
@@ -175,10 +221,12 @@ def report(record, ask, class_says=NOBODY, who=None, simulated=True):
             new = one_more(record, ask, k) - {numbers}
             out.append(f"  {k}, for the {left} not looked at: " + ("nothing. Whatever they do, the numbers say the same." if not new else
                        "it could settle the numbers " + " or ".join({HOLDS: "over all your bars", FAILS: "under one of your bars"}[x] for x in (HOLDS, FAILS) if x in new) + "."))
-        if class_says == NOBODY and numbers == FAILS:
+        if by_class == WAIT and numbers == FAILS:
             out.append("  asking the class: not this answer. A yes does not make up for learners who miss.")
-        elif class_says == NOBODY:
-            out.append("  asking the class: a no would end it." + (" A yes is needed" + (", and is all that is missing." if numbers == HOLDS else ", and would not be enough by itself.")
+        elif by_class == WAIT and not silent:
+            out.append("  asking the class: first find out who is in which.")
+        elif by_class == WAIT:
+            out.append(f"  asking the class{'es not asked yet' if told else ''}: a no would end it." + (" A yes from each is needed" + (", and is all that is missing." if numbers == HOLDS else ", and would not be enough by itself.")
                                                                      if ask.ask_class else " You did not ask for a yes."))
     return out + ["", "What this leaves out: a look is a few questions, so some who met it were lucky and some who missed it were not. It is about this group and no other."
                   + (" And these learners are made up: it shows what the simulator does, not what people do." if simulated else "")]
@@ -202,7 +250,7 @@ def looks_at(W, w, group, skill, looks, right, weeks=3, looked=100, questions=QU
         y, _ = W.test_score(x, skill // W.PER_DOMAIN, n_items=questions, comps=[skill], form=73_000 + 10 * seed + j, dist=FAR if k == "elsewhere" else 0.0, raw=True)
         there = np.random.default_rng([seed, 7302, j]).permutation(n) < round(looked * n / 100)
         out[k] = [(MET if c >= right else MISSED) if t else NOT_LOOKED for c, t in zip(y.sum(1), there)]
-    return Record(group, n, tuple(out.items()))
+    return Record(group, n, tuple(out.items()), tuple(str(int(c) + 1) for c in w.cls))
 
 
 def look_and_bar(text):
@@ -210,6 +258,15 @@ def look_and_bar(text):
     if look not in LOOKS or not bar:
         raise argparse.ArgumentTypeError(f"write a look and its bar, such as next-day=80. The looks are {', '.join(LOOKS)}")
     return look, Fraction(bar)
+
+
+def what_was_said(text):
+    of, _, rest = text.partition("=")
+    says, _, by = rest.partition(":")
+    try:
+        return Said(of.strip() or None, says.strip(), by.strip())
+    except ValueError as e:
+        raise argparse.ArgumentTypeError(f'{e}. Write it as "3=yes: four pupils of the class"') from None
 
 
 def main(argv=None) -> int:
@@ -221,18 +278,16 @@ def main(argv=None) -> int:
     c = ap.add_mutually_exclusive_group(required=True)
     c.add_argument("--ask-class", action="store_true", help="the decision needs a yes from those concerned")
     c.add_argument("--class-not-needed", action="store_true", help="it does not (a no still ends it)")
-    ap.add_argument("--class-says", choices=(YES, NO), help="their answer, if somebody asked them")
-    ap.add_argument("--who", help="who gave that answer")
+    ap.add_argument("--class-says", nargs="+", type=what_was_said, default=[], metavar='"CLASS=yes: WHO"', help="answers, if somebody asked: the class, yes or no, and who gave it")
+    ap.add_argument("--about-class", metavar="CLASS", help="speak of this class only")
     ap.add_argument("--looked", type=float, default=100, help="how many in 100 are there each time (default: all)")
     ap.add_argument("--weeks", type=int, default=3)
     ap.add_argument("--days", type=int, default=20, help="school days of the run (default 20)")
-    ap.add_argument("--learners", type=int, default=120, help="a multiple of 30 (default 120: four classes)")
+    ap.add_argument("--learners", type=int, default=120, help="a multiple of 30 (default 120)")
     ap.add_argument("--seed", type=int, default=1)
     a = ap.parse_args(argv)
     try:
         ask = Ask(a.decision, tuple(a.looks), a.together, a.ask_class)
-        if a.class_says and not (a.who or "").strip():
-            raise ValueError("--class-says needs --who: a yes or a no without a name behind it is nobody's")
         if a.days < 1 or a.learners < 30 or a.learners % 30:
             raise ValueError("--days is at least 1, and --learners a multiple of 30")
         os.environ["OVERRIDE"] = ""
@@ -245,7 +300,8 @@ def main(argv=None) -> int:
             W.school_day(w)
         skill = int(w.last_prac[:, :W.PER_DOMAIN].max(0).argmax())  # mathematics: the skill worked at last
         group = f"a made-up school after {a.days} school days, on skill {skill + 1} of its mathematics course"
-        lines = report(looks_at(W, w, group, skill, ask.looks, a.right, a.weeks, a.looked, seed=a.seed), ask, a.class_says or NOBODY, a.who)
+        record = looks_at(W, w, group, skill, ask.looks, a.right, a.weeks, a.looked, seed=a.seed)
+        lines = report(record.only(a.about_class) if a.about_class else record, ask, tuple(a.class_says))
     except ValueError as e:
         print(f"NEEDS WORK  {e}")
         return 2

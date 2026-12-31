@@ -4,6 +4,9 @@ ENDS      "at least" and "at most" are the smallest and largest number who meet 
           have done. Worked out by trying every way.
 ANSWER    a way passes if EACH look reaches its own bar and all together reach theirs. HOLDS if every way passes, DOESN'T HOLD if none
           does, HOLD BACK otherwise. A class's no ends it; "nobody asked" is no yes.
+ONE CLASS an answer covers the class it was asked of. One class of eight says yes: HOLD BACK of the school, and it may be said of that class.
+          One of eight says no: DOESN'T HOLD of the school, by name, and it may still be said of another. If nobody knows who is in which
+          class, an answer covers nobody.
 ONE MORE  a look is said to be able to settle it exactly if some way of filling in that look alone does.
 KEEPS     looking at more learners never moves an end outwards and never turns a settled answer round.
 WEAK LOOK 75, 90 and 90 in 100 with bars of 80 each and 51 together: DOESN'T HOLD, and the report names the look.
@@ -31,7 +34,7 @@ import try_part as T  # noqa: E402
 from hypothesis import HealthCheck, given, settings  # noqa: E402
 from hypothesis import strategies as st  # noqa: E402
 
-QUIET = settings(max_examples=250, deadline=None, derandomize=True, database=None, suppress_health_check=list(HealthCheck))
+QUIET = settings(max_examples=250, deadline=None, derandomize=True, database=None, report_multiple_bugs=False, suppress_health_check=list(HealthCheck))
 A, B = "next-day", "elsewhere"
 M, X, U = C.MET, C.MISSED, C.NOT_LOOKED
 
@@ -48,7 +51,12 @@ def groups(draw):
 
 
 def rec(seen):
-    return C.Record("a made-up class", len(next(iter(seen.values()))), tuple(seen.items()))
+    n = len(next(iter(seen.values())))
+    return C.Record("a made-up class", n, tuple(seen.items()), ("a",) * n)
+
+
+def said(says, of="a", by="three pupils"):
+    return (C.Said(of, says, by),)
 
 
 def ways(seen, only=None):
@@ -88,8 +96,8 @@ def answer_is_right():
         seen, ask = g
         over = {passes(f, ask) for f in ways(seen)}
         numbers = C.HOLDS if over == {True} else C.FAILS if over == {False} else C.WAIT
-        assert C.answer(rec(seen), ask, C.NO) == C.FAILS, "the class said no"
-        assert C.answer(rec(seen), ask, C.YES) == numbers
+        assert C.answer(rec(seen), ask, said(C.NO)) == C.FAILS, "the class said no"
+        assert C.answer(rec(seen), ask, said(C.YES)) == numbers
         assert C.answer(rec(seen), ask) == (C.WAIT if numbers == C.HOLDS and ask.ask_class else numbers), "nobody asked"
     t()
 
@@ -115,8 +123,8 @@ def looking_keeps():
             part = {k: [v if s is U and rnd.random() < .5 else s for v, s in zip(f[k], seen.get(k, [U] * len(f[k])))] for k in f}
             lo, hi = rec(part).ends((A, B))
             assert low <= lo <= hi <= high
-            before = C.answer(rec(seen), ask, C.YES)
-            assert before == C.WAIT or C.answer(rec(part), ask, C.YES) == before
+            before = C.answer(rec(seen), ask, said(C.YES))
+            assert before == C.WAIT or C.answer(rec(part), ask, said(C.YES)) == before
     t()
 
 
@@ -129,10 +137,40 @@ def words_are_there():
         assert w in text, w
     far = "\n".join(C.report(rec(seen), C.Ask("move on", ((A, Fraction(50)), (B, Fraction(50))), Fraction(90), True)))
     assert "DOESN'T HOLD" in far and far.count("nothing. Whatever they do") == 2 and "asking the class: not this answer" in far
-    no = "\n".join(C.report(rec({A: [M] * 5, B: [M] * 5}), ask, C.NO, "three pupils"))
+    no = "\n".join(C.report(rec({A: [M] * 5, B: [M] * 5}), ask, said(C.NO)))
     assert "DOESN'T HOLD" in no and "said no" in no and "by three pupils" in no
     waits = "\n".join(C.report(rec({A: [M] * 5, B: [M] * 5}), ask))
     assert "HOLD BACK" in waits and "is all that is missing" in waits
+
+
+def one_class_speaks_for_itself():
+    eight = tuple("12345678")
+    school = C.Record("a made-up school", 80, ((A, (M,) * 80),), sum(((c,) * 10 for c in eight), ()))
+    need, dont = (C.Ask("move on", ((A, Fraction(80)),), Fraction(80), x) for x in (True, False))
+    for ask in (need, dont):
+        # each class says yes, no, both, or wasn't asked: every way for two classes, the other six all alike
+        for rest, one, two in itertools.product(((), (C.YES,)), ((), (C.YES,), (C.NO,), (C.YES, C.NO)), ((), (C.YES,), (C.NO,))):
+            told = tuple(C.Said(c, x, "pupils") for c, got in zip(eight, (one, two) + (rest,) * 6) for x in got)
+            right = C.FAILS if C.NO in one + two else C.HOLDS if not ask.ask_class or (rest and one and two) else C.WAIT
+            assert C.answer(school, ask, told) == right, (one, two, rest)
+    yes, no = said(C.YES, "3"), said(C.NO, "3")
+    text = "\n".join(C.report(school, need, yes))
+    assert C.answer(school, need, yes) == C.WAIT and "not every class was asked" in text and "in 7 of 8 classes (1, 2, 4, 5, 6, 7, 8)" in text and "class 3, by three pupils" in text
+    assert C.answer(school.only("3"), need, yes) == C.HOLDS and "class 3 only, all 10 of them" in "\n".join(C.report(school.only("3"), need, yes))
+    text = "\n".join(C.report(school, need, no))
+    assert "said no, in class 3." in text and "Of the other classes it may still be said" in text
+    assert C.answer(school.only("4"), dont, no) == C.HOLDS and "Told and not counted: class 3 says no" in "\n".join(C.report(school.only("4"), dont, no))
+    unknown = C.Record("a made-up school", 80, school.seen)
+    assert C.answer(unknown, need, yes) == C.WAIT and C.answer(unknown, dont, no) == C.HOLDS, "nobody knows whom that answer covers"
+    assert "nobody knows whom an answer would cover" in "\n".join(C.report(unknown, need, yes))
+    partly = C.Record("a made-up class", 80, school.seen, ("3",) * 79 + (None,))
+    assert C.answer(partly, need, yes) == C.WAIT and "Of 1 learners nobody knows the class" in "\n".join(C.report(partly, need, yes))
+    for bad in ((None, C.YES, "x"), ("3", "maybe", "x"), ("3", C.YES, " ")):
+        try:
+            C.Said(*bad)
+        except ValueError:
+            continue
+        raise AssertionError(bad)
 
 
 def a_weak_look_counts():
@@ -164,8 +202,8 @@ def one_group():
     raise AssertionError("a record could be told that its group is another")
 
 
-STATEMENTS = (ends_are_right, answer_is_right, one_more_is_right, looking_keeps, a_weak_look_counts, one_group, words_are_there)
-REAL = {"ends": C.Record.ends, "answer": C.answer, "report": C.report, "each_bar": C.each_bar, "check": C.Record.__post_init__}
+STATEMENTS = (ends_are_right, answer_is_right, one_more_is_right, looking_keeps, one_class_speaks_for_itself, a_weak_look_counts, one_group, words_are_there)
+REAL = {"ends": C.Record.ends, "answer": C.answer, "report": C.report, "each_bar": C.each_bar, "class_side": C.class_side, "check": C.Record.__post_init__}
 WHERE = {"ends": (C.Record, "ends"), "check": (C.Record, "__post_init__")}
 
 
@@ -204,6 +242,27 @@ def looks_make_up(record, ask):
     return REAL["each_bar"](record, ask)[-1:]
 
 
+def side(change):
+    """The class's side, with what was said changed beforehand. change: (record, told) -> told"""
+    return lambda record, told: REAL["class_side"](record, change(record, told))
+
+
+def everybody(record, told):
+    """One answer speaks for all."""
+    return tuple(C.Said(c, x.says, x.by) for x in told for c in dict.fromkeys(record.classes) if c is not None)
+
+
+def most_of_them(record, told):
+    """A no is outvoted."""
+    out = REAL["class_side"](record, told)
+    return (C.HOLDS if len(out[1]) > len(out[2]) + len(out[3]) else C.WAIT if out[0] == C.FAILS and len(out[1]) else out[0], *out[1:])
+
+
+def unknown_is_covered(record, told):
+    out = REAL["class_side"](record, told)
+    return (C.HOLDS if out[1] and not out[2] and not out[3] else C.HOLDS if told and not any(out[1:4]) else out[0], *out[1:])
+
+
 TWINS = {  # name: (what is broken, the broken form)
     "those looked at pass for all": ("ends", looked_passes_for_all),
     "a look that is missing counts as missed": ("ends", missing_is_nought),
@@ -212,10 +271,13 @@ TWINS = {  # name: (what is broken, the broken form)
     "a strong look makes up for a weak one": ("each_bar", looks_make_up),
     "each look alone, never all together": ("each_bar", lambda r, a: REAL["each_bar"](r, a)[:-1]),
     "ends of those looked at beside the size of all": ("check", any_size),
-    "the class's no counts as a yes": ("answer", lambda s, a, c=C.NOBODY: REAL["answer"](s, a, C.YES if c == C.NO else c)),
-    "the class's no counts only if a yes was asked for": ("answer", lambda s, a, c=C.NOBODY: REAL["answer"](s, a, c if a.ask_class or c != C.NO else C.NOBODY)),
-    "nobody asked counts as a yes": ("answer", lambda s, a, c=C.NOBODY: REAL["answer"](s, a, C.YES if c == C.NOBODY else c)),
-    "nobody asked counts as a no": ("answer", lambda s, a, c=C.NOBODY: REAL["answer"](s, a, C.NO if c == C.NOBODY else c)),
+    "one class of eight speaks for all": ("class_side", side(everybody)),
+    "most classes are enough": ("class_side", most_of_them),
+    "an answer covers learners whose class nobody knows": ("class_side", unknown_is_covered),
+    "a class's no counts as a yes": ("class_side", side(lambda r, told: tuple(C.Said(x.of, C.YES, x.by) for x in told))),
+    "a class's no counts only if a yes was asked for": ("answer", lambda r, a, told=(): REAL["answer"](r, a, tuple(x for x in told if a.ask_class or x.says == C.YES))),
+    "nobody asked counts as a yes": ("class_side", side(lambda r, told: told + tuple(C.Said(c, C.YES, "nobody") for c in set(r.classes) - {None} - {x.of for x in told}))),
+    "nobody asked counts as a no": ("class_side", side(lambda r, told: told + tuple(C.Said(c, C.NO, "nobody") for c in set(r.classes) - {None} - {x.of for x in told}))),
     "the report leaves out who was not looked at": ("report", lambda *a, **k: [x for x in REAL["report"](*a, **k) if "all 5 of them" not in x]),
 }
 
@@ -252,7 +314,8 @@ def test_no_bar_of_ours():
                 return e.code != 0
     for i, size in ((0, 2), (2, 2), (4, 2), (6, 2), (8, 1)):
         assert refused(full[:i] + full[i + size:]), f"went on without {full[i]}"
-    assert refused(full + ["--class-says", "yes"]), "a yes from nobody"
+    for x in ("yes", "1=yes", "1=yes: ", "=yes: pupils", "1=perhaps: pupils"):
+        assert refused(full + ["--class-says", x]), "an answer from nobody, or of nobody"
     assert refused([A if x == A + "=60" else x for x in full]), "a look without a bar of its own"
     for decision, bars, together in (("", ((A, 50),), 50), ("x", (), 50), ("x", ((A, 50), (A, 60)), 50), ("x", ((A, 50),), 0), ("x", ((A, 101),), 50)):
         try:
