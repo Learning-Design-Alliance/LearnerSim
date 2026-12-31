@@ -28,6 +28,8 @@ Every part has a **size**. At the size `OFF` it must be the model's own part, ex
 and none is a possible answer. The example mixes by adding, a bit of the present part and a bit of yours. That suits every part but
 `slow-forgetting`, where you multiply (its sheet says how).
 
+**A part to try, off by default:** [a learner's own level on each skill](own_level_on_each_skill.py).
+
 ## The parts you can swap
 
 Each has a sheet: what it is handed, what it gives back, in which unit and range, what it may not touch, what must always hold, the
@@ -42,6 +44,7 @@ research it rests on, its known rivals, and what would tell them apart. A check 
 | [`room-in-mind`](sheets/room-in-mind.yaml) | how many pieces a learner can keep in mind | overload |
 | [`effort-today`](sheets/effort-today.yaml) | how hard a learner tries today | answers, learning, time and guessing in practice |
 | [`giving-up`](sheets/giving-up.yaml) | how likely a learner is to stop after a wrong answer | how much practice gets done |
+| [`own-level`](sheets/own-level.yaml) | how far a new learner stands above or below their own mean on each skill | the learner's level on the first day |
 
 **Parts that cannot be taken out alone yet:**
 

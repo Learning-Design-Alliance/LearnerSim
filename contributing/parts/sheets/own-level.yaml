@@ -1,0 +1,41 @@
+part: own-level
+name: A learner's own level on each skill
+mechanism: coupling
+does: Says how far a new learner stands above or below their own usual level in a subject, on each skill of it.
+code: {file: model/world.py, function: build, arguments: [seed]}
+one_value_for: each skill of each learner
+takes:
+  present: {means: "what the model's own part gives here, how far this skill of a new learner lies above (or below) their mean over the skills of the subject", unit: "log-odds of a right answer, 0 is their mean", from: -6, to: 6}
+  subject_level: {means: "the learner's mean over the skills of the subject", unit: "log-odds of a right answer to a middling question", from: -12, to: 8}
+  chance: {means: "a number drawn once for this skill of this learner. Over the skills of a subject they come to 0", unit: "standard deviations, 0 is the middle", from: -6, to: 6}
+gives: {means: how far this skill lies above or below the learner's mean in the subject, unit: "log-odds of a right answer, 0 is their mean", from: -20, to: 20}
+goes_to: >-
+  The learner's level on each skill on the first day, and how far they can get on it by themselves, which moves by the same share. From then on
+  the model's own parts take over. Before the levels are changed, the simulator takes the mean over the subject back to what it was, whatever
+  the part says. So a part can say on which skills somebody is strong, and never that they are better at the subject.
+not_touched: >-
+  Differences between learners, subjects and skills in general. How skills are taught and help each other grow, which over the months leaves less and less of what a part adds.
+  How fast somebody learns. Friendships and help at home, which the simulator settles from a learner's general level.
+promises:
+  - {rule: never_falls, as: present, says: "Whoever stands higher on a skill by the model's own part, all else equal, is not made the weaker one on it."}
+holds_for: school mathematics, about 8 to 11 years old
+never_checked: >-
+  The size for single skills, in one learner, at one time. The first source has broad areas of mathematics at age 15, each a mean over many
+  skills. In the second one a task done on another day may come out differently, and that is in its number too. Whether such differences last
+  is not known here either
+rests_on:
+  - {doi: 10.1787/6341a959-en, says: "Four areas of mathematics, 15-year-olds in many countries, errors of measurement taken out: they correlate .84 to .92 (Table 12.9, page 231). By our reckoning the spread within a learner is then .3 to .4 of the spread between learners."}
+  - {doi: 10.1111/j.1745-3984.1993.tb00424.x, says: "105 sixth-graders, tasks in measurement and place value: 49 in 100 of all variation was a learner doing better on some tasks than on others (page 14 of the open report, CSE 361), and one task alone told learners apart with .21 of 1 (page 16). By our reckoning that is at least 1.5 times the spread between learners, day-to-day wobble included."}
+rivals:
+  - {says: "There is none worth having. A learner has one level and each skill its own difficulty, and the two add up. This model of practice records is written so, and so are others.", doi: 10.5281/zenodo.12729850}
+  - {says: "There is some, and it helps little. In practice with maps a level for each continent made forecasts better, but only slightly.", doi: 10.1016/j.compedu.2016.03.017}
+  - {says: "Broad areas differ, and the skills within one go together.", doi: 10.1787/6341a959-en}
+  - {says: "It is mostly the day. Somebody who is weak on a skill today need not be next week.", doi: NONE}
+tell_apart: >-
+  Many learners who each answer several new questions on each of several skills, and again some weeks later without practice in between. If they
+  stand high and low on the same skills both times, more than their general level says, the level is their own and lasts. One visit alone cannot
+  tell it from a good or a bad day.
+note: >-
+  To swap in another form, copy contributing/parts/own_level_on_each_skill.py and change the last line. `present * (1 - size)` takes away what
+  the model has and leaves one level for each subject, the first rival. `present * (1 + size)` makes the model's own differences larger and
+  draws none. For skills that go together in areas a part would have to know which skill it is asked about; this plug does not say so yet.

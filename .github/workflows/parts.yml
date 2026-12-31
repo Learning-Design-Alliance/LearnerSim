@@ -6,9 +6,9 @@ name: parts
 on:
   push:
     branches: [dev, main]
-    paths: [contributing/parts/**, tools/try_part.py, tools/part_plugs.py, checks/test_parts.py, model/*.py, model/*.yaml, .github/workflows/parts.yml]
+    paths: [contributing/parts/**, tools/try_part.py, tools/part_plugs.py, checks/test_parts.py, checks/test_own_level.py, model/*.py, model/*.yaml, .github/workflows/parts.yml]
   pull_request:
-    paths: [contributing/parts/**, tools/try_part.py, tools/part_plugs.py, checks/test_parts.py, model/*.py, model/*.yaml, .github/workflows/parts.yml]
+    paths: [contributing/parts/**, tools/try_part.py, tools/part_plugs.py, checks/test_parts.py, checks/test_own_level.py, model/*.py, model/*.yaml, .github/workflows/parts.yml]
 permissions:
   contents: read
 concurrency:
@@ -32,6 +32,8 @@ jobs:
         run: python3 tools/try_part.py --sheets
       - name: The tool accepts what is right and refuses what is not (checks/test_parts.py)
         run: python3 checks/test_parts.py
+      - name: What always holds when learners get a level of their own on each skill (checks/test_own_level.py)
+        run: python3 checks/test_own_level.py
       - name: Each new or changed part, with what it changes (tools/try_part.py)
         if: github.event_name == 'pull_request'
         run: |
