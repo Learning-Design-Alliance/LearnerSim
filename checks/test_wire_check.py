@@ -10,7 +10,8 @@ SHAPES   the same worlds with fewer learners, with nearly everything right, and 
 FEW      too few learners, too few classes, nobody who came back twice, or nothing but right answers: nothing is told, and no word is given.
 TWINS    each is a mistake that somebody could make in the tool; the world named beside it has to come out wrong.
 PEEK     answers that were not known yet, and answers of the learners held against the maps, move no map and no forecast.
-WORDS    the rule for the three words on made-up ranges.
+WORDS    the rule for the three words on made-up ranges. Where both JOINS and DOESN'T JOIN fit, JOINS wins and the report says why.
+WHOM     the report says how many of the log's learners it is about; rows without a name are refused, since they are not one learner.
 LOGS     a CSV file gives what the columns give; what doesn't fit is refused; a finished run is read as it is and not changed.
 
 The tool was tried out on draws 0 to 5 of the first three worlds in the usual shape. No draw and no other shape here was used for that.
@@ -186,6 +187,63 @@ def test_words():
         assert got == answer, (distance, overall, got)
 
 
+def whom_it_is_about():
+    u, s, d, y = world("general", 18, learners=200)
+    once = np.arange(1000)
+    got = C.check(C.visits(np.r_[u, 5000 + once], np.r_[s, 0 * once], np.r_[d, 0 * once], np.r_[y, 0 * once]))
+    text = "\n".join(C.lines(got, "a log", False))
+    assert "200 of 1200 learners came back twice" in text and "nothing about the other 1000 learners" in text and "everybody" not in text, text
+    assert "nothing about" not in "\n".join(C.lines(C.check(C.visits(u, s, d, y)), "a log", False))
+
+
+def nameless_are_refused():
+    u, s, d, y = world("general", 18, learners=200)
+    names, steps = u.astype(int).astype(str).astype(object), s.astype(int).astype(str).astype(object)
+    for nothing in ("", "  ", None, float("nan")):
+        for what in ("learner", "step", "class"):
+            x = {"learner": names.copy(), "step": steps.copy(), "class": names.copy()}
+            x[what][u < 60] = nothing
+            try:
+                C.visits(x["learner"], x["step"], d, y, x["class"])
+            except ValueError as e:
+                assert f"{int((u < 60).sum())} rows have no {what}" in str(e), e
+            else:
+                raise AssertionError(f"rows without a {what} went through")
+
+
+def both_words_fit():
+    for (distance, overall), says in {((2, 4), (-1, 1)): True, ((-1, 1), (-4, -2)): True, ((1, 4), (-1, 1)): False, ((-1, 1), (-1, 1)): False}.items():
+        ranges = {"distance": (0, *distance), "overall": (0, *overall)}
+        got = {w: {**ranges, "word": C.word(np.array(list(ranges.values()), float), 5.0)} for w in C.WIRES} | {
+            "learners": 1, "in the log": 1, "wholes": 1, "within": 5.0, "apart": 1.0}
+        text = "\n".join(C.lines(got, "a log", False))
+        assert text.count(J) == 3 and ("less than the 5 points you let pass" in text) == says, text
+
+
+OF_WORDS = {"word": C.word, "nameless": C.nameless, "lines": C.lines}
+SMALL_TWINS = {  # name: (what is broken, the broken form, the statement that has to catch it)
+    "DOESN'T JOIN is asked first": ("word", lambda r, within: N if any(a > within / 3 or b < -within / 3 for _, a, b in r) else OF_WORDS["word"](r, within), both_words_fit),
+    "learners without a name are one": ("nameless", lambda x: 0, nameless_are_refused),
+    "a blank is a name": ("nameless", lambda x: sum(v == "" for v in np.asarray(x).tolist()), nameless_are_refused),
+    "nobody hears whom it is about": ("lines", lambda *a: [x for x in OF_WORDS["lines"](*a) if "came back twice" not in x], whom_it_is_about),
+    "a small miss is passed over": ("lines", lambda *a: [x for x in OF_WORDS["lines"](*a) if "you let pass" not in x], both_words_fit),
+}
+
+
+def test_whom_and_why():
+    for statement in (whom_it_is_about, nameless_are_refused, both_words_fit):
+        statement()
+    for name, (what, broken, statement) in SMALL_TWINS.items():
+        setattr(C, what, broken)
+        try:
+            statement()
+        except AssertionError:
+            continue
+        finally:
+            setattr(C, what, OF_WORDS[what])
+        raise AssertionError(f"not caught: {name}")
+
+
 def test_logs():
     u, s, d, y = (x[:6000] for x in world("general", 16))
     with tempfile.TemporaryDirectory() as folder:
@@ -224,6 +282,6 @@ def test_a_finished_run():
 
 if __name__ == "__main__":
     os.chdir(ROOT)
-    for t in (test_worlds, test_other_shapes, test_few_classes_are_enough, test_nothing_can_be_told, test_broken_twins, test_no_peeking, test_words, test_logs, test_a_finished_run):
+    for t in (test_worlds, test_other_shapes, test_few_classes_are_enough, test_nothing_can_be_told, test_broken_twins, test_no_peeking, test_words, test_whom_and_why, test_logs, test_a_finished_run):
         t()
         print("PASS", t.__name__, flush=True)

@@ -7,6 +7,9 @@ ANSWER    a way passes if EACH look reaches its own bar and all together reach t
 ONE CLASS an answer covers the class it was asked of. One class of eight says yes: HOLD BACK of the school, and it may be said of that class.
           One of eight says no: DOESN'T HOLD of the school, by name, and it may still be said of another. If nobody knows who is in which
           class, an answer covers nobody.
+PLACED    a no that fits no class here, or two, holds the claim back and the nearest name is printed; a yes that fits none counts for nothing.
+          A class is known with its school.
+NUMBERS   a share under its bar is never printed as if it had reached it; few learners are called few.
 ONE MORE  a look is said to be able to settle it exactly if some way of filling in that look alone does.
 KEEPS     looking at more learners never moves an end outwards and never turns a settled answer round.
 WEAK LOOK 75, 90 and 90 in 100 with bars of 80 each and 51 together: DOESN'T HOLD, and the report names the look.
@@ -161,7 +164,7 @@ def one_class_speaks_for_itself():
     assert "said no, in class 3." in text and "Of the other classes it may still be said" in text
     assert C.answer(school.only("4"), dont, no) == C.HOLDS and "Told and not counted: class 3 says no" in "\n".join(C.report(school.only("4"), dont, no))
     unknown = C.Record("a made-up school", 80, school.seen)
-    assert C.answer(unknown, need, yes) == C.WAIT and C.answer(unknown, dont, no) == C.HOLDS, "nobody knows whom that answer covers"
+    assert C.answer(unknown, need, yes) == C.answer(unknown, dont, no) == C.WAIT and C.answer(unknown, dont, yes) == C.HOLDS, "nobody knows whom that answer covers"
     assert "nobody knows whom an answer would cover" in "\n".join(C.report(unknown, need, yes))
     partly = C.Record("a made-up class", 80, school.seen, ("3",) * 79 + (None,))
     assert C.answer(partly, need, yes) == C.WAIT and "Of 1 learners nobody knows the class" in "\n".join(C.report(partly, need, yes))
@@ -171,6 +174,53 @@ def one_class_speaks_for_itself():
         except ValueError:
             continue
         raise AssertionError(bad)
+
+
+def a_no_is_never_lost():
+    need, dont = (C.Ask("move on", ((A, Fraction(80)),), Fraction(80), x) for x in (True, False))
+
+    def group(*classes, met=M, schools=()):
+        return C.Record("a made-up group", 10 * len(classes), ((A, (met,) * 10 * len(classes)),), sum(((c,) * 10 for c in classes), ()), sum(((c,) * 10 for c in schools), ()))
+    for here, given, near in (("1", "1 ", "'1'"), (3, "3", "3"), ("3", 3, "'3'"), ("Blue", "blue", "'Blue'"), ("7b", "7B", "'7b'"), ("Oak", "Oka", "'Oak'")):
+        for ask in (need, dont):
+            r, no, yes = group(here), said(C.NO, given), said(C.YES, given)
+            text = "\n".join(C.report(r, ask, said(C.YES, here) + no))
+            assert C.answer(r, ask, said(C.YES, here) + no) == C.answer(r, ask, no) == C.WAIT, (here, given)
+            assert f"NOT PLACED: class {given!r} says no" in text and f"The nearest name here is {near}." in text and "Find out whose it is" in text, text
+            assert C.answer(r, ask, yes) == C.answer(r, ask) and "counts for nothing" in "\n".join(C.report(r, ask, yes)), "a yes that fits no class counted"
+            assert C.answer(group(here, met=X), ask, no) == C.FAILS, "the numbers alone end it"
+    assert "No name here is like it. Here are: 1, 2" in "\n".join(C.report(group("1", "2"), dont, said(C.NO, "Green")))
+    # two schools, each with a class 3
+    two = group("3", "3", "4", schools=("north", "south", "south"))
+    of = lambda says, school, name="3": (C.Said(name, says, "Ann", school),)  # noqa: E731
+    everyone = of(C.YES, "north") + of(C.YES, "south") + of(C.YES, "south", "4")
+    assert C.answer(two, need, everyone) == C.HOLDS and C.answer(two, need, everyone[:1] + everyone[2:]) == C.WAIT
+    assert C.answer(two, need, of(C.YES, None) + everyone[2:]) == C.WAIT, "one yes covered the class 3 of both schools"
+    text = "\n".join(C.report(two, dont, of(C.NO, None)))
+    assert C.answer(two, dont, of(C.NO, None)) == C.WAIT and "in more than one school: 3 of north, 3 of south" in text, text
+    assert C.answer(two, dont, of(C.NO, "north")) == C.FAILS and "in class 3 of north" in "\n".join(C.report(two, dont, of(C.NO, "north")))
+    north = two.only("3", "north")
+    assert north.size == 10 and C.answer(north, need, of(C.YES, "north") + of(C.NO, "south")) == C.HOLDS and C.answer(north, dont, of(C.NO, None)) == C.WAIT
+    assert "names no school" in "\n".join(C.report(group("3"), need, said(C.YES, "3"), False)) and "names no school" not in "\n".join(C.report(two, need, everyone, False))
+    for wrong in (lambda: two.only("3"), lambda: two.only("5"), lambda: group("3", "4", schools=("north", None))):
+        try:
+            wrong()
+        except ValueError:
+            continue
+        raise AssertionError("went on without knowing which school")
+
+
+def numbers_show_it():
+    @QUIET
+    @given(st.integers(1, 900), st.integers(0, 900), st.sampled_from(["80", "79.6", "50", "33.4", "100"]).map(Fraction))
+    def t(n, k, bar):
+        k = min(k, n)
+        assert (Fraction(C.share(k, n, bar)) >= bar) == (100 * k >= bar * n) and abs(Fraction(C.share(k, n, bar)) - Fraction(100 * k, n)) <= Fraction(1, 2)
+    t()
+    ask = C.Ask("move on", ((A, Fraction(80)),), Fraction(80), False)
+    text = "\n".join(C.report(rec({A: [M] * 239 + [X] * 61}), ask))
+    assert "79.7 to 79.7 in 100" in text and "239 of 300 (79.7 in 100)" in text and "80 to 80" not in text and "few" not in text.split("What this leaves out")[0], text
+    assert "They are few: one learner more or less makes 33 in 100" in "\n".join(C.report(rec({A: [M] * 3}), ask))
 
 
 def a_weak_look_counts():
@@ -202,8 +252,8 @@ def one_group():
     raise AssertionError("a record could be told that its group is another")
 
 
-STATEMENTS = (ends_are_right, answer_is_right, one_more_is_right, looking_keeps, one_class_speaks_for_itself, a_weak_look_counts, one_group, words_are_there)
-REAL = {"ends": C.Record.ends, "answer": C.answer, "report": C.report, "each_bar": C.each_bar, "class_side": C.class_side, "check": C.Record.__post_init__}
+STATEMENTS = (ends_are_right, answer_is_right, one_more_is_right, looking_keeps, one_class_speaks_for_itself, a_no_is_never_lost, numbers_show_it, a_weak_look_counts, one_group, words_are_there)
+REAL = {"ends": C.Record.ends, "answer": C.answer, "report": C.report, "each_bar": C.each_bar, "class_side": C.class_side, "place_of": C.place_of, "nearest": C.nearest, "share": C.share, "check": C.Record.__post_init__}
 WHERE = {"ends": (C.Record, "ends"), "check": (C.Record, "__post_init__")}
 
 
@@ -212,6 +262,7 @@ def rows(record, looks):
 
 
 def any_size(self):
+    object.__setattr__(self, "schools", (None,) * len(self.classes))
     object.__setattr__(self, "seen", tuple((k, tuple(v)) for k, v in self.seen))
 
 
@@ -278,6 +329,13 @@ TWINS = {  # name: (what is broken, the broken form)
     "a class's no counts only if a yes was asked for": ("answer", lambda r, a, told=(): REAL["answer"](r, a, tuple(x for x in told if a.ask_class or x.says == C.YES))),
     "nobody asked counts as a yes": ("class_side", side(lambda r, told: told + tuple(C.Said(c, C.YES, "nobody") for c in set(r.classes) - {None} - {x.of for x in told}))),
     "nobody asked counts as a no": ("class_side", side(lambda r, told: told + tuple(C.Said(c, C.NO, "nobody") for c in set(r.classes) - {None} - {x.of for x in told}))),
+    "a no under another spelling is lost": ("class_side", side(lambda r, told: tuple(x for x in told if C.place_of(r, x) is not None))),
+    "a no that can't be placed is lost where no yes was asked for": ("answer", lambda r, a, told=(): REAL["answer"](r, a, tuple(x for x in told if a.ask_class or C.place_of(r, x) is not None))),
+    "a yes that can't be placed is taken for the nearest class": ("place_of", lambda r, x: REAL["place_of"](r, x) or (next((k for k in r.places() if k), None) if x.says == C.YES else None)),
+    "a class is known without its school": ("place_of", lambda r, x: next((k for k in r.places() if k and k[1] == x.of), None) or REAL["place_of"](r, x)),
+    "the nearest name isn't told": ("nearest", lambda r, x: "It fits none"),
+    "a share is rounded onto its bar": ("share", lambda k, n, bar: f"{100 * k / n:.0f}"),
+    "nobody hears that they are few": ("report", lambda *a, **k: [x for x in REAL["report"](*a, **k) if "They are few" not in x]),
     "the report leaves out who was not looked at": ("report", lambda *a, **k: [x for x in REAL["report"](*a, **k) if "all 5 of them" not in x]),
 }
 

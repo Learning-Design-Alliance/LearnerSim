@@ -20,9 +20,14 @@ joined maps put them? Near 0: the wire carries enough. Above 0: learners differ 
 it sets them too far apart. In points of 100, at the first answer of the day.
 
   JOINS           the whole range lies within --within points of 0 (5 if you say nothing: a size to try and no standard), and so does the average
-                  over everybody
+                  over all of these returns
   DOESN'T JOIN    one of the two ranges lies wholly beyond a third of that
   CAN'T TELL      anything else, or too few learners who came back twice
+
+A range such as +2 to +4 fits the first two. Then JOINS wins: something is left behind, and all of it is less than you said you would let pass. The
+report says so where it happens.
+
+All of this is about learners who came back twice to a skill. Whoever came once or twice in all is in the log and not in the answer.
 
 A log is a CSV file with the columns learner, step, day, right (1 or 0), in the order in which the answers came. day is a whole number. An answer
 with help counts as you enter it; 0 is the usual choice. It is read on your own computer and goes nowhere.
@@ -48,8 +53,17 @@ T19 = 2.093                                               # Student's t for 20 g
 
 
 # ------------------------------------------------------------------------------------------------------------------------ visits
+def nameless(names):
+    """How many of the names are empty."""
+    return sum(x is None or x != x or not str(x).strip() for x in np.asarray(names).tolist())
+
+
 def visits(learner, step, day, right, cls=None):
     """One row for each learner, skill and day. The answers of a day keep their order."""
+    for what, x in (("learner", learner), ("step", step), ("class", cls)):
+        if x is not None and (empty := nameless(x)):
+            raise ValueError(f"{empty} rows have no {what}. Rows without a name are not all the same {what}: give each its own, or leave them out"
+                             + (". Or leave out the whole column" if what == "class" else ""))
     u, s = (np.unique(np.asarray(x), return_inverse=True)[1] for x in (learner, step))
     day, y = np.asarray(day, float), np.asarray(right, float)
     if not (len(u) == len(s) == len(day) == len(y)) or not len(y):
@@ -158,6 +172,7 @@ def once(V, half, stay):
 
 
 def word(ranges, within):
+    """JOINS is asked first: a range that also lies wholly beyond a third of `within` is a small miss that was allowed."""
     if not np.isfinite(ranges).all():
         return OPEN
     if all(-within <= low and high <= within for _, low, high in ranges):
@@ -165,10 +180,15 @@ def word(ranges, within):
     return NOT if any(low > within / 3 or high < -within / 3 for _, low, high in ranges) else OPEN
 
 
+def left_behind(got, w):
+    """Does this wire join although something is known to be left behind?"""
+    return got[w]["word"] == JOINS and any(low > got["within"] / 3 or high < -got["within"] / 3 for _, low, high in (got[w]["distance"], got[w]["overall"]))
+
+
 def check(V, within=5.0, seed=0):
     """What came back: {"learners", "wholes", "apart", wire: {"distance", "overall", "word"}}; the wires are left out if there is too little."""
     whole = np.flatnonzero(np.r_[V["again"][1:], False] & np.r_[V["again"][2:], False, False])
-    out = {"learners": len(np.unique(V["u"][whole])), "wholes": len(whole), "within": within}
+    out = {"learners": len(np.unique(V["u"][whole])), "in the log": len(np.unique(V["u"])), "wholes": len(whole), "within": within}
     lots = np.random.default_rng([seed, 41]).permutation(V["c"].max() + 1)[V["c"]]              # classes stay together, or learners if none are given
     out["groups"] = min(GROUPS, V["c"].max() + 1)
     if out["learners"] < FEWEST or out["groups"] < GROUPS or not 0 < V["first"][whole + 2].mean() < 1:
@@ -190,15 +210,17 @@ def check(V, within=5.0, seed=0):
 
 # ----------------------------------------------------------------------------------------------------------------------- the report
 def lines(got, title, simulated):
-    out = [title, f"  {got['learners']} learners came back twice to a skill, {got['wholes']} times in all."]
+    out = [title, f"  {got['learners']} of {got['in the log']} learners came back twice to a skill, {got['wholes']} times in all. Everything here is about those returns"
+           + (f", and nothing about the other {got['in the log'] - got['learners']} learners." if got["in the log"] > got["learners"] else ".")]
     if WIRES[0] not in got:
         return out + [f"  NOTHING CAN BE TOLD. It takes {FEWEST} learners who came back twice, {GROUPS} learners or classes to set against each other, and right and "
                       "wrong answers on the third day."]
     out += [f"  On the third day high and low starters lay {got['apart']:.1f} points apart.", "",
-            f"  {'handed on at the second day':<30}{'distance left, points':>24}{'over everybody':>24}"]
+            f"  {'handed on at the second day':<30}{'distance left, points':>24}{'over all these returns':>24}"]
     for w in WIRES:
         a, b = ("{:+.1f} ({:+.1f} to {:+.1f})".format(*got[w][x]) for x in ("distance", "overall"))
         out.append(f"  {w:<30}{a:>24}{b:>24}   {got[w]['word']}")
+    out += [f"  {w}: something is left behind, and all of it is less than the {got['within']:g} points you let pass. So it joins." for w in WIRES if left_behind(got, w)]
     enough = [w for w in WIRES if got[w]["word"] == JOINS]
     out += ["", f"  What must this wire carry? " + (f"The first that joins: {enough[0]}." if enough else "None of these three is shown to be enough.")]
     if enough and any(got[w]["word"] == OPEN for w in WIRES[:WIRES.index(enough[0])]):
