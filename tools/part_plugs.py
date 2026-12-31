@@ -81,7 +81,8 @@ def _effort(W, old, ask):
 def _carried(W, old, ask):
     def new(w, idx, d):
         own = old(w, idx, d)
-        return ask(own, from_here=w.helpless[idx, d], from_elsewhere=np.delete(w.helpless[idx], d, axis=1).sum(1))
+        others = np.delete(w.helpless[idx], d, axis=1)  # above 0: discouragement; below 0: extra effort. Handed on apart, so neither hides the other
+        return ask(own, from_here=w.helpless[idx, d], from_elsewhere=np.maximum(others, 0).sum(1), extra_effort_elsewhere=np.maximum(-others, 0).sum(1))
     return new
 
 
@@ -100,7 +101,7 @@ PLUGS = {
     "room-in-mind": Plug("World.capacity", ("self",), ("ability", "day"), ("b",), _room),
     "effort-today": Plug("effort", ("w", "idx", "d"), ("right_yesterday", "interest", "conscientiousness"),
                          ("yesterday_acc", "value", "pi"), _effort),
-    "carried-discouragement": Plug("effort", ("w", "idx", "d"), ("from_here", "from_elsewhere"), ("helpless",), _carried),
+    "carried-discouragement": Plug("effort", ("w", "idx", "d"), ("from_here", "from_elsewhere", "extra_effort_elsewhere"), ("helpless",), _carried),
     "giving-up": Plug("quit_chance", ("w", "idx", "d", "slot"), ("wrong_in_a_row", "conscientiousness"), ("err_run", "pi"), _giving_up),
 }
 

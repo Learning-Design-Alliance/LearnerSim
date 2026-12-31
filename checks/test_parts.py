@@ -88,7 +88,7 @@ def test_good_parts_of_every_kind_pass():
                        ("slow-forgetting", "return present ** (1 - size) * (.5 ** ((days_now - days_before) / half_life)) ** size"), ("learning-pace", "return present ** (1 - size)"),
                        ("answering", "return (1 - size / 10) * present"), ("room-in-mind", "return present + size * np.minimum(day / 5000, 0)"),
                        ("effort-today", "return present * (1 - size / 2)"),
-                       ("carried-discouragement", "return present - size * np.maximum(from_elsewhere, 0)"), ("giving-up", "return present * (1 - size)")):
+                       ("carried-discouragement", "return present - size * (from_elsewhere - extra_effort_elsewhere)"), ("giving-up", "return present * (1 - size)")):
         out = said(made(part, rule))
         assert out == "", (part, rule, out)
 

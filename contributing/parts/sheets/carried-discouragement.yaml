@@ -7,8 +7,9 @@ one_value_for: each learner
 takes:
   present: {means: "what the model's own part gives here, today's effort in this subject. What went wrong in this subject is already taken off", unit: "the model's own scale, 0 is usual", from: -12, to: 12}
   from_here: {means: "the discouragement left from this subject. Below 0: failures put down to too little effort, which make a learner try harder", unit: "the model's own scale, taken off effort", from: -10, to: 10}
-  from_elsewhere: {means: "the discouragement left from all other subjects, added up", unit: "the model's own scale, taken off effort", from: -40, to: 40}
-gives: {means: the effort brought to practice in this subject, unit: "the model's own scale", from: -52, to: 52}
+  from_elsewhere: {means: "the discouragement left from the other subjects, added up over those where some is left. Never below 0", unit: "the model's own scale, taken off effort", from: 0, to: 40}
+  extra_effort_elsewhere: {means: "the extra effort left from the other subjects after failures put down to too little effort, added up over those where some is left. Never below 0", unit: "the model's own scale, added to effort there", from: 0, to: 40}
+gives: {means: the effort brought to practice in this subject, unit: "the model's own scale", from: -92, to: 92}
 goes_to: >-
   The chance of a right answer in practice, what is learned from a question, how fast it is answered, and, when it is very low, guessing
   without trying. The model's own part ignores what comes from elsewhere: each subject keeps its own discouragement.
@@ -17,16 +18,20 @@ not_touched: >-
   goals keep to their subject. Tests have an effort rule of their own and never ask this part.
 promises:
   - {rule: never_falls, as: present, says: "Whoever tries harder by the model's own part, all else equal, is not made to try less."}
-  - {rule: keeps_present, where: {from_elsewhere: 0}, says: "Where nothing is left from other subjects, effort is the model's own."}
+  - {rule: keeps_present, where: {from_elsewhere: 0, extra_effort_elsewhere: 0}, says: "Where nothing is left from other subjects, effort is the model's own."}
 holds_for: school mathematics and other subjects practised on the same days, about 8 to 11 years old
 never_checked: >-
-  Ordinary mistakes in one school subject and then work in another. The experiments below gave adults tasks that nobody could solve, or a
-  false word that they had failed, and looked within one visit. Nothing here says that it lasts until the next day, as it does in this model
+  By the sources named here: ordinary mistakes in one school subject and then work in another, children in their lessons, and the next day. They
+  gave adults noise that nobody could stop, tasks that nobody could solve, or a false word of failing, and looked within one visit. The step
+  from "nothing I do makes a difference" to wrong answers put down to lacking ability is ours. And no source is known here for extra effort
+  that crosses from one subject to another
 rests_on:
   - {doi: 10.1037/h0076270, says: "After noise nobody could stop, or problems nobody could solve, students did worse at once on a task of another kind, on some measures and not on others. By their own word they had tried as hard."}
 rivals:
   - {says: "Discouragement stays in its subject. This is the model's own part.", doi: NONE}
-  - {says: "It depends on what the next task stands for. Work that counts for the goal that was hurt gets more effort; work that means nothing for it suffers.", doi: 10.1037/0022-3514.70.2.395}
+  - {says: "It depends on what the next task stands for. Where it counts for the goal that was hurt, people do better at it; where it means nothing for it, worse.", doi: 10.1037/0022-3514.70.2.395}
+  - {says: "It depends on how a person explains the failure. Some blame this subject, some themselves altogether, and only for these does it spread.", doi: NONE}
+  - {says: "Extra effort crosses as well as discouragement.", doi: NONE}
   - {says: "Low mood does it, and lifting the mood ends it.", doi: NONE}
 tell_apart: >-
   Failure or none in one subject, decided by lot, and then the same work in another subject at once or on the next day. Half are told that it
