@@ -1,0 +1,21 @@
+part: giving-up
+name: Giving up after a wrong answer
+mechanism: attribution-persistence
+does: Says how likely a learner is to stop practising a subject for the day, straight after a wrong answer.
+code: {file: model/world.py, function: quit_chance, arguments: [w, idx, d, slot]}
+one_value_for: each learner who has just been wrong
+takes:
+  present: {means: what the model's own part gives here, unit: chance, from: 0, to: 1}
+  wrong_in_a_row: {means: "wrong answers in a row in this subject, this one included, carried over from day to day", unit: answers, from: 0, to: 1000, whole: true}
+  conscientiousness: {means: "how steadily the learner works in general", unit: "standard deviations from the middle", from: -6, to: 6}
+gives: {means: the chance of stopping now, unit: chance, from: 0, to: 1}
+goes_to: How much a learner practises that day, and through that everything they learn from it.
+not_touched: "Skipping homework before it is begun, and stopping after a right answer."
+promises:
+  - {rule: never_falls, as: present, says: "Whoever is likelier to stop by the model's own part, all else equal, is not made the likelier one to go on."}
+holds_for: school mathematics, about 8 to 11 years old
+rests_on: NONE
+rivals:
+  - {says: "One wrong answer hardly matters; the third in a row does.", doi: NONE}
+  - {says: "What counts is how far through the planned questions a learner is, not how many were wrong.", doi: NONE}
+tell_apart: Practice records that show where each sitting ended, how many questions had been planned, and the run of answers before the end.

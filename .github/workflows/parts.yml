@@ -1,0 +1,43 @@
+# Parts that people propose in the place of the simulator's own (contributing/parts/README.md). A pull request's new or changed parts are
+# put into the simulator and their table is printed here; and when the simulator, a sheet or the tool changes, the sheets are compared with
+# the code again. It runs a stranger's code, so: `pull_request` and never `pull_request_target`, no secret, a read-only token that is not
+# left on the disk, nothing cached, nothing written back.
+name: parts
+on:
+  push:
+    branches: [dev, main]
+    paths: [contributing/parts/**, tools/try_part.py, tools/part_plugs.py, checks/test_parts.py, checks/test_own_level.py, model/*.py, model/*.yaml, .github/workflows/parts.yml]
+  pull_request:
+    paths: [contributing/parts/**, tools/try_part.py, tools/part_plugs.py, checks/test_parts.py, checks/test_own_level.py, model/*.py, model/*.yaml, .github/workflows/parts.yml]
+permissions:
+  contents: read
+concurrency:
+  group: parts-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  parts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+        with:
+          fetch-depth: 2  # a pull request is checked out merged; its first parent is the branch it goes into
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned versions and hypothesis
+        run: python3 -m pip install -r model/requirements.txt -r checks/requirements-spec.txt
+      - name: The part sheets match the simulator's code (tools/try_part.py --sheets)
+        run: python3 tools/try_part.py --sheets
+      - name: The tool accepts what is right and refuses what is not (checks/test_parts.py)
+        run: python3 checks/test_parts.py
+      - name: What always holds when learners get a level of their own on each skill (checks/test_own_level.py)
+        run: python3 checks/test_own_level.py
+      - name: Each new or changed part, with what it changes (tools/try_part.py)
+        if: github.event_name == 'pull_request'
+        run: |
+          # file names are passed as data, never written into this script
+          git diff -z --name-only --diff-filter=d HEAD^1 HEAD -- ':(glob)contributing/parts/*.py' > "$RUNNER_TEMP/parts"
+          if [ ! -s "$RUNNER_TEMP/parts" ]; then echo "No part was added or changed."; exit 0; fi
+          xargs -0 -n 1 python3 tools/try_part.py < "$RUNNER_TEMP/parts"

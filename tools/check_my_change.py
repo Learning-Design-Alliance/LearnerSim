@@ -170,6 +170,12 @@ def plan(files, base):
         rivals = any(f.startswith("contributing/rivals/") for f in entries)
         out.append(("The entries you added are complete", [py, "tools/check_entries.py", *(["--rivals"] if rivals else []), *entries],
                     "Each line above says what to write. The README in the file's folder explains the fields.", rivals))
+    for p in hit(r"contributing/parts/[^/]+\.py$"):
+        out.append((f"Your part plugs in and keeps its promises: {p}", [py, "tools/try_part.py", p, "--quick"],
+                    "Each line above says what to write. Run it without --quick to see what your part changes (contributing/parts/README.md).", True))
+    if hit(r"contributing/parts/sheets/|tools/(try_part|part_plugs)\.py$|model/world\.py$"):
+        out.append(("The part sheets match the simulator's code", [py, "tools/try_part.py", "--sheets"],
+                    "Bring the sheet in contributing/parts/sheets/ and the plug in tools/part_plugs.py in line with the function.", True))
     if hit(r"steward/|checks/test_contributing"):
         out.append(("The summary script protects small groups", [py, "checks/test_contributing.py"],
                     "Read the failing check in checks/test_contributing.py; it states the rule that broke.", True))

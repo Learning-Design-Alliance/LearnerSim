@@ -1,0 +1,45 @@
+name: Propose a change to what parts hand each other
+description: Something about a learner matters later, and the simulator's parts do not pass it on.
+title: "Plug: <from which part to which> - <what is missing>"
+labels: ["kind:rival"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The simulator's parts hand each other a few numbers and nothing else. If two learners look the same in those numbers and still go different ways, something is missing between the parts, and no better formula can make up for it. [The page on parts](https://github.com/Learning-Design-Alliance/LearnerSim/blob/dev/contributing/parts/README.md) says what is handed on today. Plain words are enough.
+  - type: input
+    id: joint
+    attributes:
+      label: Between which two parts?
+      description: The one that should pass it on, and the one that needs it.
+      placeholder: from giving-up to effort-today
+    validations: {required: true}
+  - type: textarea
+    id: lost
+    attributes:
+      label: What gets lost there today?
+      placeholder: "Whether a learner stopped because the questions were too hard or because they were bored."
+    validations: {required: true}
+  - type: textarea
+    id: twins
+    attributes:
+      label: Two learners who look the same there, and then go different ways
+      description: Describe both. What is the same about them at that point, what is not, and what happens to each afterwards?
+      placeholder: "Ana and Ben both got half of today's questions right and both stopped early. Ana was stuck and comes back tomorrow after asking for help. Ben found it dull and does not come back."
+    validations: {required: true}
+  - type: textarea
+    id: measure
+    attributes:
+      label: How could it be measured, and what would that cost?
+      description: One question more to each learner? Records that a school or a platform already keeps? A study of its own? A guess will do.
+    validations: {required: true}
+  - type: textarea
+    id: enough
+    attributes:
+      label: What would show that it is not needed after all?
+      description: For example, "learners matched on today's numbers do equally well later, whatever this one says".
+  - type: textarea
+    id: source
+    attributes:
+      label: Who has argued or shown this?
+      description: Papers, with DOIs if you have them, or your own experience. NONE is an honest answer.
