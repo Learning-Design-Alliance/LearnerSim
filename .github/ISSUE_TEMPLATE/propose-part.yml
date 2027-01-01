@@ -1,0 +1,45 @@
+name: Propose a part
+description: You would put another part in the place of one of the simulator's own, such as how a memory fades or when somebody gives up.
+title: "Part: <the part> - <yours, in a few words>"
+labels: ["kind:rival"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Plain words are enough. [The page on parts](https://github.com/Learning-Design-Alliance/LearnerSim/blob/dev/contributing/parts/README.md) lists what can be swapped, and what each part is handed and gives back. If you can write Python, one small file and one command show what your part changes.
+  - type: input
+    id: part
+    attributes:
+      label: Which part?
+      description: Its name on that page. If it is not there, use your own words. That tells us which one to make swappable next.
+      placeholder: giving-up
+    validations: {required: true}
+  - type: textarea
+    id: rule
+    attributes:
+      label: What would your part say instead?
+      description: From what it is handed, what does it give back? Add the formula if you have one.
+      placeholder: "One wrong answer hardly matters. After the third in a row, about one learner in four stops for the day."
+    validations: {required: true}
+  - type: textarea
+    id: holds
+    attributes:
+      label: What must always be true of it, and for whom does it hold?
+      description: Something no case may break, such as "more wrong answers never make giving up less likely". Then the ages, subjects and settings you have in mind.
+  - type: textarea
+    id: measure
+    attributes:
+      label: Where would it differ from the present part, in something that could be measured?
+      description: '"I do not know" is allowed; it is the hard part.'
+    validations: {required: true}
+  - type: textarea
+    id: source
+    attributes:
+      label: What does it rest on?
+      description: Papers, with DOIs if you have them. Your own experience counts too; say that it is that. NONE is an honest answer.
+    validations: {required: true}
+  - type: dropdown
+    id: build
+    attributes:
+      label: Would you like to write it in code?
+      options: ["Yes, or with an AI agent", "No, please do that part"]

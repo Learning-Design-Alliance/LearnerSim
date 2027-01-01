@@ -1,0 +1,26 @@
+part: effort-today
+name: How hard a learner tries today
+mechanism: effort-state
+does: Says how much effort a learner brings to one subject's practice on one day.
+code: {file: model/world.py, function: effort, arguments: [w, idx, d]}
+one_value_for: each learner
+takes:
+  present: {means: what the model's own part gives here, unit: "the model's own scale, 0 is usual", from: -12, to: 12}
+  right_yesterday: {means: "share of the last practice day's questions in this subject that the learner got right", unit: share, from: 0, to: 1}
+  interest: {means: how much the learner values the subject, unit: "the model's own scale, 0 is usual", from: -8, to: 8}
+  conscientiousness: {means: "how steadily the learner works in general", unit: "standard deviations from the middle", from: -6, to: 6}
+gives: {means: the effort brought to practice, unit: "the model's own scale", from: -12, to: 12}
+goes_to: >-
+  The chance of a right answer in practice, what is learned from a question, how fast it is answered, and, when it is very low, guessing
+  without trying. Tests have an effort rule of their own and never ask this part.
+not_touched: "A learner's mood, goals and interest, and how effort drains over a sitting."
+promises:
+  - {rule: never_falls, as: present, says: "Whoever tries harder by the model's own part, all else equal, is not made to try less."}
+holds_for: school mathematics, about 8 to 11 years old
+rests_on: NONE
+rivals:
+  - {says: A bad day makes a learner try harder the next day., doi: NONE}
+  - {says: A bad day makes a learner try less the next day., doi: NONE}
+tell_apart: >-
+  Practice records with time stamps, where a hard day came by chance (the questions happened to be harder), and the effort of the day after:
+  time on a question, hints read, quick guesses.

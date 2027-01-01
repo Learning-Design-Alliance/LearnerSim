@@ -1,0 +1,25 @@
+part: room-in-mind
+name: How much a learner can hold in mind
+mechanism: cognitive-load
+does: Says how many steps or pieces a learner can keep in mind at once before a question overloads them.
+code: {file: model/world.py, function: World.capacity, arguments: [self]}
+one_value_for: each learner
+takes:
+  present: {means: what the model's own part gives here, unit: pieces, from: -5, to: 20}
+  ability: {means: the learner's general ease of learning, unit: "standard deviations from the middle", from: -6, to: 6}
+  day: {means: "days since the simulated year began, later years counted on", unit: days, from: 0, to: 5000}
+gives: {means: "how many pieces fit (0 or less: none)", unit: pieces, from: -5, to: 20}
+goes_to: >-
+  Overload: what a question asks for beyond this room lowers the chance of a right answer and what is learned from it.
+not_touched: "How many pieces a question asks for, and what one piece too many costs. Those are worked out inside the step that answers a question."
+promises:
+  - {rule: never_falls, as: present, says: "Whoever has more room by the model's own part, all else equal, is not given less."}
+holds_for: school mathematics, about 8 to 11 years old
+rests_on:
+  - {doi: 10.1017/S0140525X01003922, says: "Adults can hold about four pieces in mind at once."}
+  - {doi: 10.1037/0012-1649.40.2.177, says: "The amount grows steadily through childhood."}
+rivals:
+  - {says: "Room does not differ between learners as such: what differs is how large the pieces are that they already know.", doi: NONE}
+tell_apart: >-
+  Questions with more and fewer steps on material that is equally new to everybody. If learners still differ in how fast they fail as steps
+  are added, room differs.
