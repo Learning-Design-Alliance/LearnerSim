@@ -19,6 +19,8 @@ What is assumed: numbers in the ranges the sheet gives, and one rate of fading f
 Sums are compared up to 64 roundings of the largest number in them; OFF and STOPS are compared bit for bit.
 
   OPTION    EXTRA_EFFORT_TOO is off, and when it is on extra effort crosses by the same share.
+  SHARES    half of five equal discouragements weighs 2.5 times one; and with extra effort somewhere, size 1 no longer makes all subjects alike.
+  WHO ASKS  whole tests never ask the part; single questions outside practice do.
   PLUG      in the simulator every learner, with numbers of their own in every subject, is handed their own, and effort moves by the share.
 
     python3 checks/test_discouragement_reach.py
@@ -176,6 +178,43 @@ def test_the_option():
         M.EXTRA_EFFORT_TOO = False
 
 
+def test_shares_add_up():
+    """What the part's page says of size .5, in units of one subject's own discouragement; and that extra effort undoes "which subject no longer matters"."""
+    for others, weigh in ((1, .5), (3, 1.5), (5, 2.5)):
+        assert one(M.part, 0.0, 0.0, float(others), 0.0, .5)[0] == -weigh
+    a = weighs(M.part, 0.0, np.array([1.0, -1.0, 0.0, 0.0]), 1.0)
+    assert not near(a, a[0], a), "with extra effort in one subject all subjects still suffer alike, and the page says that they need not"
+
+
+def test_who_asks():
+    """Whole tests never ask this part; single questions outside practice do, and discouragement elsewhere lowers their chance."""
+    W.N_LEARNERS = 60
+    w, asked = W.build(5), [0]
+    d, who = W.MATHS, np.arange(60)
+    other = next(e for e in W.TAUGHT if e != d)
+    w.helpless[:] = 0
+    w.helpless[:, other] = 1
+
+    def ask(present, **x):
+        asked[0] += 1
+        return M.part(present, **x, size=.5)
+
+    def probes(change):
+        out = []
+        for f in (W.answer_short, W.answer_kind):
+            with P.plugged_in(W, {"carried-discouragement": ask} if change else {}):
+                x = W.branch(w)
+                x.rng = np.random.default_rng(1)
+                out.append(f(x, who, d, W.comp(d, 0) * W.ITEMS_PER_COMP)[1])
+        return out
+    with P.plugged_in(W, {"carried-discouragement": ask}):
+        W.test_score(W.branch(w), d, form=5)
+    assert asked[0] == 0, "a whole test asked the part"
+    alone, with_it = probes(False), probes(True)
+    assert asked[0] == 2, asked
+    assert (with_it[1] < alone[1]).all(), "a single question did not feel what was carried"  # answer_short gives the learner's own judgement, not the chance
+
+
 def test_plug_in_the_simulator():
     """Different numbers for every learner and subject, some above 0 and some below, asked about a few learners out of order."""
     W.N_LEARNERS = 60
@@ -213,6 +252,6 @@ def test_plug_in_the_simulator():
 
 if __name__ == "__main__":
     os.chdir(ROOT)
-    for t in (test_what_always_holds, test_a_wrong_formula_is_caught, test_the_option, test_plug_in_the_simulator):
+    for t in (test_what_always_holds, test_a_wrong_formula_is_caught, test_the_option, test_shares_add_up, test_who_asks, test_plug_in_the_simulator):
         t()
         print("PASS", t.__name__, flush=True)
