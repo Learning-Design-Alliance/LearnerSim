@@ -13,10 +13,8 @@ gives: {means: how far this skill lies above or below the learner's mean in the 
 goes_to: >-
   Two places, moved by the same share, as the simulator does with its own draw. Where the learner starts on the skill, and how far they can get
   on it by themselves, which stays for good. Before the levels are moved, the simulator takes the mean over the subject back to what it was,
-  whatever the part says. That mean is in log-odds, and right answers do not follow it exactly: with skills further apart learners get more
-  questions right. On the mathematics test after 60 school days it is 0.26 more in 100 at .6 (standard error .07) and 1.22 more at 1.4 (.07), of
-  49 in 100; on the first day 0.54 (.03) and 3.6 (.11) more, of 11 in 100. From 48 made-up schools. So a part here cannot move a learner's mean
-  level in the subject, and can still make them do better at it.
+  whatever the part says. That mean is in log-odds, and right answers do not follow it exactly: with skills further apart the average moves up on a hard test and down on an easy one. The part's own file has the sizes. So a part here cannot
+  move a learner's mean level in the subject on the first day, and a change in an average test result is not a sign that it did.
 not_touched: >-
   Differences between learners, subjects and skills in general. How skills are taught and help each other grow. How fast somebody learns.
   Friendships and help at home, which the simulator settles from a learner's general level.
@@ -50,3 +48,5 @@ note: >-
   this plug. For skills that go together in areas a part would have to know which skill it is asked about. For a level that moves with practice it
   would have to be asked again every day; the simulator reads how far a learner can get from its record in two places (World.limit and
   World.below_limit), and both would have to ask the same part.
+  The tool prints the test on day 60 in schools 1 to 8 only (seeds 1 to 8). At .6 it says "no clear change" there. It doesn't show the
+  first day, or the standard error.

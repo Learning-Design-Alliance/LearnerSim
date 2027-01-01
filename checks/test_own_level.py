@@ -7,7 +7,8 @@ TOGETHER  every record that holds a new learner's levels moves along, and what t
 ELSE      nothing else changes: classes, friends, questions, the random numbers still to come. The same seed gives the same learners.
 TWINS     each of these is broken on purpose, and has to be caught.
 ROW       the tool's row on how far a learner's skills lie apart reads the size back, and is blind to what holds for everybody.
-RIGHT     the share of right answers is NOT kept: on the first day it is higher at 1.4. The part's page has to say so.
+RIGHT     the share of right answers is NOT kept: on the first day it is higher at 1.4, and lower on a much easier test. The part's page has
+          to say so.
 DOUBT     what the part's file says of its limits is printed by the tool.
 
     python3 checks/test_own_level.py
@@ -166,14 +167,15 @@ def test_the_row_reads_the_size_back():
 
 
 def test_right_answers_are_not_kept():
-    def right(seed, ask=None):
+    def right(seed, ask=None, **how):
         w = school(seed, ask)
         w.rng = np.random.default_rng([seed, 1])
-        return 100 * W.test_score(w, W.MATHS, form=70_000 + seed).mean()
-    gain = np.array([right(seed, ours(1.4)) - right(seed) for seed in range(30)])
-    assert gain.mean() > 5 * gain.std(ddof=1) / np.sqrt(len(gain)), gain.mean()
+        return 100 * W.test_score(w, W.MATHS, form=70_000 + seed, **how).mean()
+    for sign, how in ((1, {}), (-1, {"offset": -4.0})):  # the test as it is, and a much easier one
+        gain = sign * np.array([right(seed, ours(1.4), **how) - right(seed, **how) for seed in range(30)])
+        assert gain.mean() > 5 * gain.std(ddof=1) / np.sqrt(len(gain)), (how, sign * gain.mean())
     page = PART.read_text(encoding="utf-8")
-    assert "On tests they do get better all the same" in page
+    assert "The average test result moves all the same, up or down. Don't read that as learning." in page
 
 
 def test_the_doubt_is_printed():

@@ -5,10 +5,27 @@ THE IDEA (plain words, for a reader who does not code)
   The simulator has this: when it makes a learner, it draws a number for each skill, once and for good. This part adds nothing beside it.
   It only lets you make those differences larger or smaller. Every learner's mean in the subject stays where it was, in log-odds.
 
-  On tests they do get better all the same. On the simulator's mathematics test after 60 school days 49 in 100 answers are right. At .6 it is
-  0.26 more in 100 (standard error .07), at 1.4 it is 1.22 more (.07). On the first day, with 11 in 100 right and only the first skill asked,
-  it is 0.54 more (.03) and 3.6 more (.11). All from 48 made-up schools of 300. Where most answers are wrong, a step up in log-odds wins more
-  right answers than a step down loses.
+  The average test result moves all the same, up or down. Don't read that as learning.
+
+  A small sum: two skills, one a step above a learner's mean and one a step below. At a mean of 11 in 100, steps of .32 give 11.4 in 100 on
+  average, steps of 1.4 give 18.2. At a mean of 50 they give 50 and 50. At 89 they give 88.6 and 81.8. The curve from log-odds to right answers
+  bends, one way below 50 and the other way above.
+
+  The simulator does the same on the first day, when nobody has learned anything. On its mathematics test (40 new written questions, only the
+  first skill asked, a paper of its own for each school; 48 made-up schools of 300, seeds 71001 to 71048) 11 in 100 are right, and size 1.4
+  adds 3.8 in 100 (standard error .1). Make the same test easier, so that the same learners get 75 in 100 right, and size 1.4 takes 3.7 away (.1).
+
+  After practice it also depends on the day and the paper. All on the written mathematics questions on the skills taught by then, schools of 300:
+    day 20: 1.4 adds between 3.1 and 4.4 in 100, and .6 between 0.6 and 1.1. From 10 schools (seeds 101 to 110, one paper for all) and 24
+            schools (seeds 71001 to 71024, with one paper for all and with a paper for each school).
+    day 30: 71 in 100 are right and 1.4 still adds 2.3 (8 schools, seeds 71001 to 71008, a paper for each school). With the simulator's
+            "known" route, by which a learner who knows a skill well answers without working it out, off during the test, it takes 0.5 away.
+    day 60: 1.4 adds between 1.0 and 1.2, and .6 between 0.1 and 0.3. From 48 schools with seeds 1 to 48 and 48 with seeds 71001 to 71048, a
+            paper for each school.
+  So part of the gain after practice comes from that "known" route. Why a gain remains at day 30 hasn't been traced.
+
+  So: compare sizes on the same test, on the same day. Say which test, which day, how many schools and which seeds. A higher average at a
+  larger size doesn't show that learners are better at the subject. To compare learners, use their mean level in log-odds, which stays.
 
   The size is the spread of a learner's skills around their own mean on the first day, in log-odds of a right answer. .32 is what the
   simulator has, and there nothing changes. At .6, somebody who gets half of the questions right on a middling skill gets 65 in 100 right
@@ -55,7 +72,7 @@ ABOUT = {
     "measure": "several new questions on each of several skills, and again some weeks later without practice: do learners stand high and low on the same skills?",
     "holds_for": "broad areas of mathematics at age 15, and three written tasks in measurement and place value in sixth grade",
     "never_checked": "single skills at one time, and whether the differences last",
-    "doubt": "the size, anywhere from about .2 to 1.4 by these sources, the upper end carried over from points to log-odds; and whether most of it is the day and not the learner. A larger size also raises test results, by 0.26 in 100 at .6 and 1.22 at 1.4 after 60 school days, which no source says",
+    "doubt": "the size, anywhere from about .2 to 1.4 by these sources, the upper end carried over from points to log-odds; and whether most of it is the day and not the learner. A larger size also moves average test results, up on a hard test and down on an easy one, which is the test's scale and not learning",
 }
 OFF = 0.32          # what the simulator has: .2 on its own scale
 ON = 0.6            # a value to try, inside the published range and taken from nowhere in particular
