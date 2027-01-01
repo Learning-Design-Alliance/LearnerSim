@@ -13,7 +13,10 @@ gives: {means: how far this skill lies above or below the learner's mean in the 
 goes_to: >-
   Two places, moved by the same share, as the simulator does with its own draw. Where the learner starts on the skill, and how far they can get
   on it by themselves, which stays for good. Before the levels are moved, the simulator takes the mean over the subject back to what it was,
-  whatever the part says. So a part can say on which skills somebody is strong, and never that they are better at the subject.
+  whatever the part says. That mean is in log-odds, and right answers do not follow it exactly: with skills further apart learners get more
+  questions right. On the mathematics test after 60 school days it is 0.26 more in 100 at .6 (standard error .07) and 1.22 more at 1.4 (.07), of
+  49 in 100; on the first day 0.54 (.03) and 3.6 (.11) more, of 11 in 100. From 48 made-up schools. So a part here cannot move a learner's mean
+  level in the subject, and can still make them do better at it.
 not_touched: >-
   Differences between learners, subjects and skills in general. How skills are taught and help each other grow. How fast somebody learns.
   Friendships and help at home, which the simulator settles from a learner's general level.
@@ -28,12 +31,13 @@ size_now: >-
   A spread of .2 on the simulator's own scale, which is .32 in log-odds. What a learner's skills have in common has a spread of .47 in how far
   they can get and .69 in where they start. So the own level is about .7 of the common one in the first and about .5 in the second. By the
   sources below it is .3 to .4 between broad areas and at least 1.5 between single tasks. No source is named for the .2 where it is drawn.
-  That is the first day. Skills also come to lie apart as they are taught and practised: in three made-up schools .56 after 180 school days with the
-  draw as it is, .51 with none at all, and .68 with it at .6.
+  That is the first day. Skills also come to lie apart as they are taught and practised: in three made-up schools .60 after 180 school days with the
+  draw as it is, .54 with none at all, and .72 with it at .6. That is in the subjects taught, with each skill's mean over the school taken off
+  first, since a skill taught early is further along for everybody.
 rests_on: NONE
 rivals:
   - {says: "It is smaller. Four areas of mathematics correlate .84 to .92 at age 15, errors of measurement taken out (Table 12.9, page 231). By our reckoning a learner's areas then lie .3 to .4 as far apart as learners do. An area is a mean over many skills, so for single skills this is too low.", doi: 10.1787/6341a959-en}
-  - {says: "It is larger. With 105 sixth-graders 49 in 100 of all variation in mathematics tasks was a learner doing better on some than on others (page 14 of the open report, CSE 361), and one task alone told learners apart with .21 of 1 (page 16). By our reckoning at least 1.5 times as far apart as learners, good and bad days included.", doi: 10.1111/j.1745-3984.1993.tb00424.x}
+  - {says: "It is larger. With 105 sixth-graders and three written mathematics tasks, marked from 1 to 6, 49 in 100 of all variation was a learner doing better on some than on others (pages 9, 10 and 14 of the open report, ERIC ED359229), and one task alone told learners apart with .21 of 1 (page 16). By our reckoning at least 1.5 times as far apart as learners, good and bad days included. That is in points, and nobody has shown that it holds in log-odds.", doi: 10.1111/j.1745-3984.1993.tb00424.x}
   - {says: "There is none. A learner has one level and each skill its own difficulty, and the two add up. This model of practice records is written so.", doi: 10.5281/zenodo.12729850}
   - {says: "There is some, and it helps little. In practice with maps a level for each continent made forecasts better, but only slightly.", doi: 10.1016/j.compedu.2016.03.017}
   - {says: "It is not fixed. It moves with practice, or with the day, so that somebody who is weak on a skill now need not be later.", doi: NONE}

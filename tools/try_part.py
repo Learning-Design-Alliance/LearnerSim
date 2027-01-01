@@ -65,6 +65,7 @@ OUTCOMES = {
     "stopped": ("Days on which a learner gave up", "in 100", .1),
     "seconds": ("Time spent on a question", "seconds", .1),
     "skill": ("Skill on what was taught", "in 100 of the most they can reach", .1),
+    "apart": ("How far a learner's skills lie apart on the last day", "log-odds", .02),
     "test": ("A mathematics test on the last day", "in 100", .1),
     "later": ("The same test two months later, no practice between", "in 100", .1),
     "memory": ("Memory for the very questions practised, two months later", "in 100", .1),
@@ -80,6 +81,13 @@ def num(v):
     v = float(v)
     s = f"{v:.4g}"
     return s if float(s) == v or abs(float(s) - v) > 1e-3 * abs(v) or float(s) not in (0, 1) else repr(v)
+
+
+def limits(m, s):
+    """What a part's file, or else its sheet, says of its own limits. These lines are optional and shown as they stand."""
+    said = [("Where the part itself holds, by its file", m.ABOUT.get("holds_for")),
+            ("Never checked", m.ABOUT.get("never_checked") or s.get("never_checked")), ("In doubt", m.ABOUT.get("doubt"))]
+    return "".join(f"\n  {word}: {' '.join(str(text).split())}." for word, text in said if text)
 
 
 def plain(x):
@@ -377,6 +385,14 @@ def off_world(path):
         return {}, {}, 0, where(e, path or __file__)
 
 
+def apart(W, w):
+    """How far a learner's skills lie around their own mean in a subject, over the subjects taught, in log-odds of a right answer. Each skill's mean
+    over the school is taken off first: a skill taught early is further along for everybody, and that is no one's own strength."""
+    x = W.ability(w.theta).reshape(len(w.theta), -1, W.PER_DOMAIN)[:, list(W.TAUGHT)]
+    x = x - x.mean(0)
+    return float(np.sqrt(((x - x.mean(2, keepdims=True)) ** 2).sum(2).mean() / (W.PER_DOMAIN - 1)))
+
+
 def group(job):
     """One school of learners, once. job: (seed, ((part's file, size), ...), stream). Returns (the outcomes, None) or (None, the error)."""
     seed, parts, stream = job
@@ -406,7 +422,7 @@ def group(job):
         return {"right": 100 * log["correct"].mean(), "answered": len(log["correct"]) / LEARNERS / (DAYS / 5),
                 "help": 100 * (log["help"] > 0).mean(), "rushed": 100 * (log["guess"] > 0).mean(),
                 "stopped": 100 * w.quit_days.sum() / days, "seconds": log["rt"].mean(),
-                "skill": 100 * (w.theta / w.limit())[:, taught].mean(), "test": 100 * tests[0], "later": 100 * tests[1], "memory": 100 * memory}, None
+                "skill": 100 * (w.theta / w.limit())[:, taught].mean(), "apart": apart(W, w), "test": 100 * tests[0], "later": 100 * tests[1], "memory": 100 * memory}, None
     except Broken as e:
         return None, str(e)
     except Exception as e:  # noqa: BLE001
@@ -557,7 +573,7 @@ def try_one(a):
     print(f"""
 WHAT THIS CANNOT SHOW
   That people learn like this. The table says what would follow if they did, in this simulator, for learners it was built for
-  ({s['holds_for']}).
+  ({s['holds_for']}).{limits(m, s)}
   "No clear change" means that these {GROUPS} schools could not tell, not that there is none.
   Both runs start each day from the same random numbers. After the first answer that differs, chance differs a little too.
 Not done here: 6, a longer run beside all the other parts on the shelf, and 7, forecasting results nobody here has seen, which only the

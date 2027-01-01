@@ -6,6 +6,9 @@ SIZE      the size is the spread of a learner's skills on the first day, in log-
 TOGETHER  every record that holds a new learner's levels moves along, and what they can reach by themselves by the same share.
 ELSE      nothing else changes: classes, friends, questions, the random numbers still to come. The same seed gives the same learners.
 TWINS     each of these is broken on purpose, and has to be caught.
+ROW       the tool's row on how far a learner's skills lie apart reads the size back, and is blind to what holds for everybody.
+RIGHT     the share of right answers is NOT kept: on the first day it is higher at 1.4. The part's page has to say so.
+DOUBT     what the part's file says of its limits is printed by the tool.
 
     python3 checks/test_own_level.py
 """
@@ -61,7 +64,7 @@ def off_changes_nothing():
 @given(SEEDS, SIZES, st.integers(0, 2**32 - 1))
 def mean_stays(seed, size, other):
     was = levels(school(seed)).mean(2)
-    anything = np.random.default_rng(other)  # somebody else's part, that would make everybody better if it could
+    anything = np.random.default_rng(other)  # somebody else's part, that would lift every level if it could
     for ask in (ours(size), lambda present, **x: present + size * (1 + anything.standard_normal(present.shape))):
         now = levels(school(seed, ask))
         assert np.allclose(now.mean(2), was, rtol=0, atol=1e-9), "a learner's mean over a subject moved"
@@ -151,6 +154,35 @@ def test_broken_twins():
         finally:
             P.PLUGS["own-level"] = real
         raise AssertionError(f"went unseen: {name}")
+
+
+def test_the_row_reads_the_size_back():
+    for size in (.1, .32, .6, 1.4):
+        w = school(4, ours(size))
+        got = T.apart(W, w)
+        assert abs(got - size) <= .1 * size, (size, got)
+        w.theta = w.theta * np.linspace(1, 3, w.theta.shape[1])  # some skills further along for everybody: the same share is the same step in log-odds
+        assert abs(T.apart(W, w) - got) <= 1e-9, "a step that everybody took was counted as a learner's own"
+
+
+def test_right_answers_are_not_kept():
+    def right(seed, ask=None):
+        w = school(seed, ask)
+        w.rng = np.random.default_rng([seed, 1])
+        return 100 * W.test_score(w, W.MATHS, form=70_000 + seed).mean()
+    gain = np.array([right(seed, ours(1.4)) - right(seed) for seed in range(30)])
+    assert gain.mean() > 5 * gain.std(ddof=1) / np.sqrt(len(gain)), gain.mean()
+    page = PART.read_text(encoding="utf-8")
+    assert "On tests they do get better all the same" in page
+
+
+def test_the_doubt_is_printed():
+    m, s = T.load(PART)
+    out = T.limits(m, s)
+    for k in ("holds_for", "never_checked", "doubt"):
+        assert m.ABOUT[k] in out, k
+    m.ABOUT = {k: v for k, v in m.ABOUT.items() if k not in ("holds_for", "never_checked", "doubt")}
+    assert T.limits(m, {}) == "", "a file that says nothing of its limits has words put into its mouth"
 
 
 def test_years_before_the_start_are_refused():

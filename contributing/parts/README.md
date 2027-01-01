@@ -28,6 +28,9 @@ Every part has a **size**. At the size `OFF` it must be the model's own part, ex
 and none is a possible answer. The example mixes by adding, a bit of the present part and a bit of yours. That suits every part but
 `slow-forgetting`, where you multiply (its sheet says how).
 
+A file may also say, under `ABOUT`, where the idea holds (`holds_for`), what nobody has checked (`never_checked`) and what is in doubt
+(`doubt`). The tool prints them below its table.
+
 **A part to try, off by default:** [how far a learner's skills lie apart](own_level_on_each_skill.py).
 
 ## The parts you can swap

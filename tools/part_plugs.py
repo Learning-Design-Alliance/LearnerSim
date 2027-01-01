@@ -84,7 +84,7 @@ LEVELS = ("theta", "theta0", "peak", "dur", "theta_last")  # the records that a 
 def _own_level(W, old, ask):
     """The simulator gives each new learner a level of their own on each skill: a fixed draw, in what they can reach and in where they start.
     It is read off here and handed to the part, and the levels are moved to what the part says. Whatever the part says, the learner's
-    mean over the skills of a subject is taken back to what it was, so no part can make somebody better or worse at a subject."""
+    mean over the skills of a subject is taken back to what it was, in log-odds. Their share of right answers can still move: the sheet says by how much."""
     def new(seed=0):
         w = old(seed)
         if W.AGE_CYCLES:
